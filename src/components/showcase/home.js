@@ -8,12 +8,14 @@ const $ = (s) => root.querySelector(s),
   modal = $('dialog'),
   sea = $('.sea');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const compactHeroMedia = matchMedia('(max-width: 920px)');
 function motion() {
   const stop = reducedMotion || $('#hero').getBoundingClientRect().bottom < 0 || modal.open;
-  if (stop) sea.pause();
+  if (stop || compactHeroMedia.matches) sea.pause();
   else sea.play().catch(() => {});
   $('#hero').classList.toggle('paused', stop);
 }
+compactHeroMedia.addEventListener('change', motion);
 new IntersectionObserver(motion).observe($('#hero'));
 motion();
 
