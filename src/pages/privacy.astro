@@ -1,0 +1,193 @@
+---
+import LegalDocument from '../layouts/LegalDocument.astro';
+import { site } from '../data/site';
+import { PRIVACY_VERSION } from '../../services/contact/schema.mjs';
+---
+
+<LegalDocument
+  title="隐私政策 / Privacy Policy｜SailAI"
+  description="SailAI（武汉远帆数创科技有限公司 / Wuhan Yuanfan Shuchuang Technology Co., Ltd.）隐私政策，说明官网服务及 Meta（WhatsApp Business API 与 Facebook Messenger API）集成数据的收集、使用与保护方式。"
+  canonicalPath="/privacy"
+  sectionLabel="隐私政策 / PRIVACY POLICY"
+  heading="隐私政策 / Privacy Policy"
+  operatorTitle="运营主体 / Data Controller"
+>
+  <Fragment slot="lead">
+    生效与更新日期 / Effective &amp; Last Updated: {PRIVACY_VERSION}。本政策说明 {site.companyNameZh}（{site.companyNameEn}）如何收集、使用、存储和保护您在使用 SailAI 官网及产品服务（包括经企业授权接入的 WhatsApp Business API 与 Facebook Messenger API）过程中涉及的个人信息与业务数据。
+  </Fragment>
+  <div slot="meta-end">
+    <dt>隐私与合规联系邮箱 / Privacy Contact</dt>
+    <dd>
+      <a href={`mailto:${site.legalEmail}`}>{site.legalEmail}</a>
+    </dd>
+  </div>
+        <section>
+          <h2><span>01</span> 适用范围与运营主体 / Scope &amp; Data Controller</h2>
+          <p>
+            SailAI 官网（https://sailcrm.cn）及 SailAI 外贸客户与业务管理系统由 <strong>{site.companyNameZh}</strong>（英文名称：<strong>{site.companyNameEn}</strong>，以下简称「我们」）运营。本隐私政策适用于访问本官网的访客、提交产品咨询或预约演示的企业代表、使用 SailAI 服务的企业客户用户，以及通过企业客户授权接入的第三方通信渠道（包括 Meta Platforms, Inc. 提供的 WhatsApp Business Platform / Cloud API 与 Facebook Messenger / Pages API）进行消息互动的终端联系人。
+          </p>
+          <div class="legal-en">
+            <p>
+              The SailAI website (https://sailcrm.cn) and SailAI enterprise customer relationship management software are operated by <strong>{site.companyNameEn}</strong> ({site.companyNameZh}, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;). This Privacy Policy applies to visitors of our website, business representatives requesting product demos, authorized enterprise users of SailAI, and end-user contacts who communicate with our enterprise customers through authorized third-party messaging channels, including Meta Platforms, Inc.&rsquo;s WhatsApp Business Platform (Cloud API) and Facebook Messenger / Pages API.
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <h2><span>02</span> 我们收集与处理的信息 / Information We Collect &amp; Process</h2>
+          <p>我们仅在实现对应业务功能所必需的最小范围内收集和处理信息：</p>
+          <ul class="legal-list">
+            <li>
+              <strong>官网咨询与演示预约信息：</strong>当您主动联系我们或提交咨询时，可能包含您的称呼、公司名称、工作邮箱、手机号或微信号、咨询内容以及防重复提交所需的基础请求元数据。
+            </li>
+            <li>
+              <strong>企业账号与 CRM 工作区信息：</strong>企业管理员为团队成员创建账号时提供的工作邮箱、姓名、部门岗位及企业自主录入的客户档案、询报价单、订单与业务记录。
+            </li>
+            <li>
+              <strong>Meta 平台集成数据（WhatsApp Business API 与 Facebook Messenger / Pages API）：</strong>仅在企业管理员主动通过 Meta 官方授权流程绑定其 WhatsApp Business 账号（WABA）或 Facebook 主页（Page）后，我们才会通过官方 API 及 Webhook 接收与处理以下授权数据：授权主页 ID（Page ID）、WABA ID、电话号码 ID、主页范围用户标识（PSID）、发件人手机号与公开昵称、往来文本与媒体消息内容、消息发送/送达/已读状态事件，以及加密存储的接口访问令牌（Access Token）。
+            </li>
+            <li>
+              <strong>技术与安全日志：</strong>为保障接口转发与系统稳定运行，服务器会记录必要的访问日志、Webhook 投递状态与错误排查信息，不收集与服务无关的设备敏感权限。
+            </li>
+          </ul>
+          <div class="legal-en">
+            <p>We collect and process only the minimum data necessary to deliver our services:</p>
+            <ul class="legal-list legal-en-list">
+              <li>
+                <strong>Website &amp; Inquiry Data:</strong> Name, company name, work email, phone number or messaging handle, inquiry message, and basic anti-spam request metadata voluntarily submitted by you.
+              </li>
+              <li>
+                <strong>Enterprise Account &amp; CRM Workspace Data:</strong> Work email, display name, role permissions, and business records (contacts, quotations, orders, communications) entered by authorized enterprise users.
+              </li>
+              <li>
+                <strong>Meta Platform Data (WhatsApp Business API &amp; Facebook Messenger / Pages API):</strong> Only after an enterprise administrator explicitly authorizes and connects a WhatsApp Business Account (WABA) or Facebook Page via Meta&rsquo;s official OAuth/API workflow, we receive and process authorized identifiers (Page ID, WABA ID, Phone Number ID, Page-Scoped User ID / PSID), sender phone number or public display name, inbound and outbound chat messages, attachments, delivery/read webhook events, and encrypted API access tokens.
+              </li>
+              <li>
+                <strong>Technical &amp; Security Logs:</strong> Essential server access logs, webhook delivery receipts, and security audit trails required to keep API forwarding reliable and secure.
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2><span>03</span> 信息使用目的与严格限制 / How We Use Data &amp; Strict Restrictions</h2>
+          <p>我们仅将上述信息用于以下合法且明确的目的：</p>
+          <ul class="legal-list">
+            <li>回复您的官网咨询、安排产品演示并提供客户支持；</li>
+            <li>为授权企业在其专属 SailAI 工作空间内同步展示、收发、归档和跟进 WhatsApp、Facebook Messenger 及企业邮件客户会话；</li>
+            <li>维护系统安全、身份验证、Webhook 签名校验、故障排查及履行法律法规要求。</li>
+          </ul>
+          <p style="margin-top: 10px;">
+            <strong>关于 Meta 平台数据的严格承诺：</strong>我们<strong>绝不出售</strong>任何用户数据或 Meta 平台数据；<strong>绝不</strong>将通过 WhatsApp Business API 或 Facebook Messenger API 获取的数据用于广告定向、用户画像交易、跨企业共享或任何未经授权的第三方用途。
+          </p>
+          <div class="legal-en">
+            <p>We use the information strictly for the following purposes:</p>
+            <ul class="legal-list legal-en-list">
+              <li>Responding to demo requests, consultation inquiries, and customer support tickets;</li>
+              <li>Synchronizing, sending, receiving, and organizing WhatsApp, Facebook Messenger, and business email conversations exclusively inside the authorizing enterprise&rsquo;s SailAI workspace;</li>
+              <li>Ensuring system security, authentication, Meta webhook signature verification, reliability monitoring, and legal compliance.</li>
+            </ul>
+            <p style="margin-top: 10px;">
+              <strong>Strict Meta Platform Data Commitments:</strong> We <strong>never sell</strong> personal data or Meta Platform Data. We <strong>never</strong> use data obtained through WhatsApp Business API or Facebook Messenger API for advertising, ad targeting, data brokering, cross-tenant sharing, or any purpose outside delivering the authorized CRM messaging functionality to the connecting enterprise.
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <h2><span>04</span> 数据共享与第三方服务 / Data Sharing &amp; Third-Party Processors</h2>
+          <p>
+            我们不会向无关第三方出租、出售或披露您的数据。仅在完成企业用户主动启用的消息收发功能所必需时，我们会通过加密通道与以下受信任服务交互：
+          </p>
+          <ul class="legal-list">
+            <li>
+              <strong>Meta Platforms, Inc.：</strong>仅用于按企业操作指令通过官方 Graph API / WhatsApp Cloud API / Messenger API 发送回复消息及接收授权 Webhook 事件；
+            </li>
+            <li>
+              <strong>云基础设施与邮件服务商：</strong>用于托管加密数据库、对象存储附件及企业自行配置的邮件收发服务，均受严格的保密与数据安全约束；
+            </li>
+            <li>
+              <strong>官网行为分析服务（Microsoft Clarity）：</strong>仅在公开营销官网上使用，用于通过匿名点击热力图与会话回放优化页面体验；我们已对表单敏感输入区域启用隐私遮罩，且该分析工具<strong>绝不部署</strong>于企业 CRM 工作区，也不接触任何 Meta 平台数据。有关微软如何处理分析数据，请参阅 Microsoft 隐私声明；
+            </li>
+            <li>
+              <strong>法律要求：</strong>在适用法律法规强制要求或监管机关依法调取的必要范围内。
+            </li>
+          </ul>
+          <div class="legal-en">
+            <p>
+              We do not rent, sell, or disclose personal data to unrelated third parties. Data is exchanged over encrypted channels only when required to operate features explicitly enabled by the enterprise customer:
+            </p>
+            <ul class="legal-list legal-en-list">
+              <li>
+                <strong>Meta Platforms, Inc.:</strong> Strictly to transmit enterprise-initiated replies and receive authorized webhook events via official Meta Graph API, WhatsApp Cloud API, and Messenger API endpoints;
+              </li>
+              <li>
+                <strong>Cloud Infrastructure &amp; Email Providers:</strong> Encrypted database, object storage, and enterprise-configured mail infrastructure bound by strict confidentiality and security obligations;
+              </li>
+              <li>
+                <strong>Website Analytics (Microsoft Clarity):</strong> Used exclusively on our public marketing website to understand anonymous browsing patterns, click heatmaps, and usability issues; sensitive form inputs are masked, and Clarity is <strong>never</strong> deployed inside enterprise CRM workspaces and never receives Meta Platform Data. For details on how Microsoft processes analytics data, please refer to the Microsoft Privacy Statement;
+              </li>
+              <li>
+                <strong>Legal Compliance:</strong> Where strictly required by applicable law, court order, or valid regulatory request.
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2><span>05</span> 数据存储、安全保护与保留期限 / Storage, Security &amp; Retention</h2>
+          <p>
+            我们采用多租户数据隔离与企业独立数据库架构、全站 HTTPS/TLS 加密传输、API 访问令牌加密存储、基于角色的最小权限访问控制（RBAC）及操作审计机制保护您的数据安全。
+            {site.contactApiEnabled
+              ? `官网咨询资料保存在${site.dataLocation}，自提交之日起保留 ${site.retentionDays} 天，届满后按规则自动删除。`
+              : site.publicDetailsReady
+                ? `官网当前通过官方邮箱与顾问微信受理演示预约，网页端不另行落库留存表单记录；通过邮件或顾问渠道提交的商务咨询资料保存在${site.dataLocation}，自最后互动之日起保留 ${site.retentionDays} 天，届满后按规则清理。`
+                : '官网咨询表单当前处于预览未启用状态；正式启用后将按最小必要原则设定明确保存周期并在届满后自动清理。'}
+            企业工作区及 Meta 渠道同步数据仅在企业有效服务期内或用户撤销授权/发起删除前保留；当企业解绑渠道、终止服务或数据主体请求删除时，我们将立即失效相关访问令牌并按规定期限彻底清除数据。
+          </p>
+          <div class="legal-en">
+            <p>
+              We safeguard all data using strict tenant/workspace isolation, HTTPS/TLS encryption in transit, encrypted storage for API access tokens, role-based access control (RBAC), and security audit logging. Enterprise CRM and Meta-synchronized messaging data are retained only while the enterprise workspace remains active and authorized. Upon channel disconnection, contract termination, or a verified deletion request, active API tokens are revoked immediately and associated data are permanently deleted within the timeframe specified in our Data Deletion Instructions.
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <h2><span>06</span> 您的权利与数据删除 / Your Rights &amp; User Data Deletion</h2>
+          <p>
+            根据适用数据保护法规及 Meta 平台政策，您有权查询、更正、导出您的个人信息，随时撤销对 Facebook / WhatsApp 渠道的应用授权，或要求我们删除与您相关的数据。完整操作步骤（含在 Facebook 设置中撤销授权及向我们提交删除请求）请查阅
+            <a href="/data-deletion/">《用户数据删除说明 / User Data Deletion Instructions》</a>。
+          </p>
+          <div class="legal-en">
+            <p>
+              Subject to applicable data protection laws and Meta Platform Terms, you have the right to access, correct, export, or request deletion of your personal data, and to revoke Facebook or WhatsApp authorization at any time. For step-by-step instructions on revoking access and deleting your data, please visit our{' '}
+              <a href="/data-deletion/">User Data Deletion Instructions</a> page.
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <h2><span>07</span> 未成年人保护、政策更新与联系我们 / Children, Updates &amp; Contact Us</h2>
+          <p>
+            SailAI 为面向企业（B2B）的商业软件，不面向 18 周岁以下（或当地法定成年年龄以下）的未成年人提供服务，亦不会主动收集未成年人个人信息。如本政策发生重大变更，我们将在本页面更新生效日期并公示最新版本。如您对本隐私政策或数据处理有任何疑问、投诉或权利请求，请通过以下方式联系我们：
+          </p>
+          <ul class="legal-list">
+            <li>公司全称：{site.companyNameZh}（{site.companyNameEn}）</li>
+            <li>
+              隐私与合规邮箱：<a href={`mailto:${site.legalEmail}`}>{site.legalEmail}</a>
+            </li>
+            <li>
+              客户与技术支持邮箱：<a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+            </li>
+            <li>
+              官方网站：<a href="https://sailcrm.cn/">https://sailcrm.cn</a>
+            </li>
+          </ul>
+          <div class="legal-en">
+            <p>
+              SailAI is a B2B enterprise software service and is not directed to individuals under 18 years of age (or the applicable age of majority). We may update this Privacy Policy from time to time and will post the revised version with an updated effective date on this page. If you have any questions or privacy requests, please contact <strong>{site.companyNameEn}</strong> at{' '}
+              <a href={`mailto:${site.legalEmail}`}>{site.legalEmail}</a> (or technical support at{' '}
+              <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>).
+            </p>
+          </div>
+        </section>
+</LegalDocument>

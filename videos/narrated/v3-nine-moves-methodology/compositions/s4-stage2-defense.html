@@ -1,0 +1,516 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/NotoSansSC-VF.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "DingTalkJinBuTi";
+      src: url("assets/fonts/DingTalk-JinBuTi.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "MontserratCustom";
+      src: url("assets/fonts/Montserrat-ExtraBold.ttf") format("truetype");
+      font-weight: 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #f4f8ff;
+      font-family: "Noto Sans SC", sans-serif;
+      color: #0b1528;
+    }
+
+    /* ================= BEAT 4A (0.00 - 5.59s): 90-Day Red/Green Script Evidence Diagnosis ================= */
+    #s4-world-audit {
+      position: absolute;
+      inset: 0;
+      background: #f4f8ff;
+      z-index: 10;
+    }
+    .s4-day-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(30, 64, 175, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30, 64, 175, 0.05) 1px, transparent 1px);
+      background-size: 52px 52px;
+      pointer-events: none;
+    }
+    .s4a-top {
+      position: absolute;
+      left: 96px;
+      right: 96px;
+      top: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s4a-title {
+      font-size: 46px;
+      font-weight: 900;
+      color: #0b1528;
+      white-space: nowrap;
+    }
+    .s4a-title .red { color: #dc2626; }
+    .s4a-title .em { color: #059669; }
+    .s4a-pill {
+      padding: 10px 26px;
+      border-radius: 999px;
+      background: #fee2e2;
+      border: 1.5px solid #f87171;
+      color: #991b1b;
+      font-size: 29px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .s4a-board {
+      position: absolute;
+      left: 96px;
+      right: 96px;
+      top: 148px;
+      bottom: 58px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+    .s4a-card {
+      border-radius: 30px;
+      padding: 34px 36px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 32px 72px -20px rgba(15, 23, 42, 0.15);
+    }
+    .s4a-red {
+      border: 2.5px solid #f87171;
+      border-top: 10px solid #ef4444;
+    }
+    .s4a-green {
+      border: 2.5px solid #34d399;
+      border-top: 10px solid #10b981;
+    }
+
+    .s4a-ch {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s4a-ch-lbl {
+      font-size: 34px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .s4a-red .s4a-ch-lbl { color: #991b1b; }
+    .s4a-green .s4a-ch-lbl { color: #065f46; }
+    .s4a-ch-src {
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 29px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .s4a-src-r { background: #fef2f2; border: 1.5px solid #fca5a5; color: #991b1b; }
+    .s4a-src-g { background: #ecfdf5; border: 1.5px solid #6ee7b7; color: #065f46; }
+
+    .s4a-quote {
+      border-radius: 22px;
+      padding: 30px 30px;
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1.38;
+    }
+    .s4a-q-r {
+      background: #fff1f2;
+      border: 1.5px solid #fecdd3;
+      color: #881337;
+    }
+    .s4a-q-g {
+      background: #ecfdf5;
+      border: 1.5px solid #a7f3d0;
+      color: #064e3b;
+    }
+
+    .s4a-verdict-r {
+      height: 86px;
+      border-radius: 20px;
+      padding: 0 26px;
+      background: #fef2f2;
+      border: 2px solid #f87171;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 30px;
+      font-weight: 900;
+      color: #991b1b;
+    }
+    #s4-to-sim-btn {
+      height: 86px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #2563eb 0%, #0284c7 100%);
+      border: 1.5px solid #93c5fd;
+      box-shadow: 0 20px 44px -10px rgba(37, 99, 235, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 900;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    /* ================= BEAT 4B (5.59 - 11.69s): AI Buyer Role-Play Sandbox Arena (#081634) ================= */
+    #s4-world-sim {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(920px 540px at 72% 48%, rgba(16, 185, 129, 0.2) 0%, transparent 70%),
+        radial-gradient(880px 520px at 26% 42%, rgba(37, 99, 235, 0.3) 0%, transparent 70%),
+        #081634;
+      color: #ffffff;
+      z-index: 20;
+    }
+    .s4b-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(125, 211, 252, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(125, 211, 252, 0.08) 1px, transparent 1px);
+      background-size: 52px 52px;
+      pointer-events: none;
+    }
+    .s4b-top {
+      position: absolute;
+      left: 96px;
+      right: 96px;
+      top: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s4b-title {
+      font-size: 46px;
+      font-weight: 900;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .s4b-title span { color: #34d399; }
+    .s4b-safe {
+      padding: 10px 26px;
+      border-radius: 999px;
+      background: rgba(6, 78, 59, 0.92);
+      border: 1.5px solid #34d399;
+      color: #d1fae5;
+      font-size: 29px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .s4b-arena {
+      position: absolute;
+      left: 96px;
+      right: 96px;
+      top: 148px;
+      bottom: 58px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 30px;
+    }
+    .s4b-chat {
+      border-radius: 30px;
+      padding: 32px 36px;
+      background: rgba(12, 28, 64, 0.95);
+      border: 2px solid rgba(56, 189, 248, 0.42);
+      box-shadow: 0 32px 72px -18px rgba(2, 6, 23, 0.88);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s4b-bub {
+      border-radius: 22px;
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .s4b-bub-ai {
+      background: rgba(30, 20, 48, 0.94);
+      border: 1.5px solid #f87171;
+    }
+    .s4b-bub-rep {
+      background: rgba(8, 52, 68, 0.94);
+      border: 2px solid #34d399;
+    }
+    .s4b-who {
+      font-size: 29px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .s4b-bub-ai .s4b-who { color: #fca5a5; }
+    .s4b-bub-rep .s4b-who { color: #6ee7b7; }
+    .s4b-msg {
+      font-size: 32px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.34;
+    }
+
+    #s4b-lib-bar {
+      height: 82px;
+      border-radius: 20px;
+      padding: 0 26px;
+      background: linear-gradient(90deg, rgba(6, 78, 59, 0.94) 0%, rgba(15, 62, 92, 0.94) 100%);
+      border: 1.5px solid #34d399;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 29px;
+      font-weight: 800;
+      color: #ecfdf5;
+      white-space: nowrap;
+    }
+
+    /* Right Live Mastery Score Ring Gauge */
+    .s4b-gauge {
+      border-radius: 30px;
+      padding: 32px 32px;
+      background: linear-gradient(165deg, rgba(14, 34, 74, 0.96) 0%, rgba(7, 18, 42, 0.98) 100%);
+      border: 2px solid #38bdf8;
+      box-shadow: 0 32px 72px -18px rgba(2, 6, 23, 0.88);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s4b-g-head {
+      font-size: 31px;
+      font-weight: 900;
+      color: #bae6fd;
+      white-space: nowrap;
+    }
+    .s4b-ring-wrap {
+      position: relative;
+      width: 310px;
+      height: 310px;
+      display: grid;
+      place-items: center;
+    }
+    .s4b-ring-svg {
+      position: absolute;
+      inset: 0;
+      width: 310px;
+      height: 310px;
+    }
+    .s4b-score-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    #s4b-score-val {
+      font-family: "DingTalkJinBuTi", "MontserratCustom", sans-serif;
+      font-size: 86px;
+      color: #34d399;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .s4b-score-sub {
+      font-size: 29px;
+      font-weight: 800;
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+    #s4b-pass-pill {
+      padding: 14px 30px;
+      border-radius: 999px;
+      background: #059669;
+      border: 2px solid #a7f3d0;
+      font-size: 31px;
+      font-weight: 900;
+      color: #ffffff;
+      white-space: nowrap;
+      box-shadow: 0 18px 40px -10px rgba(16, 185, 129, 0.6);
+    }
+
+    #s4-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 64px;
+      height: 64px;
+      z-index: 35;
+      pointer-events: none;
+      filter: drop-shadow(0 10px 18px rgba(15, 23, 42, 0.35));
+    }
+  </style>
+
+  <div id="root" data-composition-id="s4-stage2-defense" data-start="0" data-duration="15.96" data-width="1920" data-height="1080">
+    <!-- Beat 4A: 90-Day Red/Green Script Evidence Diagnosis -->
+    <div id="s4-world-audit" data-hold>
+      <div class="s4-day-grid" data-layout-ignore></div>
+
+      <div class="s4a-top">
+        <div class="s4a-title">90 天真实记录取证 · <span class="red">失误红榜</span>与<span class="em">销冠绿榜</span>对照</div>
+        <span class="s4a-pill">武器 02 · 单客话术诊断</span>
+      </div>
+
+      <div id="s4a-board" class="s4a-board">
+        <!-- Red Script Card -->
+        <div id="s4a-c-red" class="s4a-card s4a-red">
+          <div class="s4a-ch">
+            <span class="s4a-ch-lbl">✕ 员工失误原话</span>
+            <span class="s4a-ch-src s4a-src-r">绑定原聊天证据</span>
+          </div>
+          <div class="s4a-quote s4a-q-r">
+            “价格好商量，诚心要的话老板说还能再降 5%...”
+          </div>
+          <div class="s4a-verdict-r">
+            <span>诊断：无门槛主动漏底牌</span>
+            <span>52 分（未达标）</span>
+          </div>
+        </div>
+
+        <!-- Green Rewrite Card -->
+        <div id="s4a-c-green" class="s4a-card s4a-green">
+          <div class="s4a-ch">
+            <span class="s4a-ch-lbl">✓ 销冠级话术改写</span>
+            <span class="s4a-ch-src s4a-src-g">主管批注已确认</span>
+          </div>
+          <div class="s4a-quote s4a-q-g">
+            “本周锁定 2 套排产位，年度达量享 4% 阶梯返利。”
+          </div>
+          <div id="s4-to-sim-btn">一键转入 AI 模拟陪练巩固 →</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beat 4B: AI Buyer Role-Play Sandbox Arena -->
+    <div id="s4-world-sim" data-hold>
+      <div class="s4b-grid" data-layout-ignore></div>
+
+      <div class="s4b-top">
+        <div class="s4b-title">AI 模拟挑剔买家对练 · <span>沙盒通关再上真战场</span></div>
+        <span class="s4b-safe">武器 03 · 0 污染真实客户数据</span>
+      </div>
+
+      <div class="s4b-arena">
+        <div class="s4b-chat">
+          <div id="s4b-q1" class="s4b-bub s4b-bub-ai">
+            <span class="s4b-who">AI 扮演德国采购总监（连环压价）：</span>
+            <div class="s4b-msg">“只买 1 台样机，也必须按批量价给我降 10%！”</div>
+          </div>
+
+          <div id="s4b-a1" class="s4b-bub s4b-bub-rep">
+            <span class="s4b-who">员工沙盒应答演练（命中第 7 招条件交换）：</span>
+            <div class="s4b-msg">“样机原价锁交期，首年满 3 台全额抵扣差价！”</div>
+          </div>
+
+          <div id="s4b-lib-bar">
+            <span>✓ 高光对练与实战一键脱敏 · 存入公司公共活教材库</span>
+          </div>
+        </div>
+
+        <div class="s4b-gauge">
+          <div class="s4b-g-head">单招陪练实时评分</div>
+
+          <div class="s4b-ring-wrap">
+            <svg class="s4b-ring-svg" viewBox="0 0 310 310" fill="none" data-layout-ignore>
+              <circle cx="155" cy="155" r="126" stroke="rgba(148,163,184,0.2)" stroke-width="20" />
+              <circle
+                id="s4b-ring-prog"
+                cx="155"
+                cy="155"
+                r="126"
+                stroke="#34D399"
+                stroke-width="20"
+                stroke-linecap="round"
+                transform="rotate(-90 155 155)"
+              />
+            </svg>
+            <div class="s4b-score-center">
+              <span id="s4b-score-val">52</span>
+              <span class="s4b-score-sub">80 分达标线</span>
+            </div>
+          </div>
+
+          <div id="s4b-pass-pill">✓ 88 分通关达标！</div>
+        </div>
+      </div>
+    </div>
+
+    <svg id="s4-cursor" viewBox="0 0 48 48" fill="none" data-layout-ignore>
+      <path d="M9 5L38 22.5L23.5 26.2L17.2 41L9 5Z" fill="#0F172A" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" />
+    </svg>
+  </div>
+
+  <script>
+    const circ = 2 * Math.PI * 126; // ~791.68
+    gsap.set("#s4b-ring-prog", { strokeDasharray: circ, strokeDashoffset: circ * (1 - 0.52) });
+
+    gsap.set(["#s4a-c-red", "#s4a-c-green"], { autoAlpha: 0, y: 24 });
+    gsap.set("#s4-cursor", { autoAlpha: 0, x: 1620, y: 980 });
+
+    gsap.set("#s4-world-sim", { autoAlpha: 0, clipPath: "circle(0% at 72% 84%)" });
+    gsap.set("#s4b-q1", { autoAlpha: 0, x: -24 });
+    gsap.set("#s4b-a1", { autoAlpha: 0, x: 24 });
+    gsap.set("#s4b-lib-bar", { autoAlpha: 0, y: 18 });
+    gsap.set("#s4b-pass-pill", { autoAlpha: 0, scale: 0.86 });
+
+    const tl = gsap.timeline({ paused: true });
+
+    // Beat 4A arrives from S3 whip-left! Red & Green cards align to vo-s4a
+    tl.fromTo("#s4a-board", { x: 200, opacity: 0.4 }, { x: 0, opacity: 1, duration: 0.26, ease: "expo.out" }, 0);
+    tl.fromTo("#s4a-c-red", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.34, ease: "expo.out", immediateRender: false }, 0.22);
+    tl.fromTo("#s4a-c-green", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.36, ease: "expo.out", immediateRender: false }, 2.30);
+
+    // 7.02s -> 7.52s: Hero Cursor clicks "一键转入 AI 模拟陪练巩固 →" right in the breath gap after vo-s4a
+    tl.fromTo("#s4-cursor", { autoAlpha: 0, x: 1680, y: 980 }, { autoAlpha: 1, x: 1580, y: 904, duration: 0.44, ease: "power3.out", immediateRender: false }, 7.02);
+    tl.to("#s4-to-sim-btn", { scale: 0.96, duration: 0.08, ease: "power2.in" }, 7.52);
+    tl.to("#s4-cursor", { autoAlpha: 0, duration: 0.16 }, 7.66);
+
+    // 7.64s -> 8.04s: Iris opens from clicked button into Deep-Indigo AI Role-Play Sandbox!
+    tl.set("#s4-world-sim", { autoAlpha: 1 }, 7.64);
+    tl.fromTo(
+      "#s4-world-sim",
+      { clipPath: "circle(0% at 72% 84%)" },
+      { clipPath: "circle(165% at 72% 84%)", duration: 0.40, ease: "power3.inOut", immediateRender: false },
+      7.64,
+    );
+    tl.set("#s4-world-audit", { autoAlpha: 0 }, 8.05);
+
+    tl.fromTo("#s4b-q1", { autoAlpha: 0, x: -24 }, { autoAlpha: 1, x: 0, duration: 0.32, ease: "expo.out", immediateRender: false }, 8.08);
+    tl.fromTo("#s4b-a1", { autoAlpha: 0, x: 24 }, { autoAlpha: 1, x: 0, duration: 0.34, ease: "expo.out", immediateRender: false }, 9.45);
+
+    // 10.75s local: Score rockets 52 -> 88 & Pass Pill + Library Bar land with 4.6s+ full read hold!
+    const simScore = { v: 52 };
+    const simEl = document.getElementById("s4b-score-val");
+    tl.to(
+      simScore,
+      {
+        v: 88,
+        duration: 0.95,
+        ease: "power2.out",
+        onUpdate: () => {
+          if (simEl) simEl.textContent = String(Math.round(simScore.v));
+        },
+      },
+      10.75,
+    );
+    tl.to("#s4b-ring-prog", { strokeDashoffset: circ * (1 - 0.88), duration: 0.95, ease: "power2.out" }, 10.75);
+    tl.fromTo("#s4b-pass-pill", { autoAlpha: 0, scale: 0.86 }, { autoAlpha: 1, scale: 1, duration: 0.36, ease: "back.out(1.7)", immediateRender: false }, 10.95);
+    tl.fromTo("#s4b-lib-bar", { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.34, ease: "expo.out", immediateRender: false }, 11.35);
+
+    window.__timelines["s4-stage2-defense"] = tl;
+  </script>
+</template>

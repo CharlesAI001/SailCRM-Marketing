@@ -1,0 +1,1319 @@
+---
+import type { ProductTopic } from '../../data/topics';
+import { scenes } from '../../data/product-scenes';
+import Icon from './Icon.astro';
+interface Props {
+  slug: ProductTopic['slug'];
+}
+const { slug } = Astro.props;
+---
+
+{scenes[slug].map(({ label, graphic, heading, hint, views }, idx) => {
+  const calc = graphic === 'calculator';
+  const target = (i: number) => 'example-' + idx + '-' + (calc ? 0 : i);
+  return (
+    <section
+      class:list={['pd-demo', 'pbm-sec', { reverse: idx === 1, flipped: idx === 1 }]}
+      aria-label={label}
+    >
+      <div class="container row">
+        <div class="copy">
+          <div class="tag">
+            0{idx + 1}　/　{label}
+          </div>
+          <div class="stack">
+            {(views.some((v) => v.heading) ? views : views.slice(0, 1)).map((v, i) => (
+              <div data-copy aria-hidden={i !== 0}>
+                <h2>
+                  {(v.heading ?? heading)[0]}
+                  <br />
+                  <strong>{(v.heading ?? heading)[1]}</strong>
+                </h2>
+                <p>{v.hint ?? hint}</p>
+              </div>
+            ))}
+          </div>
+          <div class="opts options" role="group" aria-label={label}>
+            {views.map((v, i) => (
+              <button
+                type="button"
+                id={v.id}
+                aria-controls={target(i)}
+                aria-pressed={i === 0}
+                data-rate={calc ? v.amount : undefined}
+              >
+                {v.tab}
+              </button>
+            ))}
+          </div>
+          {calc && (
+            <div class="sl">
+              <input
+                type="range"
+                aria-label="目标毛利率"
+                id="margin-rate"
+                min="5"
+                max="50"
+                value="20"
+              />
+              <output for="margin-rate">20%</output>
+            </div>
+          )}
+        </div>
+        <div class="art">
+          {graphic === 'match' ? (
+            <div class="flow">
+              <div class="sources">
+                {views.map((v, i) => (
+                  <button
+                    class="source"
+                    type="button"
+                    aria-pressed={i === 0}
+                    aria-controls={target(i)}
+                  >
+                    <i>
+                      <Icon name={['mail', 'phone', 'users'][i]} size={17} />
+                    </i>
+                    {v.title}
+                  </button>
+                ))}
+              </div>
+              <svg
+                viewBox="0 0 100 198"
+                preserveAspectRatio="none"
+                class="paths"
+                aria-hidden="true"
+              >
+                <path class="active" d="M0 27C60 27 40 99 100 99" />
+                <path d="M0 99H100" />
+                <path d="M0 171C60 171 40 99 100 99" />
+              </svg>
+              <div class="panel contact">
+                <div class="flex">
+                  <img
+                    width="62"
+                    height="62"
+                    loading="lazy"
+                    class="portrait"
+                    src="/images/product/avatar-buyer.jpg"
+                    alt=""
+                  />
+                  <div>
+                    <h3>Rachel Meyer</h3>
+                    <small>采购总监 · 芝加哥</small>
+                  </div>
+                </div>
+                <div class="stack" aria-live="polite">
+                  {views.map((v, i) => (
+                    <figure id={target(i)} aria-hidden={i !== 0}>
+                      <div class="match">
+                        <b class="flex">
+                          <Icon name="shield" size={16} />
+                          {v.badge}
+                        </b>
+                        {v.title}
+                      </div>
+                      <div class="between">
+                        <small>客户负责人</small>
+                        <b>林晓 · 跟进中</b>
+                      </div>
+                      <small>{v.text}</small>
+                    </figure>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ) : calc ? (
+            <figure class="panel calc" id={target(0)}>
+              <div class="dial">
+                <svg viewBox="0 0 200 200" aria-hidden="true">
+                  <circle
+                    cx="100"
+                    cy="100"
+                    r="92"
+                    fill="none"
+                    stroke="#9cb9e4"
+                    stroke-dasharray="1 4.78"
+                    stroke-width="5"
+                  />
+                  <g fill="none" stroke-width="13">
+                    <circle cx="100" cy="100" r="79" stroke="#dbeaff" />
+                    <circle
+                      id="arc"
+                      cx="100"
+                      cy="100"
+                      r="79"
+                      stroke="#175df1"
+                      pathLength="100"
+                      stroke-dasharray="20 100"
+                      stroke-linecap="round"
+                    />
+                  </g>
+                </svg>
+                <div>
+                  <small>目标毛利率</small>
+                  <strong id="percent">20%</strong>
+                </div>
+              </div>
+              <div aria-live="polite">
+                <small>建议报价 · 美元 / 件</small>
+                <div class="big" id="unit">
+                  $50.00
+                </div>
+                <div class="bar">
+                  <div id="part" style="width:20%"></div>
+                </div>
+                <div class="between">
+                  <small>成本 $40</small>
+                  <small>
+                    <strong id="gain">毛利 $10.00</strong>
+                  </small>
+                </div>
+                <div class="bill">
+                  <div class="between">
+                    报价总额<b id="total">$25,000</b>
+                  </div>
+                  <div class="between">
+                    整单毛利<strong id="profit">$5,000</strong>
+                  </div>
+                </div>
+              </div>
+            </figure>
+          ) : (
+            <div class="panel stack" aria-live="polite">
+              {views.map(({ title, badge, rows, amount = 0, values = [], text }, i) => (
+                <figure class="document" id={target(i)} aria-hidden={i !== 0}>
+                  <div class="top">
+                    <b class="flex">
+                      <i>
+                        <Icon
+                          name={
+                            graphic === 'stock'
+                              ? 'box'
+                              : graphic === 'release'
+                                ? 'ship'
+                                : graphic === 'access'
+                                  ? 'shield'
+                                  : 'quote'
+                          }
+                          size={17}
+                        />
+                      </i>
+                      {title}
+                    </b>
+                    <span
+                      class:list={[
+                        'status',
+                        { warn: (graphic === 'release' && i < 2) || (graphic === 'ledger' && !i) },
+                      ]}
+                    >
+                      {badge}
+                    </span>
+                  </div>
+                  {rows ? (
+                    <div class="events">
+                      {rows.map(([icon, key, val], j) => (
+                        <div class="event" style={`--delay:${j * 45}ms`}>
+                          <i>
+                            <Icon name={icon} size={17} />
+                          </i>
+                          <b>{key}</b>
+                          <small class:list={{ protected: icon === 'lock' }}>{val}</small>
+                        </div>
+                      ))}
+                    </div>
+                  ) : graphic === 'prices' ? (
+                    <div class="metrics">
+                      {[0, 2].map((j) => (
+                        <div class="metric">
+                          <b class="flex">
+                            <i>
+                              <Icon name={j ? 'globe' : 'layers'} size={17} />
+                            </i>
+                            {values[j]}
+                          </b>
+                          <small>{j ? '外销价' : '采购价'} · 每台</small>
+                          <div class="price">
+                            {values[j + 1] ? (
+                              <strong>{values[j + 1]}</strong>
+                            ) : (
+                              <span class="hide">
+                                <Icon name="lock" size={15} />
+                                <span class="mask"></span>已隐藏
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : graphic === 'stock' ? (
+                    <div class="content">
+                      <div class="between">
+                        <b>已备货</b>
+                        <span>
+                          <strong class="price">{amount}</strong> / 500 台
+                        </span>
+                      </div>
+                      <div class="inventory">
+                        {[120, 200, 180].map((count, j) => (
+                          <div class:list={{ ready: j <= i }} style={`width:${count / 5}%`}></div>
+                        ))}
+                      </div>
+                      <div class="between">
+                        {['现货', '自制', '外采'].map((name, j) => (
+                          <span class:list={['key', { ready: j <= i }]}>
+                            {name} {j <= i ? [120, 200, 180][j] : 0} 台
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  ) : graphic === 'release' ? (
+                    <div class="content">
+                      <div class="between">
+                        <strong class="price">{values[0]}</strong>
+                        <small>{values[1]}</small>
+                      </div>
+                      <div class="steps" style={`--progress:${Math.min(3, amount) / 3}`}>
+                        {['验货', '出运', '收款', '放单'].map((s, j) => (
+                          <span class:list={{ done: j < amount, current: j === amount }}>
+                            <i>{j < amount ? <Icon name="check" size={16} /> : j + 1}</i>
+                            {s}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  ) : graphic === 'ledger' ? (
+                    <div class="ledger">
+                      {['结汇实收', '采购成本', '运费与港杂', '实际退税'].map((key, j) => (
+                        <div class="between">
+                          <span>{key}</span>
+                          <div class:list={['track', { pending: j === 2 && !i }]}>
+                            <i
+                              style={`width:${Math.abs([100, -72, i ? -8 : 0, i === 2 ? 5 : 0][j])}%`}
+                            ></i>
+                          </div>
+                          <b class:list={{ missing: j === 2 && !i }}>{values[j]}</b>
+                        </div>
+                      ))}
+                    </div>
+                  ) : graphic === 'change' ? (
+                    <div class="changes">
+                      {[0, 2].map((j) => (
+                        <div>
+                          <i>
+                            <Icon name={['table', 'book', 'users'][i]} size={21} />
+                          </i>
+                          <small>{values[j]}</small>
+                          <b>{values[j + 1]}</b>
+                        </div>
+                      ))}
+                      <i class="arrow">
+                        <Icon name="arrow" size={22} />
+                      </i>
+                    </div>
+                  ) : (
+                    <div class="content">
+                      {[0, 2].map((j) => (
+                        <div>
+                          <div class="between">
+                            <b>{values[j]}</b>
+                            <strong>{values[j + 1]}</strong>
+                          </div>
+                          <div class="bar">
+                            <div style={`width:${j ? amount : 100}%`}></div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  <div class="bottom">
+                    <i>
+                      <Icon name={graphic === 'prices' && i < 2 ? 'lock' : 'shield'} size={16} />
+                    </i>
+                    {text}
+                  </div>
+                </figure>
+              ))}
+            </div>
+          )}
+          <div class="sample-note">互动示例</div>
+        </div>
+      </div>
+    </section>
+  );
+})}
+<script>
+  document.querySelectorAll<HTMLElement>('.pd-demo').forEach((section) => {
+    const options = Array.from(section.querySelectorAll<HTMLButtonElement>('.options button'));
+    const sources = section.querySelectorAll<HTMLButtonElement>('.source');
+    const copies = section.querySelectorAll('[data-copy]');
+    const paths = section.querySelectorAll('.paths path');
+    const examples = section.querySelectorAll('figure');
+    const slider = section.querySelector<HTMLInputElement>('input');
+    const set = (selector: string, value: string) => {
+      section.querySelector(selector)!.textContent = value;
+    };
+    function calculate(rate: number) {
+      if (!slider) return;
+      // Unit prices are rounded up to whole cents before multiplying by 500.
+      const cents = Math.ceil((4000 * 100) / (100 - rate));
+      const order = (price: number) => '$' + ((price * 500) / 100).toLocaleString('en-US');
+      slider.value = String(rate);
+      slider.setAttribute('aria-valuetext', rate + '%');
+      options.forEach((b) =>
+        b.setAttribute('aria-pressed', String(Number(b.dataset.rate) === rate)),
+      );
+      set('output', rate + '%');
+      set('#percent', rate + '%');
+      section.querySelector('#arc')!.setAttribute('stroke-dasharray', rate + ' 100');
+      section.querySelector<HTMLElement>('#part')!.style.width = rate + '%';
+      set('#unit', '$' + (cents / 100).toFixed(2));
+      set('#gain', '毛利 $' + ((cents - 4000) / 100).toFixed(2));
+      set('#total', order(cents));
+      set('#profit', order(cents - 4000));
+    }
+    function activate(index: number) {
+      if (slider) {
+        calculate(Number(options[index].dataset.rate));
+        return;
+      }
+      options.forEach((b, i) => {
+        const active = i === index;
+        b.setAttribute('aria-pressed', String(active));
+        sources[i]?.setAttribute('aria-pressed', String(active));
+        paths[i]?.classList.toggle('active', active);
+        examples[i].setAttribute('aria-hidden', String(!active));
+        if (copies.length > 1) copies[i].setAttribute('aria-hidden', String(!active));
+      });
+    }
+    slider?.addEventListener('input', () => calculate(slider.valueAsNumber));
+    if (slider) calculate(slider.valueAsNumber);
+    options.forEach((b, i) => {
+      b.addEventListener('click', () => activate(i));
+      sources[i]?.addEventListener('click', () => activate(i));
+    });
+    function syncHash() {
+      const index = options.findIndex((b) => b.id && location.hash === '#' + b.id);
+      if (index >= 0) activate(index);
+    }
+    syncHash();
+    window.addEventListener('hashchange', syncHash);
+  });
+</script>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  .pd-demo {
+    background: white;
+    font: 15px/1.6 var(--font-sans);
+    margin: 0;
+    color: #112746;
+    --blue: #155bec;
+    --sub: #506782;
+    --line: #dce7f6;
+  }
+  button,
+  input {
+    font: inherit;
+    cursor: pointer;
+    color: inherit;
+    accent-color: var(--blue);
+  }
+  button {
+    background: none;
+    border: 0;
+    font-weight: 600;
+    padding: 9px 14px;
+    border-radius: 9px;
+    transition: 0.2s;
+  }
+  button:hover {
+    background: #edf4ff;
+    color: var(--blue);
+  }
+  button:focus-visible {
+    outline: 3px solid #8fbaff;
+  }
+  button[aria-pressed='true'] {
+    color: var(--blue);
+    background: white;
+    box-shadow: 0 2px 7px #254e8c1c;
+  }
+  .row,
+  .flex,
+  .opts,
+  .metrics {
+    display: flex;
+    align-items: center;
+  }
+  .flex {
+    gap: 9px;
+  }
+  small,
+  p {
+    color: var(--sub);
+  }
+  .opts {
+    background: #edf3fc;
+    border: 1px solid #e0e9f6;
+    padding: 4px;
+    border-radius: 13px;
+    width: fit-content;
+    color: #445c7c;
+    gap: 3px;
+  }
+  .opts button {
+    padding: 8px 18px;
+    white-space: nowrap;
+  }
+  .row {
+    min-height: clamp(352px, 25vw, 390px);
+    padding: 36px 0;
+    justify-content: space-between;
+    gap: 5%;
+  }
+  .reverse {
+    background: linear-gradient(115deg, #f5f9ff, #ebf4ff);
+  }
+  .reverse .row {
+    flex-direction: row-reverse;
+  }
+  .copy {
+    width: 38%;
+  }
+  .art {
+    width: 57%;
+    position: relative;
+  }
+  .art:before {
+    content: '';
+    position: absolute;
+    inset: -26px -5%;
+    background: radial-gradient(#abcaff 1px, transparent 1px) 0 0/16px 16px;
+    -webkit-mask-image: radial-gradient(ellipse, #000 35%, transparent 75%);
+    mask-image: radial-gradient(ellipse, #000 35%, transparent 75%);
+    pointer-events: none;
+  }
+  .tag {
+    color: var(--blue);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .tag:before {
+    content: '';
+    width: 23px;
+    height: 3px;
+    background: var(--blue);
+  }
+
+  h2 {
+    font-size: clamp(31px, 2.75vw, 43px);
+    line-height: 1.31;
+    margin: 15px 0 13px;
+    letter-spacing: -0.035em;
+    font-weight: 500;
+  }
+  strong {
+    color: var(--blue);
+    font-weight: 800;
+  }
+  p {
+    margin: 0 0 20px;
+    line-height: 1.85;
+    text-wrap: pretty;
+  }
+  .panel {
+    position: relative;
+    background: white;
+    box-shadow:
+      0 16px 42px #1b529111,
+      0 3px 7px #154f9610;
+    border: 1px solid #d4e2f7;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .top,
+  .bottom,
+  .between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .top {
+    padding: 16px 24px;
+    background: linear-gradient(105deg, #edf5ff, #fafcff);
+    border-bottom: 1px solid var(--line);
+  }
+  i {
+    font-style: normal;
+    color: var(--blue);
+    display: inline-grid;
+    place-items: center;
+  }
+  .status {
+    border-radius: 30px;
+    padding: 4px 11px;
+    background: #e3efff;
+    color: #1855c8;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 21px 0;
+  }
+  .metric {
+    padding: 0 28px;
+  }
+  .metric + .metric {
+    border-left: 1px solid var(--line);
+  }
+  .metric small {
+    display: block;
+    margin-top: 15px;
+  }
+  .price {
+    font-size: clamp(23px, 2.1vw, 32px);
+    font-weight: 750;
+    line-height: 1.35;
+  }
+  .hide {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #849bb9;
+    font-size: 13px;
+  }
+  .mask {
+    background: repeating-linear-gradient(-55deg, #d2dff0 0 3px, #edf3fa 3px 6px);
+    height: 18px;
+    width: 72px;
+    border-radius: 4px;
+  }
+  .bottom {
+    justify-content: flex-start;
+    border-top: 1px dashed #d0def0;
+    padding: 13px 24px;
+    color: #405d80;
+    font-size: 14px;
+  }
+  .bottom i {
+    background: #e7f1ff;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    flex: none;
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+  }
+  .calc {
+    padding: 24px 30px;
+    display: grid;
+    grid-template-columns: 40% 1fr;
+    gap: 6%;
+    align-items: center;
+  }
+  .dial {
+    position: relative;
+    aspect-ratio: 1;
+    width: 100%;
+    max-width: 221px;
+    margin: auto;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    border-radius: 50%;
+    background: radial-gradient(white 52%, #ecf5ff 70%);
+  }
+  .dial svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    transform: rotate(-90deg);
+  }
+  #arc {
+    transition: stroke-dasharray 0.48s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+  .dial strong {
+    display: block;
+    font-size: clamp(28px, 3vw, 45px);
+    line-height: 1.25;
+  }
+  .big {
+    font-weight: 800;
+    font-size: clamp(32px, 3.2vw, 50px);
+    line-height: 1.35;
+  }
+  .bill {
+    border-top: 1px dashed #ccdaef;
+    margin-top: 12px;
+    padding-top: 8px;
+  }
+  .bill div {
+    margin-top: 6px;
+    font-size: 14px;
+  }
+  .bar {
+    height: 9px;
+    background: #cadeff;
+    border-radius: 10px;
+    margin: 9px 0 12px;
+    overflow: hidden;
+  }
+  .bar div {
+    background: var(--blue);
+    height: 100%;
+    margin-left: auto;
+    transition: width 0.48s;
+  }
+  .sl {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 14px;
+    width: min(100%, 365px);
+  }
+  input {
+    width: 100%;
+    margin: 0;
+  }
+  output {
+    font-weight: 750;
+    color: var(--blue);
+    width: 55px;
+  }
+  .flow {
+    display: grid;
+    grid-template-columns: 37% 14% 49%;
+    align-items: center;
+    position: relative;
+  }
+  .paths {
+    width: 100%;
+    height: 198px;
+  }
+  .paths path {
+    fill: none;
+    stroke: #c3d5ed;
+    stroke-width: 1.6;
+  }
+  .paths .active {
+    stroke: #1d6eff;
+    stroke-width: 2.5;
+    stroke-dasharray: 6 5;
+    animation: move 1.3s linear infinite paused;
+  }
+  @keyframes move {
+    to {
+      stroke-dashoffset: -22;
+    }
+  }
+  .source {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 13px;
+    height: 54px;
+    border: 1px solid var(--line);
+    background: white;
+    border-radius: 12px;
+    color: #60758f;
+    width: 100%;
+    font-size: 13px;
+  }
+  .source + .source {
+    margin-top: 18px;
+  }
+  .source[aria-pressed='true'] {
+    border-color: #448aff;
+    background: #f3f8ff;
+    box-shadow: 0 6px 15px #1467dd14;
+  }
+  .contact {
+    padding: 23px;
+  }
+  .portrait {
+    width: 62px;
+    border-radius: 50%;
+    border: 3px solid white;
+    box-shadow: 0 0 0 1px #caddfa;
+  }
+  .contact h3 {
+    margin: 0;
+    font-size: 18px;
+  }
+  .match {
+    background: #ecf9f6;
+    color: #08755e;
+    border-radius: 8px;
+    margin: 18px 0;
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  .contact .between {
+    border-top: 1px solid var(--line);
+    padding-top: 13px;
+  }
+  .events {
+    padding: 10px 25px;
+  }
+  .event {
+    padding: 10px 0;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .event + .event {
+    border-top: 1px solid #edf2fa;
+  }
+  .event i {
+    background: #eff5ff;
+    border-radius: 9px;
+    width: 33px;
+    height: 33px;
+  }
+  .event small {
+    margin-left: auto;
+  }
+  @media (max-width: 1160px) {
+    .row {
+      gap: 3%;
+    }
+    .art {
+      width: 58%;
+    }
+    .copy {
+      width: 39%;
+    }
+    .opts button {
+      padding: 8px 12px;
+    }
+    .metric {
+      padding: 0 16px;
+    }
+    .source {
+      font-size: 11px;
+      padding: 0 7px;
+      gap: 5px;
+    }
+    .contact {
+      padding: 17px;
+    }
+    .contact h3 {
+      font-size: 15px;
+    }
+    .calc {
+      padding: 20px;
+    }
+    .art:before {
+      inset: -20px -3%;
+    }
+  }
+  @media (max-width: 900px) {
+    .row,
+    .reverse .row {
+      flex-direction: column;
+      gap: 24px;
+      padding: 32px 0;
+      width: min(90%, 650px);
+    }
+    .copy,
+    .art {
+      width: 100%;
+    }
+    .opts {
+      font-size: 14px;
+    }
+    .copy .opts {
+      width: 100%;
+    }
+    .copy button {
+      flex: 1;
+      padding: 9px 4px;
+    }
+    .source {
+      font-size: 13px;
+    }
+    h1,
+    h2 {
+      margin: 10px 0;
+    }
+    p {
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+    .calc {
+      padding: 18px;
+    }
+    .contact {
+      padding: 15px;
+    }
+  }
+  @media (max-width: 570px) {
+    .top,
+    .bottom {
+      padding: 12px 13px;
+      font-size: 12px;
+    }
+    .metric {
+      padding: 0 10px;
+      font-size: 12px;
+    }
+    .metric small,
+    .calc small {
+      font-size: 11px;
+    }
+    .metric .flex {
+      gap: 5px;
+    }
+    .mask {
+      width: 38px;
+    }
+    .metrics {
+      padding: 16px 0;
+    }
+    .status {
+      font-size: 11px;
+      padding: 3px 7px;
+    }
+    .price {
+      font-size: 19px;
+    }
+    .hide {
+      font-size: 11px;
+      gap: 4px;
+    }
+    .calc {
+      padding: 16px 10px;
+      gap: 4%;
+    }
+    .big {
+      font-size: 27px;
+    }
+    .bill div {
+      font-size: 12px;
+      gap: 2px;
+    }
+    .flow {
+      display: flex;
+      flex-direction: column;
+    }
+    .sources {
+      display: none;
+    }
+    .paths {
+      display: none;
+    }
+    .contact {
+      width: 100%;
+    }
+    .contact h3 {
+      font-size: 19px;
+    }
+    .events {
+      padding: 8px 12px;
+    }
+    .event {
+      font-size: 12px;
+      gap: 6px;
+    }
+    .event i {
+      width: 25px;
+      height: 25px;
+    }
+    .dial strong {
+      font-size: 24px;
+    }
+    .copy .opts {
+      font-size: 13px;
+    }
+    .bar {
+      margin: 6px 0;
+    }
+    .bill {
+      margin-top: 8px;
+      padding-top: 2px;
+    }
+    .top .flex {
+      gap: 4px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+  .stack {
+    display: grid;
+    min-width: 0;
+  }
+  .stack > * {
+    grid-area: 1/1;
+    min-width: 0;
+    transition-property: none;
+  }
+  [aria-hidden='true']:is(figure, [data-copy]) {
+    visibility: hidden;
+    pointer-events: none;
+  }
+  figure {
+    margin: 0;
+  }
+  .document {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+  }
+  .sample-note {
+    position: absolute;
+    right: 8px;
+    bottom: -23px;
+    font-size: 11px;
+    color: #657a96;
+  }
+  .art {
+    font-variant-numeric: tabular-nums;
+  }
+  .options button {
+    scroll-margin-top: calc(var(--ps-header-h) + 180px);
+  }
+  .is-inview .paths .active {
+    animation-play-state: running;
+  }
+  .events,
+  .content,
+  .ledger {
+    align-self: center;
+    width: 100%;
+  }
+  .content,
+  .ledger {
+    padding: 17px 25px;
+  }
+  .content .bar div {
+    margin: 0;
+  }
+  .content .bar {
+    background: #eaf1fc;
+  }
+  .content > div:last-child > .bar {
+    margin-bottom: 0;
+  }
+  .content > div:last-child > .bar div {
+    background: #75a8ff;
+  }
+  .protected,
+  .hide {
+    color: #506987;
+  }
+  .protected:before {
+    content: '';
+    display: inline-block;
+    width: 36px;
+    height: 10px;
+    background: repeating-linear-gradient(-55deg, #c5d6ea 0 3px, #edf3fa 3px 6px);
+    margin-right: 8px;
+  }
+  .warn,
+  .missing {
+    background: #fff2da;
+    color: #975100;
+  }
+  .inventory {
+    display: flex;
+    gap: 3px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 12px 0;
+  }
+  .inventory div {
+    height: 26px;
+    background: repeating-linear-gradient(-55deg, #e3edf9 0 5px, #f2f7ff 5px 10px);
+  }
+  .key {
+    color: var(--sub);
+    font-size: 14px;
+  }
+  .key:before {
+    content: '';
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background: #d2def0;
+    margin-right: 6px;
+  }
+  .ready:first-child {
+    --stock: #155bec;
+  }
+  .ready:nth-child(2) {
+    --stock: #589cff;
+  }
+  .ready:nth-child(3) {
+    --stock: #189e99;
+  }
+  .inventory .ready,
+  .key.ready:before {
+    background: var(--stock);
+  }
+  .steps,
+  .changes {
+    display: flex;
+    position: relative;
+    justify-content: space-between;
+    text-align: center;
+  }
+  .steps {
+    margin-top: 18px;
+    font-size: 14px;
+  }
+  .steps:before,
+  .steps:after {
+    content: '';
+    position: absolute;
+    top: 14px;
+    height: 2px;
+    left: 16px;
+    right: 16px;
+    background: #dbe7f8;
+  }
+  .steps:after {
+    background: var(--blue);
+    width: calc((100% - 32px) * var(--progress, 0));
+  }
+  .steps span {
+    z-index: 1;
+  }
+  .steps i,
+  .changes i {
+    display: grid;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    margin: 0 auto 5px;
+    background: #edf4ff;
+    color: #5b7594;
+  }
+  .done i {
+    background: var(--blue);
+    color: white;
+  }
+  .current i {
+    background: #fff2da;
+    color: #995700;
+    border: 1px solid #f2bc67;
+  }
+  .ledger .between {
+    font-size: 14px;
+    padding: 4px 0;
+  }
+  .ledger b {
+    width: 105px;
+    text-align: right;
+  }
+  .track {
+    height: 8px;
+    flex: 1;
+    background: #eef4fc;
+    border-radius: 7px;
+    overflow: hidden;
+    margin-left: auto;
+  }
+  .ledger span {
+    width: 85px;
+  }
+  .track i {
+    display: block;
+    height: 100%;
+    background: var(--blue);
+    border-radius: 7px;
+  }
+  .ledger .between:is(:nth-child(2), :nth-child(3)) i {
+    background: #88a8cc;
+  }
+  .track.pending {
+    border: 1px dashed #d9a058;
+    background: #fffaf2;
+  }
+  .changes {
+    padding: 20px;
+    align-items: center;
+    gap: 36px;
+  }
+  .changes div {
+    background: #f6f9fd;
+    padding: 14px;
+    width: 50%;
+    border-radius: 12px;
+  }
+  .changes div:nth-child(2) {
+    background: #ecf4ff;
+    color: var(--blue);
+  }
+  .changes b {
+    display: block;
+    font-size: 18px;
+    margin-top: 4px;
+  }
+  .changes .arrow {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background: none;
+    color: var(--blue);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .is-inview
+      figure[aria-hidden='false']
+      :is(.event, .metric, .match, .status, .changes div, .bottom, .ledger .between, .steps span) {
+      animation: pop 0.38s ease-out var(--delay, 0s) both;
+    }
+    .is-inview figure[aria-hidden='false'] .steps:after,
+    .is-inview figure[aria-hidden='false'] :is(.track i, .bar div, .inventory .ready) {
+      animation: grow 0.55s cubic-bezier(0.25, 0.7, 0.25, 1) both;
+      transform-origin: left;
+    }
+    @keyframes grow {
+      from {
+        transform: scaleX(0);
+      }
+    }
+  }
+  @media (max-width: 1160px) {
+    .options {
+      font-size: 14px;
+    }
+    .source {
+      overflow-wrap: anywhere;
+    }
+    .portrait {
+      width: 50px;
+      height: 50px;
+    }
+    .contact .match {
+      font-size: 12px;
+    }
+    .row {
+      min-height: 0;
+    }
+  }
+  @media (max-width: 900px) {
+    .sample-note {
+      bottom: -21px;
+    }
+    .row {
+      padding-bottom: 38px;
+    }
+    .art {
+      width: 100%;
+    }
+    .copy p {
+      margin-bottom: 12px;
+    }
+    .options button {
+      scroll-margin-top: calc(var(--ps-header-h) + 145px);
+    }
+  }
+  @media (max-width: 570px) {
+    .content,
+    .ledger {
+      padding: 15px 12px;
+    }
+    .steps,
+    .key,
+    .ledger .between {
+      font-size: 12px;
+    }
+    .key:before {
+      margin-right: 3px;
+    }
+    .changes {
+      padding: 12px;
+      gap: 24px;
+    }
+    .changes div {
+      padding: 10px 2px;
+    }
+    .changes b {
+      font-size: 14px;
+    }
+    .metric i {
+      display: none;
+    }
+    .event small {
+      font-size: 11px;
+    }
+    .ledger span {
+      width: 65px;
+    }
+    .ledger b {
+      width: 81px;
+    }
+    .contact .match {
+      font-size: 13px;
+    }
+    .event i {
+      flex: none;
+    }
+    .tag {
+      font-size: 12px;
+    }
+    .art small {
+      line-height: 1.5;
+    }
+    .top .flex {
+      font-size: 12px;
+    }
+    .big {
+      font-size: 25px;
+    }
+    .sl {
+      margin-top: 10px;
+    }
+    .bottom {
+      min-height: 62px;
+    }
+    .options button {
+      min-height: 40px;
+    }
+  }
+  @media (max-width: 365px) {
+    .row h2 {
+      font-size: 27px;
+    }
+    .calc small {
+      font-size: 10px;
+    }
+    .top {
+      padding: 10px 8px;
+    }
+    .status {
+      font-size: 10px;
+    }
+    .top .flex {
+      font-size: 11px;
+    }
+    .key {
+      font-size: 11px;
+    }
+    .mask {
+      width: 25px;
+    }
+    .contact {
+      padding: 12px;
+    }
+  }
+</style>

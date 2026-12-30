@@ -1,0 +1,298 @@
+<!doctype html>
+<html
+  lang="zh-CN"
+  data-composition-variables='[
+    {"id":"brand-claim","type":"string","label":"品牌定位","default":"AI 原生外贸销售与业务系统"},
+    {"id":"finale-claim","type":"string","label":"片尾主张","default":"把繁琐交给 AI，让外贸全力远航"},
+    {"id":"cta-label","type":"string","label":"片尾行动按钮","default":"免费开通 7 天独立体验 →"},
+    {"id":"site-url","type":"string","label":"官网网址","default":"sailcrm.cn"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>SailAI 官网首页高燃旗舰宣传片 · 真人解说版 · 双极视觉呼吸 × 2.5D 景深 × 全链路经营闭环</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Noto Sans SC";
+        src: url("assets/fonts/NotoSansSC-VF.ttf") format("truetype");
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "DouyinSans";
+        src: url("assets/fonts/DouyinSansBold.otf") format("opentype");
+        font-weight: 700 900;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "MontserratCustom";
+        src: url("assets/fonts/Montserrat-ExtraBold.ttf") format("truetype");
+        font-weight: 800;
+        font-style: normal;
+        font-display: swap;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #050d1e;
+        font-family: "Noto Sans SC", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="70.6"
+      data-width="1920"
+      data-height="1080"
+      data-fps="30"
+      data-motion-blur="on"
+    >
+      <!-- Frame 0 Dedicated High-CTR Cover Poster (0.000 - 0.033s, 1st frame @ 30fps) -->
+      <img
+        id="poster-cover-frame"
+        class="clip"
+        src="assets/images/cover.jpg"
+        alt=""
+        data-start="0"
+        data-duration="0.033"
+        data-track-index="9"
+        data-track-kind="graphics"
+        data-layout-ignore
+        style="position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; z-index: 999; pointer-events: none"
+      />
+
+      <!-- Scene 1 (0.00 - 14.20s): Focused Seedance Midnight Cinema -> 4-Window Full Green Takeover -> Pearl Brand & 5 Micro-Widgets -> Crisp Dock Lift -->
+      <div
+        id="s1-opening"
+        class="clip"
+        style="z-index: 10"
+        data-composition-id="s1-opening"
+        data-composition-src="compositions/s1-opening.html"
+        data-start="0"
+        data-duration="14.2"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Chapter 01 (14.20 - 26.70s): Midnight AI Avatar Watch -> 2.5D Redline Breaker -> Dawn 08:00 Handover -->
+      <div
+        id="s2-avatar-guard"
+        class="clip"
+        style="z-index: 10"
+        data-composition-id="s2-avatar-guard"
+        data-composition-src="compositions/s2-avatar-guard.html"
+        data-start="14.2"
+        data-duration="12.5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Chapter 02 (26.70 - 39.50s, Pearl Daylight): Nine-Moves Coach Deck ($48,500 / 36.4% Margin) -> Daylight Team Board + Sunlit Cinema -->
+      <div
+        id="s3-coach-team"
+        class="clip"
+        style="z-index: 10"
+        data-composition-id="s3-coach-team"
+        data-composition-src="compositions/s3-coach-team.html"
+        data-start="26.7"
+        data-duration="12.8"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Chapter 03 (39.50 - 46.65s, Pearl Blueprint Daylight): Docked Photon Stream -> 2.5D Optical Scan -> Authentic Stamped PROFORMA INVOICE -->
+      <div
+        id="s4-optical-pi"
+        class="clip"
+        style="z-index: 10"
+        data-composition-id="s4-optical-pi"
+        data-composition-src="compositions/s4-optical-pi.html"
+        data-start="39.5"
+        data-duration="7.15"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Chapter 04 (46.65 - 55.20s, Executive Vault Dark): Physical Cost Lock vs 2.5D Z-Axis Boss True Net Profit (+$15,400 / 31.8% Waterfall) -->
+      <div
+        id="s5-cost-profit"
+        class="clip"
+        style="z-index: 10"
+        data-composition-id="s5-cost-profit"
+        data-composition-src="compositions/s5-cost-profit.html"
+        data-start="46.65"
+        data-duration="8.55"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Chapter 05 (55.20 - 62.95s, Executive BI Dark): AI Attribution -> Crisp White Bank Water-Slip & Port Bill Drill-Down Spotlight -->
+      <div
+        id="s6-ai-analytics"
+        class="clip"
+        style="z-index: 10"
+        data-composition-id="s6-ai-analytics"
+        data-composition-src="compositions/s6-ai-analytics.html"
+        data-start="55.2"
+        data-duration="7.75"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Finale (62.95 - 70.60s): Seedance Dawn Ocean-Liner Finale & Museum-Clean Keynote Brand Lockup -->
+      <div
+        id="s7-dawn-voyage"
+        class="clip"
+        style="z-index: 10"
+        data-composition-id="s7-dawn-voyage"
+        data-composition-src="compositions/s7-dawn-voyage.html"
+        data-start="62.95"
+        data-duration="7.65"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Track 8 Graphics Overlay (14.20 - 62.95s): Persistent 5-Step System Dock & Hero Cursor Click Relay -->
+      <div
+        id="overlay-dock"
+        class="clip"
+        style="z-index: 60; pointer-events: none"
+        data-composition-id="overlay-dock"
+        data-composition-src="compositions/overlay-dock.html"
+        data-start="14.2"
+        data-duration="48.75"
+        data-track-index="8"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Track 2: Doubao Seed-TTS 3.0 Studio Chinese Voiceover (10 Phrase-Level Sync Clips, Active Variant: Male ToB Advisor) -->
+      <audio id="vo-s1a" class="clip" src="assets/vo/male/vo-s1a.mp3" data-start="0.24" data-duration="6.36" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo-s1b" class="clip" src="assets/vo/male/vo-s1b.mp3" data-start="7.22" data-duration="5.196" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo-s2a" class="clip" src="assets/vo/male/vo-s2a.mp3" data-start="14.46" data-duration="6.034" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo-s2b" class="clip" src="assets/vo/male/vo-s2b.mp3" data-start="21.02" data-duration="4.611" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo-s3a" class="clip" src="assets/vo/male/vo-s3a.mp3" data-start="26.96" data-duration="6.071" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo-s3b" class="clip" src="assets/vo/male/vo-s3b.mp3" data-start="33.96" data-duration="4.455" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo-s4" class="clip" src="assets/vo/male/vo-s4.mp3" data-start="39.76" data-duration="5.682" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo-s5" class="clip" src="assets/vo/male/vo-s5.mp3" data-start="46.91" data-duration="6.705" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo-s6" class="clip" src="assets/vo/male/vo-s6.mp3" data-start="55.46" data-duration="6.569" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo-s7" class="clip" src="assets/vo/male/vo-s7.mp3" data-start="63.19" data-duration="5.12" data-track-index="2" data-volume="1"></audio>
+
+      <!-- Track 3: Mid-Tempo Corporate Momentum Groove (106.9 BPM) with 75 Hz Highpass + 2.6 kHz Vocal-Clarity EQ Pocket & Smooth Ducking -->
+      <audio
+        id="bgm-surge"
+        class="clip"
+        src="assets/bgm/forward-momentum.mp3"
+        data-timeline-role="music"
+        data-start="0"
+        data-duration="70.6"
+        data-track-index="3"
+        data-volume="1"
+        data-fx-chain="{&quot;version&quot;:1,&quot;nodes&quot;:[{&quot;type&quot;:&quot;highpass&quot;,&quot;id&quot;:&quot;hp1&quot;,&quot;label&quot;:&quot;Clean low end&quot;,&quot;params&quot;:{&quot;frequency&quot;:75}},{&quot;type&quot;:&quot;peaking&quot;,&quot;id&quot;:&quot;vp1&quot;,&quot;label&quot;:&quot;Voice clarity pocket&quot;,&quot;params&quot;:{&quot;frequency&quot;:2600,&quot;gain&quot;:-3.8,&quot;q&quot;:1.0}}]}"
+        data-automation="{&quot;version&quot;:1,&quot;lanes&quot;:[{&quot;target&quot;:&quot;volume&quot;,&quot;points&quot;:[{&quot;t&quot;:0,&quot;v&quot;:0.24},{&quot;t&quot;:0.18,&quot;v&quot;:0.14},{&quot;t&quot;:13.2,&quot;v&quot;:0.14},{&quot;t&quot;:13.78,&quot;v&quot;:0.21},{&quot;t&quot;:14.32,&quot;v&quot;:0.14},{&quot;t&quot;:62.08,&quot;v&quot;:0.14},{&quot;t&quot;:62.72,&quot;v&quot;:0.2},{&quot;t&quot;:63.06,&quot;v&quot;:0.14},{&quot;t&quot;:69.12,&quot;v&quot;:0.14},{&quot;t&quot;:69.45,&quot;v&quot;:0.28},{&quot;t&quot;:69.8,&quot;v&quot;:0.28},{&quot;t&quot;:70.56,&quot;v&quot;:0}]}]}"
+      ></audio>
+
+      <!-- Track 4 & 5: Restrained +1-Frame Causal UI Foley & Dock Click Relay Accents (0.26 - 0.40 Gain, Zero Overlap Within Any Track!) -->
+      <!-- Scene 1 SFX -->
+      <audio id="sfx-ar-ping" class="clip" src="assets/sfx/ping.mp3" data-start="1.08" data-duration="0.52" data-track-index="4" data-volume="0.3"></audio>
+      <audio id="sfx-ar-notif" class="clip" src="assets/sfx/notification.mp3" data-start="1.24" data-duration="0.52" data-media-start="0.06" data-track-index="5" data-volume="0.3"></audio>
+      <audio id="sfx-whip-1" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="3.78" data-duration="0.42" data-media-start="0.04" data-track-index="5" data-volume="0.38"></audio>
+      <audio id="sfx-crisis-err" class="clip" src="assets/sfx/error.mp3" data-start="3.88" data-duration="0.56" data-media-start="0.58" data-track-index="4" data-volume="0.3"></audio>
+      <audio id="sfx-shield-1" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="6.97" data-duration="1.1" data-track-index="5" data-volume="0.4"></audio>
+      <audio id="sfx-shield-spark" class="clip" src="assets/sfx/sparkle.mp3" data-start="7.02" data-duration="0.88" data-track-index="4" data-volume="0.34"></audio>
+      <audio id="sfx-morph-1" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="8.95" data-duration="0.72" data-track-index="5" data-volume="0.38"></audio>
+      <audio id="sfx-reveal-1" class="clip" src="assets/sfx/chime.mp3" data-start="8.98" data-duration="0.85" data-track-index="4" data-volume="0.34"></audio>
+      <audio id="sfx-bento-1" class="clip" src="assets/sfx/pop.mp3" data-start="9.86" data-duration="0.38" data-media-start="0.08" data-track-index="5" data-volume="0.3"></audio>
+      <audio id="sfx-dive-click" class="clip" src="assets/sfx/click.mp3" data-start="13.73" data-duration="0.28" data-track-index="4" data-volume="0.38"></audio>
+      <audio id="sfx-dive-whoosh" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="13.8" data-duration="0.42" data-media-start="0.04" data-track-index="5" data-volume="0.38"></audio>
+
+      <!-- Chapter 01 SFX -->
+      <audio id="sfx-s2-in" class="clip" src="assets/sfx/pop.mp3" data-start="14.66" data-duration="0.38" data-media-start="0.08" data-track-index="5" data-volume="0.3"></audio>
+      <audio id="sfx-s2-reply" class="clip" src="assets/sfx/click-soft.mp3" data-start="16.05" data-duration="0.34" data-track-index="4" data-volume="0.34"></audio>
+      <audio id="sfx-s2-breaker" class="clip" src="assets/sfx/error.mp3" data-start="20.95" data-duration="0.62" data-media-start="0.58" data-track-index="5" data-volume="0.36"></audio>
+      <audio id="sfx-s2-morning" class="clip" src="assets/sfx/chime.mp3" data-start="23.59" data-duration="0.82" data-track-index="4" data-volume="0.32"></audio>
+
+      <!-- Dock Relay Click 01 -> 02 (26.52s: Polarity Flip Into Pearl Daylight) -->
+      <audio id="sfx-dock-2" class="clip" src="assets/sfx/click.mp3" data-start="26.55" data-duration="0.28" data-track-index="5" data-volume="0.38"></audio>
+      <audio id="sfx-slide-2" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="26.58" data-duration="0.4" data-media-start="0.04" data-track-index="4" data-volume="0.36"></audio>
+
+      <!-- Chapter 02 SFX -->
+      <audio id="sfx-s3-deck" class="clip" src="assets/sfx/pop.mp3" data-start="27.3" data-duration="0.4" data-media-start="0.08" data-track-index="5" data-volume="0.3"></audio>
+      <audio id="sfx-s3-send" class="clip" src="assets/sfx/click.mp3" data-start="30.39" data-duration="0.3" data-track-index="4" data-volume="0.38"></audio>
+      <audio id="sfx-s3-win" class="clip" src="assets/sfx/sparkle.mp3" data-start="30.47" data-duration="1.15" data-track-index="5" data-volume="0.34"></audio>
+      <audio id="sfx-s3-pull" class="clip" src="assets/sfx/whoosh.mp3" data-start="33.73" data-duration="0.48" data-track-index="4" data-volume="0.36"></audio>
+
+      <!-- Dock Relay Click 02 -> 03 (39.32s) -->
+      <audio id="sfx-dock-3" class="clip" src="assets/sfx/click.mp3" data-start="39.35" data-duration="0.28" data-track-index="5" data-volume="0.38"></audio>
+      <audio id="sfx-slide-3" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="39.38" data-duration="0.4" data-media-start="0.04" data-track-index="4" data-volume="0.36"></audio>
+
+      <!-- Chapter 03 SFX -->
+      <audio id="sfx-s4-laser" class="clip" src="assets/sfx/sparkle.mp3" data-start="41.45" data-duration="1.25" data-track-index="5" data-volume="0.34"></audio>
+      <audio id="sfx-s4-seal" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="42.81" data-duration="0.88" data-track-index="4" data-volume="0.38"></audio>
+
+      <!-- Dock Relay Click 03 -> 04 (46.47s: Polarity Flip Into Executive Vault Dark) -->
+      <audio id="sfx-dock-4" class="clip" src="assets/sfx/click.mp3" data-start="46.5" data-duration="0.28" data-track-index="5" data-volume="0.38"></audio>
+      <audio id="sfx-slide-4" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="46.53" data-duration="0.4" data-media-start="0.04" data-track-index="4" data-volume="0.36"></audio>
+
+      <!-- Chapter 04 SFX -->
+      <audio id="sfx-s5-lock" class="clip" src="assets/sfx/error.mp3" data-start="47.86" data-duration="0.6" data-media-start="0.58" data-track-index="5" data-volume="0.34"></audio>
+      <audio id="sfx-s5-profit" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="51.26" data-duration="1.05" data-track-index="4" data-volume="0.38"></audio>
+
+      <!-- Dock Relay Click 04 -> 05 (55.02s) -->
+      <audio id="sfx-dock-5" class="clip" src="assets/sfx/click.mp3" data-start="55.05" data-duration="0.28" data-track-index="5" data-volume="0.38"></audio>
+      <audio id="sfx-slide-5" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="55.08" data-duration="0.4" data-media-start="0.04" data-track-index="4" data-volume="0.36"></audio>
+
+      <!-- Chapter 05 (AI Analytics + White Bank Slip Voucher Reveal!) SFX -->
+      <audio id="sfx-s6-anom" class="clip" src="assets/sfx/click.mp3" data-start="57.17" data-duration="0.28" data-track-index="5" data-volume="0.38"></audio>
+      <audio id="sfx-s6-ai" class="clip" src="assets/sfx/sparkle.mp3" data-start="57.23" data-duration="0.95" data-track-index="4" data-volume="0.32"></audio>
+      <audio id="sfx-s6-drill" class="clip" src="assets/sfx/click.mp3" data-start="59.35" data-duration="0.28" data-track-index="5" data-volume="0.38"></audio>
+      <audio id="sfx-s6-voucher" class="clip" src="assets/sfx/chime.mp3" data-start="59.45" data-duration="0.85" data-track-index="4" data-volume="0.34"></audio>
+
+      <!-- Finale Dawn Voyage SFX (Cinematic Riser -> Ocean Iris -> CTA Click) -->
+      <audio id="sfx-s7-riser" class="clip" src="assets/sfx/riser.mp3" data-start="62.1" data-duration="0.82" data-media-start="1.15" data-track-index="4" data-volume="0.26" data-fade-in="0.2"></audio>
+      <audio id="sfx-s7-voyage" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="62.98" data-duration="0.9" data-track-index="5" data-volume="0.4"></audio>
+      <audio id="sfx-s7-cta" class="clip" src="assets/sfx/click.mp3" data-start="69.22" data-duration="0.32" data-track-index="4" data-volume="0.4"></audio>
+    </div>
+
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

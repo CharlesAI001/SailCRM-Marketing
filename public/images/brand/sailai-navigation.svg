@@ -1,0 +1,258 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="8 10 922 240" fill="none" role="img" aria-label="SailAI">
+  <defs>
+    <style>
+      .nav-sheen {
+        opacity: 0;
+        animation: sailai-nav-sheen 4.8s linear infinite;
+      }
+      .nav-sparkle-sail {
+        opacity: 0;
+        animation: sailai-nav-sparkle-sail 4.8s ease-in-out infinite;
+      }
+      .nav-sparkle-star {
+        opacity: 0;
+        animation: sailai-nav-sparkle-star 4.8s ease-in-out infinite;
+      }
+      .nav-sparkle-star-aura {
+        opacity: 0;
+        animation: sailai-nav-star-aura 4.8s ease-in-out infinite;
+      }
+      .nav-sparkle-ai {
+        opacity: 0;
+        animation: sailai-nav-sparkle-ai 4.8s ease-in-out infinite;
+      }
+
+      @keyframes sailai-nav-sheen {
+        0% {
+          transform: translateX(-230px);
+          opacity: 0;
+        }
+        3% {
+          transform: translateX(-160px);
+          opacity: 1;
+        }
+        44% {
+          transform: translateX(1000px);
+          opacity: 1;
+        }
+        48%, 100% {
+          transform: translateX(1060px);
+          opacity: 0;
+        }
+      }
+
+      @keyframes sailai-nav-sparkle-sail {
+        0%, 6.5% {
+          opacity: 0;
+          transform: scale(0.2) rotate(-18deg);
+        }
+        13.5% {
+          opacity: 1;
+          transform: scale(1.08) rotate(6deg);
+        }
+        21.5% {
+          opacity: 0;
+          transform: scale(0.24) rotate(24deg);
+        }
+        58% {
+          opacity: 0;
+          transform: scale(0.24) rotate(-12deg);
+        }
+        64% {
+          opacity: 0.68;
+          transform: scale(0.84) rotate(4deg);
+        }
+        70%, 100% {
+          opacity: 0;
+          transform: scale(0.2) rotate(18deg);
+        }
+      }
+
+      @keyframes sailai-nav-sparkle-star {
+        0%, 22% {
+          opacity: 0;
+          transform: scale(0.24) rotate(-16deg);
+        }
+        29.5% {
+          opacity: 1;
+          transform: scale(1.12) rotate(8deg);
+        }
+        38% {
+          opacity: 0;
+          transform: scale(0.28) rotate(22deg);
+        }
+        70% {
+          opacity: 0;
+          transform: scale(0.24) rotate(-10deg);
+        }
+        77.5% {
+          opacity: 0.88;
+          transform: scale(0.94) rotate(6deg);
+        }
+        85%, 100% {
+          opacity: 0;
+          transform: scale(0.24) rotate(18deg);
+        }
+      }
+
+      @keyframes sailai-nav-star-aura {
+        0%, 21% {
+          opacity: 0;
+          transform: scale(0.55);
+        }
+        29.5% {
+          opacity: 0.88;
+          transform: scale(1.12);
+        }
+        39% {
+          opacity: 0;
+          transform: scale(0.65);
+        }
+        69% {
+          opacity: 0;
+          transform: scale(0.58);
+        }
+        77.5% {
+          opacity: 0.65;
+          transform: scale(1.0);
+        }
+        86%, 100% {
+          opacity: 0;
+          transform: scale(0.55);
+        }
+      }
+
+      @keyframes sailai-nav-sparkle-ai {
+        0%, 31% {
+          opacity: 0;
+          transform: scale(0.2) rotate(-15deg);
+        }
+        37.5% {
+          opacity: 0.94;
+          transform: scale(1.04) rotate(7deg);
+        }
+        45%, 100% {
+          opacity: 0;
+          transform: scale(0.22) rotate(22deg);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .nav-sheen,
+        .nav-sparkle-sail,
+        .nav-sparkle-star,
+        .nav-sparkle-star-aura,
+        .nav-sparkle-ai {
+          animation: none !important;
+          opacity: 0 !important;
+        }
+      }
+    </style>
+
+    <linearGradient id="ai-blend" gradientUnits="userSpaceOnUse" x1="627" y1="182" x2="795" y2="100">
+      <stop stop-color="#C6B9F3" />
+      <stop offset="1" stop-color="#A3C5FF" />
+    </linearGradient>
+
+    <linearGradient id="nav-flow-sheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#93C5FD" stop-opacity="0" />
+      <stop offset="16%" stop-color="#BAE6FD" stop-opacity="0.34" />
+      <stop offset="46%" stop-color="#FFFFFF" stop-opacity="0.98" />
+      <stop offset="58%" stop-color="#EDE9FE" stop-opacity="0.86" />
+      <stop offset="76%" stop-color="#FFFFFF" stop-opacity="0.50" />
+      <stop offset="100%" stop-color="#93C5FD" stop-opacity="0" />
+    </linearGradient>
+
+    <radialGradient id="nav-sparkle-halo-blue" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96" />
+      <stop offset="34%" stop-color="#BAE6FD" stop-opacity="0.62" />
+      <stop offset="70%" stop-color="#60A5FA" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#60A5FA" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="nav-sparkle-halo-violet" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98" />
+      <stop offset="32%" stop-color="#E9D5FF" stop-opacity="0.68" />
+      <stop offset="70%" stop-color="#A78BFA" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0" />
+    </radialGradient>
+
+    <path id="nav-sail-left" d="M52.04 117.66C74.16 129.20 87.70 153.63 83.37 178.80C77.31 213.92 41.92 222.87 11.55 217.20C34.99 188.97 57.17 156.36 52.04 117.66Z" />
+    <path id="nav-sail-mid" d="M71.62 69.58C114.16 81.21 151.79 121.23 142.83 167.86C134.95 208.91 93.15 229.82 55.03 233.85C107.02 193.13 99.13 122.18 71.62 69.58Z" />
+    <path id="nav-sail-right" d="M99.52 13.64C141.73 25.92 182.33 47.06 213.68 78.15C241.61 105.86 279.26 147.61 268.67 187.45C253.51 244.54 146.82 240.98 95.29 245.82C137.60 222.12 158.20 182.26 149.89 133.45C142.58 90.44 126.70 47.99 99.52 13.64Z" />
+
+    <g id="nav-wordmark-letters">
+      <path d="M360.91 207.43Q343.98 207.43 331.50 202.51Q319.03 197.59 311.96 188.28Q304.88 178.97 304.09 165.89L304.00 164.13H334.55L334.74 165.28Q335.65 170.20 339.27 173.79Q342.90 177.40 348.62 179.39Q354.35 181.38 361.52 181.38Q368.93 181.38 374.26 179.39Q379.59 177.40 382.51 173.80Q385.44 170.20 385.44 165.46V165.37Q385.44 158.93 380.17 155.31Q374.91 151.68 362.41 149.04L348.07 146.10Q334.49 143.31 325.27 137.94Q316.05 132.58 311.38 124.59Q306.72 116.61 306.72 106.04V105.93Q306.75 92.83 313.70 83.12Q320.64 73.41 332.83 68.03Q345.02 62.65 360.67 62.65Q377.47 62.65 389.40 67.76Q401.34 72.88 407.91 82.19Q414.48 91.50 415.11 103.96L415.20 105.95H384.65L384.52 104.73Q383.92 99.70 380.80 96.15Q377.69 92.59 372.58 90.65Q367.47 88.70 360.82 88.70Q354.05 88.70 349.22 90.65Q344.38 92.59 341.83 96.00Q339.28 99.41 339.28 103.84V103.95Q339.28 107.97 341.61 110.91Q343.92 113.87 348.78 115.99Q353.65 118.10 361.27 119.70L375.62 122.64Q390.23 125.64 399.59 130.82Q408.96 135.99 413.47 143.83Q417.99 151.65 417.99 162.67V162.77Q417.99 176.44 411.18 186.48Q404.38 196.52 391.59 201.98Q378.82 207.43 360.91 207.43Z" />
+      <path d="M457.15 206.57Q446.78 206.57 438.90 202.50Q431.04 198.43 426.62 191.28Q422.21 184.15 422.21 174.97V174.83Q422.21 165.10 427.03 158.22Q431.85 151.33 441.10 147.34Q450.34 143.34 463.66 142.46L504.39 139.84V158.73L468.59 161.16Q461.01 161.62 457.16 164.71Q453.31 167.79 453.31 172.90V173.03Q453.31 178.31 457.30 181.23Q461.30 184.17 467.95 184.17Q473.69 184.17 478.14 181.99Q482.60 179.80 485.17 175.98Q487.75 172.15 487.75 167.36V135.02Q487.75 128.79 483.85 125.19Q479.94 121.61 472.42 121.61Q465.19 121.61 460.98 124.59Q456.76 127.57 455.85 132.17L455.66 133.15H427.02L427.12 131.88Q427.93 121.85 433.63 114.22Q439.35 106.59 449.55 102.28Q459.75 97.97 473.91 97.97Q487.71 97.97 497.89 102.37Q508.08 106.78 513.71 114.72Q519.34 122.66 519.34 133.27V205.00H487.75V189.97H487.11Q484.20 195.13 479.77 198.87Q475.33 202.62 469.63 204.59Q463.93 206.57 457.15 206.57Z" transform="translate(15)" />
+      <path d="M530.54 104.96L562.13 98.48V205.00H530.54Z" transform="translate(25)" />
+      <path d="M574.00 63.42L605.59 56.95V205.00H574.00Z" transform="translate(39)" />
+    </g>
+    <path id="nav-star-shape" d="M546.33 37.93C547.34 53.06 557.20 63.41 571.60 64.47C557.20 65.53 547.34 75.88 546.33 91.01C545.33 75.88 535.47 65.53 521.06 64.47C535.47 63.41 545.33 53.06 546.33 37.93Z" />
+    <path id="nav-ai-shape" d="M617.80 205.00 664.91 65.08H694.59V94.19H684.34L652.12 205.00ZM644.50 173.09 651.93 149.12H717.38L724.81 173.09ZM717.15 205.00 684.97 94.19V65.08H704.40L751.48 205.00ZM766.99 65.08H799.66V205.00H766.99Z" fill-rule="nonzero" />
+
+    <mask id="nav-logo-mask" maskUnits="userSpaceOnUse" x="8" y="10" width="922" height="240">
+      <g fill="#FFFFFF">
+        <g transform="translate(54 22) scale(.83)">
+          <use xlink:href="#nav-sail-left" />
+          <use xlink:href="#nav-sail-mid" />
+          <use xlink:href="#nav-sail-right" />
+        </g>
+        <g transform="translate(78)">
+          <use xlink:href="#nav-wordmark-letters" />
+          <use xlink:href="#nav-star-shape" transform="translate(25)" />
+          <use xlink:href="#nav-ai-shape" transform="translate(48)" />
+        </g>
+      </g>
+    </mask>
+  </defs>
+
+  <g id="mark" transform="translate(54 22) scale(.83)">
+    <use xlink:href="#nav-sail-left" fill="#BDAFF7" />
+    <use xlink:href="#nav-sail-mid" fill="#999FE6" />
+    <use xlink:href="#nav-sail-right" fill="#87B0F8" />
+  </g>
+
+  <g id="wordmark" fill="#D8DFEF" transform="translate(78)">
+    <use xlink:href="#nav-wordmark-letters" />
+    <use xlink:href="#nav-star-shape" fill="#C9BEED" transform="translate(25)" />
+    <g transform="translate(48)" fill="url(#ai-blend)">
+      <use xlink:href="#nav-ai-shape" />
+    </g>
+  </g>
+
+  <g mask="url(#nav-logo-mask)" pointer-events="none">
+    <g class="nav-sheen">
+      <rect x="0" y="-10" width="260" height="280" fill="url(#nav-flow-sheen)" transform="skewX(-24)" />
+    </g>
+  </g>
+
+  <g pointer-events="none">
+    <!-- Specular glint on the upper sunlit crest of the main blue sail -->
+    <g transform="translate(206 65.8)">
+      <g class="nav-sparkle-sail">
+        <circle r="27" fill="url(#nav-sparkle-halo-blue)" />
+        <path d="M0 -26 C2.2 -6.4 6.4 -2.2 26 0 C6.4 2.2 2.2 6.4 0 26 C-2.2 6.4 -6.4 2.2 -26 0 C-6.4 -2.2 -2.2 -6.4 0 -26 Z" fill="#FFFFFF" />
+        <path d="M0 -10.5 C1.1 -2.5 2.5 -1.1 10.5 0 C2.5 1.1 1.1 2.5 0 10.5 C-1.1 2.5 -2.5 1.1 -10.5 0 C-2.5 -1.1 -1.1 -2.5 0 -10.5 Z" fill="#FFFFFF" opacity="0.72" transform="rotate(45)" />
+      </g>
+    </g>
+
+    <!-- Hero sparkle & radiant bloom on the 4-point star above the "i" -->
+    <g transform="translate(649.33 64.47)">
+      <g class="nav-sparkle-star-aura">
+        <circle r="42" fill="url(#nav-sparkle-halo-violet)" />
+      </g>
+      <g class="nav-sparkle-star">
+        <path d="M0 -35 C2.6 -7.6 7.6 -2.6 35 0 C7.6 2.6 2.6 7.6 0 35 C-2.6 7.6 -7.6 2.6 -35 0 C-7.6 -2.6 -2.6 -7.6 0 -35 Z" fill="#FFFFFF" />
+        <path d="M0 -15 C1.5 -3.6 3.6 -1.5 15 0 C3.6 1.5 1.5 3.6 0 15 C-1.5 3.6 -3.6 1.5 -15 0 C-3.6 -1.5 -1.5 -3.6 0 -15 Z" fill="#F5F3FF" opacity="0.82" transform="rotate(45)" />
+      </g>
+    </g>
+
+    <!-- Finishing specular catch-light on the upper shoulder of "AI" -->
+    <g transform="translate(823 65.1)">
+      <g class="nav-sparkle-ai">
+        <circle r="24" fill="url(#nav-sparkle-halo-blue)" />
+        <path d="M0 -22 C1.9 -5.4 5.4 -1.9 22 0 C5.4 1.9 1.9 5.4 0 22 C-1.9 5.4 -5.4 1.9 -22 0 C-5.4 -1.9 -1.9 -5.4 0 -22 Z" fill="#FFFFFF" />
+      </g>
+    </g>
+  </g>
+</svg>

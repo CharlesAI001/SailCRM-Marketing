@@ -1,0 +1,11 @@
+file '4-0.png'
+duration 13
+file '4-1.png'
+duration 9
+file '4-2.png'
+duration 21
+file '4-3.png'
+duration 16
+file '4-4.png'
+duration 16.099999999999994
+file '4-4.png'

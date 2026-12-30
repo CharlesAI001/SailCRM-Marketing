@@ -1,0 +1,108 @@
+---
+import '../styles/pages-legal-contact.css';
+import Site from './Site.astro';
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath: '/privacy' | '/terms' | '/data-deletion';
+  sectionLabel: string;
+  heading: string;
+  operatorTitle: string;
+  domainTitle?: string;
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  sectionLabel,
+  heading,
+  operatorTitle,
+  domainTitle = '官方网站与产品 / Website & Product',
+} = Astro.props;
+
+const legalDocs = [
+  {
+    path: '/privacy',
+    href: '/privacy/',
+    navLabel: '隐私政策 / Privacy Policy',
+    footerLabel: '阅读隐私政策 / Privacy Policy →',
+  },
+  {
+    path: '/terms',
+    href: '/terms/',
+    navLabel: '服务条款 / Terms of Service',
+    footerLabel: '阅读服务条款 / Terms of Service →',
+  },
+  {
+    path: '/data-deletion',
+    href: '/data-deletion/',
+    navLabel: '用户数据删除说明 / Data Deletion',
+    footerLabel: '查看数据删除说明 / Data Deletion →',
+  },
+] as const;
+---
+
+<Site
+  title={title}
+  description={description}
+  robots="noindex,follow"
+  canonicalPath={`${canonicalPath}/`}
+>
+  <article class="document-page ap-document-page">
+    <div class="container ap-doc-container">
+      <span class="section-label">{sectionLabel}</span>
+      <h1>{heading}</h1>
+      <p class="document-lead">
+        <slot name="lead" />
+      </p>
+
+      <nav class="legal-nav" aria-label="合规文档导航 / Legal Documents">
+        {legalDocs.map((doc) => (
+          <a href={doc.href} aria-current={doc.path === canonicalPath ? 'page' : undefined}>
+            {doc.navLabel}
+          </a>
+        ))}
+      </nav>
+
+      <dl class="legal-meta-card">
+        <div>
+          <dt>{operatorTitle}</dt>
+          <dd>
+            {site.companyNameZh}
+            <br />
+            {site.companyNameEn}
+          </dd>
+        </div>
+        {Astro.slots.has('meta-middle') ? (
+          <slot name="meta-middle" />
+        ) : (
+          <div>
+            <dt>{domainTitle}</dt>
+            <dd>
+              SailAI · <a href="https://sailcrm.cn/">https://sailcrm.cn</a>
+            </dd>
+          </div>
+        )}
+        <slot name="meta-end" />
+      </dl>
+
+      <div class="ap-doc-cards">
+        <slot />
+      </div>
+
+      <div class="legal-footer-links">
+        {legalDocs
+          .filter((doc) => doc.path !== canonicalPath)
+          .map((doc) => (
+            <a class="text-link" href={doc.href}>
+              {doc.footerLabel}
+            </a>
+          ))}
+        <a class="text-link" href="/">返回官网首页 / Back to Home →</a>
+      </div>
+    </div>
+  </article>
+</Site>

@@ -1,0 +1,225 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>SailAI · V020</title>
+<script src="assets/gsap.min.js"></script><script src="assets/motion-kit.js"></script><link rel="stylesheet" href="assets/motion-kit.css">
+<style>
+@font-face{font-family:N;src:url(assets/fonts/NotoSansSC-VF.ttf)}
+@font-face{font-family:D;src:url(assets/fonts/DouyinSansBold.otf)}
+@font-face{font-family:M;src:url(assets/fonts/Montserrat-ExtraBold.ttf)}
+@font-face{font-family:B;src:url(assets/fonts/Roboto_Condensed-Bold.ttf)}
+@font-face{font-family:T;src:url(assets/fonts/Staatliches-Regular.ttf)}
+@font-face{font-family:P;src:url(assets/fonts/PlayfairDisplay-Bold.ttf)}
+@font-face{font-family:R;src:url(assets/fonts/Montserrat-Medium.ttf)}
+*{box-sizing:border-box}body{margin:0;font:640 38px N;background:var(--bg);color:var(--ink)}
+main,section,.full{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden}
+section{opacity:0;background:var(--bg);padding:68px 105px 0}#start{opacity:1}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:110px/1.23 D,N;letter-spacing:-2px}h2{font-size:75px}h3{font-size:50px}
+em{font-style:normal;color:var(--accent)}b{font-family:M,N}small{font:560 29px N}
+.row,.bar,.brand{display:flex;align-items:center;gap:22px}.bar{justify-content:space-between}.brand{font:44px M;letter-spacing:-2px;gap:12px}.brand img{width:59px}
+.top{font:600 29px N;letter-spacing:1px}
+#cursor{width:60px;position:absolute;left:0;top:0;opacity:0;z-index:50;filter:drop-shadow(0 4px 7px #15142155)}
+.sub{position:absolute;bottom:32px;width:100%;text-align:center;opacity:0;z-index:99}
+.sub span{display:inline-block;color:white;background:#101319ed;border-radius:12px;padding:10px 34px 14px;font:630 43px N}
+#cta{font:36px M;gap:39px}#cta b{background:var(--accent);color:white;font:42px D,N;padding:21px 46px;border-radius:17px}
+:root{--bg:#f9f5ed;--ink:#492537;--accent:#9a2846}
+#start{background:linear-gradient(104deg,#f8f2e653,#e8dfca52),url(assets/legacy_paper_tex.jpg) center/cover}
+#left{position:absolute;top:216px;left:108px}
+#left h1{font:900 94px/1.29 'Songti SC',N;letter-spacing:0}
+#left b{font:162px/1 P}
+#left p{font-size:37px;margin-top:47px}
+#doc{position:absolute;z-index:8;top:134px;left:820px;width:990px;height:795px;box-shadow:5px 8px #dbd7ce,11px 14px #fffdf8,12px 25px 63px #35232e35;background:#fffefa;color:#2b2330;padding:48px 51px;font:29px B,N;transform-origin:center}
+#doc:before{content:'';display:block;background:#862040;height:12px;position:absolute;top:0;left:0;right:0}
+#company{display:flex;align-items:center;gap:20px}
+#logo{width:83px;height:83px;display:grid;place-items:center;background:#882541;color:#fff;font:60px P}
+#company b{font:30px P;color:#742039}
+#company small{display:block;font:23px B;color:#786874;margin-top:7px}
+#num{text-align:right}#num small{font:18px M;display:block;letter-spacing:2px}
+#code{font:30px B}
+#doc h3{font:49px P;letter-spacing:4px;margin:35px 0 22px;text-align:center;color:#742039}
+#buyer{font-size:25px;margin-bottom:21px}
+#table{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;border-bottom:2px solid #a39497}
+#table span{display:flex;align-items:center;padding:13px 14px}
+#table .th{font:25px B;background:#70213c;color:white}
+.val{height:93px;font:28px B,N;white-space:nowrap}
+#total{margin-left:auto;margin-top:15px;background:#f6efed;padding:10px 18px;font:32px B,N;width:445px}
+#delivery{font-size:27px;color:#7d1b3f;border-left:5px solid #7d1b3f;padding-left:16px;margin-top:16px}
+#foot{position:absolute;bottom:39px;left:51px;right:51px;border-top:1px solid #baadb0;padding-top:19px;font:23px B}
+#stamp{border:6px double #b53d51;color:#aa2e4a;transform:rotate(-9deg);font:25px M;letter-spacing:2px;padding:12px 24px;opacity:.87}
+#foot small{display:block;font-size:20px}
+#desk{background-color:#e7e5e0;background-image:linear-gradient(#33232c0c 1px,transparent 1px),linear-gradient(90deg,#33232c0c 1px,transparent 1px);background-size:34px 34px}
+#desk .bar{font-size:28px}
+#tools{position:absolute;top:165px;left:105px;width:610px;height:751px;background:#442538;color:white;padding:48px 45px;border-radius:9px}
+#tools h2{font-size:59px;line-height:1.36;margin-top:30px}
+#tools small{color:#f5cdaf;font-size:28px}
+#actions{position:absolute;left:45px;right:45px;top:309px}
+#file{font-size:34px;border-bottom:2px solid #fff4;padding-bottom:22px}
+#formats{display:flex;gap:16px;margin:40px 0}
+#formats b{font:29px B,N;background:#fff2;padding:12px 23px;border-radius:5px}
+.btn{background:#f5cdaf;color:#502038;display:inline-block;font:36px D,N;padding:20px 42px;border-radius:6px}
+#steps,#fieldnotes,#request,#exports{position:absolute;top:306px;left:45px;right:45px}
+#steps p{padding:23px 0;font-size:36px;border-bottom:1px solid #fff4}
+#steps b{color:#f5cdaf;margin-right:27px}
+#fieldnotes p{font:33px/1.7 N;margin-bottom:32px}
+#fieldnotes em{color:#ffdcbe}
+#request p{background:#fffaf2;color:#513043;padding:24px;font-size:34px;margin-bottom:41px}
+#request small{display:block;margin-top:28px}
+#exports p{font-size:34px;margin:42px 0 28px}
+#exports b{display:inline-block;border:2px solid #ffe5ca;margin:7px;padding:12px 19px;font:32px B}
+#scan{height:4px;width:100%;background:#d55036;box-shadow:0 0 18px #d55036;position:absolute;left:0;top:13px;opacity:0}
+#end{background:#592039;color:white;padding:151px 121px}
+#end .brand{font-size:68px}#end .brand img{width:85px}
+#end h1{margin:89px 0;font:900 96px/1.28 'Songti SC',N}
+#end em{color:#f9cea5}
+#cta b{background:#f9cea5;color:#592039}
+#gridline{position:absolute;inset:42px;border:1px solid #ffd1aa80;pointer-events:none}
+
+</style></head><body><main id="film" data-composition-id="film" data-start="0" data-duration="74" data-width="1920" data-height="1080" data-fps="30">
+
+<section id="start"><div class="top bar"><div class="brand"></div>老样单　 /　 示例文件</div>
+<div id="left"><h1>用了 <b><em>8</em></b> 年的<br>英文报价单，<br>还得重排？</h1><p>标志、单号、签章，都要保留。</p></div></section>
+<section id="desk"><div class="top bar"><div class="brand"></div>打印模板　 /　 版式演示</div>
+<div id="tools"><small id="chapter">01　 /　 导入老样单</small><h2 id="title">先选一张<br>以前的报价单。</h2>
+<div id="actions"><div id="file">☑　英文报价单_旧版.xlsx</div><div id="formats"><b>Excel</b><b>PDF</b><b>清晰照片</b></div><div class="btn" id="upload">上传样单　→</div></div>
+<div id="steps"><p><b>01</b>公司标志与抬头</p><p><b>02</b>明细列顺序</p><p><b>03</b>条款和签章</p></div>
+<div id="fieldnotes"><p id="note">产品名称、数量、单价、金额<br><em>随报价单更新</em></p><div class="btn" id="test">套用新报价　→</div></div>
+<div id="request"><p>“请把交期放在总金额下方。”</p><div class="btn" id="apply">更新预览</div><small id="done">✓　交期位置已调整</small></div>
+<div id="exports"><div class="btn" id="save">保存模板</div><p>选择导出格式</p><b>PDF</b><b>Word</b><b>Excel</b></div>
+</div></section>
+<section id="end"><div id="gridline"></div><div class="brand"></div><h1>老格式留下来，<br><em>新订单直接套用。</em></h1><div id="cta" class="row"><b>预约演示　→</b>sailcrm.cn</div></section>
+<div id="doc">
+<div class="bar" id="heading"><div id="company"><div id="logo">H</div><div><b>Harborline Export Co.</b><small>18 Harbor Road, Ningbo, China</small></div></div><div id="num"><small>QUOTE NO.</small><span id="code">QT-018</span></div></div>
+<h3>QUOTATION</h3><div class="bar" id="buyer"><span id="client">To: Atlas Imports</span><span>Currency: USD</span></div>
+<div id="table"><span class="th">Description</span><span class="th">Qty</span><span class="th">Unit Price</span><span class="th">Amount</span>
+<span class="val" id="product">Travel Mug · 350 mL</span><span class="val" id="qty">500</span><span class="val" id="price">$5.00</span><span class="val" id="amount">$2,500</span></div>
+<div class="bar" id="total">TOTAL (USD)<span id="sum">$2,500</span></div>
+<div id="delivery">Delivery: 30 days after deposit</div>
+<div class="bar" id="foot"><div><small>Payment terms</small>30% deposit, 70% before shipment<div id="oldDate">Delivery: 30 days after deposit</div></div><div id="stamp">SAMPLE</div></div>
+<div id="scan"></div></div>
+
+<svg id="cursor" viewBox="0 0 58 65"><path d="M5 4L50 35 31 37 42 56 32 61 21 41 6 55Z" fill="#151820" stroke="white" stroke-width="4" stroke-linejoin="round"/></svg>
+<audio class="clip" id="voice0" data-start="0.320" data-duration="6.284" data-track-index="3" data-volume="1" src="assets/vo/fast0.wav" ></audio>
+<audio class="clip" id="voice1" data-start="6.924" data-duration="5.522" data-track-index="3" data-volume="1" src="assets/vo/fast1.wav" ></audio>
+<audio class="clip" id="voice2" data-start="12.766" data-duration="5.142" data-track-index="3" data-volume="1" src="assets/vo/fast2.wav" ></audio>
+<audio class="clip" id="voice3" data-start="18.228" data-duration="5.063" data-track-index="3" data-volume="1" src="assets/vo/fast3.wav" ></audio>
+<audio class="clip" id="voice4" data-start="23.612" data-duration="6.343" data-track-index="3" data-volume="1" src="assets/vo/fast4.wav" ></audio>
+<audio class="clip" id="voice5" data-start="30.275" data-duration="6.343" data-track-index="3" data-volume="1" src="assets/vo/fast5.wav" ></audio>
+<audio class="clip" id="voice6" data-start="36.939" data-duration="4.941" data-track-index="3" data-volume="1" src="assets/vo/fast6.wav" ></audio>
+<audio class="clip" id="voice7" data-start="42.200" data-duration="6.383" data-track-index="3" data-volume="1" src="assets/vo/fast7.wav" ></audio>
+<audio class="clip" id="voice8" data-start="48.902" data-duration="6.363" data-track-index="3" data-volume="1" src="assets/vo/fast8.wav" ></audio>
+<audio class="clip" id="voice9" data-start="55.586" data-duration="5.324" data-track-index="3" data-volume="1" src="assets/vo/fast9.wav" ></audio>
+<audio class="clip" id="voice10" data-start="61.230" data-duration="5.383" data-track-index="3" data-volume="1" src="assets/vo/fast10.wav" ></audio>
+<audio class="clip" id="voice11" data-start="66.933" data-duration="5.703" data-track-index="3" data-volume="1" src="assets/vo/fast11.wav" ></audio>
+<audio class="clip" id="music" data-start="0.000" data-duration="74.000" data-track-index="2" data-volume="0.106" src="assets/bgm/Luxury_Groove.mp3" data-fade-out="1.6"></audio>
+<audio class="clip" id="fx0" data-start="0.300" data-duration="0.480" data-track-index="4" data-volume="0.126" src="assets/sfx/whoosh-short.mp3" ></audio>
+<audio class="clip" id="fx1" data-start="3.600" data-duration="0.480" data-track-index="5" data-volume="0.126" src="assets/sfx/pop.mp3" ></audio>
+<audio class="clip" id="fx2" data-start="7.090" data-duration="0.260" data-track-index="6" data-volume="0.126" src="assets/sfx/click-soft.mp3" ></audio>
+<audio class="clip" id="fx3" data-start="8.490" data-duration="0.260" data-track-index="7" data-volume="0.126" src="assets/sfx/click-soft.mp3" ></audio>
+<audio class="clip" id="fx4" data-start="9.900" data-duration="0.260" data-track-index="8" data-volume="0.126" src="assets/sfx/click-soft.mp3" ></audio>
+<audio class="clip" id="fx5" data-start="12.400" data-duration="0.490" data-track-index="9" data-volume="0.126" src="assets/sfx/whoosh.mp3" ></audio>
+<audio class="clip" id="fx6" data-start="16.350" data-duration="0.300" data-track-index="10" data-volume="0.126" src="assets/sfx/click.mp3" ></audio>
+<audio class="clip" id="fx7" data-start="18.400" data-duration="0.480" data-track-index="4" data-volume="0.126" src="assets/sfx/pop.mp3" ></audio>
+<audio class="clip" id="fx8" data-start="19.300" data-duration="0.480" data-track-index="5" data-volume="0.126" src="assets/sfx/pop.mp3" ></audio>
+<audio class="clip" id="fx9" data-start="20.380" data-duration="0.480" data-track-index="6" data-volume="0.126" src="assets/sfx/pop.mp3" ></audio>
+<audio class="clip" id="fx10" data-start="22.810" data-duration="0.300" data-track-index="7" data-volume="0.126" src="assets/sfx/click.mp3" ></audio>
+<audio class="clip" id="fx11" data-start="24.970" data-duration="0.620" data-track-index="8" data-volume="0.126" src="assets/sfx/ping.mp3" ></audio>
+<audio class="clip" id="fx12" data-start="30.140" data-duration="0.480" data-track-index="9" data-volume="0.126" src="assets/sfx/whoosh-short.mp3" ></audio>
+<audio class="clip" id="fx13" data-start="31.750" data-duration="0.260" data-track-index="10" data-volume="0.126" src="assets/sfx/click-soft.mp3" ></audio>
+<audio class="clip" id="fx14" data-start="32.570" data-duration="0.260" data-track-index="4" data-volume="0.126" src="assets/sfx/click-soft.mp3" ></audio>
+<audio class="clip" id="fx15" data-start="33.460" data-duration="0.260" data-track-index="5" data-volume="0.126" src="assets/sfx/click-soft.mp3" ></audio>
+<audio class="clip" id="fx16" data-start="34.300" data-duration="0.260" data-track-index="6" data-volume="0.126" src="assets/sfx/click-soft.mp3" ></audio>
+<audio class="clip" id="fx17" data-start="39.090" data-duration="0.720" data-track-index="7" data-volume="0.126" src="assets/sfx/typing.mp3" ></audio>
+<audio class="clip" id="fx18" data-start="41.100" data-duration="0.620" data-track-index="8" data-volume="0.126" src="assets/sfx/ping.mp3" ></audio>
+<audio class="clip" id="fx19" data-start="42.910" data-duration="0.300" data-track-index="9" data-volume="0.126" src="assets/sfx/click.mp3" ></audio>
+<audio class="clip" id="fx20" data-start="44.000" data-duration="0.480" data-track-index="10" data-volume="0.126" src="assets/sfx/pop.mp3" ></audio>
+<audio class="clip" id="fx21" data-start="45.600" data-duration="0.480" data-track-index="4" data-volume="0.126" src="assets/sfx/pop.mp3" ></audio>
+<audio class="clip" id="fx22" data-start="46.820" data-duration="1.600" data-track-index="5" data-volume="0.126" src="assets/sfx/chime.mp3" ></audio>
+<audio class="clip" id="fx23" data-start="49.630" data-duration="0.620" data-track-index="6" data-volume="0.126" src="assets/sfx/ping.mp3" ></audio>
+<audio class="clip" id="fx24" data-start="52.700" data-duration="0.260" data-track-index="7" data-volume="0.126" src="assets/sfx/click-soft.mp3" ></audio>
+<audio class="clip" id="fx25" data-start="56.510" data-duration="0.720" data-track-index="8" data-volume="0.126" src="assets/sfx/typing.mp3" ></audio>
+<audio class="clip" id="fx26" data-start="58.840" data-duration="0.300" data-track-index="9" data-volume="0.126" src="assets/sfx/click.mp3" ></audio>
+<audio class="clip" id="fx27" data-start="60.100" data-duration="0.620" data-track-index="10" data-volume="0.126" src="assets/sfx/ping.mp3" ></audio>
+<audio class="clip" id="fx28" data-start="62.600" data-duration="0.300" data-track-index="4" data-volume="0.126" src="assets/sfx/click.mp3" ></audio>
+<audio class="clip" id="fx29" data-start="64.640" data-duration="1.600" data-track-index="5" data-volume="0.126" src="assets/sfx/chime.mp3" ></audio>
+<audio class="clip" id="fx30" data-start="66.620" data-duration="0.480" data-track-index="6" data-volume="0.126" src="assets/sfx/whoosh-short.mp3" ></audio>
+<div class="sub" data-a="0.320" data-b="3.361"><span>这张英文报价单，公司用了八年</span></div>
+<div class="sub" data-a="3.361" data-b="6.604"><span>换了系统，客户还想看原来的格式</span></div>
+<div class="sub" data-a="6.924" data-b="9.340"><span>左上角的标志，右上角的单号</span></div>
+<div class="sub" data-a="9.340" data-b="12.446"><span>还有底下的签章，难道都要重新排一遍？</span></div>
+<div class="sub" data-a="12.766" data-b="15.337"><span>打开 SailAI 的打印模板</span></div>
+<div class="sub" data-a="15.337" data-b="17.908"><span>选一张以前发过的报价单，作为样单</span></div>
+<div class="sub" data-a="18.228" data-b="20.025"><span>原来的表格、电子文档</span></div>
+<div class="sub" data-a="20.025" data-b="23.292"><span>或者手机拍下来的清晰照片，都可以拿来用</span></div>
+<div class="sub" data-a="23.612" data-b="25.534"><span>上传之后，先看抬头</span></div>
+<div class="sub" data-a="25.534" data-b="28.225"><span>公司的标志、英文名称和地址</span></div>
+<div class="sub" data-a="28.225" data-b="29.955"><span>按原来的位置排好</span></div>
+<div class="sub" data-a="30.275" data-b="34.739"><span>再看中间。产品名称、数量、单价、金额</span></div>
+<div class="sub" data-a="34.739" data-b="36.619"><span>顺序跟老表一致</span></div>
+<div class="sub" data-a="36.939" data-b="39.409"><span>最关键的是，样单里的旧数据</span></div>
+<div class="sub" data-a="39.409" data-b="41.880"><span>得换成能跟着订单变化的字段</span></div>
+<div class="sub" data-a="42.200" data-b="43.940"><span>拿一笔新报价试试</span></div>
+<div class="sub" data-a="43.940" data-b="46.842"><span>两千只保温杯，每只四块八美元</span></div>
+<div class="sub" data-a="46.842" data-b="48.582"><span>合计九千六百美元</span></div>
+<div class="sub" data-a="48.902" data-b="51.981"><span>看右上角，报价单号也跟着变了</span></div>
+<div class="sub" data-a="51.981" data-b="55.266"><span>再核对底部的付款条款和签章位置</span></div>
+<div class="sub" data-a="55.586" data-b="58.248"><span>客户想把交期放在总金额下面？</span></div>
+<div class="sub" data-a="58.248" data-b="60.910"><span>直接说出修改要求，再看预览</span></div>
+<div class="sub" data-a="61.230" data-b="63.272"><span>确认版式，保存成模板</span></div>
+<div class="sub" data-a="63.272" data-b="66.613"><span>以后选中报价单，就可以导出英文文件</span></div>
+<div class="sub" data-a="66.933" data-b="69.785"><span>SailAI 智能模板复刻</span></div>
+<div class="sub" data-a="69.785" data-b="72.637"><span>老格式留下来，新订单直接套用</span></div>
+</main>
+<script>
+const tl=gsap.timeline({paused:true}),$=s=>document.querySelector(s),all=s=>document.querySelectorAll(s),fx=SailMotionKit.transitions,t=[0.32, 6.924, 12.766, 18.228, 23.612, 30.275, 36.939, 42.2, 48.902, 55.586, 61.23, 66.933]
+all('.brand').forEach(e=>e.innerHTML='<img src="assets/sailcrm-128.png">SailAI')
+all('.sub').forEach(e=>tl.set(e,{opacity:1},+e.dataset.a).set(e,{opacity:0},+e.dataset.b))
+function up(s,a,d=.53){tl.from(s,{opacity:0,y:44,duration:d,ease:'power3.out',stagger:.14},a)}
+function pop(s,a){tl.from(s,{scale:.75,opacity:0,duration:.44,ease:'back.out(1.35)'},a)}
+function off(s,a){tl.to(s,{opacity:0,y:-29,duration:.27},a)}
+function pulse(s,a){tl.to(s,{scale:1.065,yoyo:true,repeat:1,duration:.29},a)}
+function txt(s,str,a){tl.set(s,{textContent:str},a)}
+function reveal(s,a,dir='left'){const opts={at:a-.44,duration:.91,direction:dir,ease:'power3.inOut'}
+ if(dir==='iris')fx.radialIris(tl,$(s),{...opts,cx:54,cy:47})
+ else if(dir==='split')fx.verticalSplitReveal(tl,$(s),opts)
+ else if(dir==='fade')tl.to(s,{opacity:1,duration:.64},a-.32)
+ else fx.wipeReveal(tl,$(s),opts)}
+function click(x,y,a){
+tl.fromTo('#cursor',{x:x+99,y:y+87,opacity:0},{x,y,opacity:1,duration:.47,ease:'power2.out',immediateRender:false},a-.49)
+.to('#cursor',{scale:.74,duration:.105,yoyo:true,repeat:1},a-.1)
+.to('#cursor',{opacity:0,duration:.21},a+.15)}
+
+function stage(label,title,a){txt('#chapter',label,a);tl.set('#title',{innerHTML:title},a);tl.fromTo('#title',{y:23,opacity:0},{y:0,opacity:1,duration:.42,immediateRender:false},a)}
+function flash(s,a,d=1){tl.to(s,{backgroundColor:'#ffe194',duration:.32,repeat:1,yoyo:true,repeatDelay:d},a)}
+tl.fromTo('#doc',{x:460,y:160,rotation:14,opacity:0},{x:0,y:0,rotation:3.4,opacity:1,duration:1.05,ease:'power3.out'},.09)
+up('#left h1',.15);up('#left p',3.53)
+pulse('#logo',7.04);flash('#company',7.04,.32);flash('#num',8.46,.52);pulse('#stamp',9.8)
+tl.to('#doc',{rotation:0,duration:1.12},11.95)
+reveal('#desk',12.66,'right');up('#tools',12.91);up('#file',15.38);click(298,499,16.35)
+all('#formats b').forEach((e,i)=>pop(e,18.38+i*.97))
+up('#upload',21.65);click(307,751,22.82);off('#actions',23.14)
+stage('02　 /　 核对版式','先看抬头，<br>再看明细。',23.68)
+tl.fromTo('#scan',{opacity:1,y:0},{opacity:1,y:758,duration:1.62,ease:'power1.inOut',immediateRender:false},23.38).to('#scan',{opacity:0,duration:.22},25.02)
+up('#steps p:first-child',25.1);flash('#heading',25.36,3.3)
+up('#steps p:nth-child(2)',30.39)
+all('.val').forEach((e,i)=>flash(e,31.41+i*.83,.62))
+up('#steps p:nth-child(3)',35.17);off('#steps',36.51)
+stage('03　 /　 绑定字段','旧数据，<br>换成可变字段。',36.98)
+up('#note',38.17)
+const labels=['产品名称','数量','单价','金额','合计'],values=['BT-01 Tumbler · 500 mL','2,000','$4.80','$9,600','$9,600']
+;['#product','#qty','#price','#amount','#sum'].forEach((s,i)=>{
+ txt(s,'{'+labels[i]+'}',39.05+i*.31)
+ tl.set(s,{color:'#114ab9',backgroundColor:'#dfedff'},39.05+i*.31)
+ const a=[43.48,43.96,45.23,46.75,46.96][i];txt(s,values[i],a);tl.set(s,{color:'#27232a',backgroundColor:'#fff0c9'},a);tl.to(s,{backgroundColor:'#fffefa',duration:.42},a+.84)
+})
+txt('#code','{报价单号}',39.52);txt('#client','To: {客户名称}',39.66)
+up('#test',41.29);click(312,653,42.95);txt('#client','To: Pacific Trading',43.42)
+txt('#test','预览新报价',43.45);txt('#code','QT-026',43.53);stage('04　 /　 新单预览','看新订单，<br>怎样填进老表。',43.63)
+txt('#note','2,000 只 × $4.80',45.21);txt('#note','2,000 只 × $4.80 = $9,600',46.98)
+flash('#num',49.31,1.4);flash('#foot',52.14,1.8);pulse('#stamp',53.7)
+off('#fieldnotes',55.07);stage('05　 /　 文字微调','交期放在哪儿？',55.6)
+flash('#oldDate',55.82,1.59);up('#request p',56.46);up('#apply',58.05);click(274,654,58.85)
+tl.to('#oldDate',{opacity:0,duration:.29},59.16);up('#delivery',59.42);flash('#delivery',59.84,.72);up('#done',60.06)
+off('#request',60.89);stage('06　 /　 保存与导出','下次开单，<br>直接套用。',61.31);up('#save',61.6);click(279,514,62.65);txt('#save','✓　已保存',62.88)
+up('#exports p,#exports b',63.65);pulse('#exports b:first-of-type',64.74)
+tl.to('#doc',{scale:.78,rotation:5,x:171,duration:1.11,ease:'power2.inOut'},66.32)
+reveal('#end',66.96,'up');up('#end .brand,#end h1',67.26);up('#cta',70.62)
+
+window.__timelines={film:tl}
+</script></body></html>

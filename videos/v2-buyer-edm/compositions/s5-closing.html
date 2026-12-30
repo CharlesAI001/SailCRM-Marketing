@@ -1,0 +1,396 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/NotoSansSC-VF.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #f2f9f9;
+      font-family: "Outfit", "Noto Sans SC", sans-serif;
+      color: #0b1922;
+    }
+    .s5-canvas-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(960px 540px at 50% 44%, rgba(8, 145, 178, 0.12) 0%, rgba(242, 249, 249, 0) 70%),
+        #f2f9f9;
+      pointer-events: none;
+    }
+    #s5-arch-rig {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .s5-grid-pattern {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(14, 116, 144, 0.058) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(14, 116, 144, 0.058) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+
+    /* Architectural Double Border Frame */
+    .s5-frame-outer {
+      position: absolute;
+      inset: 38px;
+      border: 2px solid #9bd3dd;
+      border-radius: 30px;
+      pointer-events: none;
+    }
+    .s5-frame-inner {
+      position: absolute;
+      inset: 52px;
+      border: 1.5px solid #cbe4e8;
+      border-radius: 22px;
+      pointer-events: none;
+    }
+    .s5-corner {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border-color: #0891b2;
+      border-style: solid;
+      pointer-events: none;
+    }
+    .s5-c-tl { left: 38px; top: 38px; border-width: 4px 0 0 4px; border-top-left-radius: 12px; }
+    .s5-c-tr { right: 38px; top: 38px; border-width: 4px 4px 0 0; border-top-right-radius: 12px; }
+    .s5-c-bl { left: 38px; bottom: 38px; border-width: 0 0 4px 4px; border-bottom-left-radius: 12px; }
+    .s5-c-br { right: 38px; bottom: 38px; border-width: 0 4px 4px 0; border-bottom-right-radius: 12px; }
+
+    /* Center Layout Stack */
+    .s5-stage {
+      position: absolute;
+      left: 96px;
+      right: 96px;
+      top: 118px;
+      bottom: 108px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 12;
+    }
+
+    .s5-seals-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+    }
+    .s5-seal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 28px;
+      border-radius: 18px;
+      background: #ffffff;
+      border: 2px solid #0891b2;
+      box-shadow: 0 18px 38px -16px rgba(8, 145, 178, 0.22);
+      font-size: 29px;
+      font-weight: 800;
+      color: #0b1922;
+      white-space: nowrap;
+    }
+    .s5-seal-check {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #047857;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    #s5-brand-lockup {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+    .s5-wordmark-pedestal {
+      padding: 22px 46px;
+      border-radius: 26px;
+      background: #ffffff;
+      border: 1.5px solid #cbe4e8;
+      box-shadow: 0 22px 50px -18px rgba(11, 25, 34, 0.12);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .s5-wordmark-svg {
+      height: 74px;
+      width: auto;
+      display: block;
+    }
+    .s5-brand-sub {
+      padding: 8px 26px;
+      border-radius: 999px;
+      background: #ecfeff;
+      border: 1.5px solid #67e8f9;
+      color: #0e7490;
+      font-size: 29px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    #s5-thesis {
+      font-size: 66px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: #0b1922;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .s5-hl-wrap {
+      position: relative;
+      display: inline-block;
+      isolation: isolate;
+    }
+    .s5-hl-txt {
+      position: relative;
+      z-index: 1;
+    }
+    #s5-hl-sweep {
+      position: absolute;
+      left: -8px;
+      right: -8px;
+      bottom: 4px;
+      height: 24px;
+      background: rgba(249, 115, 22, 0.28);
+      border-bottom: 6px solid #ea580c;
+      border-radius: 5px;
+      z-index: -1;
+      transform-origin: left center;
+    }
+
+    .s5-cta-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+    }
+    .s5-cta-outer {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #s5-cta-ring {
+      position: absolute;
+      inset: -10px;
+      border-radius: 30px;
+      border: 3px solid #0891b2;
+      pointer-events: none;
+    }
+    #s5-cta-btn {
+      position: relative;
+      width: 688px;
+      height: 98px;
+      border-radius: 24px;
+      background: #0e7490;
+      border: 2px solid #0891b2;
+      box-shadow: 0 26px 56px -16px rgba(14, 116, 144, 0.52);
+      color: #ffffff;
+      font-size: 38px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    #s5-cta-sheen {
+      position: absolute;
+      top: -20px;
+      left: 0;
+      width: 150px;
+      height: 140px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(254, 215, 170, 0.55) 45%, rgba(255, 255, 255, 0.85) 55%, rgba(255, 255, 255, 0) 100%);
+      pointer-events: none;
+    }
+
+    #s5-url-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 34px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1.5px solid #cbe4e8;
+      box-shadow: 0 12px 26px -14px rgba(11, 25, 34, 0.10);
+    }
+    .s5-url-domain {
+      font-family: "Outfit", sans-serif;
+      font-size: 34px;
+      font-weight: 900;
+      color: #0b1922;
+      white-space: nowrap;
+    }
+    .s5-url-sep {
+      width: 2px;
+      height: 24px;
+      background: #cbe4e8;
+    }
+    .s5-url-note {
+      font-size: 29px;
+      font-weight: 800;
+      color: #0e7490;
+      white-space: nowrap;
+    }
+
+    #s5-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 60px;
+      height: 60px;
+      z-index: 35;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s5-closing" data-width="1920" data-height="1080">
+    <div class="s5-canvas-bg" data-layout-ignore></div>
+
+    <div id="s5-arch-rig" data-layout-ignore>
+      <div class="s5-grid-pattern"></div>
+      <div class="s5-frame-outer"></div>
+      <div class="s5-frame-inner"></div>
+      <div class="s5-corner s5-c-tl"></div>
+      <div class="s5-corner s5-c-tr"></div>
+      <div class="s5-corner s5-c-bl"></div>
+      <div class="s5-corner s5-c-br"></div>
+    </div>
+
+    <div class="s5-stage" data-layout-allow-caption-zone>
+      <div class="s5-seals-row">
+        <div id="s5-seal-1" class="s5-seal-badge">
+          <span class="s5-seal-check">✓</span>
+          <span>10 页零幻觉背调</span>
+        </div>
+        <div id="s5-seal-2" class="s5-seal-badge">
+          <span class="s5-seal-check">✓</span>
+          <span>100 分独立子域护主域</span>
+        </div>
+        <div id="s5-seal-3" class="s5-seal-badge">
+          <span class="s5-seal-check">✓</span>
+          <span>24h 数字分身 + 全渠道归档</span>
+        </div>
+      </div>
+
+      <div id="s5-brand-lockup">
+        <div class="s5-wordmark-pedestal">
+          <svg class="s5-wordmark-svg" xmlns="http://www.w3.org/2000/svg" viewBox="38 18 876 222" fill="none" role="img" aria-label="SailAI">
+            <defs>
+              <linearGradient id="s5-bw-crm" gradientUnits="userSpaceOnUse" x1="714" y1="196" x2="860" y2="76">
+                <stop offset="0" stop-color="#2563EB" />
+                <stop offset="1" stop-color="#0891B2" />
+              </linearGradient>
+              <radialGradient id="s5-bw-star" cx="38%" cy="32%" r="73%">
+                <stop offset="0" stop-color="#E0F2FE" />
+                <stop offset="0.45" stop-color="#38BDF8" />
+                <stop offset="1" stop-color="#2563EB" />
+              </radialGradient>
+            </defs>
+            <g transform="translate(36 16) scale(.88)">
+              <path d="M52.04 117.66C74.16 129.20 87.70 153.63 83.37 178.80C77.31 213.92 41.92 222.87 11.55 217.20C34.99 188.97 57.17 156.36 52.04 117.66Z" fill="#9582F6" />
+              <path d="M71.62 69.58C114.16 81.21 151.79 121.23 142.83 167.86C134.95 208.91 93.15 229.82 55.03 233.85C107.02 193.13 99.13 122.18 71.62 69.58Z" fill="#575CD1" />
+              <path d="M99.52 13.64C141.73 25.92 182.33 47.06 213.68 78.15C241.61 105.86 279.26 147.61 268.67 187.45C253.51 244.54 146.82 240.98 95.29 245.82C137.60 222.12 158.20 182.26 149.89 133.45C142.58 90.44 126.70 47.99 99.52 13.64Z" fill="#276AED" />
+            </g>
+            <g transform="translate(50 14)">
+              <g fill="#0B1922">
+                <path d="M360.91 207.43Q343.98 207.43 331.50 202.51Q319.03 197.59 311.96 188.28Q304.88 178.97 304.09 165.89L304.00 164.13H334.55L334.74 165.28Q335.65 170.20 339.27 173.79Q342.90 177.40 348.62 179.39Q354.35 181.38 361.52 181.38Q368.93 181.38 374.26 179.39Q379.59 177.40 382.51 173.80Q385.44 170.20 385.44 165.46V165.37Q385.44 158.93 380.17 155.31Q374.91 151.68 362.41 149.04L348.07 146.10Q334.49 143.31 325.27 137.94Q316.05 132.58 311.38 124.59Q306.72 116.61 306.72 106.04V105.93Q306.75 92.83 313.70 83.12Q320.64 73.41 332.83 68.03Q345.02 62.65 360.67 62.65Q377.47 62.65 389.40 67.76Q401.34 72.88 407.91 82.19Q414.48 91.50 415.11 103.96L415.20 105.95H384.65L384.52 104.73Q383.92 99.70 380.80 96.15Q377.69 92.59 372.58 90.65Q367.47 88.70 360.82 88.70Q354.05 88.70 349.22 90.65Q344.38 92.59 341.83 96.00Q339.28 99.41 339.28 103.84V103.95Q339.28 107.97 341.61 110.91Q343.92 113.87 348.78 115.99Q353.65 118.10 361.27 119.70L375.62 122.64Q390.23 125.64 399.59 130.82Q408.96 135.99 413.47 143.83Q417.99 151.65 417.99 162.67V162.77Q417.99 176.44 411.18 186.48Q404.38 196.52 391.59 201.98Q378.82 207.43 360.91 207.43Z" />
+                <path d="M457.15 206.57Q446.78 206.57 438.90 202.50Q431.04 198.43 426.62 191.28Q422.21 184.15 422.21 174.97V174.83Q422.21 165.10 427.03 158.22Q431.85 151.33 441.10 147.34Q450.34 143.34 463.66 142.46L504.39 139.84V158.73L468.59 161.16Q461.01 161.62 457.16 164.71Q453.31 167.79 453.31 172.90V173.03Q453.31 178.31 457.30 181.23Q461.30 184.17 467.95 184.17Q473.69 184.17 478.14 181.99Q482.60 179.80 485.17 175.98Q487.75 172.15 487.75 167.36V135.02Q487.75 128.79 483.85 125.19Q479.94 121.61 472.42 121.61Q465.19 121.61 460.98 124.59Q456.76 127.57 455.85 132.17L455.66 133.15H427.02L427.12 131.88Q427.93 121.85 433.63 114.22Q439.35 106.59 449.55 102.28Q459.75 97.97 473.91 97.97Q487.71 97.97 497.89 102.37Q508.08 106.78 513.71 114.72Q519.34 122.66 519.34 133.27V205.00H487.75V189.97H487.11Q484.20 195.13 479.77 198.87Q475.33 202.62 469.63 204.59Q463.93 206.57 457.15 206.57Z" transform="translate(15)" />
+                <path d="M530.54 104.96L562.13 98.48V205.00H530.54Z" transform="translate(25)" />
+                <path d="M574.00 63.42L605.59 56.95V205.00H574.00Z" transform="translate(39)" />
+              </g>
+              <path d="M546.33 37.93C547.34 53.06 557.20 63.41 571.60 64.47C557.20 65.53 547.34 75.88 546.33 91.01C545.33 75.88 535.47 65.53 521.06 64.47C535.47 63.41 545.33 53.06 546.33 37.93Z" fill="url(#s5-bw-star)" transform="translate(25)" />
+              <g fill="url(#s5-bw-crm)">
+                <path transform="translate(48)" d="M617.80 205.00 664.91 65.08H694.59V94.19H684.34L652.12 205.00ZM644.50 173.09 651.93 149.12H717.38L724.81 173.09ZM717.15 205.00 684.97 94.19V65.08H704.40L751.48 205.00ZM766.99 65.08H799.66V205.00H766.99Z" fill-rule="nonzero" />
+              </g>
+            </g>
+          </svg>
+        </div>
+        <span class="s5-brand-sub">AI 原生外贸业务操作系统 · 每企独占专属私有库</span>
+      </div>
+
+      <h2 id="s5-thesis">
+        找真买家 · 护主域名 ·
+        <span class="s5-hl-wrap"><span id="s5-hl-sweep" data-layout-ignore></span><span class="s5-hl-txt">半夜询盘稳稳接住</span></span>
+      </h2>
+
+      <div class="s5-cta-group">
+        <div class="s5-cta-outer">
+          <div id="s5-cta-ring" data-layout-ignore></div>
+          <div id="s5-cta-btn">
+            <span data-var-text="cta-label">带目标客户现场测试背调 →</span>
+            <div id="s5-cta-sheen" data-layout-ignore></div>
+          </div>
+        </div>
+
+        <div id="s5-url-pill">
+          <span class="s5-url-domain" data-var-text="site-url">sailcrm.cn</span>
+          <span class="s5-url-sep"></span>
+          <span class="s5-url-note">基础版 39 项 · 标准版 77 项同库零迁移升级</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="s5-cursor" data-layout-ignore>
+      <svg viewBox="0 0 48 48" fill="none">
+        <path d="M10 6L39 22.5L24.5 26.5L19 41L10 6Z" fill="#0B1922" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" />
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    gsap.set("#s5-arch-rig", { transformOrigin: "960px 540px", scale: 1.045 });
+    gsap.set("#s5-cta-ring", { autoAlpha: 0, scale: 0.96 });
+    gsap.set("#s5-cta-sheen", { x: -220, skewX: -22, autoAlpha: 0 });
+    gsap.set("#s5-cursor", { autoAlpha: 0, x: 1520, y: 920 });
+
+    const tl = gsap.timeline({ paused: true });
+
+    /* Architectural frame gently settles in depth while titles hold dead-still once landed */
+    tl.fromTo("#s5-arch-rig", { scale: 1.045 }, { scale: 1, duration: 5.8, ease: "power2.out" }, 0);
+
+    tl.fromTo("#s5-seal-1", { x: -72, y: -16, autoAlpha: 0 }, { x: 0, y: 0, autoAlpha: 1, duration: 0.42, ease: "back.out(1.6)" }, 0.12);
+    tl.fromTo("#s5-seal-2", { y: -24, scale: 0.98, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, duration: 0.42, ease: "back.out(1.5)" }, 0.22);
+    tl.fromTo("#s5-seal-3", { x: 72, y: -16, autoAlpha: 0 }, { x: 0, y: 0, autoAlpha: 1, duration: 0.42, ease: "back.out(1.6)" }, 0.32);
+
+    tl.fromTo("#s5-brand-lockup", { scale: 0.97, y: 18, autoAlpha: 0 }, { scale: 1, y: 0, autoAlpha: 1, duration: 0.46, ease: "back.out(1.4)" }, 0.62);
+
+    tl.fromTo("#s5-thesis", { y: 22, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.44, ease: "power3.out" }, 1.05);
+    tl.fromTo("#s5-hl-sweep", { scaleX: 0 }, { scaleX: 1, duration: 0.56, ease: "power3.out" }, 1.44);
+
+    tl.fromTo("#s5-cta-btn", { y: 20, scale: 0.98, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, duration: 0.46, ease: "back.out(1.4)" }, 1.75);
+    tl.fromTo("#s5-url-pill", { y: 18, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.38, ease: "power2.out" }, 2.08);
+
+    tl.fromTo("#s5-cursor", { autoAlpha: 0, x: 1520, y: 940, scale: 1 }, { autoAlpha: 1, x: 1266, y: 794, duration: 0.78, ease: "power3.out" }, 3.22);
+    tl.to("#s5-cursor", { scale: 0.86, duration: 0.08, ease: "power2.in" }, 4.05);
+    tl.to("#s5-cursor", { scale: 1, duration: 0.18, ease: "back.out(2)" }, 4.13);
+
+    tl.to("#s5-cta-btn", { scale: 0.96, duration: 0.08, ease: "power2.in" }, 4.07);
+    tl.to("#s5-cta-btn", { scale: 1, backgroundColor: "#0B6680", duration: 0.20, ease: "back.out(2)" }, 4.15);
+
+    tl.fromTo("#s5-cta-sheen", { x: -220, autoAlpha: 0.95 }, { x: 860, autoAlpha: 0.95, duration: 0.62, ease: "power2.inOut" }, 4.14);
+    tl.to("#s5-cta-sheen", { autoAlpha: 0, duration: 0.14 }, 4.78);
+    tl.fromTo("#s5-cta-ring", { autoAlpha: 0.85, scale: 0.98 }, { autoAlpha: 0.25, scale: 1.03, duration: 1.65, ease: "sine.out" }, 4.14);
+
+    window.__timelines["s5-closing"] = tl;
+  </script>
+</template>

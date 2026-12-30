@@ -1,0 +1,2328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SailCRM 亮点功能画册 · 视频选题勾选</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e5eaf2;
+      --border-hover: #cbd5e1;
+      --text: #0f172a;
+      --text-2: #475569;
+      --text-3: #64748b;
+
+      --brand: #134e8e;
+      --brand-bright: #2563eb;
+      --brand-soft: #eff6ff;
+      --brand-ring: rgba(37, 99, 235, 0.14);
+
+      --b1-text: #c2410c;
+      --b1-bg: #fff7ed;
+      --b1-border: #fdba74;
+
+      --b2-text: #1d4ed8;
+      --b2-bg: #eff6ff;
+      --b2-border: #93c5fd;
+
+      --b3-text: #475569;
+      --b3-bg: #f1f5f9;
+      --b3-border: #cbd5e1;
+
+      --hot-text: #be123c;
+      --hot-bg: #fff1f2;
+      --hot-border: #fecdd3;
+
+      --pro-text: #6d28d9;
+      --pro-bg: #f5f3ff;
+      --pro-border: #ddd6fe;
+
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-hover: 0 10px 26px rgba(15, 23, 42, 0.08);
+      --shadow-float: 0 14px 38px rgba(15, 23, 42, 0.18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 14.5px;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 110px;
+    }
+
+    button, input { font-family: inherit; }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #0b2d56 0%, #134e8e 55%, #1d64b8 100%);
+      color: #fff;
+      padding: 36px 24px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 480px;
+      height: 480px;
+      right: -120px;
+      top: -220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.86);
+      max-width: 640px;
+      line-height: 1.65;
+    }
+
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .save-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: #a7f3d0;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(167, 243, 208, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-hero-ghost {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-hero-ghost:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-hero-white {
+      background: #fff;
+      color: var(--brand);
+      border: none;
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+      transition: transform 0.15s, box-shadow 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .btn-hero-white:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.16);
+    }
+
+    .hero-badge-num {
+      background: #ea580c;
+      color: #fff;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 7px;
+      border-radius: 999px;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Sticky Control Bar */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246, 248, 251, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+    }
+
+    .sticky-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .controls-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-2);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pill:hover {
+      border-color: var(--border-hover);
+      color: var(--text);
+    }
+
+    .pill.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+    }
+
+    .pill.hot-btn.active {
+      background: var(--hot-text);
+      border-color: var(--hot-text);
+      color: #fff;
+    }
+
+    .right-tools {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .batch-selector {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 5px 3px 12px;
+      font-size: 12.5px;
+      color: var(--text-3);
+    }
+
+    .batch-opt {
+      border: none;
+      background: transparent;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .batch-opt.active.b1 { background: var(--b1-bg); color: var(--b1-text); }
+    .batch-opt.active.b2 { background: var(--b2-bg); color: var(--b2-text); }
+    .batch-opt.active.b3 { background: var(--b3-bg); color: var(--b3-text); }
+
+    .search-wrap {
+      position: relative;
+      width: 230px;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      padding: 7px 28px 7px 32px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hover);
+      background: var(--surface);
+      font-size: 13px;
+      color: var(--text);
+      outline: none;
+      transition: all 0.15s;
+    }
+
+    .search-wrap input:focus {
+      border-color: var(--brand-bright);
+      box-shadow: 0 0 0 3px var(--brand-ring);
+    }
+
+    .search-wrap .s-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 13px;
+      color: var(--text-3);
+      pointer-events: none;
+    }
+
+    .search-wrap .s-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--text-3);
+      cursor: pointer;
+      display: none;
+      font-size: 12px;
+      padding: 2px 5px;
+    }
+
+    .search-wrap .s-clear.show { display: block; }
+
+    /* Category Jump Bar */
+    .cat-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .cat-strip::-webkit-scrollbar { display: none; }
+
+    .cat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-2);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: all 0.15s;
+      border: 1px solid transparent;
+    }
+
+    .cat-chip:hover {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--brand);
+    }
+
+    .cat-chip .mini-count {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--border);
+      color: var(--text-2);
+    }
+
+    .cat-chip .mini-count.picked {
+      background: #ea580c;
+      color: #fff;
+    }
+
+    /* Main Content Container */
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 26px 24px 0;
+    }
+
+    .section-block {
+      margin-bottom: 42px;
+      scroll-margin-top: 126px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .section-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-emoji {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .section-desc {
+      font-size: 13.5px;
+      color: var(--text-3);
+      margin-top: 2px;
+    }
+
+    .section-stat {
+      font-size: 13px;
+      color: var(--text-3);
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .section-stat strong { color: #ea580c; }
+
+    /* Showcase Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 2px solid transparent;
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-card);
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      pointer-events: none;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .card:hover::before {
+      border-color: var(--border-hover);
+    }
+
+    .card.selected {
+      border-color: var(--brand-bright);
+      background: #fbfdff;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.1);
+    }
+
+    .card.selected::before { border-color: transparent; }
+
+    .card.selected.batch-1 {
+      border-color: #ea580c;
+      background: #fffdfb;
+      box-shadow: 0 8px 24px rgba(234, 88, 12, 0.11);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .card-tags {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .tag-hot { background: var(--hot-bg); color: var(--hot-text); }
+    .tag-pro { background: var(--pro-bg); color: var(--pro-text); }
+    .tag-scene { background: #f1f5f9; color: #475569; font-weight: 600; }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .check-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid #cbd5e1;
+      background: #fff;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 800;
+      color: transparent;
+      transition: all 0.15s ease;
+      margin-top: 2px;
+    }
+
+    .card:hover .check-circle {
+      border-color: var(--brand-bright);
+    }
+
+    .card.selected .check-circle {
+      background: var(--brand-bright);
+      border-color: var(--brand-bright);
+      color: #fff;
+    }
+
+    .card.selected.batch-1 .check-circle {
+      background: #ea580c;
+      border-color: #ea580c;
+      color: #fff;
+    }
+
+    .pain-line {
+      font-size: 13.5px;
+      color: var(--text-3);
+      line-height: 1.55;
+      background: var(--surface-soft);
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+
+    .pain-line strong {
+      color: #64748b;
+      font-weight: 700;
+    }
+
+    .benefit-line {
+      font-size: 14.5px;
+      color: #1e293b;
+      line-height: 1.65;
+    }
+
+    .benefit-line strong {
+      color: var(--brand);
+    }
+
+    .video-hook {
+      font-size: 13px;
+      color: var(--brand);
+      background: var(--brand-soft);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    /* Plan Footer inside selected card */
+    .card-picked-bar {
+      display: none;
+      margin-top: 4px;
+      padding-top: 12px;
+      border-top: 1px dashed #cbd5e1;
+      flex-direction: column;
+      gap: 9px;
+      cursor: default;
+    }
+
+    .card.selected .card-picked-bar {
+      display: flex;
+    }
+
+    .picked-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .batch-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .b-pill {
+      border: 1px solid var(--border-hover);
+      background: #fff;
+      color: var(--text-2);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+
+    .b-pill.active.b1 { background: var(--b1-bg); color: var(--b1-text); border-color: var(--b1-border); }
+    .b-pill.active.b2 { background: var(--b2-bg); color: var(--b2-text); border-color: var(--b2-border); }
+    .b-pill.active.b3 { background: var(--b3-bg); color: var(--b3-text); border-color: var(--b3-border); }
+
+    .note-box {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-hover);
+      background: #fff;
+      font-size: 13px;
+      color: var(--text);
+      outline: none;
+    }
+
+    .note-box:focus {
+      border-color: var(--brand-bright);
+      box-shadow: 0 0 0 3px var(--brand-ring);
+    }
+
+    .note-box::placeholder { color: #94a3b8; }
+
+    /* Floating Bottom Selection Dock */
+    .float-dock {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(120px);
+      z-index: 45;
+      background: #0f172a;
+      color: #fff;
+      border-radius: 999px;
+      padding: 10px 12px 10px 22px;
+      box-shadow: var(--shadow-float);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+      max-width: calc(100vw - 24px);
+    }
+
+    .float-dock.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .dock-stats {
+      font-size: 13.5px;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dock-stats strong {
+      font-size: 16px;
+      color: #fb923c;
+    }
+
+    .dock-sub {
+      color: #cbd5e1;
+      font-size: 12.5px;
+    }
+
+    .dock-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-dock-copy {
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-dock-copy:hover { background: rgba(255,255,255,0.18); }
+
+    .btn-dock-open {
+      border: none;
+      background: #ea580c;
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-dock-open:hover { background: #c2410c; }
+
+    /* Drawer & Modal */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    .backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 540px;
+      max-width: 95vw;
+      background: #fff;
+      z-index: 70;
+      box-shadow: var(--shadow-float);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .drawer.open { transform: translateX(0); }
+
+    .drawer-head {
+      padding: 20px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .drawer-head h2 {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .drawer-head p {
+      font-size: 12.5px;
+      color: var(--text-3);
+      margin-top: 2px;
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--bg);
+      color: var(--text-2);
+      font-size: 16px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .close-btn:hover { background: var(--border); color: var(--text); }
+
+    .drawer-tools {
+      padding: 14px 22px;
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-tool {
+      border: 1px solid var(--border-hover);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-tool:hover { background: var(--bg); }
+
+    .btn-tool.primary {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+    }
+
+    .btn-tool.primary:hover { background: #0e3c6e; }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 22px 28px;
+    }
+
+    .group-box { margin-bottom: 22px; }
+
+    .group-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .group-label.b1 { background: var(--b1-bg); color: var(--b1-text); }
+    .group-label.b2 { background: var(--b2-bg); color: var(--b2-text); }
+    .group-label.b3 { background: var(--b3-bg); color: var(--b3-text); }
+
+    .picked-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .picked-item-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .picked-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .picked-title:hover { color: var(--brand-bright); text-decoration: underline; }
+
+    .picked-cat {
+      font-size: 12px;
+      color: var(--text-3);
+    }
+
+    .picked-note {
+      font-size: 12.5px;
+      color: #334155;
+      background: var(--surface-soft);
+      padding: 6px 10px;
+      border-radius: 7px;
+    }
+
+    .btn-remove {
+      border: none;
+      background: #fef2f2;
+      color: #dc2626;
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-remove:hover { background: #fee2e2; }
+
+    .drawer-foot {
+      padding: 14px 22px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--text-3);
+    }
+
+    /* Reference Numbers Modal */
+    .modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -48%) scale(0.96);
+      width: 760px;
+      max-width: 94vw;
+      max-height: 86vh;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: var(--shadow-float);
+      z-index: 75;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+
+    .modal.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .numbers-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .num-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px 16px;
+    }
+
+    .num-big {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--brand);
+      margin-bottom: 4px;
+    }
+
+    .num-desc {
+      font-size: 13px;
+      color: var(--text-2);
+      line-height: 1.55;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 56px 20px;
+      color: var(--text-3);
+    }
+
+    .empty-icon { font-size: 40px; margin-bottom: 10px; }
+
+    /* Toast */
+    .toast-box {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toast {
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-float);
+    }
+
+    @media (max-width: 860px) {
+      .grid, .numbers-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 22px; }
+      .hero-right { align-items: flex-start; }
+      .search-wrap { width: 100%; }
+      .dock-sub { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Showcase Hero -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-eyebrow">🎬 SailCRM 对外宣传 · 视频选题画册</div>
+        <h1>挑出最打动客户的功能，先拍第一批爆款视频</h1>
+        <p class="hero-sub">
+          全篇用大白话写清「客户平时有多烦」和「用了有多爽」，零技术黑话。直接点选感兴趣的功能卡片，分好「第一期 / 第二期」，勾选记录会自动保存。
+        </p>
+      </div>
+
+      <div class="hero-right">
+        <div class="save-pill" id="saveStatus">✓ 勾选记录已自动保存</div>
+        <div class="hero-btns">
+          <button class="btn-hero-ghost" id="openNumbersBtn">📊 宣传亮点数字速查</button>
+          <button class="btn-hero-white" id="openDrawerBtn">
+            <span>查看已选视频清单</span>
+            <span class="hero-badge-num" id="heroCount">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Filter & Category Bar -->
+  <div class="sticky-nav">
+    <div class="sticky-inner">
+      <div class="controls-top">
+        <div class="filter-pills">
+          <button class="pill active" data-filter="all">全部亮点 (<span id="allCount">0</span>)</button>
+          <button class="pill hot-btn" data-filter="hot">🔥 最推荐先拍 (<span id="hotCount">0</span>)</button>
+          <button class="pill" data-filter="picked">✅ 只看我已选 (<span id="pickedCount">0</span>)</button>
+          <button class="pill" data-filter="b1">第一期 (<span id="b1Count">0</span>)</button>
+          <button class="pill" data-filter="b2">第二期 (<span id="b2Count">0</span>)</button>
+        </div>
+
+        <div class="right-tools">
+          <div class="batch-selector" title="点选新卡片时，自动放进哪一期">
+            <span>新勾选放入：</span>
+            <button class="batch-opt b1 active" data-default-batch="1">第一期</button>
+            <button class="batch-opt b2" data-default-batch="2">第二期</button>
+            <button class="batch-opt b3" data-default-batch="3">备选</button>
+          </div>
+          <div class="search-wrap">
+            <span class="s-icon">🔍</span>
+            <input type="text" id="searchInput" placeholder="搜场景，如：半夜回消息、水单..." />
+            <button class="s-clear" id="searchClear">✕</button>
+          </div>
+        </div>
+      </div>
+
+      <nav class="cat-strip" id="catStrip" aria-label="板块快速跳转"></nav>
+    </div>
+  </div>
+
+  <!-- Feature Showcase Cards -->
+  <main class="container" id="mainContainer"></main>
+
+  <!-- Floating Bottom Selection Bar -->
+  <div class="float-dock" id="floatDock">
+    <div class="dock-stats">
+      <span>已选 <strong id="dockTotal">0</strong> 个视频选题</span>
+      <span class="dock-sub" id="dockDetail">第一期 0 · 第二期 0</span>
+    </div>
+    <div class="dock-btns">
+      <button class="btn-dock-copy" id="dockCopyBtn">📋 一键复制清单</button>
+      <button class="btn-dock-open" id="dockOpenBtn">整理与导出 →</button>
+    </div>
+  </div>
+
+  <!-- Shared Backdrop -->
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- Selected Shortlist Slide-over Drawer -->
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head">
+      <div>
+        <h2>🎬 我的视频选题清单（<span id="drawerTotal">0</span> 个）</h2>
+        <p>选好后可以直接复制发给视频团队，或保存一份带勾选记录的网页</p>
+      </div>
+      <button class="close-btn" id="closeDrawerBtn">✕</button>
+    </div>
+
+    <div class="drawer-tools">
+      <button class="btn-tool primary" id="copyTextBtn">📋 复制选题文案</button>
+      <button class="btn-tool" id="saveSnapshotBtn" title="下载一份已经把当前勾选项保存进去的独立网页，换电脑或发给同事打开照样保留勾选">💾 保存带记录的网页</button>
+      <button class="btn-tool" id="exportBackupBtn">⬇️ 导出备份</button>
+      <button class="btn-tool" id="importBackupBtn">⬆️ 恢复备份</button>
+      <input type="file" id="importFile" accept=".json,application/json" style="display:none;" />
+    </div>
+
+    <div class="drawer-body" id="drawerBody"></div>
+
+    <div class="drawer-foot">
+      <span id="drawerSaveText">所有修改都会自动保存</span>
+      <button class="btn-remove" id="clearAllBtn">清空全部已选</button>
+    </div>
+  </aside>
+
+  <!-- Reference Numbers Modal -->
+  <div class="modal" id="numbersModal">
+    <div class="drawer-head">
+      <div>
+        <h2>📊 视频口播可直接用的硬核数字</h2>
+        <p>全部来自 SailCRM 真实系统数据，放在视频开头或结尾字幕里极有说服力</p>
+      </div>
+      <button class="close-btn" id="closeNumbersBtn">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="numbers-grid" id="numbersGrid"></div>
+    </div>
+  </div>
+
+  <div class="toast-box" id="toastBox"></div>
+
+  <!-- Embedded snapshot state (automatically updated when clicking "保存带记录的网页") -->
+  <script id="embedded-state" type="application/json">null</script>
+
+  <script>
+    // =========================================================================
+    // 1. 客户视角 · 大白话宣传功能清单（完全忠实于 SailCRM 真实落地功能）
+    // =========================================================================
+    const SECTIONS = [
+      {
+        id: "reception",
+        emoji: "🌙",
+        title: "24 小时 AI 个人数字分身",
+        desc: "最容易让外贸老板一眼心动的王牌：半夜海外询盘秒回、像本人聊天、绝不乱报价。",
+        items: [
+          {
+            id: "rec-clone",
+            title: "半夜老外发询盘秒回，语气像业务员本人亲自在聊",
+            hot: true,
+            pro: true,
+            scene: "跨时区接单",
+            pain: "半夜 2 点欧美客户发来询盘，没人回就跑去问同行了；用传统自动回复又生硬得像机器人。",
+            benefit: "系统会学习业务员平时真实的聊天风格——怎么打招呼、爱用什么表情、习惯一次发几条短消息，半夜替你真人般自然回复，完全看不出是 AI。",
+            hook: "宣传金句：「你安心睡觉，你的数字分身帮你把欧美客户稳稳接住。」"
+          },
+          {
+            id: "rec-inquiry",
+            title: "不仅能陪聊，还会看图识货、帮你把报价要素全问齐",
+            hot: true,
+            pro: true,
+            scene: "自动探需",
+            pain: "客户只丢来一张产品照片问「多少钱」，光靠人工来回追问数量、目的港、定制要求特别耗精力。",
+            benefit: "数字分身能看懂客户发来的产品图片，按外贸老手节奏一步步把型号、数量、国家港口、交期、邮箱问清楚，第二天早上直接就能出报价。",
+            hook: "宣传金句：「昨晚客户只发了张图，今早醒来 6 大报价信息已经帮你问全了。」"
+          },
+          {
+            id: "rec-guard",
+            title: "死守 7 条红线：绝不乱报价、绝不泄露工厂底价",
+            hot: true,
+            pro: true,
+            scene: "风控兜底",
+            pain: "最怕 AI 值夜班胡乱承诺交期、随便给折扣，或者被客户套话把公司成本底牌抖出去。",
+            benefit: "底层彻底隔绝采购底价和工厂信息；遇到大幅砍价、要银行账号、客诉索赔、下定金或有人故意套话，立刻停机并高优提醒人工接手。",
+            hook: "宣传金句：「只帮你留客、绝不替你乱拍板，7 道安全红线比老员工还稳。」"
+          },
+          {
+            id: "rec-handover",
+            title: "早上睁眼看交接简报，人工发一句话瞬间接管",
+            hot: true,
+            pro: true,
+            scene: "丝滑交接",
+            pain: "早上来公司要翻几十条半夜聊天记录才知道聊到哪了，还怕人工插话时 AI 还在继续乱发。",
+            benefit: "业务员只要自己发出一句话，AI 当场秒退绝不抢话；系统还会自动整理一份「夜间交接简报」——客户要什么、意向高不高、下一步怎么跟，3 秒看完。",
+            hook: "宣传金句：「半夜分身值班，白天秒级接棒，1 分钟掌握整晚商机。」"
+          }
+        ]
+      },
+      {
+        id: "ai-assistant",
+        emoji: "🤖",
+        title: "随叫随到的 AI 超级业务助理",
+        desc: "把最烦人的手工录单、核对信用证、画报表、改打印模板、做产品图统统交给 AI。",
+        items: [
+          {
+            id: "ai-chat-order",
+            title: "聊天记录、语音、PDF 扔进去，一键变成报价单或订单",
+            hot: true,
+            pro: true,
+            scene: "告别手工录单",
+            pain: "客户在 WhatsApp 甩来十几条语音、几张截图和一份英文表格，业务员一个个字抄进系统要折腾半小时。",
+            benefit: "点一下按钮，AI 自动听语音、看图片、读附件，直接填好询价单、报价单或销售订单草稿，顺手还告诉你漏问了哪几项、附带现成英文追问话术。",
+            hook: "宣传金句：「客户发一堆碎消息？一键生成标准报价单，少敲 90% 的字。」"
+          },
+          {
+            id: "ai-lc-check",
+            title: "信用证 & 合同自动交叉查错，红绿灯一眼揪出不符点",
+            hot: true,
+            pro: false,
+            scene: "单证防坑",
+            pain: "外贸最怕信用证审单漏看一个日期、箱数或唛头，货发出去被银行拒付，动辄扣几百上千美金不符点费。",
+            benefit: "一次丢进去最多 6 份单证（合同、PI、箱单、提单、信用证、水单），AI 自动与系统订单逐项核对；超金额、超最迟装运期或有效期直接亮红灯警告。",
+            hook: "宣传金句：「6 份外贸单证 10 秒交叉体检，把银行拒付风险拦在发货前。」"
+          },
+          {
+            id: "ai-ask-chart",
+            title: "老板说句大白话，10 秒画出真实经营图表还能点回原单",
+            hot: true,
+            pro: false,
+            scene: "老板看数",
+            pain: "老板想知道「这个月哪个国家最赚钱、哪些美金单逾期了」，以前得喊财务和主管拉半天 Excel。",
+            benefit: "直接打字或说话提问，AI 查公司真实账本精准计算（绝不瞎编数字），10 秒生成漂亮的可交互图表，点一下还能直接跳进原始订单核实。",
+            hook: "宣传金句：「老板不用等财务做 PPT，问一句，10 秒出带原单链接的真图表。」"
+          },
+          {
+            id: "ai-print-clone",
+            title: "公司老报价单、老 PI 拍张照上传，1 分钟原样复刻成模板",
+            hot: true,
+            pro: false,
+            scene: "零门槛上线",
+            pain: "传统软件改一张报价单或大客户专属箱单模板，要找实施顾问排期好几天、还要另收定制费。",
+            benefit: "把公司用了多年的老 Excel、PDF 或图片样单直接传上去，AI 自动还原版式和 Logo，还支持说大白话微调，一键导出 PDF、Word 或 Excel。",
+            hook: "宣传金句：「老模板 1 分钟 1:1 复刻，再也不用求人改打印格式。」"
+          },
+          {
+            id: "ai-excel-import",
+            title: "乱七八糟的 Excel 表格，扔进去说话就能自动洗好导入",
+            hot: true,
+            pro: false,
+            scene: "轻松导表",
+            pain: "每个客户发来的询盘表、每个工厂发来的报价表格式全不一样，导入系统前光手工改表头就要累吐。",
+            benefit: "不管是客户、产品、询价还是报价表，直接把原表丢进去，AI 自动看懂表头结构，不对的地方说句话就改好，几秒钟批量导入系统。",
+            hook: "宣传金句：「不用按死板模板重做 Excel，乱表扔进去说话就导好。」"
+          },
+          {
+            id: "ai-photo-studio",
+            title: "不用学 PS，系统里就能给产品换场景、调色、做新包装图",
+            hot: false,
+            pro: false,
+            scene: "视觉出图",
+            pain: "工厂拍的产品白底图太土，想换个欧美家居场景发给老外看，还要花钱找美工或切好几个软件折腾。",
+            benefit: "内置产品修图工作室，选好尺寸和清晰度，说句话就能把白底图换成高级场景图、换配色、做包装概念图，做好直接放进产品库和报价单。",
+            hook: "宣传金句：「业务员自己就能 10 秒出大片，报价单颜值瞬间拉满。」"
+          }
+        ]
+      },
+      {
+        id: "stealth-tools",
+        emoji: "⚡",
+        title: "日常办公「隐形小外挂」",
+        desc: "藏在业务员每天必用的地方，不用学、不打扰，鼠标一划或粘贴一下就省掉大把时间，短视频拍出来超爽！",
+        items: [
+          {
+            id: "tool-select-calc",
+            title: "鼠标划一下，汇率、装柜箱数、海外时差、历史价瞬间算好",
+            hot: true,
+            pro: false,
+            scene: "每天省半小时",
+            pain: "外贸人每天要算几十次美元换人民币、外箱尺寸装 20 尺/40 尺柜能装多少箱、现在客户那边几点了。",
+            benefit: "在邮件或聊天里鼠标轻轻一划，当场弹出换算结果、可装箱数、北京时间以及该客户上次的历史报价——纯本地秒算，一分 AI 钱都不花。",
+            hook: "宣传金句：「不用切计算器、不用查汇率，鼠标一划全给你算好。」"
+          },
+          {
+            id: "tool-mail-check",
+            title: "发邮件前自动拦截 4 大社死失误：忘挂附件、叫错人名",
+            hot: true,
+            pro: false,
+            scene: "防低级失误",
+            pain: "发开发信复制粘贴忘了改客户名字、正文写了「请查收附件」却忘挂报价单、报的交期刚好撞上国庆放假。",
+            benefit: "平常完全不打扰，只有点发送前发现忘挂附件、残留占位符、称呼串名或交期撞节假日时，才立刻跳出来拦住你。",
+            hook: "宣传金句：「把最丢人的外贸邮件事故，扼杀在点击发送的前一秒。」"
+          },
+          {
+            id: "tool-approve-cheat",
+            title: "老板审批付款和报价时，3 秒亮出隐藏风险小抄",
+            hot: true,
+            pro: false,
+            scene: "审批避坑",
+            pain: "老板批付款或报价时，光看当前这一张单根本不知道之前是不是付重了、这单毛利是不是比平时低。",
+            benefit: "打开审批单，顶部自动浮现一行提醒：累计付款是不是超了、有没有同金额重复申请、毛利低于近 90 天均值、差旅超预算一目了然。",
+            hook: "宣传金句：「批单不用翻 5 个页面核旧账，3 秒看清有没有坑。」"
+          },
+          {
+            id: "tool-memory-bar",
+            title: "打开老客邮件或聊天，顶部 3 秒看清全部前情背景",
+            hot: false,
+            pro: false,
+            scene: "老客维护",
+            pain: "老客户突然发消息来问货，想不起他成交过几单、还有没有欠款没结、是不是已经三个月没下单了。",
+            benefit: "邮件和聊天窗口顶部自动显示一条记忆条：历史成交几单、多久没下单、有没有逾期欠款和正在处理的售后，新人接手也能秒懂。",
+            hook: "宣传金句：「再多老客也不脸盲，回复前 3 秒接上全部客情。」"
+          },
+          {
+            id: "tool-img-search",
+            title: "客户只发来一张糊图？直接粘进搜索框，秒找公司货号",
+            hot: true,
+            pro: false,
+            scene: "以图找货",
+            pain: "老外发来一张拍得歪歪扭扭的产品实拍图问报价，产品库几千个型号，业务员翻半天找不到是哪款。",
+            benefit: "复制图片直接粘贴或拖进产品搜索框，AI 看图识别外观、材质和特征，瞬间帮你揪出公司库里最像的 8 款产品。",
+            hook: "宣传金句：「客户发图问价别发愁，粘进搜索框 3 秒出同款。」"
+          },
+          {
+            id: "tool-morning-voice",
+            title: "老板通勤路上听 90 秒语音早报，闭眼掌握公司健康状况",
+            hot: false,
+            pro: false,
+            scene: "手机听报表",
+            pain: "老板早上开车或在去工厂的路上，没空盯着密密麻麻的表格看昨天回款多少、哪笔货快交期了。",
+            benefit: "手机端每天自动汇总近 7 天回款、新签单、逾期应收和临期交货，生成 90 秒大白话语音早报，还能倍速播报、点开直看明细。",
+            hook: "宣传金句：「开车上班 1 分钟，听完今天最需要盯紧的几件大事。」"
+          }
+        ]
+      },
+      {
+        id: "growth-comm",
+        emoji: "🎯",
+        title: "找客户、聊客户、带团队谈大单",
+        desc: "从公网挖真买家、发不进垃圾箱的开发信、四渠道防封号聊天，到 AI 销售教练手把手带新人成单。",
+        items: [
+          {
+            id: "grow-find-leads",
+            title: "不买过期死名单：实时挖海外真买家，深挖官网找真邮箱",
+            hot: true,
+            pro: false,
+            scene: "主动获客",
+            pain: "花钱买海关数据或静态名录，邮箱一半退信、公司早就倒闭了，查一个客户背景要花半小时。",
+            benefit: "输入产品和目标国家，AI 实时用多语种帮你挖海外真实采购商，自动深入客户官网看 10 个核心页面，只保留网页里真实出现的联系方式，还会提醒同事是不是已经在跟了。",
+            hook: "宣传金句：「挖出来的是活生生的真买家和真邮箱，还顺手帮你写好英文破冰信。」"
+          },
+          {
+            id: "grow-edm",
+            title: "大批量发开发信走独立通道，绝不连累公司主邮箱进黑名单",
+            hot: false,
+            pro: true,
+            scene: "邮件营销",
+            pain: "用公司工作邮箱群发开发信或展会邀请，发几次就被拉黑，连给老客户发正式报价单都进垃圾箱。",
+            benefit: "专门开辟独立营销发信通道，客户点回复却能自动回到业务员工作邮箱；发信前还会给邮件打 0–100 分体检，提前扫清容易进垃圾箱的雷区。",
+            hook: "宣传金句：「放心大胆群发开发信，保护公司主域名干干净净。」"
+          },
+          {
+            id: "grow-email-track",
+            title: "外贸专业邮箱：按老外上班时间定时发，客户点开立刻弹窗提醒",
+            hot: true,
+            pro: false,
+            scene: "邮件跟进",
+            pain: "发完报价邮件像石沉大海，不知道老外到底看没看；给美国客户发信老是在人家半夜送达被刷下去。",
+            benefit: "支持群发单显（每人收到都是独立一对一邮件）、按客户所在国家时区定时送达；老外首次打开、1 小时内反复看 3 次或点开链接，电脑当场弹窗提醒你趁热追单。",
+            hook: "宣传金句：「老外正在盯着你的报价单看第 3 遍，你的电脑已经响起跟进提醒。」"
+          },
+          {
+            id: "grow-4channels",
+            title: "WhatsApp、阿里国际站、FB、领英四合一，扫码收发不封号",
+            hot: true,
+            pro: false,
+            scene: "全渠道聊天",
+            pain: "聊天散落在员工个人手机和各个网页里，人一离职客户全带走；用市面上的外挂协议号又动不动封号。",
+            benefit: "四大外贸核心聊天渠道统一收进系统，外语消息自动翻译；手机扫码就能在电脑双向收发 WhatsApp，聊天和文件 100% 存在企业自己库里，搭配纯只读白标插件稳如泰山不封号。",
+            hook: "宣传金句：「不封号、不丢记录、四渠道一屏搞定，客户资产永远留在公司。」"
+          },
+          {
+            id: "grow-alibaba",
+            title: "在阿里国际站买家旁边直接提示「是否撞库」，一键建档",
+            hot: true,
+            pro: false,
+            scene: "阿里防撞单",
+            pain: "阿里国际站收到新询盘，不知道是不是同事早就在跟的老客户，建档又要两边来回复制粘贴。",
+            benefit: "装上轻量浏览器插件后，直接在阿里国际站买家页面显示「已在 CRM 建档 / 同事跟进中」，点一下就能看完整客户档案、一键建档并同步历史聊天。",
+            hook: "宣传金句：「聊阿里国际站不用切窗口，防撞单、建客户一步到位。」"
+          },
+          {
+            id: "grow-gonghai",
+            title: "公海自动盘活沉睡客户，彻底杜绝抢单、撞单与飞单",
+            hot: false,
+            pro: false,
+            scene: "客户资产安全",
+            pain: "老员工手里囤着几百个客户不跟进，新人没客户可跟；员工一离职，手里正在谈的客户全断联。",
+            benefit: "超期不跟进自动掉回公海重新分配（在途大单自动保护绝不误收）；查重撞库自动脱敏保护；员工离职一键把全部客户、邮件和订单交接给新人，丝滑不掉单。",
+            hook: "宣传金句：「铁打的客户资产，流水的业务员，离职交接 1 分钟搞定。」"
+          },
+          {
+            id: "grow-coach",
+            title: "「九招制胜」AI 销售教练：拿真实聊天复盘，现场给新人出招",
+            hot: true,
+            pro: true,
+            scene: "复制销冠",
+            pain: "新人遇到老外砍价就只会无条件降价，主管想辅导又没空一条条翻几百封邮件和聊天记录。",
+            benefit: "内置外贸大客户谈单 9 大实战招式：写邮件和聊天时随时让教练出高情商话术；系统每周自动拿真实聊天邮件打分复盘，哪句话暴露底牌、全团队哪招最弱一目了然，还能模拟练兵。",
+            hook: "宣传金句：「给每个业务员配一位销冠教练，新人 1 个月就能谈大单。」"
+          }
+        ]
+      },
+      {
+        id: "trade-ops",
+        emoji: "📦",
+        title: "报价、下单、采购、仓库、出货一条龙",
+        desc: "从查海关编码、多厂比价、签单履约到验货、仓库和出运，流程既严谨又不死板，改单绝不折腾人。",
+        items: [
+          {
+            id: "ops-product-hs",
+            title: "内置 2026 版 1.2 万条官方海关编码，自动算装箱体积和退税率",
+            hot: false,
+            pro: false,
+            scene: "专业产品库",
+            pain: "做报价和报关时到处上网查 HS 编码和退税率，算外箱体积、毛重净重老是算错导致装不下柜。",
+            benefit: "内置最新官方 10 位海关编码、申报要素和出口退税率；支持 3 层包装箱规自动算总箱数、总体积和毛净重；客户历史成交价自动保存，绝不因为改产品目录而乱套。",
+            hook: "宣传金句：「查退税、算装柜、记老客专享价，产品库直接懂外贸。」"
+          },
+          {
+            id: "ops-rfq-secret",
+            title: "多工厂比价机密隔离：业务看不到底价，采购看不到客户邮箱",
+            hot: true,
+            pro: true,
+            scene: "采销防泄密",
+            pain: "怕业务员知道真实工厂和采购底价后自己出去单干，也怕采购看到客户联系方式私下飞单。",
+            benefit: "销售发寻源需求，采购找多家工厂比价定标（工厂微信发来的乱报价还能用 AI 一键识别填表）；销售全程只看「供应商 #1/#2」且无法下原附件，采购则看不到客户售价和邮箱。",
+            hook: "宣传金句：「采销高效配合，商业机密互相看不见，老板彻底睡踏实。」"
+          },
+          {
+            id: "ops-quote-pdf",
+            title: "外销报价费用一键均摊、反算单价，导出英文 PDF 自动藏好成本",
+            hot: false,
+            pro: false,
+            scene: "专业报价",
+            pain: "运保杂费想平摊到每个产品单价里要拿 Excel 算半天；最怕导出报价单给客户时一不小心把成本备注发出去。",
+            benefit: "支持目标毛利一键反算报价、整单杂费一键均摊到单价；导出正式英文报价单时系统物理剔除所有底价和内部备注，发出后自动锁版留底，改过几次一清二楚。",
+            hook: "宣传金句：「3 分钟出一份高级英文报价单，手再滑也绝不会把成本发给老外。」"
+          },
+          {
+            id: "ops-order-flex",
+            title: "客户一回签，4 条线自动同步启动；改单不用作废重开",
+            hot: true,
+            pro: false,
+            scene: "丝滑履约",
+            pain: "传统 ERP 一旦下单就锁死，客户临时改数量、改交期只能整单作废重做，单号全乱；跟单进度全靠人工瞎填。",
+            benefit: "登记客户回签后，合同、履约进度、财务应收、仓库采购需求同步激活；普通资料随时直接改，涉及金额库存自动走协同更正、保留原单号；履约进度由真实到款、验货、出货自动推进，杜绝假进度。",
+            hook: "宣传金句：「不再为改一个数字作废整张订单，进度全看真实动作绝不掺水。」"
+          },
+          {
+            id: "ops-qc-wms",
+            title: "驻厂验货不通过拦住不准出货；批次精准管库、盘点不停工",
+            hot: false,
+            pro: true,
+            scene: "品质与仓储",
+            pain: "不良品混进货柜发到海外赔一大笔；仓库账实不符、超卖漏发，一到盘点全仓停工停发。",
+            benefit: "需要验货的订单没过关直接锁死不让装船（验货员看不到采购底价）；有现货直接锁库、没货自动转采购或车间领料生产；仓库按批次库位精准管理，先进先出，盘点期间照常发货不耽误。",
+            hook: "宣传金句：「把质量问题拦在出厂前，库存清清楚楚、盘点不用停一天工。」"
+          },
+          {
+            id: "ops-shipment",
+            title: "多客户拼柜出货互不串看货值，海运拖车多币种杂费一笔不漏",
+            hot: false,
+            pro: false,
+            scene: "拼柜出运",
+            pain: "几个业务员的订单拼一个柜子出货，彼此能看到对方客户和货值很敏感；美金海运费加人民币拖车报关费老漏记账。",
+            benefit: "多客户合柜出运自动隔离各自数据，谁也看不到别人的客户金额；同一张出运单支持混记美金海运和人民币港杂费，核定后自动挂进财务应付，事后查验滞箱费也能随时补录。",
+            hook: "宣传金句：「拼柜出货不泄密，海运港杂费多币种自动入账不漏一分钱。」"
+          },
+          {
+            id: "ops-aftersale",
+            title: "海外客户免登录点链接给售后打分，差评立刻推送老板",
+            hot: false,
+            pro: true,
+            scene: "口碑与售后",
+            pain: "客户投诉质量问题，业务员怕挨骂私下大额赔钱平事或者隐瞒差评，老板最后丢了大客才知道。",
+            benefit: "售后结案生成一个一次性英文短链接发给老外，免注册 5 秒打 1–5 星（提交即锁定防篡改）；只要出现 ≤2 星差评自动推送主管预警，赔付占原订单比例一目了然。",
+            hook: "宣传金句：「把售后黑洞变成透明口碑墙，差评直达老板绝不隐瞒。」"
+          }
+        ]
+      },
+      {
+        id: "finance-boss",
+        emoji: "💰",
+        title: "算清每一单真赚了多少钱",
+        desc: "最让外贸老板和财务拍手叫好的业财一体化：水单自动认领、不虚报高毛利、提前 90 天看现金流、团队绩效红线自动标红。",
+        items: [
+          {
+            id: "fin-unclaimed",
+            title: "银行水单认领不用再在微信群吼：财务一传，业务直接认领",
+            hot: true,
+            pro: false,
+            scene: "回款核销",
+            pain: "公户收到一笔不明来源的美金，财务天天截水单图在微信群里喊「这笔钱是谁家客户打的」，来回核对好几天。",
+            benefit: "财务收到不明水单直接上传，系统自动识别金额和手续费进入「待认领池」，有权限的业务员点进去认领并勾选对应订单核销，多单合并收款也能一分不差对平。",
+            hook: "宣传金句：「告别微信群满屏刷水单，收款认领核销 1 分钟对平。」"
+          },
+          {
+            id: "fin-prepay",
+            title: "批量付货款、先打整笔预付款再分摊，贴合外贸真实财务习惯",
+            hot: true,
+            pro: false,
+            scene: "灵活付款",
+            pain: "给老工厂经常先打一笔整款备用、月底几十笔货款合在一起付，传统软件硬要一单一单付，财务根本用不下去。",
+            benefit: "支持一次勾选最多 100 笔应付合并请款，弹窗拍照识别银行回单一键确认实付；也支持先付一笔无归属预付款，后面到货了再分多次精准分摊核销。",
+            hook: "宣传金句：「懂外贸真实财务习惯，合并付、预付分摊全顺手。」"
+          },
+          {
+            id: "fin-tax-comm",
+            title: "紧跟 2026 出口退税新规自动核单，20 多种提成算法几分钟算完薪资",
+            hot: false,
+            pro: true,
+            scene: "退税与提成",
+            pain: "出口退税核对进项发票和报关单全靠人工肉眼对，生怕漏退或重占；月底算业务提成财务加班拉表算三天。",
+            benefit: "按 2026 最新退税口径逐行核对进项票、采购与报关单号，核准自动记账；内置外销 20 种、内销 7 种提成规则，基于真实回款几分钟自动算清全员提成。",
+            hook: "宣传金句：「出口退税证据链自动对齐，月底算提成从 3 天缩成 5 分钟。」"
+          },
+          {
+            id: "fin-true-profit",
+            title: "每一单真赚了多少钱一目了然，成本没齐绝不瞎报高毛利",
+            hot: true,
+            pro: true,
+            scene: "真实净利润",
+            pain: "签单时以为赚了 20%，年底一盘账却没见钱——货代杂费、银行手续费、汇兑损失、采购尾款全漏算了。",
+            benefit: "自动汇总真实结汇收入、出口退税，扣掉采购/库存成本、分摊费用、手续费与汇兑损益；只要成本还没入齐，系统直接标「待核算」绝不虚报利润；关账前自动做 9 项查漏体检。",
+            hook: "宣传金句：「拒绝假利润自嗨，每一单到底赚没赚钱、赚了几毛钱全算数。」"
+          },
+          {
+            id: "fin-cashflow",
+            title: "提前看清未来 30 / 60 / 90 天现金流，盯紧大客依赖和滞销库存",
+            hot: true,
+            pro: true,
+            scene: "老板战略驾驶舱",
+            pain: "公司账上看着有钱，下个月集中付工厂货款突然周转不开；某个大客户悄悄半年没下单了老板才反应过来。",
+            benefit: "老板专属决策看板：一键切换外销/内销，自动预测未来 30/60/90 天应收应付资金缺口；实时预警 90 天沉默老客、前十大客户集中度风险和超 180 天呆滞库龄。",
+            hook: "宣传金句：「提前 3 个月看清钱够不够花，给外贸老板配一位随身 CFO。」"
+          },
+          {
+            id: "fin-kpi-8",
+            title: "8 张现成团队考核表（24h 回复率、准时出货率），超标自动标红",
+            hot: true,
+            pro: true,
+            scene: "团队绩效管理",
+            pain: "老板想抓业务员回复慢、工厂交货拖延、回款老超期，但没有客观数据，开会只能凭感觉批评人。",
+            benefit: "开箱即用 8 张硬核考核表：客户 24 小时回复及时率、订单准时交付率、及时出货率、入库超期、账龄与加权超期应收、各市场销售额，红线自己定，不达标自动标红且能点开看原单。",
+            hook: "宣传金句：「管团队不用拍脑袋，8 张红线考核表让绩效清清楚楚。」"
+          }
+        ]
+      },
+      {
+        id: "team-office",
+        emoji: "🏢",
+        title: "团队协同、产品画册与手机办公",
+        desc: "告别微信群满天飞、画册改版要重新发一遍、报销周报另买好几套软件的割裂感。",
+        items: [
+          {
+            id: "team-order-chat",
+            title: "围绕订单直接拉群聊，拉仓库和采购进来也绝不泄露客户价格",
+            hot: false,
+            pro: true,
+            scene: "单据讨论组",
+            pain: "在微信群里沟通订单，记录淹没在闲聊里根本找不着，一不小心把含客户报价的截图发给仓库或采购就泄密了。",
+            benefit: "每张订单自带专属讨论群，随时 @ 同事拉进来协同，系统自动按岗位隐藏敏感价格和客户邮箱；群里还能直接 @AI 帮你查数据、把图表一键分享到群里拍板。",
+            hook: "宣传金句：「一单一个讨论群，跨部门沟通快一倍，商业机密绝不走光。」"
+          },
+          {
+            id: "team-catalog-link",
+            title: "产品画册更新了直接原地换版，发给老外的旧链接自动变最新版",
+            hot: true,
+            pro: false,
+            scene: "企业资料库",
+            pain: "发给 200 个客户的 PDF 产品目录里改了个价格或上了新品，只能挨个重新发邮件，老外手里全是过期旧版本。",
+            benefit: "企业资料库支持在线写文档、插产品参数表、配 AI 写作助手；给海外客户发免登录安全外链，以后更新画册直接原地替换，旧链接自动展示最新版。",
+            hook: "宣传金句：「画册换版不换链接，发出去的资料永远都是最新版本。」"
+          },
+          {
+            id: "team-oa",
+            title: "报销、请假、出差内置闭环：拍发票自动填，过审直接进订单成本",
+            hot: false,
+            pro: true,
+            scene: "业财一体 OA",
+            pain: "用钉钉或企微走完报销审批，财务还得把数字重新抄进财务账本，打样费、差旅费根本算不到对应订单成本里。",
+            benefit: "拍照自动识别发票填报销单，审批通过同一步自动生成财务应付、精准分摊到对应订单成本；请假自动算年假、出差一键转报销对照预算，连审批流都能用说话让 AI 配好。",
+            hook: "宣传金句：「省掉一套独立 OA，员工报销过审自动入账算进订单成本。」"
+          },
+          {
+            id: "team-mobile-report",
+            title: "周报月报自动抓数据生成；手机原生 App 出差看厂随时批单回邮件",
+            hot: false,
+            pro: false,
+            scene: "移动与复盘",
+            pain: "业务员每周五晚上花 2 小时憋周报、全在凑字数；老板和销售跑展会看厂时，手机网页卡顿不好用。",
+            benefit: "系统每周自动抓取真实业绩、跟进、报价、回款生成客观周月报（支持口述语音补充）；配套原生安卓 App，出差路上流畅查客户、回邮件、问 AI、听 90 秒经营早报。",
+            hook: "宣传金句：「不用编周报，出门跑展会一部手机照样稳稳掌控全盘。」"
+          }
+        ]
+      },
+      {
+        id: "easy-secure",
+        emoji: "🛡️",
+        title: "换系统不费劲、数据 100% 属于自己",
+        desc: "专门打消客户最后犹豫的 4 颗定心丸：老数据怎么搬、权限好不好配、以后贵不贵、数据安不安全。",
+        items: [
+          {
+            id: "sec-migrate",
+            title: "小满、睿贝老系统数据一键无损搬家，历史资料一列不丢",
+            hot: true,
+            pro: false,
+            scene: "无痛换系统",
+            pain: "旧 CRM 越来越难用，但里面存了五六年的客户、跟进和历史订单，怕换系统丢数据、把新财务账搞乱。",
+            benefit: "内置小满、睿贝等主流外贸 CRM 现成迁移模板，对不上的冷门字段也会完整封存保留绝不丢数；历史老订单搬过来只供查询，绝不会误触发新应收和新库存。",
+            hook: "宣传金句：「用惯了老系统也能丝滑搬家，历史数据一列不丢、新账本一分不乱。」"
+          },
+          {
+            id: "sec-perm",
+            title: "9 套外贸现成权限方案 1 分钟落地，5 大商业机密滴水不漏",
+            hot: true,
+            pro: false,
+            scene: "省心管权限",
+            pain: "新系统上线最头疼配权限，几百个勾选项看得眼花，生怕漏勾一个导致业务员导出全公司客户。",
+            benefit: "按「纯外贸 / 工贸一体 / 内外销 × 小微 / 成长 / 中大型」预置 9 套标准方案，选一套 1 分钟配齐；供应商实名、采购底价、毛利、客户联系方式、外销价 5 大机密从界面、导出到 AI 全方位锁死。",
+            hook: "宣传金句：「1 分钟套用外贸标准权限包，防泄密、防导出、防问 AI 套底价。」"
+          },
+          {
+            id: "sec-nocode",
+            title: "单据字段和打印格式自己拖着改，大客户专属模板自动匹配",
+            hot: false,
+            pro: false,
+            scene: "灵活自定义",
+            pain: "每个外贸行业字段不一样，有的大买家还强制要求用他家指定格式的箱单和发票，每次都要手工改。",
+            benefit: "54 张常用单据支持零代码自由增减字段、上传多图画廊；支持为不同大客户绑定专属打印模板，以后给该客户导单据自动匹配他的专属版式。",
+            hook: "宣传金句：「不用花钱找二开，你的业务怎么跑，系统就怎么长。」"
+          },
+          {
+            id: "sec-private",
+            title: "100% 独立私有部署，一台普通 4 核 8G 服务器就能跑全公司",
+            hot: true,
+            pro: false,
+            scene: "数据主权 & 省钱",
+            pain: "用公有云 SaaS 担心客户资料和价格底牌放在别人服务器上；自己买私有化部署又怕动辄四五台服务器、运维太贵养不起。",
+            benefit: "系统、数据库和所有附件文件 100% 部署在企业自己名下，兼容各大主流云盘；架构极简，单台几千块一年的 4 核 8G 普通服务器就能稳跑 10–150 人团队，连没备案域名都能一键加密访问。",
+            hook: "宣传金句：「客户资产 100% 锁在自己家里，却只需一台入门服务器的成本。」"
+          }
+        ]
+      }
+    ];
+
+    const HARD_NUMBERS = [
+      { big: "77 项真实能力", desc: "基础版 39 项轻装起步，标准版全量 77 项，未来业务做大 5 分钟原地无缝升级，不用重迁数据。" },
+      { big: "34 个 AI 业务场景", desc: "翻译识图用极速省钱模型，审单诊断用高阶思考模型，兼顾速度、准度与成本，且长邮件长合同绝不半路截断。" },
+      { big: "8 项隐形提效外挂", desc: "划词算汇率装柜、发信防忘附件、审批避坑小抄等 4 项完全免费 0 耗费，零学习成本顺手提效。" },
+      { big: "12,030 条官方编码", desc: "内置 2026 版最新 10 位官方海关编码，直接带规范申报要素、法定单位与出口退税率。" },
+      { big: "6 份单证同时查错", desc: "合同、PI、箱单、提单、信用证、水单一次丢进去红绿灯交叉核验，避免银行拒付扣费。" },
+      { big: "5 大机密全方位锁死", desc: "供应商实名、采购底价、订单毛利、客户邮箱、外销成交价在界面、导出、群聊、AI 问答四处同步保密。" },
+      { big: "8 张现成团队考核表", desc: "24 小时客户回复率、准时出货率、加权超期应收等开箱即用，超红线自动标红，点开直查原单。" },
+      { big: "单台 4 核 8G 跑全栈", desc: "100% 企业独立私有部署，无需复杂服务器集群，1 台普通云服务器稳稳支撑 10–150 人外贸团队。" }
+    ];
+
+    // =========================================================================
+    // 2. State & Persistence
+    // =========================================================================
+    const STORAGE_KEY = "sailcrm_promo_video_picker_v2";
+    const BATCH_LABEL = {
+      1: "第一期优先做",
+      2: "第二期再做",
+      3: "先留着备选"
+    };
+
+    const ITEM_MAP = {};
+    const ALL_ITEMS = [];
+    SECTIONS.forEach(sec => {
+      sec.items.forEach(item => {
+        const full = { ...item, secId: sec.id, secTitle: sec.title, secEmoji: sec.emoji };
+        ITEM_MAP[item.id] = full;
+        ALL_ITEMS.push(full);
+      });
+    });
+
+    let state = {
+      updatedAt: null,
+      seq: 1,
+      picked: {} // { [id]: { batch: 1|2|3, note: '', order: number } }
+    };
+
+    let ui = {
+      filter: "all", // all | hot | picked | b1 | b2
+      defaultBatch: 1,
+      search: ""
+    };
+
+    function loadState() {
+      let local = null;
+      let embedded = null;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) local = JSON.parse(raw);
+      } catch {}
+      try {
+        const el = document.getElementById("embedded-state");
+        if (el && el.textContent.trim() && el.textContent.trim() !== "null") {
+          embedded = JSON.parse(el.textContent);
+        }
+      } catch {}
+
+      let chosen = null;
+      if (local && embedded) {
+        const tLocal = local.updatedAt ? Date.parse(local.updatedAt) : 0;
+        const tEmb = embedded.updatedAt ? Date.parse(embedded.updatedAt) : 0;
+        chosen = tLocal >= tEmb ? local : embedded;
+      } else {
+        chosen = local || embedded;
+      }
+
+      if (chosen && chosen.picked) {
+        state = { updatedAt: chosen.updatedAt || null, seq: chosen.seq || 1, picked: {} };
+        Object.entries(chosen.picked).forEach(([id, v]) => {
+          if (ITEM_MAP[id]) {
+            state.picked[id] = {
+              batch: [1, 2, 3].includes(v.batch) ? v.batch : 1,
+              note: typeof v.note === "string" ? v.note : "",
+              order: typeof v.order === "number" ? v.order : state.seq++
+            };
+          }
+        });
+      }
+    }
+
+    function saveState() {
+      state.updatedAt = new Date().toISOString();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        updateSaveText(true);
+      } catch {
+        updateSaveText(false);
+      }
+    }
+
+    function updateSaveText(ok) {
+      const el = document.getElementById("saveStatus");
+      const foot = document.getElementById("drawerSaveText");
+      if (!ok) {
+        el.textContent = "请点击右上角保存网页副本";
+        return;
+      }
+      if (!state.updatedAt) {
+        el.textContent = "✓ 勾选记录已自动保存";
+        return;
+      }
+      const d = new Date(state.updatedAt);
+      const pad = n => String(n).padStart(2, "0");
+      const txt = `✓ 已自动保存 · ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+      el.textContent = txt;
+      if (foot) foot.textContent = txt;
+    }
+
+    // =========================================================================
+    // 3. Rendering
+    // =========================================================================
+    function esc(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function matches(item) {
+      const p = state.picked[item.id];
+      if (ui.filter === "hot" && !item.hot) return false;
+      if (ui.filter === "picked" && !p) return false;
+      if (ui.filter === "b1" && (!p || p.batch !== 1)) return false;
+      if (ui.filter === "b2" && (!p || p.batch !== 2)) return false;
+
+      if (ui.search.trim()) {
+        const q = ui.search.trim().toLowerCase();
+        const hay = `${item.title} ${item.pain} ${item.benefit} ${item.hook} ${item.scene} ${item.secTitle}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    }
+
+    function renderAll() {
+      const main = document.getElementById("mainContainer");
+      let html = "";
+      let visibleCount = 0;
+
+      SECTIONS.forEach(sec => {
+        const list = sec.items.filter(matches);
+        if (list.length === 0) return;
+        visibleCount += list.length;
+        const secPicked = sec.items.filter(i => state.picked[i.id]).length;
+
+        html += `
+          <section class="section-block" id="sec-${sec.id}">
+            <div class="section-head">
+              <div class="section-title-group">
+                <div class="section-emoji">${sec.emoji}</div>
+                <div>
+                  <h2 class="section-title">${esc(sec.title)}</h2>
+                  <p class="section-desc">${esc(sec.desc)}</p>
+                </div>
+              </div>
+              <div class="section-stat">本组已选 <strong>${secPicked}</strong> / ${sec.items.length}</div>
+            </div>
+            <div class="grid">
+              ${list.map(renderCard).join("")}
+            </div>
+          </section>
+        `;
+      });
+
+      if (visibleCount === 0) {
+        html = `
+          <div class="empty">
+            <div class="empty-icon">🔍</div>
+            <div style="font-size:16px;font-weight:700;color:var(--text);margin-bottom:6px;">当前筛选下还没有匹配的功能</div>
+            <p style="margin-bottom:16px;">换个关键词试试，或者切回「全部亮点」继续挑选。</p>
+            <button class="btn-tool primary" id="resetFilterBtn">查看全部亮点</button>
+          </div>
+        `;
+      }
+
+      main.innerHTML = html;
+      updateCountersAndNav();
+    }
+
+    function renderCard(item) {
+      const p = state.picked[item.id];
+      const isPicked = Boolean(p);
+      const batch = p ? p.batch : ui.defaultBatch;
+      const note = p ? p.note : "";
+      const cls = `card ${isPicked ? `selected batch-${batch}` : ""}`;
+
+      return `
+        <article class="${cls}" id="card-${item.id}" data-card-id="${item.id}">
+          <div class="card-top">
+            <div>
+              <div class="card-tags">
+                ${item.hot ? `<span class="tag tag-hot">🔥 推荐先拍</span>` : ""}
+                <span class="tag tag-scene">${esc(item.scene)}</span>
+                ${item.pro ? `<span class="tag tag-pro">标准版亮点</span>` : ""}
+              </div>
+              <h3 class="card-title">${esc(item.title)}</h3>
+            </div>
+            <div class="check-circle" aria-label="勾选">${isPicked ? "✓" : ""}</div>
+          </div>
+
+          <div class="pain-line"><strong>客户痛点：</strong>${esc(item.pain)}</div>
+          <div class="benefit-line">${esc(item.benefit)}</div>
+          <div class="video-hook">${esc(item.hook)}</div>
+
+          <div class="card-picked-bar" data-stop-click="1">
+            <div class="picked-row">
+              <div class="batch-pills">
+                <button class="b-pill b1 ${batch === 1 ? "active" : ""}" data-set-batch="${item.id}" data-batch="1">🔥 第一期优先做</button>
+                <button class="b-pill b2 ${batch === 2 ? "active" : ""}" data-set-batch="${item.id}" data-batch="2">📌 第二期再做</button>
+                <button class="b-pill b3 ${batch === 3 ? "active" : ""}" data-set-batch="${item.id}" data-batch="3">🗂 先留着备选</button>
+              </div>
+            </div>
+            <input
+              type="text"
+              class="note-box"
+              data-note-id="${item.id}"
+              value="${esc(note)}"
+              placeholder="记一句拍摄想法（选填，比如：拍一个老板半夜睡觉收到订单的对比短剧）..."
+            />
+          </div>
+        </article>
+      `;
+    }
+
+    function updateCountersAndNav() {
+      const entries = Object.entries(state.picked);
+      const total = entries.length;
+      const b1 = entries.filter(([, v]) => v.batch === 1).length;
+      const b2 = entries.filter(([, v]) => v.batch === 2).length;
+      const b3 = entries.filter(([, v]) => v.batch === 3).length;
+      const hotTotal = ALL_ITEMS.filter(i => i.hot).length;
+
+      document.getElementById("heroCount").textContent = total;
+      document.getElementById("allCount").textContent = ALL_ITEMS.length;
+      document.getElementById("hotCount").textContent = hotTotal;
+      document.getElementById("pickedCount").textContent = total;
+      document.getElementById("b1Count").textContent = b1;
+      document.getElementById("b2Count").textContent = b2;
+      document.getElementById("drawerTotal").textContent = total;
+
+      // Floating bottom dock
+      const dock = document.getElementById("floatDock");
+      dock.classList.toggle("show", total > 0);
+      document.getElementById("dockTotal").textContent = total;
+      const parts = [];
+      if (b1) parts.push(`第一期 ${b1}`);
+      if (b2) parts.push(`第二期 ${b2}`);
+      if (b3) parts.push(`备选 ${b3}`);
+      document.getElementById("dockDetail").textContent = parts.join(" · ");
+
+      // Category strip
+      const strip = document.getElementById("catStrip");
+      strip.innerHTML = SECTIONS.map(sec => {
+        const c = sec.items.filter(i => state.picked[i.id]).length;
+        return `
+          <a class="cat-chip" href="#sec-${sec.id}" data-jump-sec="${sec.id}">
+            <span>${sec.emoji} ${esc(sec.title)}</span>
+            <span class="mini-count ${c > 0 ? "picked" : ""}">${c}/${sec.items.length}</span>
+          </a>
+        `;
+      }).join("");
+    }
+
+    function renderDrawer() {
+      const body = document.getElementById("drawerBody");
+      const entries = Object.entries(state.picked)
+        .filter(([id]) => ITEM_MAP[id])
+        .sort((a, b) => (a[1].order || 0) - (b[1].order || 0));
+
+      document.getElementById("drawerTotal").textContent = entries.length;
+
+      if (entries.length === 0) {
+        body.innerHTML = `
+          <div class="empty">
+            <div class="empty-icon">🎬</div>
+            <div style="font-size:15.5px;font-weight:700;color:var(--text);margin-bottom:8px;">还没有勾选视频功能点</div>
+            <p>直接点击任意感兴趣的功能卡片就能加入清单。<br/>如果想快速挑出第一批 5~10 个，可以先点顶部的「🔥 最推荐先拍」。</p>
+          </div>
+        `;
+        return;
+      }
+
+      let html = "";
+      [1, 2, 3].forEach(b => {
+        const list = entries.filter(([, v]) => v.batch === b);
+        if (list.length === 0) return;
+        html += `
+          <div class="group-box">
+            <div class="group-label b${b}">
+              <span>${BATCH_LABEL[b]}</span>
+              <span>共 ${list.length} 个</span>
+            </div>
+            ${list.map(([id, v], idx) => {
+              const item = ITEM_MAP[id];
+              return `
+                <div class="picked-item">
+                  <div class="picked-item-top">
+                    <div>
+                      <div class="picked-title" data-jump-card="${id}">${idx + 1}. ${esc(item.title)}</div>
+                      <div class="picked-cat">${item.secEmoji} ${esc(item.secTitle)} · ${esc(item.scene)}</div>
+                    </div>
+                    <button class="btn-remove" data-unpick="${id}">移除</button>
+                  </div>
+                  <div class="batch-pills">
+                    <button class="b-pill b1 ${v.batch === 1 ? "active" : ""}" data-drawer-batch="${id}" data-batch="1">第一期</button>
+                    <button class="b-pill b2 ${v.batch === 2 ? "active" : ""}" data-drawer-batch="${id}" data-batch="2">第二期</button>
+                    <button class="b-pill b3 ${v.batch === 3 ? "active" : ""}" data-drawer-batch="${id}" data-batch="3">备选</button>
+                  </div>
+                  ${v.note ? `<div class="picked-note">💡 拍摄想法：${esc(v.note)}</div>` : ""}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      });
+      body.innerHTML = html;
+    }
+
+    function renderNumbers() {
+      document.getElementById("numbersGrid").innerHTML = HARD_NUMBERS.map(n => `
+        <div class="num-card">
+          <div class="num-big">${esc(n.big)}</div>
+          <div class="num-desc">${esc(n.desc)}</div>
+        </div>
+      `).join("");
+    }
+
+    // =========================================================================
+    // 4. Actions & Export
+    // =========================================================================
+    function toast(msg) {
+      const box = document.getElementById("toastBox");
+      const el = document.createElement("div");
+      el.className = "toast";
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transition = "opacity 0.25s";
+        setTimeout(() => el.remove(), 260);
+      }, 2200);
+    }
+
+    function togglePick(id) {
+      if (state.picked[id]) {
+        delete state.picked[id];
+      } else {
+        state.picked[id] = {
+          batch: ui.defaultBatch,
+          note: "",
+          order: state.seq++
+        };
+      }
+      saveState();
+      renderAll();
+      if (document.getElementById("drawer").classList.contains("open")) renderDrawer();
+    }
+
+    function setBatch(id, batch) {
+      if (!state.picked[id]) return;
+      state.picked[id].batch = batch;
+      saveState();
+      renderAll();
+      if (document.getElementById("drawer").classList.contains("open")) renderDrawer();
+    }
+
+    function buildExportText() {
+      const entries = Object.entries(state.picked)
+        .filter(([id]) => ITEM_MAP[id])
+        .sort((a, b) => (a[1].order || 0) - (b[1].order || 0));
+
+      if (entries.length === 0) return "";
+
+      const now = new Date();
+      const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+      const lines = [
+        `# SailCRM 宣传视频选题清单`,
+        `整理日期：${dateStr} ｜ 共勾选 ${entries.length} 个功能亮点`,
+        ``
+      ];
+
+      [1, 2, 3].forEach(b => {
+        const list = entries.filter(([, v]) => v.batch === b);
+        if (list.length === 0) return;
+        lines.push(`## ${BATCH_LABEL[b]}（${list.length} 个）`);
+        lines.push(``);
+        list.forEach(([id, v], i) => {
+          const item = ITEM_MAP[id];
+          lines.push(`### ${i + 1}. ${item.title}`);
+          lines.push(`- 板块：${item.secTitle}（${item.scene}${item.pro ? " · 标准版亮点" : ""}）`);
+          lines.push(`- 客户痛点：${item.pain}`);
+          lines.push(`- 解决亮点：${item.benefit}`);
+          lines.push(`- ${item.hook}`);
+          if (v.note && v.note.trim()) lines.push(`- 拍摄想法：${v.note.trim()}`);
+          lines.push(``);
+        });
+      });
+
+      return lines.join("\n");
+    }
+
+    async function copySelection() {
+      const text = buildExportText();
+      if (!text) {
+        toast("请先点选至少一个想拍的功能");
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      toast(`已复制 ${Object.keys(state.picked).length} 个视频选题，可直接粘贴发给团队或 AI`);
+    }
+
+    function downloadFile(name, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function saveHtmlSnapshot() {
+      const json = JSON.stringify(state).replace(/<\//g, "<\\/");
+      const clone = document.documentElement.cloneNode(true);
+      const emb = clone.querySelector("#embedded-state");
+      if (emb) emb.textContent = json;
+      ["mainContainer", "catStrip", "drawerBody", "numbersGrid", "toastBox"].forEach(id => {
+        const n = clone.querySelector("#" + id);
+        if (n) n.innerHTML = "";
+      });
+      ["drawer", "numbersModal", "backdrop", "floatDock"].forEach(id => {
+        const n = clone.querySelector("#" + id);
+        if (n) n.classList.remove("open", "show");
+      });
+      const d = new Date();
+      const stamp = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
+      downloadFile(`SailCRM-视频选题已选清单-${stamp}.html`, "<!DOCTYPE html>\n" + clone.outerHTML, "text/html;charset=utf-8");
+      toast("已保存带勾选记录的网页，换电脑或发给同事都能直接看到已选项");
+    }
+
+    function closeOverlays() {
+      document.getElementById("drawer").classList.remove("open");
+      document.getElementById("numbersModal").classList.remove("open");
+      document.getElementById("backdrop").classList.remove("open");
+    }
+
+    function openDrawer() {
+      closeOverlays();
+      renderDrawer();
+      document.getElementById("drawer").classList.add("open");
+      document.getElementById("backdrop").classList.add("open");
+    }
+
+    function openNumbers() {
+      closeOverlays();
+      document.getElementById("numbersModal").classList.add("open");
+      document.getElementById("backdrop").classList.add("open");
+    }
+
+    // =========================================================================
+    // 5. Event Listeners
+    // =========================================================================
+    function bindEvents() {
+      // Filter pills
+      document.querySelectorAll("[data-filter]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          ui.filter = btn.dataset.filter;
+          document.querySelectorAll("[data-filter]").forEach(b => b.classList.toggle("active", b === btn));
+          renderAll();
+        });
+      });
+
+      // Default batch selector
+      document.querySelectorAll("[data-default-batch]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          ui.defaultBatch = Number(btn.dataset.defaultBatch);
+          document.querySelectorAll("[data-default-batch]").forEach(b => b.classList.toggle("active", b === btn));
+          toast(`之后新勾选的功能将自动放入「${BATCH_LABEL[ui.defaultBatch]}」`);
+        });
+      });
+
+      // Search
+      const searchInput = document.getElementById("searchInput");
+      const searchClear = document.getElementById("searchClear");
+      searchInput.addEventListener("input", () => {
+        ui.search = searchInput.value;
+        searchClear.classList.toggle("show", Boolean(ui.search));
+        renderAll();
+      });
+      searchClear.addEventListener("click", () => {
+        searchInput.value = "";
+        ui.search = "";
+        searchClear.classList.remove("show");
+        renderAll();
+      });
+
+      // Category jump resets filter if hidden
+      document.getElementById("catStrip").addEventListener("click", e => {
+        const a = e.target.closest("[data-jump-sec]");
+        if (!a) return;
+        const secId = a.dataset.jumpSec;
+        if (!document.getElementById(`sec-${secId}`)) {
+          ui.filter = "all";
+          ui.search = "";
+          searchInput.value = "";
+          searchClear.classList.remove("show");
+          document.querySelectorAll("[data-filter]").forEach(b => b.classList.toggle("active", b.dataset.filter === "all"));
+          renderAll();
+        }
+      });
+
+      // Card clicks
+      const main = document.getElementById("mainContainer");
+      main.addEventListener("click", e => {
+        if (e.target.closest("#resetFilterBtn")) {
+          ui.filter = "all";
+          ui.search = "";
+          searchInput.value = "";
+          searchClear.classList.remove("show");
+          document.querySelectorAll("[data-filter]").forEach(b => b.classList.toggle("active", b.dataset.filter === "all"));
+          renderAll();
+          return;
+        }
+
+        const batchBtn = e.target.closest("[data-set-batch]");
+        if (batchBtn) {
+          e.stopPropagation();
+          setBatch(batchBtn.dataset.setBatch, Number(batchBtn.dataset.batch));
+          return;
+        }
+
+        if (e.target.closest("[data-stop-click]")) return;
+
+        const card = e.target.closest("[data-card-id]");
+        if (card) togglePick(card.dataset.cardId);
+      });
+
+      main.addEventListener("input", e => {
+        const noteEl = e.target.closest("[data-note-id]");
+        if (noteEl && state.picked[noteEl.dataset.noteId]) {
+          state.picked[noteEl.dataset.noteId].note = noteEl.value;
+          saveState();
+        }
+      });
+
+      // Drawer & Modal buttons
+      document.getElementById("openDrawerBtn").addEventListener("click", openDrawer);
+      document.getElementById("dockOpenBtn").addEventListener("click", openDrawer);
+      document.getElementById("openNumbersBtn").addEventListener("click", openNumbers);
+      document.getElementById("closeDrawerBtn").addEventListener("click", closeOverlays);
+      document.getElementById("closeNumbersBtn").addEventListener("click", closeOverlays);
+      document.getElementById("backdrop").addEventListener("click", closeOverlays);
+
+      document.getElementById("dockCopyBtn").addEventListener("click", copySelection);
+      document.getElementById("copyTextBtn").addEventListener("click", copySelection);
+      document.getElementById("saveSnapshotBtn").addEventListener("click", saveHtmlSnapshot);
+
+      document.getElementById("exportBackupBtn").addEventListener("click", () => {
+        const d = new Date();
+        const stamp = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
+        downloadFile(`SailCRM-视频选题备份-${stamp}.json`, JSON.stringify(state, null, 2), "application/json;charset=utf-8");
+        toast("已导出备份文件");
+      });
+
+      const fileInput = document.getElementById("importFile");
+      document.getElementById("importBackupBtn").addEventListener("click", () => fileInput.click());
+      fileInput.addEventListener("change", () => {
+        const file = fileInput.files && fileInput.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (!parsed || !parsed.picked) throw new Error();
+            const next = {};
+            let idx = 1;
+            Object.entries(parsed.picked).forEach(([id, v]) => {
+              if (ITEM_MAP[id]) {
+                next[id] = {
+                  batch: [1, 2, 3].includes(v.batch) ? v.batch : 1,
+                  note: typeof v.note === "string" ? v.note : "",
+                  order: typeof v.order === "number" ? v.order : idx++
+                };
+              }
+            });
+            state.picked = next;
+            state.seq = (parsed.seq || idx) + 1;
+            saveState();
+            renderAll();
+            renderDrawer();
+            toast(`已恢复 ${Object.keys(next).length} 个勾选记录`);
+          } catch {
+            toast("备份文件格式不正确，请重新选择");
+          }
+          fileInput.value = "";
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById("clearAllBtn").addEventListener("click", () => {
+        const n = Object.keys(state.picked).length;
+        if (!n) return;
+        if (!confirm(`确定要清空已选的 ${n} 个视频功能吗？`)) return;
+        state.picked = {};
+        state.seq = 1;
+        saveState();
+        renderAll();
+        renderDrawer();
+        toast("已清空全部勾选");
+      });
+
+      document.getElementById("drawerBody").addEventListener("click", e => {
+        const unpick = e.target.closest("[data-unpick]");
+        if (unpick) {
+          togglePick(unpick.dataset.unpick);
+          return;
+        }
+        const bBtn = e.target.closest("[data-drawer-batch]");
+        if (bBtn) {
+          setBatch(bBtn.dataset.drawerBatch, Number(bBtn.dataset.batch));
+          return;
+        }
+        const jump = e.target.closest("[data-jump-card]");
+        if (jump) {
+          const id = jump.dataset.jumpCard;
+          closeOverlays();
+          if (!document.getElementById(`card-${id}`)) {
+            ui.filter = "all";
+            ui.search = "";
+            searchInput.value = "";
+            searchClear.classList.remove("show");
+            document.querySelectorAll("[data-filter]").forEach(b => b.classList.toggle("active", b.dataset.filter === "all"));
+            renderAll();
+          }
+          const card = document.getElementById(`card-${id}`);
+          if (card) {
+            card.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        }
+      });
+
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") closeOverlays();
+      });
+    }
+
+    // Boot
+    loadState();
+    renderNumbers();
+    renderAll();
+    updateSaveText(true);
+    bindEvents();
+  </script>
+</body>
+</html>

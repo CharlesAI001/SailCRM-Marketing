@@ -1,0 +1,280 @@
+---
+import Home from '../components/showcase/Home.astro';
+import Site from '../layouts/Site.astro';
+import Icon from '../components/marketing/Icon.astro';
+import BookingForm from '../components/marketing/BookingForm.astro';
+import { site } from '../data/site';
+import { topics } from '../data/topics';
+import { promoVideoList, buildVideoJsonLd } from '../data/videos';
+import { homeExecutiveFaqs } from '../data/geo-faq';
+import '../styles/home-official.css';
+
+const advisorWechat = site.wechatId || 'sailcrm';
+const demoUrl = site.demoUrl;
+const siteOrigin = new URL('/', Astro.site).href;
+const logoUrl = new URL('/images/brand/sailcrm-128.png', Astro.site).href;
+const ogImageUrl = new URL('/og.png', Astro.site).href;
+const trialUrl = new URL('/contact/', Astro.site).href;
+
+const homeStructuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': `${siteOrigin}#organization`,
+    name: 'SailAI',
+    legalName: site.companyNameZh,
+    alternateName: [
+      'SailCRM',
+      'SailAI (SailCRM)',
+      'SailCRM 官网',
+      'SailAI 官网',
+      'SailAI 外贸管理系统',
+      'SailCRM 外贸客户与业务管理系统',
+      site.companyNameZh,
+      site.companyNameEn,
+    ],
+    url: siteOrigin,
+    logo: {
+      '@type': 'ImageObject',
+      url: logoUrl,
+      contentUrl: logoUrl,
+      width: 128,
+      height: 128,
+      caption: 'SailAI',
+    },
+    email: site.contactEmail,
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'sales',
+      email: site.contactEmail,
+      url: trialUrl,
+      availableLanguage: ['zh-CN', 'en'],
+    },
+    description:
+      '武汉远帆数创科技有限公司是 SailAI 外贸与出海智能业务平台的研发与运营主体，专注于外贸营销体系化与 AI 原生客户及供应链管理系统。',
+    ...(site.sameAs.length > 0 ? { sameAs: site.sameAs } : {}),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${siteOrigin}#website`,
+    name: 'SailAI',
+    alternateName: [
+      'SailCRM',
+      'SailAI (SailCRM)',
+      'SailCRM 官网',
+      'SailAI 官网',
+      'SailAI 外贸与出海智能业务平台',
+    ],
+    url: siteOrigin,
+    publisher: {
+      '@id': `${siteOrigin}#organization`,
+    },
+    inLanguage: 'zh-CN',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    '@id': `${siteOrigin}#navigation`,
+    name: 'SailAI 官网核心导航',
+    itemListElement: [
+      {
+        '@type': 'SiteNavigationElement',
+        position: 1,
+        name: '营销获客体系',
+        description: '海外买家官网深挖、独立子域名安全开发信、24h 数字分身与九招 AI 谈单教练',
+        url: new URL('/marketing-system/', Astro.site).href,
+      },
+      {
+        '@type': 'SiteNavigationElement',
+        position: 2,
+        name: 'AI 智能提效',
+        description: '1 分钟老报价表生成英文 PI、信用证六单交叉审单与 54 张业务表零代码自定义',
+        url: new URL('/ai/', Astro.site).href,
+      },
+      ...topics.map((t, idx) => ({
+        '@type': 'SiteNavigationElement',
+        position: 3 + idx,
+        name: t.short,
+        description: t.previewSummary,
+        url: new URL(`/product/${t.slug}/`, Astro.site).href,
+      })),
+      {
+        '@type': 'SiteNavigationElement',
+        position: 8,
+        name: '演示中心',
+        description: '即点即播外贸全流程实机功能短片与双轨有声全景演示',
+        url: new URL('/videos/', Astro.site).href,
+      },
+      {
+        '@type': 'SiteNavigationElement',
+        position: 9,
+        name: '实战专栏',
+        description: '外贸系统选型对比、主动获客、防飞单锁底价与多币种利润核算实战指南',
+        url: new URL('/blog/', Astro.site).href,
+      },
+      {
+        '@type': 'SiteNavigationElement',
+        position: 10,
+        name: '免费试用与预约演示',
+        description: '在线注册试用账号，或预约 15 分钟 1 对 1 实机演示与 7 天独立体验环境',
+        url: trialUrl,
+      },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    '@id': `${siteOrigin}#software`,
+    name: 'SailAI',
+    alternateName: [
+      'SailCRM',
+      'SailCRM 外贸客户与业务管理系统',
+      'SailAI 外贸管理系统',
+      'SailAI AI 原生外贸业务系统',
+    ],
+    applicationCategory: 'BusinessApplication',
+    applicationSubCategory: '外贸 CRM / 出海营销与工贸管理系统',
+    operatingSystem: 'Web, Android',
+    url: siteOrigin,
+    ...(demoUrl ? { installUrl: demoUrl } : {}),
+    image: ogImageUrl,
+    inLanguage: 'zh-CN',
+    description:
+      'SailAI 是面向中国外贸与工贸一体企业的智能业务操作系统：融合 24h 员工个人数字分身、独创「九招制胜」AI 销售教练、官网 10 页零幻觉背调、独立子域名 EDM、1 分钟老样单 1:1 还原英文 PI、BOM 三路排产与驻厂 AQL 验货、五项商业机密列级物理隔离、多币种水单真净利核算与 100% 独立私有化 PostgreSQL 数据库。',
+    featureList: [
+      'AI 接待个人数字分身：跨时区夜间秒回询盘、克隆本人风格、7 大商务红线自动熔断',
+      '独创「九招制胜」AI 销售教练：拦截无条件降价、设标换量实时话术与每周团队取证复盘',
+      '实时 AI 海外潜客挖掘与官网 10 页零幻觉核验 + 独立子域名 100 分预检安全 EDM',
+      'SailPrint 多模态免录单：聊天记录、语音与老表格 1 分钟生成带印章正式英文 PI（39 类单据预填）',
+      '外贸多单证与信用证 L/C 六单证红黄绿灯交叉审单 + 内置 12,030 条官方海关编码',
+      '五项商业机密列级物理隔离（防飞单、防 AI 套话）+ 签单/水单/真净利三口径唯一真账本',
+      '54 张业务表单零代码即改即用 + AI 规则中心 50 客沙盒试跑 + 独享私有库同库零迁移升级',
+    ],
+    publisher: {
+      '@id': `${siteOrigin}#organization`,
+    },
+    offers: {
+      '@type': 'Offer',
+      name: '7 天免费独立私有体验环境',
+      price: '0',
+      priceCurrency: 'CNY',
+      availability: 'https://schema.org/InStock',
+      url: trialUrl,
+      description: '提供 7 天免费独立私有体验环境，按团队规模与工贸业务链路量身定制配置与报价方案',
+    },
+  },
+  ...promoVideoList.map((v) => buildVideoJsonLd(v, siteOrigin)),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: homeExecutiveFaqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a,
+      },
+    })),
+  },
+];
+---
+
+<Site
+  title="SailAI (SailCRM)｜专为外贸公司与工贸工厂打造的智能业务管理系统"
+  description="SailAI（原 SailCRM）面向中国外贸与工贸制造企业：深挖海外买家、半夜自动接询盘、AI 谈单保毛利、1 分钟老报价表变英文 PI、跟单验货与每家公司独立专属数据库。"
+  structuredData={homeStructuredData}
+  headerTone="light"
+  preloadImage="/images/hero-dawn-voyage.webp"
+>
+  <Home />
+
+  <!-- ACT 6 (Port Horizon Monograph -> Obsidian Footer): Crisp Trial Slab -->
+  <section class="of-finale-bleed" id="quick-inquiry" aria-labelledby="finale-heading">
+    <div class="of-finale-backdrop" aria-hidden="true"></div>
+
+    <div class="container of-finale-grid">
+      <div class="of-finale-left">
+        <span class="ps-eyebrow ps-eyebrow--dark">
+          <i class="ps-eyebrow-dot" aria-hidden="true"></i>
+          SailAI · 免费开通 7 天独立试用
+        </span>
+        <h2 id="finale-heading">
+          <span class="tw-light">亲自跑一笔真实业务，</span><br />
+          <span class="tw-strong">好用再做决定。</span>
+        </h2>
+        <p class="of-finale-lead">
+          不讲空洞 PPT。直接拿您公司正在跟进的海外客户，或用了多年的老报价表，15 分钟现场试出效果。
+        </p>
+
+        <div class="of-finale-perks">
+          <span>✓ 其他业务系统与老 Excel 表格轻松迁入 · 每家企业独立专属数据库</span>
+          <span>✓ 方案顾问微信：<strong class="vs-num">{advisorWechat}</strong>（工作日 15 分钟内响应）</span>
+        </div>
+
+        {demoUrl && (
+          <div style="margin-top:24px;">
+            <a
+              href={demoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="of-btn of-btn--white"
+            >
+              直接进入在线体验站
+              <Icon name="arrow" size={15} />
+            </a>
+          </div>
+        )}
+      </div>
+
+      <div class="of-glass-cabin">
+        <div class="of-cabin-head">
+          <h3>申请 7 天免费试用 / 预约 15 分钟演示</h3>
+        </div>
+
+        <BookingForm
+          idPrefix="hi"
+          defaultSource="footer"
+          submitLabel="获取独立体验账号"
+          showWechatAlt={true}
+          wechatConsultSource="首页收尾区微信直连"
+        />
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const managedVideos = Array.from(
+      document.querySelectorAll<HTMLVideoElement>('[data-cockpit-video], [data-loop-video]'),
+    );
+
+    managedVideos.forEach((vid) => {
+      const markReady = () => vid.classList.add('is-ready');
+      if (reducedMotion.matches) {
+        vid.pause();
+      } else {
+        if (vid.readyState >= 2) markReady();
+        vid.addEventListener('loadeddata', markReady, { once: true });
+        vid.addEventListener('playing', markReady, { once: true });
+
+        const io = new IntersectionObserver(
+          (entries) => {
+            const visible = entries[0]?.isIntersecting ?? true;
+            if (visible) {
+              const lazySrc = vid.dataset.src;
+              if (lazySrc && !vid.getAttribute('src')) {
+                vid.src = lazySrc;
+              }
+              vid.play().catch(() => {});
+            } else {
+              vid.pause();
+            }
+          },
+          { threshold: 0.05, rootMargin: '250px 0px' },
+        );
+        io.observe(vid);
+      }
+    });
+  </script>
+</Site>

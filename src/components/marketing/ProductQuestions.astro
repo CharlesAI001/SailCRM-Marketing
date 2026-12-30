@@ -1,0 +1,209 @@
+---
+import type { ProductTopic } from '../../data/topics';
+import Icon from './Icon.astro';
+interface Props {
+  topic: ProductTopic;
+}
+const { topic } = Astro.props;
+const questions: Record<ProductTopic['slug'], string[]> = {
+  customers: [
+    '展会导入名单时，怎么避免同事重复报价？',
+    '手机上的客户聊天怎样归入公司档案？',
+    '手写一句“已跟进”，就能一直占着客户吗？',
+  ],
+  quotation: [
+    '新产品还没建档，能先报价吗？',
+    '导出表格、询问 AI 时，价格权限还有效吗？',
+    '寄样转大货后，客户再改数量怎么办？',
+  ],
+  delivery: [
+    '仓库盘点时还可以继续收发货吗？',
+    '验货不合格，跟单员可以直接放行吗？',
+    '多个订单拼柜，客户信息和费用怎么处理？',
+  ],
+  insights: [
+    '货代的账单还没来，利润报表怎么显示？',
+    '美元出口和人民币内销能一起管理吗？',
+    '尾款还没收到，业务员的提成怎么算？',
+  ],
+  collaboration: [
+    '把仓库同事拉进订单群，会看到外销价吗？',
+    '员工离职，客户和历史业绩怎么交接？',
+    '出差、寄样的报销怎样计入订单成本？',
+  ],
+};
+const extra: Record<ProductTopic['slug'], [string, string]> = {
+  customers: [
+    '老客户的包装要求，交接时能一起带走吗？',
+    '在客户档案里记录彩盒印刷要求和出运前的测试提醒。接手人打开档案时，还能查到历史邮件、样品照片和语音。',
+  ],
+  quotation: [
+    '报完单价，装箱数量怎么算？',
+    '按内盒 12 件、中箱 4 盒计算，每箱装 48 件。填入订购量后自动计算箱数、总体积和毛净重，支持查询海关编码和退税率。',
+  ],
+  delivery: [
+    '海运费和人民币港杂怎么记？',
+    '同一出货单可以分别记录美元海运费和人民币拖车、报关等费用。出货后收到查验费或滞箱费账单，也能补录到对应订单。',
+  ],
+  insights: [
+    '哪些订单需要催款，主管怎么查？',
+    '在团队绩效报表里设置回复率和逾期天数的提醒线。点击异常数字查看原订单、客户和待收尾款。',
+  ],
+  collaboration: [
+    '人在工厂没有信号，能记录跟进吗？',
+    '手机端支持暂存草稿和语音记录。出差时还可以听早报，了解昨日到账和临近交期的订单。',
+  ],
+};
+const items = topic.painFixes.map(([, answer], i) => [questions[topic.slug][i], answer]);
+if (topic.slug === 'customers')
+  items[1][1] =
+    '可以扫码连接 WhatsApp，或在已登录的网页端同步消息和附件。邮件和平台询盘也会归入对应的客户档案。';
+if (topic.slug === 'quotation')
+  items[2][1] =
+    '样品单可转为大货单。直接在原单改数量和单价，单号不变，历史报价 PDF 和历次变更记录都能回查。';
+const [question, answer] = extra[topic.slug];
+---
+
+<section class="questions" aria-label={topic.short + '常见问题'}>
+  <div class="container layout">
+    <div>
+      <span>03　/　{topic.short}</span>
+      <h2>常见业务问题</h2>
+      <a href="/contact/?source=product">
+        预约实机演示 <Icon name="arrow" size={16} />
+      </a>
+    </div>
+    <div class="items">
+      {[...items, [question, answer]].map(([q, a], i) => (
+        <details name={topic.slug + '-details'} open={i === 0}>
+          <summary>
+            {q}
+            <i aria-hidden="true">
+              <Icon name="chevron" size={17} />
+            </i>
+          </summary>
+          <p>{a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .questions {
+    background: white;
+    color: #101f36;
+    font: 15px/1.7 var(--font-sans);
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 36% 60%;
+    gap: 4%;
+    padding-block: clamp(34px, 3.5vw, 58px);
+  }
+  .layout span,
+  .layout a {
+    color: #165bec;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .layout h2 {
+    margin: 8px 0 14px;
+    font-size: clamp(26px, 2.4vw, 38px);
+    line-height: 1.4;
+  }
+  .layout a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+  }
+  .items {
+    border-top: 1px solid #dce6f5;
+  }
+  details {
+    border-bottom: 1px solid #dce6f5;
+  }
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    list-style: none;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 15px 0;
+    cursor: pointer;
+    scroll-margin-block: 100px;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary i {
+    display: flex;
+    color: #165bec;
+  }
+  summary i {
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    background: #eff5ff;
+  }
+  details[open] i,
+  summary:hover i {
+    background: #165bec;
+    color: white;
+  }
+  details[open] i {
+    transform: rotate(180deg);
+  }
+  details[open] summary,
+  summary:hover {
+    color: #165bec;
+  }
+  details p {
+    margin: 0 26px 16px 0;
+    color: #52647c;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    summary i {
+      transition:
+        transform 0.25s,
+        background-color 0.2s,
+        color 0.2s;
+    }
+    details[open] p {
+      animation: expand 0.3s ease-out;
+    }
+    @keyframes expand {
+      from {
+        opacity: 0;
+        translate: 0 -4px;
+      }
+    }
+  }
+  @media (max-width: 910px) {
+    .layout {
+      display: block;
+      max-width: 680px;
+      padding-block: 28px;
+    }
+    .layout > div:first-child {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .layout span {
+      width: 100%;
+    }
+    summary {
+      font-size: 15px;
+    }
+    details p {
+      font-size: 14px;
+    }
+  }
+</style>

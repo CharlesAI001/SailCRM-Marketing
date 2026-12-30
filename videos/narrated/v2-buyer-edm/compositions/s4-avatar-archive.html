@@ -1,0 +1,712 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/NotoSansSC-VF.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #f2f9f9;
+      font-family: "Outfit", "Noto Sans SC", sans-serif;
+      color: #0b1922;
+    }
+    .s4-canvas-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(960px 560px at 28% 50%, rgba(8, 145, 178, 0.09) 0%, rgba(242, 249, 249, 0) 70%),
+        #f2f9f9;
+      pointer-events: none;
+    }
+    .s4-grid-pattern {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(14, 116, 144, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(14, 116, 144, 0.055) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+    #s4-stage-wrap {
+      position: absolute;
+      inset: 0;
+    }
+    #s4-cam {
+      position: absolute;
+      inset: 0;
+    }
+
+    /* Top Continuous Pipeline Stepper */
+    #s4-stepper {
+      position: absolute;
+      left: 64px;
+      right: 64px;
+      top: 34px;
+      height: 76px;
+      background: #ffffff;
+      border: 1.5px solid #cbe4e8;
+      border-radius: 20px;
+      padding: 0 28px;
+      box-shadow: 0 14px 32px -16px rgba(11, 25, 34, 0.10);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      z-index: 25;
+    }
+    .s4-brand-mini {
+      display: inline-flex;
+      align-items: center;
+      padding-right: 14px;
+      border-right: 1.5px solid #cbe4e8;
+    }
+    .s4-step-done {
+      font-size: 28px;
+      font-weight: 800;
+      color: #047857;
+      white-space: nowrap;
+    }
+    .s4-step-active {
+      padding: 10px 24px;
+      border-radius: 12px;
+      background: #0e7490;
+      color: #ffffff;
+      font-size: 29px;
+      font-weight: 800;
+      white-space: nowrap;
+      box-shadow: 0 10px 22px -10px rgba(14, 116, 144, 0.55);
+    }
+    .s4-line-done {
+      flex: 1;
+      height: 3px;
+      background: #0e7490;
+      border-radius: 2px;
+    }
+
+    /* Bridge Conduit between Left 02:40 AM Chat & Right 4-Channel Vault */
+    .s4-bridge-svg {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      z-index: 16;
+      pointer-events: none;
+    }
+
+    /* Left Cross-Timezone AI Digital Avatar Card with Nocturnal 02:40 AM Office Visual Banner */
+    #s4-avatar-card {
+      position: absolute;
+      left: 64px;
+      top: 130px;
+      width: 888px;
+      bottom: 52px;
+      background: #ffffff;
+      border: 2.5px solid #0891b2;
+      border-radius: 26px;
+      padding: 18px 24px 20px;
+      box-shadow: 0 24px 56px -20px rgba(8, 145, 178, 0.22);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 12;
+      overflow: hidden;
+    }
+    .s4-night-hero {
+      width: 100%;
+      height: 178px;
+      border-radius: 18px;
+      border: 1.5px solid #234254;
+      background: #0b161e;
+      padding: 9px;
+      display: flex;
+      align-items: stretch;
+      gap: 18px;
+    }
+    .s4-night-photo-box {
+      width: 284px;
+      height: 160px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid #234254;
+      flex-shrink: 0;
+      background: url("assets/images/night_desk_dual_tz.jpg") center / cover no-repeat #091219;
+    }
+    .s4-night-vid-wrap {
+      width: 100%;
+      height: 100%;
+    }
+    #s4-night-vid {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 50%;
+      display: block;
+    }
+    .s4-night-hud {
+      flex: 1;
+      padding: 6px 10px 6px 2px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s4-tz-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .s4-cn-tz {
+      font-size: 28px;
+      font-weight: 900;
+      color: #e0f2fe;
+      white-space: nowrap;
+    }
+    .s4-wa-pill {
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: #047857;
+      color: #ffffff;
+      font-size: 28px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .s4-night-sub {
+      font-size: 28px;
+      font-weight: 700;
+      color: #7dd3fc;
+      white-space: nowrap;
+    }
+
+    #s4-buyer-msg {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .s4-buyer-pic {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 18%;
+      border: 2.5px solid #0e7490;
+      flex-shrink: 0;
+    }
+    .s4-buyer-bubble {
+      flex: 1;
+      background: #f4fafa;
+      border: 1.5px solid #cbe4e8;
+      border-radius: 6px 20px 20px 20px;
+      padding: 13px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .s4-buyer-tag {
+      font-size: 28px;
+      font-weight: 800;
+      color: #0e7490;
+      white-space: nowrap;
+    }
+    .s4-buyer-en {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #0b1922;
+    }
+
+    .s4-ai-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+    #s4-typing-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: #0e7490;
+    }
+    .s4-tdot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ffffff;
+    }
+    #s4-ai-tag {
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: #ecfeff;
+      border: 1.5px solid #67e8f9;
+      color: #0e7490;
+      font-size: 28px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    #s4-ai-b1 {
+      align-self: flex-end;
+      width: 94%;
+      background: #0e7490;
+      color: #ffffff;
+      border-radius: 20px 6px 20px 20px;
+      padding: 14px 20px;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.36;
+    }
+    #s4-ai-b2 {
+      align-self: flex-end;
+      width: 94%;
+      background: #ecfdf5;
+      border: 1.5px solid #6ee7b7;
+      color: #0b1922;
+      border-radius: 20px 6px 20px 20px;
+      padding: 14px 20px;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.36;
+    }
+
+    #s4-guardrail {
+      background: #fff7ed;
+      border: 2px solid #ea580c;
+      border-radius: 16px;
+      padding: 13px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .s4-guard-line1 {
+      font-size: 28px;
+      font-weight: 900;
+      color: #9a3412;
+      white-space: nowrap;
+    }
+    .s4-guard-line2 {
+      font-size: 28px;
+      font-weight: 800;
+      color: #065f46;
+      white-space: nowrap;
+    }
+
+    /* Right 4-Channel Zero-Ban Asset Sink */
+    #s4-sink-card {
+      position: absolute;
+      left: 980px;
+      top: 130px;
+      width: 876px;
+      bottom: 52px;
+      background: #ffffff;
+      border: 2px solid #80cedc;
+      border-radius: 26px;
+      padding: 20px 26px;
+      box-shadow: 0 22px 50px -20px rgba(11, 25, 34, 0.14);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 12;
+    }
+    .s4-sink-head {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .s4-sink-h {
+      font-size: 32px;
+      font-weight: 900;
+      color: #0b1922;
+      white-space: nowrap;
+    }
+    .s4-sink-sub {
+      font-size: 28px;
+      font-weight: 700;
+      color: #334e5e;
+      white-space: nowrap;
+    }
+
+    .s4-chan-list {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+    .s4-chan-row {
+      position: relative;
+      background: #f5fbfb;
+      border: 1.5px solid #b5dce2;
+      border-radius: 16px;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      overflow: hidden;
+    }
+    .s4-chan-name {
+      font-size: 28px;
+      font-weight: 800;
+      color: #0b1922;
+      white-space: nowrap;
+    }
+    .s4-chan-pipe {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 28px;
+      font-weight: 800;
+      color: #0e7490;
+      white-space: nowrap;
+    }
+    .s4-chan-stream {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 120px;
+      height: 4px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(8, 145, 178, 0) 0%, #0891b2 80%, #10b981 100%);
+    }
+
+    .s4-funnel-svg {
+      width: 100%;
+      height: 42px;
+      display: block;
+    }
+
+    #s4-vault-card {
+      background: #ecfdf5;
+      border: 2.5px solid #059669;
+      border-radius: 22px;
+      padding: 16px 22px;
+      box-shadow: 0 18px 40px -16px rgba(5, 150, 105, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .s4-vault-badge-icon {
+      width: 86px;
+      height: 86px;
+      border-radius: 18px;
+      background: #0b161e;
+      border: 2px solid #059669;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .s4-vault-info {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .s4-vault-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .s4-vault-title {
+      font-size: 30px;
+      font-weight: 900;
+      color: #0b1922;
+      white-space: nowrap;
+    }
+    #s4-sync-count {
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: #d1fae5;
+      border: 1.5px solid #059669;
+      color: #065f46;
+      font-family: "Outfit", "Noto Sans SC", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .s4-vault-badge {
+      align-self: flex-start;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: #047857;
+      color: #ffffff;
+      font-size: 28px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    #s4-closing-wipe {
+      position: absolute;
+      inset: 0;
+      background: #f2f9f9;
+      z-index: 30;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s4-avatar-archive" data-start="0" data-duration="12.36" data-width="1920" data-height="1080">
+    <div class="s4-canvas-bg" data-layout-ignore></div>
+    <div class="s4-grid-pattern" data-layout-ignore></div>
+
+    <div id="s4-stage-wrap" data-layout-allow-overflow>
+      <div id="s4-cam">
+        <div id="s4-stepper">
+          <div class="s4-brand-mini">
+            <svg viewBox="218 158 598 542" fill="none" width="38" height="38" data-layout-ignore>
+              <path d="M319.90 401.91C369.05 427.55 399.15 481.83 389.51 537.78C376.06 615.82 297.40 635.70 229.92 623.10C282.02 560.38 331.29 487.91 319.90 401.91Z" fill="#9582F6" />
+              <path d="M363.40 295.05C457.95 320.91 541.56 409.84 521.66 513.45C504.15 604.68 411.26 651.16 326.55 660.10C442.08 569.61 424.54 411.95 363.40 295.05Z" fill="#575CD1" />
+              <path d="M425.40 170.75C519.21 198.03 609.43 245.01 679.09 314.11C741.17 375.68 824.82 468.46 801.30 557.00C767.60 683.86 530.52 675.96 416.00 686.70C510.03 634.03 555.80 545.46 537.35 437.00C521.09 341.42 485.82 247.08 425.40 170.75Z" fill="#276AED" />
+            </svg>
+          </div>
+          <span class="s4-step-done">✓ ① 官网 10 页背调</span>
+          <span class="s4-line-done" data-layout-ignore></span>
+          <span class="s4-step-done">✓ ② 独立子域 100 分发信</span>
+          <span class="s4-line-done" data-layout-ignore></span>
+          <span class="s4-step-active">③ AI 分身跨时区夜守 &amp; 四渠道归档</span>
+        </div>
+
+        <svg class="s4-bridge-svg" viewBox="0 0 1920 1080" fill="none" data-layout-ignore>
+          <path id="s4-bridge-path" d="M 952 660 C 968 660, 964 420, 980 420" stroke="#0891B2" stroke-width="5" stroke-linecap="round" />
+          <circle id="s4-bridge-dot" cx="980" cy="420" r="8" fill="#059669" stroke="#FFFFFF" stroke-width="2.5" />
+        </svg>
+
+        <div id="s4-avatar-card" data-layout-allow-caption-zone>
+          <!-- Nocturnal 02:40 AM Sleeping Office Atmosphere Split Header (Full Uncropped 16:9 Photo!) -->
+          <div class="s4-night-hero">
+            <div class="s4-night-photo-box">
+              <div id="s4-night-vid-wrap" class="s4-night-vid-wrap">
+                <video
+                  id="s4-night-vid"
+                  class="clip"
+                  src="assets/videos/s4-night-office.mp4"
+                  muted
+                  playsinline
+                  data-start="0"
+                  data-hf-media-start-basis="local"
+                  data-duration="12.32"
+                  data-playback-rate="0.79"
+                  data-track-index="1"
+                ></video>
+              </div>
+            </div>
+            <div class="s4-night-hud">
+              <div class="s4-tz-row">
+                <span class="s4-cn-tz">🌙 北京 02:40 AM · 团队熟睡</span>
+                <span class="s4-wa-pill">☀️ 询盘秒接</span>
+              </div>
+              <span class="s4-night-sub">无人熬夜盯手机 · 个人 AI 分身值守</span>
+            </div>
+          </div>
+
+          <div id="s4-buyer-msg">
+            <img class="s4-buyer-pic" src="assets/images/buyer_mark_tight.jpg" alt="Mark Sullivan" />
+            <div class="s4-buyer-bubble">
+              <span class="s4-buyer-tag">Mark Sullivan · WhatsApp 询盘</span>
+              <span class="s4-buyer-en">"Can you OEM 1,500 pcs 1200W LiFePO4? What's your bottom factory cost?"</span>
+            </div>
+          </div>
+
+          <div class="s4-ai-head-row">
+            <div id="s4-typing-pill" data-layout-ignore>
+              <span id="s4-td1" class="s4-tdot"></span>
+              <span id="s4-td2" class="s4-tdot"></span>
+              <span id="s4-td3" class="s4-tdot"></span>
+            </div>
+            <div id="s4-ai-tag">🤖 业务员个人 AI 数字分身（克隆语气 · 拟人拆泡）</div>
+          </div>
+
+          <div id="s4-ai-b1">Hi Mark！UL2743 1200W 现成模具随时排产，1,500 台洛杉矶港交期 28 天稳妥交付。</div>
+
+          <div id="s4-ai-b2">已为您登记 1,500 台定制参数，明早 08:30 经理亲自为您核发正式阶梯方案！</div>
+
+          <div id="s4-guardrail">
+            <span class="s4-guard-line1">🛡️ 7 大红线熔断：遇底价议价绝不乱报价</span>
+            <span class="s4-guard-line2">✓ 物理隔离工厂底价 · 08:30 生成人工交接简报</span>
+          </div>
+        </div>
+
+        <div id="s4-sink-card" data-layout-allow-caption-zone>
+          <div class="s4-sink-head">
+            <span class="s4-sink-h">四渠道零封号全量资产归档</span>
+            <span class="s4-sink-sub">告别协议外挂封号与飞单风险 · 自动汇聚企业私有库</span>
+          </div>
+
+          <div class="s4-chan-list">
+            <div id="s4-ch-1" class="s4-chan-row">
+              <span class="s4-chan-name">💬 WhatsApp（SailWA 零内容留存网关）</span>
+              <span class="s4-chan-pipe">→ 实时归档</span>
+              <div id="s4-st-1" class="s4-chan-stream" data-layout-ignore></div>
+            </div>
+            <div id="s4-ch-2" class="s4-chan-row">
+              <span class="s4-chan-name">✉️ 企业深度邮箱（双向同步 &amp; 追踪）</span>
+              <span class="s4-chan-pipe">→ 实时归档</span>
+              <div id="s4-st-2" class="s4-chan-stream" data-layout-ignore></div>
+            </div>
+            <div id="s4-ch-3" class="s4-chan-row">
+              <span class="s4-chan-name">🔗 LinkedIn（白标零封号插件）</span>
+              <span class="s4-chan-pipe">→ 实时归档</span>
+              <div id="s4-st-3" class="s4-chan-stream" data-layout-ignore></div>
+            </div>
+            <div id="s4-ch-4" class="s4-chan-row">
+              <span class="s4-chan-name">🌐 阿里国际站（撞库同步插件）</span>
+              <span class="s4-chan-pipe">→ 实时归档</span>
+              <div id="s4-st-4" class="s4-chan-stream" data-layout-ignore></div>
+            </div>
+          </div>
+
+          <svg class="s4-funnel-svg" viewBox="0 0 824 42" fill="none" data-layout-ignore>
+            <path class="s4-funnel-path" d="M 110 2 C 110 24, 412 18, 412 38" stroke="#0891B2" stroke-width="3.2" stroke-linecap="round" />
+            <path class="s4-funnel-path" d="M 288 2 C 288 22, 412 18, 412 38" stroke="#0891B2" stroke-width="3.2" stroke-linecap="round" />
+            <path class="s4-funnel-path" d="M 536 2 C 536 22, 412 18, 412 38" stroke="#0891B2" stroke-width="3.2" stroke-linecap="round" />
+            <path class="s4-funnel-path" d="M 714 2 C 714 24, 412 18, 412 38" stroke="#0891B2" stroke-width="3.2" stroke-linecap="round" />
+            <circle id="s4-pdot-1" cx="110" cy="2" r="5" fill="#10B981" />
+            <circle id="s4-pdot-2" cx="714" cy="2" r="5" fill="#0891B2" />
+            <circle id="s4-funnel-hub" cx="412" cy="35" r="7" fill="#059669" />
+          </svg>
+
+          <div id="s4-vault-card">
+            <div class="s4-vault-badge-icon" data-layout-ignore>
+              <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+                <path d="M8 48L24 20L35 37L43 25L56 48H8Z" fill="#0E7490" stroke="#34D399" stroke-width="2.5" stroke-linejoin="round" />
+                <path d="M35 12L28 25H35L31 36L42 22H34L35 12Z" fill="#F97316" />
+              </svg>
+            </div>
+            <div class="s4-vault-info">
+              <div class="s4-vault-title-row">
+                <span class="s4-vault-title">🗄️ VoltPeak 360° 客户档案</span>
+                <span id="s4-sync-count">46 条记录实时入库</span>
+              </div>
+              <span class="s4-vault-badge">✓ 100% 沉淀企业私有库 · 人走客资永不丢</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="s4-closing-wipe" data-layout-ignore data-layout-allow-occlusion></div>
+    </div>
+  </div>
+
+  <script>
+    const syncEl = document.getElementById("s4-sync-count");
+    const bridgePath = document.getElementById("s4-bridge-path");
+    const bridgeLen = bridgePath && bridgePath.getTotalLength ? bridgePath.getTotalLength() : 280;
+    gsap.set(bridgePath, { strokeDasharray: bridgeLen, strokeDashoffset: bridgeLen, autoAlpha: 0 });
+    gsap.set("#s4-bridge-dot", { scale: 0, autoAlpha: 0, svgOrigin: "980 420" });
+
+    const funnelPaths = document.querySelectorAll(".s4-funnel-path");
+    funnelPaths.forEach((p) => {
+      const len = p.getTotalLength ? p.getTotalLength() : 320;
+      gsap.set(p, { strokeDasharray: len, strokeDashoffset: len, autoAlpha: 0 });
+    });
+    gsap.set("#s4-funnel-hub", { scale: 0, autoAlpha: 0, svgOrigin: "412 35" });
+    gsap.set(["#s4-pdot-1", "#s4-pdot-2"], { autoAlpha: 0 });
+    gsap.set(["#s4-st-1", "#s4-st-2", "#s4-st-3", "#s4-st-4"], { x: -130 });
+
+    gsap.set("#s4-cam", { transformOrigin: "960px 560px", scale: 1.018, x: 14, y: -4 });
+    gsap.set(".s4-grid-pattern", { transformOrigin: "960px 540px", scale: 1.05, x: 20 });
+    gsap.set("#s4-avatar-card", { transformOrigin: "left center", scale: 1.018 });
+    gsap.set("#s4-sink-card", { transformOrigin: "right center", scale: 0.98 });
+    gsap.set("#s4-night-vid-wrap", { transformOrigin: "50% 50%", scale: 1 });
+    gsap.set("#s4-typing-pill", { autoAlpha: 0, scale: 0.85 });
+    gsap.set(["#s4-ai-b1", "#s4-ai-b2", "#s4-guardrail"], { autoAlpha: 0, y: 18 });
+    gsap.set("#s4-closing-wipe", { clipPath: "inset(0% 0% 0% 100%)" });
+
+    const tl = gsap.timeline({ paused: true });
+
+    /* Phase 1 (0.00 - 6.12s): Camera framed on 02:40 AM Night-Watch Chat + Live Typing Physics */
+    tl.fromTo("#s4-stepper", { y: -16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.34, ease: "power2.out" }, 0.02);
+    tl.fromTo("#s4-avatar-card", { x: -24, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.38, ease: "power3.out" }, 0.06);
+    tl.fromTo("#s4-sink-card", { x: 24, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.38, ease: "power3.out" }, 0.14);
+
+    tl.fromTo("#s4-buyer-msg", { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.36, ease: "back.out(1.4)" }, 0.45);
+    tl.fromTo("#s4-ai-tag", { y: 12, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.28, ease: "power2.out" }, 1.45);
+
+    /* Live 3-dot typing pulse before Bubble 1 pops! */
+    tl.fromTo("#s4-typing-pill", { autoAlpha: 0, scale: 0.85 }, { autoAlpha: 1, scale: 1, duration: 0.18, ease: "back.out(1.6)", immediateRender: false }, 1.55);
+    tl.fromTo(["#s4-td1", "#s4-td2", "#s4-td3"], { y: 0 }, { y: -5, duration: 0.16, stagger: 0.06, yoyo: true, repeat: 3, immediateRender: false }, 1.60);
+    tl.to("#s4-typing-pill", { autoAlpha: 0, scale: 0.8, duration: 0.14 }, 2.18);
+
+    tl.fromTo("#s4-ai-b1", { y: 18, scale: 0.97, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, duration: 0.36, ease: "back.out(1.4)", immediateRender: false }, 2.22);
+    tl.fromTo("#s4-ai-b2", { y: 18, scale: 0.97, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, duration: 0.36, ease: "back.out(1.4)", immediateRender: false }, 3.20);
+    tl.fromTo("#s4-guardrail", { y: 18, scale: 0.97, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, duration: 0.40, ease: "back.out(1.4)", immediateRender: false }, 4.18);
+
+    /* Phase 2 (6.14 - 12.36s): Bridge conduit draws + Smooth horizontal camera pan right to 4-Channel Private Vault! */
+    tl.to(bridgePath, { autoAlpha: 1, strokeDashoffset: 0, duration: 0.48, ease: "power2.inOut" }, 6.14);
+    tl.to("#s4-bridge-dot", { scale: 1, autoAlpha: 1, duration: 0.26, ease: "back.out(2)" }, 6.54);
+
+    tl.to("#s4-cam", { scale: 1.018, x: -14, y: -4, duration: 0.88, ease: "power2.inOut" }, 6.18);
+    tl.to(".s4-grid-pattern", { x: -26, duration: 0.95, ease: "power2.inOut" }, 6.18);
+    tl.to("#s4-avatar-card", { scale: 0.978, x: 6, duration: 0.84, ease: "power2.inOut" }, 6.18);
+    tl.to("#s4-sink-card", { scale: 1.022, x: -6, duration: 0.84, ease: "power2.inOut" }, 6.18);
+
+    tl.fromTo(
+      ["#s4-ch-1", "#s4-ch-2", "#s4-ch-3", "#s4-ch-4"],
+      { x: -20, autoAlpha: 0 },
+      { x: 0, autoAlpha: 1, stagger: 0.20, duration: 0.36, ease: "power2.out", immediateRender: false },
+      6.52
+    );
+
+    /* Continuous data stream pulses across all 4 channels */
+    tl.fromTo(
+      ["#s4-st-1", "#s4-st-2", "#s4-st-3", "#s4-st-4"],
+      { x: -130 },
+      { x: 860, duration: 1.45, stagger: 0.16, repeat: 2, ease: "none", immediateRender: false },
+      7.05
+    );
+
+    tl.to(funnelPaths, { autoAlpha: 1, strokeDashoffset: 0, duration: 0.46, stagger: 0.08, ease: "power2.out" }, 7.30);
+    tl.to("#s4-funnel-hub", { scale: 1, autoAlpha: 1, duration: 0.28, ease: "back.out(2)" }, 7.75);
+    tl.fromTo(
+      "#s4-pdot-1",
+      { autoAlpha: 1, attr: { cx: 110, cy: 2 } },
+      { autoAlpha: 1, attr: { cx: 412, cy: 35 }, duration: 0.95, repeat: 3, ease: "power1.in", immediateRender: false },
+      7.82
+    );
+    tl.fromTo(
+      "#s4-pdot-2",
+      { autoAlpha: 1, attr: { cx: 714, cy: 2 } },
+      { autoAlpha: 1, attr: { cx: 412, cy: 35 }, duration: 0.95, repeat: 3, ease: "power1.in", immediateRender: false },
+      8.25
+    );
+
+    tl.fromTo(
+      "#s4-vault-card",
+      { y: 18, scale: 0.97, autoAlpha: 0 },
+      { y: 0, scale: 1, autoAlpha: 1, duration: 0.44, ease: "back.out(1.4)", immediateRender: false },
+      7.92
+    );
+
+    const syncState = { n: 12 };
+    tl.fromTo(
+      syncState,
+      { n: 12 },
+      {
+        n: 46,
+        duration: 3.02,
+        ease: "power2.out",
+        immediateRender: false,
+        onUpdate: () => {
+          syncEl.textContent = `${Math.round(syncState.n)} 条记录实时入库`;
+        },
+      },
+      8.18
+    );
+
+    /* Pull back to full dual-stage view & clean architectural wipe into Scene 5 */
+    tl.to(["#s4-cam", "#s4-avatar-card", "#s4-sink-card"], { scale: 1, x: 0, y: 0, duration: 0.56, ease: "power2.inOut" }, 11.35);
+    tl.to(".s4-grid-pattern", { x: 0, scale: 1, duration: 0.56, ease: "power2.inOut" }, 11.35);
+    tl.fromTo(
+      "#s4-closing-wipe",
+      { clipPath: "inset(0% 0% 0% 100%)" },
+      { clipPath: "inset(0% 0% 0% 0%)", duration: 0.36, ease: "power3.inOut", immediateRender: false },
+      11.98
+    );
+
+    window.__timelines["s4-avatar-archive"] = tl;
+  </script>
+</template>

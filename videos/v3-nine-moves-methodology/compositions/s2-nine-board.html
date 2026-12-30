@@ -1,0 +1,338 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/NotoSansSC-VF.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "DingTalkJinBuTi";
+      src: url("assets/fonts/DingTalk-JinBuTi.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "MontserratCustom";
+      src: url("assets/fonts/Montserrat-ExtraBold.ttf") format("truetype");
+      font-weight: 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #06132c;
+      font-family: "Noto Sans SC", sans-serif;
+      color: #ffffff;
+    }
+    #s2-camera {
+      position: absolute;
+      inset: 0;
+      transform-origin: 310px 790px;
+    }
+    .s2-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(960px 460px at 50% 42%, rgba(37, 99, 235, 0.34) 0%, transparent 72%),
+        #06132c;
+      pointer-events: none;
+    }
+    .s2-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(96, 165, 250, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(96, 165, 250, 0.08) 1px, transparent 1px);
+      background-size: 56px 56px;
+      pointer-events: none;
+    }
+
+    #s2-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+    }
+
+    /* Header */
+    .s2-head {
+      position: absolute;
+      left: 96px;
+      right: 96px;
+      top: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s2-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .s2-mark {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      background: #ffffff;
+      border: 2px solid #93c5fd;
+      display: grid;
+      place-items: center;
+    }
+    .s2-title {
+      font-size: 52px;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .s2-title span { color: #38bdf8; }
+    .s2-tag {
+      padding: 10px 26px;
+      border-radius: 999px;
+      background: rgba(15, 36, 78, 0.95);
+      border: 1.5px solid #38bdf8;
+      font-size: 29px;
+      font-weight: 800;
+      color: #e0f2fe;
+      white-space: nowrap;
+    }
+
+    /* Center 3-Stage Horizontal 9-Node Tactical Pipeline Rail (Distinct from 3x3 Grid & V1 Bento!) */
+    .s2-rail-card {
+      position: absolute;
+      left: 96px;
+      right: 96px;
+      top: 168px;
+      height: 416px;
+      border-radius: 30px;
+      padding: 28px 36px;
+      background: linear-gradient(160deg, rgba(14, 34, 74, 0.96) 0%, rgba(8, 20, 46, 0.98) 100%);
+      border: 2px solid rgba(56, 189, 248, 0.44);
+      box-shadow: 0 32px 72px -20px rgba(2, 6, 23, 0.9);
+      display: grid;
+      grid-template-columns: 1fr 1.25fr 0.85fr;
+      gap: 24px;
+    }
+    .s2-phase {
+      border-radius: 22px;
+      padding: 22px 24px;
+      background: rgba(8, 20, 46, 0.88);
+      border: 1.5px solid rgba(96, 165, 250, 0.3);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s2-ph-1 { border-top: 5px solid #38bdf8; }
+    .s2-ph-2 { border-top: 5px solid #3b82f6; }
+    .s2-ph-3 { border-top: 5px solid #10b981; }
+
+    .s2-ph-title {
+      font-size: 31px;
+      font-weight: 900;
+      color: #bae6fd;
+      white-space: nowrap;
+    }
+    .s2-ph-3 .s2-ph-title { color: #a7f3d0; }
+
+    .s2-nodes {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .s2-nodes-grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .s2-node {
+      padding: 13px 18px;
+      border-radius: 14px;
+      background: rgba(20, 44, 92, 0.92);
+      border: 1.5px solid rgba(125, 211, 252, 0.34);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 30px;
+      font-weight: 800;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .s2-node b {
+      font-family: "DingTalkJinBuTi", sans-serif;
+      font-size: 30px;
+      color: #38bdf8;
+    }
+    .s2-ph-3 .s2-node b { color: #34d399; }
+
+    /* Bottom 4 Exclusive SailAI AI Sales Coach Weapons */
+    .s2-weapons {
+      position: absolute;
+      left: 96px;
+      right: 96px;
+      bottom: 58px;
+      height: 214px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+    .s2-wcard {
+      border-radius: 24px;
+      padding: 24px 26px;
+      background: linear-gradient(155deg, rgba(16, 40, 86, 0.95) 0%, rgba(10, 24, 54, 0.98) 100%);
+      border: 1.5px solid rgba(96, 165, 250, 0.42);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    #s2-w1 {
+      background: linear-gradient(155deg, #1d4ed8 0%, #0284c7 100%);
+      border: 2.5px solid #bae6fd;
+      box-shadow: 0 24px 52px -12px rgba(37, 99, 235, 0.72);
+    }
+    .s2-w-idx {
+      font-family: "DingTalkJinBuTi", sans-serif;
+      font-size: 30px;
+      color: #7dd3fc;
+    }
+    #s2-w1 .s2-w-idx { color: #ffffff; }
+    .s2-w-name {
+      font-size: 33px;
+      font-weight: 900;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .s2-w-sub {
+      font-size: 29px;
+      font-weight: 700;
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+    #s2-w1 .s2-w-sub { color: #eff6ff; }
+
+    /* Ice-Daylight Morph Burst on 16.28s Bass Drop! */
+    #s2-daylight-flood {
+      position: absolute;
+      inset: 0;
+      background: #f4f8ff;
+      z-index: 40;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s2-nine-board" data-width="1920" data-height="1080">
+    <div id="s2-camera" data-layout-allow-overflow>
+      <div class="s2-bg" data-layout-ignore></div>
+      <div class="s2-grid" data-layout-ignore></div>
+
+      <div id="s2-stage" data-hold>
+        <div id="s2-head" class="s2-head">
+          <div class="s2-brand">
+            <div class="s2-mark">
+              <svg viewBox="218 158 598 542" fill="none" width="44" height="44" data-layout-ignore>
+                <path d="M319.90 401.91C369.05 427.55 399.15 481.83 389.51 537.78C376.06 615.82 297.40 635.70 229.92 623.10C282.02 560.38 331.29 487.91 319.90 401.91Z" fill="#9582F6" />
+                <path d="M363.40 295.05C457.95 320.91 541.56 409.84 521.66 513.45C504.15 604.68 411.26 651.16 326.55 660.10C442.08 569.61 424.54 411.95 363.40 295.05Z" fill="#575CD1" />
+                <path d="M425.40 170.75C519.21 198.03 609.43 245.01 679.09 314.11C741.17 375.68 824.82 468.46 801.30 557.00C767.60 683.86 530.52 675.96 416.00 686.70C510.03 634.03 555.80 545.46 537.35 437.00C521.09 341.42 485.82 247.08 425.40 170.75Z" fill="#276AED" />
+              </svg>
+            </div>
+            <div class="s2-title">SailAI · <span>「九招制胜」AI 销售教练</span></div>
+          </div>
+          <span class="s2-tag">全链路 9 招 × 4 大实战引擎</span>
+        </div>
+
+        <!-- 3-Stage 9-Move Tactical Rail -->
+        <div class="s2-rail-card">
+          <div id="s2-p1" class="s2-phase s2-ph-1">
+            <div class="s2-ph-title">阶段 I · 开口立信摸底</div>
+            <div class="s2-nodes">
+              <div class="s2-node"><b>01</b><span>建立信任</span></div>
+              <div class="s2-node"><b>02</b><span>客户解读</span></div>
+              <div class="s2-node"><b>03</b><span>激发需求</span></div>
+            </div>
+          </div>
+
+          <div id="s2-p2" class="s2-phase s2-ph-2">
+            <div class="s2-ph-title">阶段 II · 设标控盘守毛利</div>
+            <div class="s2-nodes-grid2">
+              <div class="s2-node"><b>04</b><span>促成立项</span></div>
+              <div class="s2-node"><b>05</b><span>引导指标</span></div>
+              <div class="s2-node"><b>06</b><span>屏蔽对手</span></div>
+              <div class="s2-node"><b>07</b><span>消除疑虑</span></div>
+            </div>
+          </div>
+
+          <div id="s2-p3" class="s2-phase s2-ph-3">
+            <div class="s2-ph-title">阶段 III · 锁款交付</div>
+            <div class="s2-nodes">
+              <div class="s2-node"><b>08</b><span>管理期望</span></div>
+              <div class="s2-node"><b>09</b><span>回收账款</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Exclusive AI Coach Weapons -->
+        <div class="s2-weapons">
+          <div id="s2-w1" class="s2-wcard">
+            <span class="s2-w-idx">WEAPON 01</span>
+            <strong class="s2-w-name">写信实时拆招</strong>
+            <span class="s2-w-sub">策略与正文分离</span>
+          </div>
+          <div id="s2-w2" class="s2-wcard">
+            <span class="s2-w-idx">WEAPON 02</span>
+            <strong class="s2-w-name">话术红黑榜</strong>
+            <span class="s2-w-sub">90 天逐句取证</span>
+          </div>
+          <div id="s2-w3" class="s2-wcard">
+            <span class="s2-w-idx">WEAPON 03</span>
+            <strong class="s2-w-name">AI 模拟陪练</strong>
+            <span class="s2-w-sub">沙盒通关再上阵</span>
+          </div>
+          <div id="s2-w4" class="s2-wcard">
+            <span class="s2-w-idx">WEAPON 04</span>
+            <strong class="s2-w-name">双周达标闭环</strong>
+            <span class="s2-w-sub">全团队复制销冠</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="s2-daylight-flood" data-layout-ignore data-layout-allow-occlusion></div>
+  </div>
+
+  <script>
+    gsap.set(["#s2-p1", "#s2-p2", "#s2-p3"], { autoAlpha: 0, y: 22 });
+    gsap.set(["#s2-w1", "#s2-w2", "#s2-w3", "#s2-w4"], { autoAlpha: 0, y: 24, scale: 0.95 });
+    gsap.set("#s2-daylight-flood", { autoAlpha: 0, clipPath: "circle(0% at 18% 78%)" });
+
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s2-head", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.26, ease: "expo.out" }, 0.04);
+    tl.fromTo(
+      ["#s2-p1", "#s2-p2", "#s2-p3"],
+      { autoAlpha: 0, y: 22 },
+      { autoAlpha: 1, y: 0, duration: 0.34, stagger: 0.12, ease: "expo.out", immediateRender: false },
+      0.22,
+    );
+    tl.fromTo(
+      ["#s2-w1", "#s2-w2", "#s2-w3", "#s2-w4"],
+      { autoAlpha: 0, y: 24, scale: 0.95 },
+      { autoAlpha: 1, y: 0, scale: 1, duration: 0.34, stagger: 0.08, ease: "back.out(1.45)", immediateRender: false },
+      0.75,
+    );
+
+    // Zoom into Weapon 01 ("写信实时拆招") right on the 16.28s Full Bass Drop!
+    tl.to("#s2-camera", { scale: 2.3, duration: 0.54, ease: "power3.in" }, 4.02);
+    tl.set("#s2-daylight-flood", { autoAlpha: 1 }, 4.18);
+    tl.fromTo(
+      "#s2-daylight-flood",
+      { clipPath: "circle(0% at 18% 78%)" },
+      { clipPath: "circle(165% at 18% 78%)", duration: 0.38, ease: "power3.in", immediateRender: false },
+      4.18,
+    );
+
+    window.__timelines["s2-nine-board"] = tl;
+  </script>
+</template>

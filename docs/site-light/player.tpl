@@ -1,0 +1,1 @@
+<div class="screening"><div class="choices"></div><div class="stage"><div class="player"><video id="feature" preload="none" playsinline></video><div id="intro"></div><button id="watch" aria-label="播放讲解">▶　播放讲解</button></div><div class="cuts"></div><div class="movie-meta between"><span id="desc"></span><a href="videos.html">全部功能短片 →</a></div></div></div>

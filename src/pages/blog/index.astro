@@ -1,0 +1,740 @@
+---
+import {directory} from '../../data/blog-directory';
+import Site from '../../layouts/Site.astro';
+import Icon from '../../components/marketing/Icon.astro';
+import ColumnIllustration from '../../components/marketing/ColumnIllustration.astro';
+import SubpageDarkFinale from '../../components/marketing/SubpageDarkFinale.astro';
+import { blogArticles, blogCategoryGroups } from '../../data/blog';
+import { promoVideos } from '../../data/videos';
+import '../../styles/subpages-precision.css';
+
+const covers = [
+  {
+    slug: 'foreign-trade-crm-vs-erp-selection-guide-2026',
+    topic: '系统选型',
+    lead: '外贸系统怎么选？',
+    accent: '三种方案',
+    end: '并排看。',
+    summary:
+      '从数据归属、底价权限到利润核算，逐项比较多租户 SaaS、传统 ERP 和独立私有库，看看哪种适合你的团队。',
+  },
+  {
+    slug: 'prevent-order-leakage-and-isolate-factory-cost',
+    topic: '防飞单',
+    lead: '同一笔订单，',
+    accent: '谁能看见',
+    end: '工厂底价？',
+    summary:
+      '跟着一张订单走过销售、采购和验货，检查页面、导出文件、讨论组和 AI 问答里，哪些信息需要隐藏。',
+  },
+  {
+    slug: 'multi-currency-net-profit-accounting',
+    topic: '利润核算',
+    lead: '货款到账之后，',
+    accent: '这笔订单',
+    end: '赚了多少？',
+    summary:
+      '从一张外币水单出发，把汇差、运费、退税和采购成本逐项算进来，分清签单额、实收款和净利润。',
+    image: '/images/hero-dawn-voyage.webp',
+  },
+].flatMap((cover) => {
+  const post = blogArticles.find((p) => p.slug === cover.slug);
+  return post ? [{ ...cover, post, video: promoVideos[post.relatedVideoId] }] : [];
+});
+
+---
+
+<Site
+  title="实战专栏 - 外贸获客、防飞单与利润核算指南｜SailAI (SailCRM)"
+  description="从外贸系统选型、主动获客、AI 做单到工厂底价保护和多币种利润核算，按业务问题查找图解与实机演示。"
+  headerTone="light"
+>
+  <section class="column-hero" aria-label="精选文章">
+    <div class="container">
+      <h1>
+        <Icon name="book" size={16} />
+        外贸管理实战专栏
+      </h1>
+      <div class="features" aria-live="polite">
+        {covers.map(({ post, video, lead, accent, end, summary, image }, i) => (
+          <article class="feature" aria-hidden={i !== 0} id={'story-' + i}>
+            <div class="pitch">
+              <!-- prettier-ignore -->
+              <h2>{lead}<b><em>{accent}</em>{end}</b></h2>
+              <p>{summary}</p>
+              <div class="actions">
+                <a href={`/blog/${post.slug}/`}>
+                  阅读全文
+                  <Icon name="arrow" size={16} />
+                </a>
+                <button
+                  type="button"
+                  data-open-video={video.bgmSrc}
+                  data-video-vo={video.voSrc}
+                  data-video-title={video.title}
+                  data-video-badge={video.badge}
+                  data-video-hint={video.hint}
+                  data-video-poster={video.poster}
+                  data-video-vo-label={video.voLabel}
+                  data-video-bgm-label={video.bgmLabel}
+                >
+                  <Icon name="play" size={15} />
+                  看实机演示
+                </button>
+              </div>
+            </div>
+            <a class="cover" href={`/blog/${post.slug}/`} aria-label={post.title} tabindex="-1">
+              <img
+                src={image || post.coverImage}
+                width="960"
+                height="540"
+                fetchpriority={i === 0 ? 'high' : 'low'}
+                alt=""
+              />
+              <span>
+                <b>0{i + 1}</b>　/　{post.category}　·　{post.readMinutes} 分钟
+              </span>
+            </a>
+          </article>
+        ))}
+      </div>
+      <div class="switch" role="group" aria-label="切换精选文章">
+        {covers.map(({ topic }, i) => (
+          <button type="button" aria-pressed={i === 0} aria-controls={'story-' + i}>
+            <small>0{i + 1}</small>
+            {topic}
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="library container" aria-labelledby="library-heading">
+    <div class="toolbar">
+      <h2 id="library-heading">文章目录</h2>
+      <div class="filters" role="group" aria-label="按专题筛选文章">
+        {blogCategoryGroups.map((group) => (
+          <button type="button" data-bl-filter={group.id} aria-pressed={group.id === 'all'}>
+            {group.label}
+            <small>
+              {
+                blogArticles.filter((p) => group.id === 'all' || p.categoryGroup === group.id)
+                  .length
+              }
+            </small>
+          </button>
+        ))}
+      </div>
+      <label>
+        <Icon name="search" size={17} />
+        <input type="search" aria-label="搜索专栏文章" placeholder="搜索文章，如信用证" />
+      </label>
+    </div>
+    <div class="entries">
+      {blogArticles.map((post, index) => {
+        const [icon, title, summary] = directory[post.slug] ?? ['doc', post.title, post.oneLiner];
+        return (
+          <a
+            class="column-entry"
+            href={`/blog/${post.slug}/`}
+            data-bl-group={post.categoryGroup}
+            data-keywords={[post.title, post.subtitle, post.oneLiner, post.coverLabel].join(' ')}
+          >
+            <div class="drawing">
+              <ColumnIllustration name={icon} index={index} />
+            </div>
+            <div class="text">
+              <div class="meta">
+                {post.category}
+                <span>{post.readMinutes} 分钟</span>
+              </div>
+              <h3>{title}</h3>
+              <p>{summary}</p>
+            </div>
+            <span class="go">
+              <Icon name="arrow" size={19} />
+            </span>
+          </a>
+        );
+      })}
+    </div>
+    <span class="sr-only" role="status"></span>
+    <div class="empty" hidden>
+      没有找到匹配文章。<button type="button">清除筛选，查看全部</button>
+    </div>
+  </section>
+  <SubpageDarkFinale
+    title="看完方法思路，拿您公司的真实客户和老报价表现场试一遍。"
+    subtitle="15 分钟 1 对 1 实机演示：亲自体验深挖海外买家、谈单抗砍价与水单算清真利润。"
+    demoSource="实战专栏列表底部预约"
+    nextEyebrow="核心方案 01 · 营销获客体系"
+    nextTitle="体系化主动获客与 AI 谈单教练"
+    nextDesc="深挖海外买家官网找采购拍板人，群发开发信不伤主邮箱，半夜来询盘自动秒回。"
+    nextHref="/marketing-system/"
+  />
+</Site>
+<script>
+  const stories = document.querySelectorAll<HTMLElement>('.feature');
+  const topics = document.querySelectorAll<HTMLButtonElement>('.switch button');
+  topics.forEach((button, i) =>
+    button.addEventListener('click', () => {
+      stories.forEach((story, j) => {
+        story.setAttribute('aria-hidden', String(i !== j));
+        topics[j].setAttribute('aria-pressed', String(i === j));
+      });
+    }),
+  );
+  const filters = document.querySelectorAll<HTMLButtonElement>('[data-bl-filter]');
+  const posts = Array.from(document.querySelectorAll<HTMLAnchorElement>('.column-entry'));
+  const input = document.querySelector<HTMLInputElement>('.library input')!;
+  const empty = document.querySelector<HTMLElement>('.library .empty')!;
+  const status = document.querySelector<HTMLElement>('.library [role=status]')!;
+  const normalize = (s: string) => s.toLowerCase().replace(/\s/g, '');
+  const index = posts.map((post) => normalize(post.textContent + ' ' + post.dataset.keywords));
+  const url = new URL(location.href);
+  let group = url.searchParams.get('topic') || 'all';
+  if (!Array.from(filters).some((f) => f.dataset.blFilter === group)) group = 'all';
+  input.value = url.searchParams.get('q') || '';
+  function update() {
+    const query = normalize(input.value);
+    let count = 0;
+    filters.forEach((f) => f.setAttribute('aria-pressed', String(f.dataset.blFilter === group)));
+    posts.forEach((post, i) => {
+      post.hidden =
+        !(group === 'all' || post.dataset.blGroup === group) || !index[i].includes(query);
+      if (!post.hidden) post.style.setProperty('--order', String(count++));
+    });
+    empty.hidden = count !== 0;
+    status.textContent = '找到 ' + count + ' 篇文章';
+  }
+  function save() {
+    update();
+    const next = new URL(location.href);
+    if (group === 'all') next.searchParams.delete('topic');
+    else next.searchParams.set('topic', group);
+    if (input.value.trim()) next.searchParams.set('q', input.value.trim());
+    else next.searchParams.delete('q');
+    history.replaceState(history.state, '', next);
+  }
+  filters.forEach((f) =>
+    f.addEventListener('click', () => {
+      group = f.dataset.blFilter!;
+      save();
+    }),
+  );
+  input.addEventListener('input', save);
+  empty.querySelector('button')!.addEventListener('click', () => {
+    group = 'all';
+    input.value = '';
+    save();
+    input.focus();
+  });
+  update();
+  // Animate each illustration on first sight, keeping the article links readable immediately.
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('seen');
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.12 },
+    );
+    posts.forEach((post) => observer.observe(post));
+  }
+</script>
+<style>
+  .column-hero,
+  .library {
+    --blue: #165bec;
+    --line: #dce6f3;
+    --muted: #52647c;
+    font-family: var(--font-sans);
+    color: #101f36;
+  }
+  .column-hero {
+    padding: calc(var(--ps-header-h) + clamp(28px, 3.25vw, 55px)) 0 clamp(34px, 3.4vw, 54px);
+    background: linear-gradient(115deg, #f7fbff, #eaf3ff);
+    border-bottom: 1px solid var(--line);
+  }
+  .column-hero .container {
+    position: relative;
+    min-height: clamp(328px, 25vw, 390px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .column-hero h1,
+  .actions,
+  .actions a,
+  .actions button,
+  .switch,
+  .switch button,
+  .toolbar,
+  .filters,
+  .filters button,
+  .library label,
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .column-hero h1 {
+    font: 650 14px var(--font-sans);
+    letter-spacing: 0.08em;
+    color: var(--blue);
+    margin: 0;
+  }
+  .features {
+    display: grid;
+    width: 46%;
+  }
+  .feature {
+    grid-area: 1/1;
+  }
+  .feature[aria-hidden='true'] {
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .pitch h2 {
+    font: 410 clamp(34px, 3.35vw, 52px)/1.27 var(--font-display);
+    letter-spacing: -0.035em;
+    margin: 15px 0;
+  }
+  .pitch b {
+    display: block;
+    font-weight: 750;
+  }
+  .pitch em {
+    color: var(--blue);
+    font-style: normal;
+  }
+  .pitch p {
+    margin: 0;
+    max-width: 525px;
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--muted);
+  }
+  .actions {
+    margin: 23px 0 27px;
+    gap: 24px;
+  }
+  .column-hero button,
+  .library button {
+    font: 600 15px var(--font-sans);
+    color: inherit;
+    border: none;
+    padding: 0;
+    background: none;
+    cursor: pointer;
+    scroll-margin-block: 100px;
+  }
+  .column-hero a,
+  .column-entry {
+    color: inherit;
+    text-decoration: none;
+  }
+  .actions a {
+    font-size: 15px;
+    font-weight: 600;
+    background: var(--blue);
+    color: white;
+    padding: 12px 21px;
+    border-radius: 10px;
+    box-shadow: 0 6px 15px #165bec1f;
+  }
+  .actions a:hover {
+    background: #104ecd;
+  }
+  .actions button {
+    gap: 6px;
+  }
+  .actions button:hover,
+  .filters button:hover,
+  .switch button:hover,
+  .empty button {
+    color: var(--blue);
+  }
+  .cover {
+    position: absolute;
+    inset: 0 0 0 51%;
+    overflow: hidden;
+    border-radius: 20px;
+    isolation: isolate;
+    box-shadow: 0 16px 35px #24456b19;
+  }
+  .cover img,
+  .cover:after {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    inset: 0;
+  }
+  .cover:after {
+    content: '';
+    background: linear-gradient(transparent 58%, #031431ac);
+    z-index: 1;
+  }
+  .cover span {
+    position: absolute;
+    bottom: 21px;
+    left: 26px;
+    z-index: 2;
+    color: white;
+    font-size: 14px;
+    font-weight: 550;
+  }
+  .cover b {
+    font-size: 21px;
+  }
+  .switch {
+    width: 43%;
+    gap: 16px;
+  }
+  .switch button {
+    flex: 1;
+    justify-content: flex-start;
+    color: var(--muted);
+    border-top: 2px solid #ccdbee;
+    padding-top: 13px;
+    gap: 9px;
+    position: relative;
+  }
+  .switch small {
+    font: 700 13px var(--font-display);
+    opacity: 0.75;
+  }
+  .switch button[aria-pressed='true'],
+  .filters button[aria-pressed='true'] {
+    color: var(--blue);
+  }
+  .switch button[aria-pressed='true']:before,
+  .filters button[aria-pressed='true']:after {
+    content: '';
+    position: absolute;
+    inset: -2px 0 auto;
+    height: 2px;
+    background: currentColor;
+    transform-origin: left;
+  }
+  .library {
+    padding-block: 32px 65px;
+  }
+  .toolbar {
+    gap: clamp(20px, 2.5vw, 40px);
+    border-bottom: 1px solid var(--line);
+  }
+  .toolbar h2 {
+    font-size: 23px;
+    letter-spacing: -0.03em;
+    margin: 0;
+    white-space: nowrap;
+  }
+  .filters {
+    gap: clamp(16px, 1.9vw, 32px);
+  }
+  .filters button {
+    gap: 6px;
+    color: var(--muted);
+    position: relative;
+    padding: 20px 0;
+    white-space: nowrap;
+  }
+  .filters button[aria-pressed='true']:after {
+    inset: auto 0 -1px;
+  }
+  .filters small {
+    font-size: 12px;
+    opacity: 0.8;
+  }
+  .library label {
+    margin-left: auto;
+    background: #f6f9fe;
+    border-radius: 10px;
+    padding: 0 12px;
+    color: #5e7391;
+    border: 1px solid var(--line);
+  }
+  .library label:focus-within {
+    border-color: var(--blue);
+  }
+  .library input {
+    font: 14px var(--font-sans);
+    color: #101f36;
+    width: clamp(138px, 13vw, 220px);
+    background: transparent;
+    border: 0;
+    padding: 10px 0;
+    outline: none;
+  }
+  .entries {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 4%;
+  }
+  .column-entry:not([hidden]) {
+    display: grid;
+    grid-template-columns: clamp(94px, 8.6vw, 126px) 1fr auto;
+    align-items: center;
+    gap: clamp(14px, 1.4vw, 24px);
+    border-bottom: 1px solid var(--line);
+    padding: 24px 0;
+    scroll-margin-block: 100px;
+  }
+  .drawing {
+    background: linear-gradient(135deg, #f0f6ff, #e6efff);
+    border-radius: 14px;
+    padding: 10%;
+  }
+  .meta {
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: 600;
+    gap: 12px;
+  }
+  .meta span {
+    font-size: 12px;
+    font-weight: 450;
+    color: var(--muted);
+  }
+  .meta span:before {
+    content: '·';
+    margin-right: 12px;
+  }
+  .text h3 {
+    text-wrap: balance;
+    font-size: clamp(17px, 1.3vw, 21px);
+    font-weight: 700;
+    line-height: 1.45;
+    margin: 6px 0;
+  }
+  .text p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+  }
+  .go {
+    color: #748bae;
+  }
+  .column-entry:is(:hover, :focus-visible) :is(h3, .go) {
+    color: var(--blue);
+  }
+  .empty {
+    text-align: center;
+    padding: 60px 0;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .feature[aria-hidden='false'] .pitch,
+    .feature[aria-hidden='false'] .cover span {
+      animation: appear 0.45s both;
+    }
+    .feature[aria-hidden='false'] .cover img {
+      animation: zoom 0.9s cubic-bezier(0.19, 1, 0.22, 1) both;
+    }
+    .switch button[aria-pressed='true']:before,
+    .filters button[aria-pressed='true']:after {
+      animation: line 0.35s ease-out;
+    }
+    .column-entry.seen:not([hidden]) .drawing {
+      animation: appear 0.42s calc(var(--order, 0) * 18ms) both;
+    }
+    .go,
+    .column-entry h3,
+    .actions a,
+    .column-hero button,
+    .filters button {
+      transition:
+        color 0.22s,
+        transform 0.25s,
+        background 0.22s;
+    }
+    .column-entry:is(:hover, :focus-visible) .go {
+      transform: translateX(4px);
+    }
+    @keyframes appear {
+      from {
+        opacity: 0;
+        translate: 0 9px;
+      }
+    }
+    @keyframes zoom {
+      from {
+        opacity: 0.5;
+        transform: scale(1.055);
+      }
+    }
+    @keyframes line {
+      from {
+        transform: scaleX(0);
+      }
+    }
+  }
+  @media (max-width: 1160px) {
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0;
+    }
+    .filters {
+      grid-area: 2/1/3/3;
+    }
+    .switch {
+      width: 46%;
+      gap: 10px;
+    }
+    .switch button {
+      font-size: 14px;
+      gap: 5px;
+    }
+    .column-entry:not([hidden]) {
+      grid-template-columns: 84px 1fr;
+    }
+    .go {
+      display: none;
+    }
+  }
+  @media (max-width: 850px) {
+    .column-hero .container {
+      min-height: 0;
+    }
+    .features,
+    .switch {
+      width: 100%;
+    }
+    .pitch h2 b {
+      display: inline-block;
+    }
+    .pitch p {
+      max-width: none;
+      font-size: 15px;
+    }
+    .actions {
+      margin: 18px 0;
+    }
+    .cover {
+      position: relative;
+      display: block;
+      inset: auto;
+      height: clamp(150px, 37vw, 255px);
+      border-radius: 14px;
+    }
+    .cover span {
+      bottom: 12px;
+      left: 16px;
+      font-size: 12px;
+    }
+    .cover b {
+      font-size: 16px;
+    }
+    .switch {
+      margin-top: 20px;
+    }
+    .switch button {
+      justify-content: center;
+      padding: 10px 0;
+    }
+    .entries {
+      grid-template-columns: 1fr;
+    }
+    .column-entry:not([hidden]) {
+      grid-template-columns: 100px 1fr auto;
+      padding: 18px 0;
+    }
+    .go {
+      display: block;
+    }
+    .column-hero {
+      padding-bottom: 18px;
+    }
+    .library {
+      padding-block: 24px 48px;
+    }
+  }
+  @media (max-width: 680px) {
+    .pitch h2 {
+      font-size: clamp(26px, 6vw, 32px);
+      margin: 10px 0;
+    }
+    .pitch h2 b {
+      display: block;
+    }
+    .pitch p {
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    .actions {
+      gap: 16px;
+    }
+    .actions a,
+    .actions button {
+      font-size: 14px;
+    }
+    .actions a {
+      padding: 10px 15px;
+    }
+    .toolbar h2 {
+      font-size: 19px;
+    }
+    .filters {
+      flex-wrap: wrap;
+      gap: 0 16px;
+      padding: 10px 0;
+    }
+    .filters button {
+      font-size: 13px;
+      padding: 8px 0;
+      gap: 4px;
+    }
+    .filters small {
+      font-size: 11px;
+    }
+    .column-entry:not([hidden]) {
+      grid-template-columns: 70px 1fr;
+      padding: 16px 0;
+      gap: 12px;
+    }
+    .text h3 {
+      font-size: 16px;
+      margin: 4px 0;
+    }
+    .text p {
+      font-size: 13px;
+    }
+    .meta {
+      font-size: 12px;
+      gap: 5px;
+    }
+    .meta span:before {
+      margin-right: 5px;
+    }
+    .go {
+      display: none;
+    }
+    .switch small {
+      font-size: 11px;
+    }
+    .switch button {
+      font-size: 13px;
+    }
+    .library label {
+      gap: 5px;
+      padding-inline: 8px;
+    }
+    .library input {
+      font-size: 16px;
+      width: 154px;
+    }
+  }
+</style>

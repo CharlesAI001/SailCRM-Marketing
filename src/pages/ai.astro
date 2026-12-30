@@ -1,0 +1,117 @@
+---
+import Icon from '../components/marketing/Icon.astro';
+import Demos from '../components/showcase/Demos.astro';
+import AiWorkflows from '../components/marketing/AiWorkflows.astro';
+import Site from '../layouts/Site.astro';
+import SubpageDarkFinale from '../components/marketing/SubpageDarkFinale.astro';
+import { promoVideos, buildVideoJsonLd } from '../data/videos';
+import '../styles/subpages-precision.css';
+
+const siteOrigin = new URL('/', Astro.site).href;
+const vQuote = promoVideos['ai-quote'];
+const vRules = promoVideos['rules-private-db'];
+
+const aiFaqs = [
+  {
+    q: 'SailAI 如何 1 分钟还原公司老报价单模板？',
+    a: '直接上传公司沿用多年的 Excel、PDF 或图片报价表，SailAI 会在 1 分钟内自动提取抬头、排版与印章，结合聊天记录与语音即可免手敲生成正式英文 PI，导出时自动剔除内部底价与备注。',
+  },
+  {
+    q: '公司业务流程或表格字段变了，需要花钱找外包修改软件吗？',
+    a: '不需要。SailAI 内置 54 张业务表格与 15 类打印单据格式，不懂技术也能用鼠标拖拽增改，当天生效；公司管理新规可先拿 50 家老客户沙盒试跑后再正式启用。',
+  },
+  {
+    q: '业务员使用 SailAI 的 AI 功能会不会泄露工厂底价或客户机密？',
+    a: '绝不会。SailAI 在数据库底层隔离五项商业机密（销售问 AI 也无法套出供货工厂与采购底价），且每家企业独立部署专属数据库，绝不将您的业务数据用于外部模型训练。',
+  },
+];
+
+const structuredData = [
+  buildVideoJsonLd(vQuote, siteOrigin),
+  buildVideoJsonLd(vRules, siteOrigin),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: aiFaqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a,
+      },
+    })),
+  },
+];
+---
+
+<Site
+  title="AI 智能提效 - 自动出英文 PI、审信用证与零代码改表｜SailAI (SailCRM)"
+  description="不是摆设式的聊天框，而是深入每一张外贸单据的实用 AI：聊天加老报价表 1 分钟出英文 PI、信用证六单证自动查错、打字问经营出图表、不懂技术自己随时改表格。"
+  structuredData={structuredData}
+  headerTone="light"
+>
+  <Demos slug="ai" />
+  <AiWorkflows />
+
+  <!-- Seamless Full-Bleed Dark Architectural Finale -->
+  <SubpageDarkFinale
+    title="拿您公司用了多年的老报价表，现场试一下 1 分钟生成带章英文 PI。"
+    subtitle="每家企业独立专属数据库，顾问将按您团队人数配好最划算的方案与报价。"
+    demoSource="AI页底部暗夜舱预约"
+    nextEyebrow="五大核心业务模块"
+    nextTitle="跟着一笔订单看完整流程"
+    nextLabel="从客户管理开始"
+    nextHref="/product/customers/"
+  >
+    <ol slot="next-detail" class="module-flow">
+      {[
+        ['users', '客户'],
+        ['quote', '报价'],
+        ['ship', '交付'],
+        ['chart', '经营'],
+        ['chat', '协作'],
+      ].map(([icon, name]) => (
+        <li><span><Icon name={icon} size={18} /></span>{name}</li>
+      ))}
+    </ol>
+  </SubpageDarkFinale>
+</Site>
+
+<style>
+  .module-flow {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+    color: #365176;
+    font-size: 12px;
+    font-weight: 550;
+  }
+  .module-flow::before {
+    content: '';
+    position: absolute;
+    inset: 18px 20px auto;
+    border-top: 1px dashed #93b7fa;
+  }
+  .module-flow li {
+    position: relative;
+    text-align: center;
+  }
+  .module-flow span {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    margin-bottom: 7px;
+    border-radius: 11px;
+    color: #165af4;
+    background: #edf4ff;
+  }
+  .module-flow li:first-child span {
+    color: white;
+    background: #165af4;
+    box-shadow: 0 4px 10px #165af429;
+  }
+</style>

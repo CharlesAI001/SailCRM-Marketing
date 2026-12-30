@@ -1,0 +1,169 @@
+---
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+---
+
+<div class="hl-scene" aria-hidden="true">
+  <svg
+    class="hls-art"
+    viewBox="0 0 110 32"
+    fill="none"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    {id === 'digital-twin' && (
+      <g>
+        <path
+          fill="#c6c5ff"
+          d="M29 12a8 8 0 0 1 8-8h17a8 8 0 0 1 0 16H40l-6 4v-4.6A8 8 0 0 1 29 12"
+        />
+        <path
+          fill="url(#hl-violet)"
+          d="M48 18a8 8 0 0 1 8-8h17a8 8 0 0 1 3 15.4V30l-6-4H56a8 8 0 0 1-8-8"
+        />
+        <circle cx="59" cy="18" r="1.55" fill="#fff" />
+        <circle cx="64.5" cy="18" r="1.55" fill="#fff" />
+        <circle cx="70" cy="18" r="1.55" fill="#fff" />
+      </g>
+    )}
+    {id === 'auto-tiering' && (
+      <g>
+        <path d="M34 19L55 26L76 19" stroke="#a9ccff" stroke-width="4" />
+        <path d="M34 13L55 20L76 13" stroke="#649fff" stroke-width="4" />
+        <path d="M33 10Q31 9 33 8L53 2.5Q55 2 57 2.5L77 8Q79 9 77 10L55 16Z" fill="url(#hl-blue)" />
+      </g>
+    )}
+    {id === 'customer-summary' && (
+      <g>
+        <circle cx="41" cy="11" r="5.5" fill="#6ed8cb" />
+        <path d="M31 24Q32 18 41 18T51 24Q51 26 49 26H33Q31 26 31 24" fill="url(#hl-teal)" />
+        <path d="M57 9H79" stroke="#16b2af" stroke-width="4" />
+        <path d="M57 16H74" stroke="#60d3c6" stroke-width="4" />
+        <path d="M57 23H68" stroke="#a1e7df" stroke-width="4" />
+      </g>
+    )}
+    {id === 'ask-chart' && (
+      <g>
+        <path d="M25 25L42 15Q44 14 46 15L57 19Q59 20 61 19L83 6V27H25Z" fill="#deebff" />
+        <path
+          d="M25 25L42 15Q44 14 46 15L57 19Q59 20 61 19L83 6"
+          stroke="url(#hl-blue)"
+          stroke-width="3.5"
+        />
+        <circle cx="83" cy="6" r="3.7" fill="#2865f5" />
+      </g>
+    )}
+    {id === 'voice-ops' && (
+      <g>
+        <rect x="49" y="3" width="12" height="17" rx="6" fill="url(#hl-violet)" />
+        <path d="M44.5 15a10.5 10.5 0 0 0 21 0M55 26v3" stroke="#9786fb" stroke-width="2.8" />
+        <path d="M37 11v9M73 11v9" stroke="#b3aaff" stroke-width="3.5" />
+        <path d="M30 14v3M80 14v3" stroke="#d2ceff" stroke-width="3.5" />
+      </g>
+    )}
+    {id === 'pretty-pi' && (
+      <g>
+        <rect
+          x="34"
+          y="7"
+          width="30"
+          height="21"
+          rx="4"
+          fill="#ace9e2"
+          transform="rotate(-8 49 17)"
+        />
+        <path d="M48 4H66L74 12V24Q74 28 70 28H48Q44 28 44 24V8Q44 4 48 4" fill="url(#hl-teal)" />
+        <path d="M66 4V10Q66 12 68 12H74Z" fill="#aaf3eb" />
+        <path d="M51 14H61M51 20H66" stroke="white" stroke-width="2.6" />
+      </g>
+    )}
+    {id === 'deal-coach' && (
+      <g>
+        <rect x="29" y="6" width="40" height="20" rx="10" fill="#e3dfff" />
+        <path d="M38 13H58M38 19H49" stroke="#a196fb" stroke-width="3" />
+        <circle cx="70" cy="16" r="12" fill="url(#hl-violet)" />
+        <path d="M65 19L75 12L72 21L70 17Z" fill="white" stroke="white" stroke-width="1.5" />
+      </g>
+    )}
+    {id === 'auto-report' && (
+      <g>
+        <rect x="33" y="17" width="9" height="10" rx="3" fill="#b6d7ff" />
+        <rect x="45" y="10" width="9" height="17" rx="3" fill="#70b3ff" />
+        <rect x="57" y="13" width="9" height="14" rx="3" fill="#4797ff" />
+        <rect x="69" y="4" width="9" height="23" rx="3" fill="url(#hl-blue)" />
+      </g>
+    )}
+    {id === 'buyer-research' && (
+      <g>
+        <path d="M32 9H50M28 16H46M34 23H50" stroke="#a3e8df" stroke-width="4" />
+        <circle cx="61" cy="14" r="10" fill="#d6f7f2" stroke="url(#hl-teal)" stroke-width="3.5" />
+        <path d="M69 21L77 28" stroke="#11a5ae" stroke-width="4.5" />
+        <circle cx="61" cy="14" r="4" fill="#40c9bd" />
+      </g>
+    )}
+    {id === 'lc-audit' && (
+      <g>
+        <rect x="33" y="5" width="31" height="22" rx="4" fill="#c7dfff" />
+        <path d="M40 12H53M40 19H48" stroke="#68a6ff" stroke-width="3" />
+        <path d="M66 3L79 7V14Q79 24 66 29Q53 24 53 14V7Z" fill="url(#hl-blue)" />
+        <path d="M60.5 15L64.5 19L71.5 12" stroke="white" stroke-width="2.8" />
+      </g>
+    )}
+    {id === 'visual-search' && (
+      <g>
+        <path
+          d="M33 11V6H40M70 6H77V11M33 21V26H40M70 26H77V21"
+          stroke="#a99aff"
+          stroke-width="2.8"
+        />
+        <circle cx="48" cy="10" r="3.4" fill="#bcb3ff" />
+        <path
+          d="M40 24L49 15L54 19L62 10L71 24Z"
+          fill="url(#hl-violet)"
+          stroke="url(#hl-violet)"
+          stroke-width="2"
+        />
+      </g>
+    )}
+    {id === 'morning-brief' && (
+      <g>
+        <circle cx="29" cy="16" r="10.4" fill="url(#hl-blue)" />
+        <path
+          d="M27 12.5Q27 11.5 28 12L34 15.4Q35 16 34 16.6L28 20Q27 20.5 27 19.5Z"
+          fill="white"
+        />
+        <rect x="44" y="14" width="2.8" height="4" rx="1.4" fill="#91ccff" />
+        <rect x="48.5" y="11" width="2.8" height="10" rx="1.4" fill="#63acff" />
+        <rect x="53" y="7.5" width="2.8" height="17" rx="1.4" fill="#3688fa" />
+        <rect x="57.5" y="12" width="2.8" height="8" rx="1.4" fill="#438ffc" />
+        <rect x="62" y="9.5" width="2.8" height="13" rx="1.4" fill="#317afb" />
+        <rect x="66.5" y="6" width="2.8" height="20" rx="1.4" fill="#2963f5" />
+        <rect x="71" y="10.5" width="2.8" height="11" rx="1.4" fill="#438ffc" />
+        <rect x="75.5" y="13" width="2.8" height="6" rx="1.4" fill="#75b4ff" />
+        <rect x="80" y="10" width="2.8" height="12" rx="1.4" fill="#93c7ff" />
+        <rect x="84.5" y="12.5" width="2.8" height="7" rx="1.4" fill="#acd4ff" />
+        <rect x="89" y="14" width="2.8" height="4" rx="1.4" fill="#bedfff" />
+      </g>
+    )}
+    {id === 'smart-import' && (
+      <g>
+        <rect
+          x="30"
+          y="6"
+          width="12"
+          height="8.5"
+          rx="2.5"
+          fill="#90e4df"
+          transform="rotate(-10 36 10)"
+        />
+        <rect x="32" y="17" width="12" height="8.5" rx="2.5" fill="#51c9c2" />
+        <rect x="47" y="6" width="31" height="8.5" rx="2.5" fill="url(#hl-teal)" />
+        <rect x="47" y="17" width="14" height="8.5" rx="2.5" fill="#abe9e3" />
+        <rect x="64" y="17" width="14" height="8.5" rx="2.5" fill="#69d4cc" />
+      </g>
+    )}
+  </svg>
+</div>

@@ -1,0 +1,336 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/NotoSansSC-VF.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "DouyinSans";
+      src: url("assets/fonts/DouyinSansBold.otf") format("opentype");
+      font-weight: 700 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "MontserratCustom";
+      src: url("assets/fonts/Montserrat-ExtraBold.ttf") format("truetype");
+      font-weight: 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #041024;
+      font-family: "Noto Sans SC", sans-serif;
+      color: #ffffff;
+    }
+
+    #s7-voyage-world {
+      position: absolute;
+      inset: 0;
+      background: #041024;
+      z-index: 10;
+    }
+    #s7-vid-mover {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    #s7-voyage-vid {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+    }
+    .s7-ocean-matte {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(4, 12, 28, 0.94) 0%, rgba(4, 12, 28, 0.84) 44%, rgba(4, 12, 28, 0.22) 58%, rgba(4, 12, 28, 0) 72%),
+        linear-gradient(180deg, rgba(4, 12, 28, 0.34) 0%, transparent 24%, transparent 78%, rgba(4, 12, 28, 0.48) 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Keynote Breathing Room: Proud Lockup + Hero Claim + Clean Executive Trust Subline + CTA (No 4th-Time 5-Chip Clutter!) */
+    .s7-finale-hero {
+      position: absolute;
+      left: 118px;
+      top: 222px;
+      width: 860px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 36px;
+      z-index: 8;
+    }
+    .s7-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 30px;
+    }
+    #s7-logo-box {
+      width: 126px;
+      height: 126px;
+      border-radius: 34px;
+      background: linear-gradient(155deg, #ffffff 0%, #eff6ff 100%);
+      border: 2px solid #93c5fd;
+      box-shadow:
+        0 28px 64px -14px rgba(2, 6, 23, 0.78),
+        0 0 0 10px rgba(59, 130, 246, 0.16);
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+    #s7-wordmark {
+      display: inline-flex;
+      align-items: center;
+      height: 118px;
+      line-height: 0;
+      flex: none;
+    }
+    #s7-wordmark-svg {
+      height: 118px;
+      width: auto;
+      display: block;
+    }
+
+    .s7-claim-block {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 18px;
+    }
+    .s7-claim-mask {
+      overflow: hidden;
+      padding-bottom: 8px;
+    }
+    #s7-claim {
+      font-family: "DouyinSans", "Noto Sans SC", sans-serif;
+      font-size: 56px;
+      font-weight: 900;
+      line-height: 1.22;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    #s7-trust-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 28px;
+      border-radius: 999px;
+      background: rgba(12, 27, 58, 0.86);
+      border: 1.5px solid rgba(125, 211, 252, 0.42);
+      font-size: 31px;
+      font-weight: 800;
+      color: #bae6fd;
+    }
+
+    #s7-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      margin-top: 6px;
+    }
+    #s7-cta-btn {
+      position: relative;
+      padding: 26px 80px 26px 40px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #2563eb 0%, #0284c7 100%);
+      border: 2px solid #bae6fd;
+      box-shadow: 0 28px 68px -12px rgba(37, 99, 235, 0.84);
+      font-size: 36px;
+      font-weight: 900;
+      color: #ffffff;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    #s7-sheen {
+      position: absolute;
+      top: -20%;
+      bottom: -20%;
+      left: -140px;
+      width: 110px;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.58) 50%, transparent 100%);
+      pointer-events: none;
+    }
+    #s7-url-pill {
+      padding: 24px 32px;
+      border-radius: 24px;
+      background: rgba(9, 22, 48, 0.92);
+      border: 2px solid rgba(56, 189, 248, 0.6);
+      font-family: "MontserratCustom", sans-serif;
+      font-size: 33px;
+      font-weight: 800;
+      color: #e0f2fe;
+      white-space: nowrap;
+    }
+
+    #s7-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 64px;
+      height: 64px;
+      z-index: 40;
+      pointer-events: none;
+      filter: drop-shadow(0 12px 22px rgba(2, 6, 23, 0.7));
+    }
+  </style>
+
+  <div id="root" data-composition-id="s7-dawn-voyage" data-width="1920" data-height="1080">
+    <div id="s7-voyage-world">
+      <div id="s7-vid-mover">
+        <video
+          id="s7-voyage-vid"
+          class="clip"
+          src="assets/videos/s5-dawn-voyage.mp4"
+          muted
+          playsinline
+          data-start="0"
+          data-duration="4.95"
+          data-track-index="1"
+        ></video>
+      </div>
+      <div class="s7-ocean-matte" data-layout-ignore></div>
+
+      <div class="s7-finale-hero">
+        <div class="s7-lockup" data-motion-blur="off">
+          <div id="s7-logo-box">
+            <svg viewBox="0 0 282 260" fill="none" width="86" height="79">
+              <defs>
+                <linearGradient id="s7-grad-sail-1" x1="20" y1="118" x2="78" y2="220" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#C4B5FD" />
+                  <stop offset="1" stop-color="#8B5CF6" />
+                </linearGradient>
+                <linearGradient id="s7-grad-sail-2" x1="72" y1="70" x2="132" y2="230" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#7C3AED" />
+                  <stop offset="1" stop-color="#4F46E5" />
+                </linearGradient>
+                <linearGradient id="s7-grad-sail-3" x1="98" y1="18" x2="262" y2="224" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#1D4ED8" />
+                  <stop offset="0.52" stop-color="#2563EB" />
+                  <stop offset="1" stop-color="#0EA5E9" />
+                </linearGradient>
+              </defs>
+              <path id="s7-sail-1" d="M52.04 117.66C74.16 129.20 87.70 153.63 83.37 178.80C77.31 213.92 41.92 222.87 11.55 217.20C34.99 188.97 57.17 156.36 52.04 117.66Z" fill="url(#s7-grad-sail-1)" />
+              <path id="s7-sail-2" d="M71.62 69.58C114.16 81.21 151.79 121.23 142.83 167.86C134.95 208.91 93.15 229.82 55.03 233.85C107.02 193.13 99.13 122.18 71.62 69.58Z" fill="url(#s7-grad-sail-2)" />
+              <path id="s7-sail-3" d="M99.52 13.64C141.73 25.92 182.33 47.06 213.68 78.15C241.61 105.86 279.26 147.61 268.67 187.45C253.51 244.54 146.82 240.98 95.29 245.82C137.60 222.12 158.20 182.26 149.89 133.45C142.58 90.44 126.70 47.99 99.52 13.64Z" fill="url(#s7-grad-sail-3)" />
+            </svg>
+          </div>
+          <div id="s7-wordmark" role="img" aria-label="SailAI">
+            <svg id="s7-wordmark-svg" viewBox="300 26 560 206" fill="none">
+              <defs>
+                <linearGradient id="s7-wm-crm-grad" gradientUnits="userSpaceOnUse" x1="664" y1="196" x2="850" y2="70">
+                  <stop offset="0" stop-color="#8B5CF6" />
+                  <stop offset="0.5" stop-color="#60A5FA" />
+                  <stop offset="1" stop-color="#38BDF8" />
+                </linearGradient>
+                <radialGradient id="s7-wm-star-grad" cx="38%" cy="32%" r="73%">
+                  <stop offset="0" stop-color="#F5F3FF" />
+                  <stop offset="0.45" stop-color="#A78BFA" />
+                  <stop offset="1" stop-color="#6366F1" />
+                </radialGradient>
+              </defs>
+              <g fill="#FFFFFF">
+                <path d="M360.91 207.43Q343.98 207.43 331.50 202.51Q319.03 197.59 311.96 188.28Q304.88 178.97 304.09 165.89L304.00 164.13H334.55L334.74 165.28Q335.65 170.20 339.27 173.79Q342.90 177.40 348.62 179.39Q354.35 181.38 361.52 181.38Q368.93 181.38 374.26 179.39Q379.59 177.40 382.51 173.80Q385.44 170.20 385.44 165.46V165.37Q385.44 158.93 380.17 155.31Q374.91 151.68 362.41 149.04L348.07 146.10Q334.49 143.31 325.27 137.94Q316.05 132.58 311.38 124.59Q306.72 116.61 306.72 106.04V105.93Q306.75 92.83 313.70 83.12Q320.64 73.41 332.83 68.03Q345.02 62.65 360.67 62.65Q377.47 62.65 389.40 67.76Q401.34 72.88 407.91 82.19Q414.48 91.50 415.11 103.96L415.20 105.95H384.65L384.52 104.73Q383.92 99.70 380.80 96.15Q377.69 92.59 372.58 90.65Q367.47 88.70 360.82 88.70Q354.05 88.70 349.22 90.65Q344.38 92.59 341.83 96.00Q339.28 99.41 339.28 103.84V103.95Q339.28 107.97 341.61 110.91Q343.92 113.87 348.78 115.99Q353.65 118.10 361.27 119.70L375.62 122.64Q390.23 125.64 399.59 130.82Q408.96 135.99 413.47 143.83Q417.99 151.65 417.99 162.67V162.77Q417.99 176.44 411.18 186.48Q404.38 196.52 391.59 201.98Q378.82 207.43 360.91 207.43Z" />
+                <path d="M457.15 206.57Q446.78 206.57 438.90 202.50Q431.04 198.43 426.62 191.28Q422.21 184.15 422.21 174.97V174.83Q422.21 165.10 427.03 158.22Q431.85 151.33 441.10 147.34Q450.34 143.34 463.66 142.46L504.39 139.84V158.73L468.59 161.16Q461.01 161.62 457.16 164.71Q453.31 167.79 453.31 172.90V173.03Q453.31 178.31 457.30 181.23Q461.30 184.17 467.95 184.17Q473.69 184.17 478.14 181.99Q482.60 179.80 485.17 175.98Q487.75 172.15 487.75 167.36V135.02Q487.75 128.79 483.85 125.19Q479.94 121.61 472.42 121.61Q465.19 121.61 460.98 124.59Q456.76 127.57 455.85 132.17L455.66 133.15H427.02L427.12 131.88Q427.93 121.85 433.63 114.22Q439.35 106.59 449.55 102.28Q459.75 97.97 473.91 97.97Q487.71 97.97 497.89 102.37Q508.08 106.78 513.71 114.72Q519.34 122.66 519.34 133.27V205.00H487.75V189.97H487.11Q484.20 195.13 479.77 198.87Q475.33 202.62 469.63 204.59Q463.93 206.57 457.15 206.57Z" transform="translate(15)" />
+                <path d="M530.54 104.96L562.13 98.48V205.00H530.54Z" transform="translate(25)" />
+                <path d="M574.00 63.42L605.59 56.95V205.00H574.00Z" transform="translate(39)" />
+              </g>
+              <path
+                d="M546.33 37.93C547.34 53.06 557.20 63.41 571.60 64.47C557.20 65.53 547.34 75.88 546.33 91.01C545.33 75.88 535.47 65.53 521.06 64.47C535.47 63.41 545.33 53.06 546.33 37.93Z"
+                fill="url(#s7-wm-star-grad)"
+                transform="translate(25)"
+              />
+              <g fill="url(#s7-wm-crm-grad)">
+                <path transform="translate(48)" d="M617.80 205.00 664.91 65.08H694.59V94.19H684.34L652.12 205.00ZM644.50 173.09 651.93 149.12H717.38L724.81 173.09ZM717.15 205.00 684.97 94.19V65.08H704.40L751.48 205.00ZM766.99 65.08H799.66V205.00H766.99Z" fill-rule="nonzero" />
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="s7-claim-block">
+          <div class="s7-claim-mask" data-layout-allow-overflow>
+            <div id="s7-claim" data-var-text="finale-claim">把繁琐交给 AI，让外贸全力远航</div>
+          </div>
+
+          <div id="s7-trust-line">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-layout-ignore>
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="M9 12l2 2 4-4" />
+            </svg>
+            <span>专属独立私有库部署 · 1–2 周快速上线</span>
+          </div>
+        </div>
+
+        <div id="s7-cta-row">
+          <div id="s7-cta-btn">
+            <span data-var-text="cta-label">免费开通 7 天独立体验 →</span>
+            <div id="s7-sheen" data-layout-ignore></div>
+          </div>
+          <div id="s7-url-pill" data-var-text="site-url">sailcrm.cn</div>
+        </div>
+      </div>
+
+      <svg id="s7-cursor" viewBox="0 0 48 48" fill="none" data-layout-ignore>
+        <path d="M9 5L38 22.5L23.5 26.2L17.2 41L9 5Z" fill="#0F172A" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" />
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    gsap.set("#s7-voyage-world", { clipPath: "circle(12% at 64% 50%)" });
+    gsap.set("#s7-vid-mover", { scale: 1.07 });
+    // Sails start visible inside #s7-logo-box so badge NEVER flashes as an empty white square!
+    gsap.set(["#s7-sail-1", "#s7-sail-2", "#s7-sail-3"], { autoAlpha: 1, scale: 0.72, rotation: -8, transformOrigin: "15% 92%" });
+    gsap.set("#s7-logo-box", { autoAlpha: 0, scale: 0.84 });
+    gsap.set("#s7-wordmark", { autoAlpha: 0, x: -22 });
+    gsap.set("#s7-claim", { yPercent: 115 });
+    gsap.set("#s7-trust-line", { autoAlpha: 0, y: 16 });
+    gsap.set("#s7-cta-row", { autoAlpha: 0, y: 24 });
+    gsap.set("#s7-sheen", { x: 0, skewX: -22 });
+    gsap.set("#s7-cursor", { autoAlpha: 0, x: 780, y: 920 });
+
+    const tl = gsap.timeline({ paused: true });
+
+    // Circular Iris opens onto Seedance Dawn Ocean-Liner Finale (49.05s -> 54.00s)
+    tl.fromTo(
+      "#s7-voyage-world",
+      { clipPath: "circle(12% at 64% 50%)" },
+      { clipPath: "circle(150% at 64% 50%)", duration: 0.46, ease: "power3.inOut" },
+      0,
+    );
+    tl.fromTo("#s7-vid-mover", { scale: 1.07 }, { scale: 1, duration: 4.95, ease: "power1.out" }, 0);
+
+    // Synchronized 3-Sail Brand Lockup (Zero Empty Square Flash!)
+    tl.fromTo("#s7-logo-box", { autoAlpha: 0, scale: 0.84 }, { autoAlpha: 1, scale: 1, duration: 0.34, ease: "back.out(1.4)", immediateRender: false }, 0.3);
+    tl.fromTo("#s7-sail-1", { scale: 0.72, rotation: -8 }, { scale: 1, rotation: 0, duration: 0.28, ease: "expo.out", immediateRender: false }, 0.3);
+    tl.fromTo("#s7-sail-2", { scale: 0.72, rotation: -8 }, { scale: 1, rotation: 0, duration: 0.3, ease: "expo.out", immediateRender: false }, 0.34);
+    tl.fromTo("#s7-sail-3", { scale: 0.72, rotation: -8 }, { scale: 1, rotation: 0, duration: 0.34, ease: "back.out(1.35)", immediateRender: false }, 0.38);
+    tl.fromTo("#s7-wordmark", { autoAlpha: 0, x: -22 }, { autoAlpha: 1, x: 0, duration: 0.34, ease: "expo.out", immediateRender: false }, 0.36);
+
+    tl.fromTo("#s7-claim", { yPercent: 115 }, { yPercent: 0, duration: 0.38, ease: "expo.out", immediateRender: false }, 0.56);
+    tl.fromTo("#s7-trust-line", { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.32, ease: "expo.out", immediateRender: false }, 0.8);
+    tl.fromTo("#s7-cta-row", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.36, ease: "back.out(1.5)", immediateRender: false }, 1.02);
+
+    // Hero Cursor glides onto right pad of CTA button (clear of Chinese glyphs!), clicks @ 2.48s (global 51.53s), then fades out for a 2.1s+ museum hold!
+    tl.fromTo("#s7-cursor", { autoAlpha: 0, x: 780, y: 920 }, { autoAlpha: 1, x: 584, y: 654, duration: 0.48, ease: "power3.out", immediateRender: false }, 1.94);
+    tl.fromTo("#s7-cta-btn", { scale: 1 }, { scale: 0.965, duration: 0.08, ease: "power2.in", immediateRender: false }, 2.48);
+    tl.fromTo("#s7-cursor", { scale: 1 }, { scale: 0.88, duration: 0.08, ease: "power2.in", immediateRender: false }, 2.48);
+    tl.fromTo("#s7-cta-btn", { scale: 0.965 }, { scale: 1.02, duration: 0.16, ease: "back.out(2)", immediateRender: false }, 2.56);
+    tl.fromTo("#s7-cursor", { scale: 0.88 }, { scale: 1, duration: 0.16, ease: "back.out(2)", immediateRender: false }, 2.56);
+    tl.fromTo("#s7-sheen", { x: 0 }, { x: 760, duration: 0.58, ease: "power2.inOut", immediateRender: false }, 2.54);
+    tl.fromTo("#s7-cta-btn", { scale: 1.02 }, { scale: 1, duration: 0.2, ease: "power2.out", immediateRender: false }, 2.74);
+    tl.fromTo("#s7-cursor", { autoAlpha: 1, x: 584, y: 654 }, { autoAlpha: 0, x: 632, y: 712, duration: 0.32, ease: "power2.in", immediateRender: false }, 2.92);
+
+    window.__timelines["s7-dawn-voyage"] = tl;
+  </script>
+</template>

@@ -1,0 +1,395 @@
+---
+import Site from '../layouts/Site.astro';
+import Icon from '../components/marketing/Icon.astro';
+import BookingForm from '../components/marketing/BookingForm.astro';
+import { site } from '../data/site';
+import '../styles/pages-legal-contact.css';
+import '../styles/subpages-precision.css';
+
+const advisorWechat = site.wechatId || 'sailcrm';
+const advisorQr = site.wechatQr;
+
+const contactFaqs = [
+  {
+    q: '每家公司独立部署数据库，是不是要买很贵的服务器、还要专门招懂电脑的 IT 人员？',
+    a: '完全不用。系统设计得非常轻巧省心，一台很普通的云服务器就能稳稳带起几十到上百人的团队，平时也不用专门找 IT 人员维护，我们顾问会全程帮您安装配置好。',
+  },
+  {
+    q: '我们现在用的其他 CRM 系统，或者攒了多年的老 Excel 客户表和报价单能导进来吗？',
+    a: '都能轻松迁入。内置其他系统一键导入模板，格式杂乱的老 Excel 表系统也能自动识别整理；您公司用了多年的老报价单上传后，1 分钟就能原样还原出带抬头印章的打印模板。',
+  },
+  {
+    q: '里面的 AI 功能怎么算钱？业务员天天用会不会产生很高昂的费用？',
+    a: '非常省钱且完全可控。支持接入 DeepSeek、Kimi、火山等高性价比国内大模型，后台清楚显示每天花了多少人民币，还能给每位员工设每日额度上限；而且划词算装柜、算汇率、发信前防忘挂附件这些高频功能完全免费。',
+  },
+  {
+    q: '我们是纯外贸贸易公司（没有自己的生产车间），用起来会不会太复杂？',
+    a: '不会。系统支持按您公司的真实业务形态按需裁剪模块，不用的车间生产和复杂菜单会自动隐藏，业务员打开界面干干净净；以后公司发展需要加功能，也能直接在原系统一键开通。',
+  },
+  {
+    q: '老板平时经常出差跑工厂，或者带队去国外参展，手机上能不能用？',
+    a: '可以，配套有安卓手机 App 和手机网页版。在外随时能查客户往来记录、直接说话记跟进、批报销单，每天早上开车还能用 90 秒语音听完昨天的收款到账与异常订单。',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: contactFaqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+};
+---
+
+<Site
+  title="免费试用与预约演示 - 开通 7 天独立体验账号｜SailAI (SailCRM)"
+  description="在线注册试用 SailAI（SailCRM）或预约 15 分钟 1 对 1 实机演示：支持带常用报价表或对账表现场试效果，免费开通 7 天独立试用账号。"
+  structuredData={faqSchema}
+>
+  <section class="ct-wrap">
+    <div class="container ct-grid">
+      <!-- Left Direct & Low-Friction Channels -->
+      <div>
+        <span class="ps-eyebrow">
+          <Icon name="chat" size={13} />
+          1 对 1 产品演示 · 免费开通 7 天独立试用
+        </span>
+        <h1 class="ct-h1">
+          <span class="tw-light-ink">拿您公司的真实外贸场景，</span><br />
+          <span class="tw-strong-ink">15 分钟现场跑给您看。</span>
+        </h1>
+        <p class="ct-lead">
+          不讲冗长 PPT。直接用您常用的老报价表、工厂底价保密规则或多币种水单现场试效果。
+        </p>
+
+        <p class="demo-directory"><a href="/videos/">先看功能短片，选择想演示的场景 →</a></p>
+        <div class="ct-direct-cards">
+          <div class="ct-channel-card ct-channel-card--dark">
+            <div class="ct-ch-info">
+              <span class="ct-rec-tag">
+                <Icon name="wechat" size={14} /> 最快通道（15 分钟内响应）
+              </span>
+              <strong class="ct-ch-title">
+                加顾问微信 · 发样表秒测或领报价单
+              </strong>
+              <small class="ct-ch-sub">
+                微信号：<code class="vs-num">{advisorWechat}</code>
+              </small>
+              {advisorQr && (
+                <button
+                  type="button"
+                  class="button button-white ct-ch-btn ct-ch-btn--inline"
+                  data-open-consult="联系页主卡片微信直连"
+                >
+                  放大扫码 / 复制微信号
+                </button>
+              )}
+            </div>
+            {advisorQr ? (
+              <button
+                type="button"
+                class="ct-ch-qr-btn"
+                data-open-consult="联系页主卡片微信二维码"
+                aria-label={`点击放大微信二维码（微信号：${advisorWechat}）`}
+              >
+                <img
+                  src={advisorQr}
+                  alt={`SailAI 顾问微信二维码（微信号：${advisorWechat}）`}
+                  width="96"
+                  height="96"
+                  loading="lazy"
+                />
+              </button>
+            ) : (
+              <button
+                type="button"
+                class="button button-white ct-ch-btn"
+                data-open-consult="联系页主卡片微信直连"
+              >
+                扫码 / 复制
+              </button>
+            )}
+          </div>
+
+          {site.demoUrl && (
+            <div class="ct-channel-card">
+              <div>
+                <small class="ct-mail-lbl">自助注册试用 &amp; 企业工作台登录</small>
+                <strong class="ct-mail-val vs-num">{site.demoUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}</strong>
+              </div>
+              <a
+                href={site.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="button button-outline ct-ch-btn"
+              >
+                去注册 / 登录 →
+              </a>
+            </div>
+          )}
+
+          <div class="ct-channel-card">
+            <div>
+              <small class="ct-mail-lbl">商务与方案邮箱</small>
+              <strong class="ct-mail-val vs-num">{site.contactEmail}</strong>
+            </div>
+            <a
+              href={`mailto:${site.contactEmail}?subject=${encodeURIComponent('申请 SailAI 7天体验与报价方案')}`}
+              class="button button-outline ct-ch-btn"
+            >
+              发邮件 →
+            </a>
+          </div>
+        </div>
+
+        <div class="ct-perks-row">
+          <span><Icon name="check" size={14} /> 免费 7 天独立试用账号</span>
+          <span><Icon name="check" size={14} /> 1 分钟老报价表还原实测</span>
+          <span><Icon name="shield" size={14} /> 资料严格保密</span>
+        </div>
+      </div>
+
+      <!-- Right Unified Booking Form -->
+      <div class="form-shell ct-form-card">
+        <div class="form-head ct-form-head">
+          <span>免费开通 7 天试用 / 预约 1v1 演示</span>
+          <small class="vs-num">约 30 秒填完</small>
+        </div>
+
+        <BookingForm
+          formId="contact-form"
+          idPrefix="ct"
+          defaultSource="direct"
+          submitLabel="立即提交 · 获取体验与演示"
+          className="ct-form-body"
+        />
+      </div>
+    </div>
+  </section>
+</Site>
+
+<style>
+  .ct-h1 {
+    margin: 14px 0 12px;
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 660;
+    line-height: 1.25;
+    letter-spacing: 0.008em;
+    text-wrap: balance;
+  }
+
+  .ct-lead {
+    font-size: 16px;
+    font-weight: 370;
+    line-height: 1.76;
+    color: var(--text-muted);
+    max-width: 450px;
+    margin: 0;
+  }
+
+  .ct-rec-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #93c5fd;
+    margin-bottom: 5px;
+  }
+
+  .ct-ch-title {
+    display: block;
+    font-size: 16.5px;
+    margin-bottom: 3px;
+  }
+
+  .ct-ch-sub {
+    color: #94a3b8;
+    font-size: 13px;
+  }
+
+  .ct-ch-sub code {
+    color: #ffffff;
+    font-weight: 800;
+  }
+
+  .ct-ch-btn {
+    min-height: 40px;
+    padding: 0 18px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .ct-ch-btn--inline {
+    margin-top: 12px;
+    min-height: 36px;
+    padding: 0 14px;
+    font-size: 12.5px;
+  }
+
+  .ct-ch-qr-btn {
+    flex-shrink: 0;
+    padding: 5px;
+    border-radius: 12px;
+    border: 1px solid rgba(25, 71, 129, 0.16);
+    background: #ffffff;
+    cursor: pointer;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .ct-ch-qr-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px -10px rgba(22, 91, 236, 0.35);
+  }
+
+  .ct-ch-qr-btn img {
+    display: block;
+    width: 96px;
+    height: 96px;
+    border-radius: 7px;
+    object-fit: contain;
+  }
+
+  .ct-mail-lbl {
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 650;
+    display: block;
+  }
+
+  .ct-mail-val {
+    display: block;
+    font-size: 15.5px;
+    margin-top: 2px;
+  }
+
+  .ct-perks-row {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border-light);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  .ct-perks-row span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #0b0e14;
+  }
+
+  .ct-perks-row :global(svg) {
+    color: #1d4ed8;
+  }
+
+  .ct-form-card {
+    border-radius: 10px;
+    border: 1px solid var(--border-light-strong);
+    box-shadow: none;
+  }
+
+  .ct-form-head {
+    padding: 22px 28px;
+  }
+
+  .ct-form-head small {
+    color: var(--brand-blue);
+    font-weight: 800;
+  }
+
+  .ct-form-body {
+    padding: 24px 28px 26px !important;
+  }
+
+  /* Clean Hairline Pre-Consult FAQ */
+  .ct-faq-wrap {
+    margin-top: 64px;
+    padding-top: 48px;
+    border-top: 1px solid rgba(11, 15, 25, 0.09);
+  }
+
+  .ct-faq-head {
+    margin-bottom: 20px;
+  }
+
+  .ct-faq-head h2 {
+    margin: 0;
+    font-size: clamp(22px, 2.2vw, 28px);
+    font-weight: 660;
+    color: #070b14;
+  }
+
+  .ct-faq-list {
+    display: flex;
+    flex-direction: column;
+    max-width: none;
+    border-top: 1px solid rgba(11, 15, 25, 0.08);
+  }
+
+  .ct-faq-item {
+    background: transparent;
+    border-bottom: 1px solid rgba(11, 15, 25, 0.08);
+    overflow: hidden;
+  }
+
+  .ct-faq-item summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 4px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .ct-faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .ct-faq-num {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #64748b;
+  }
+
+  .ct-faq-item summary strong {
+    font-size: 15.5px;
+    font-weight: 640;
+    color: #070b14;
+    flex: 1;
+  }
+
+  .ct-faq-plus {
+    font-style: normal;
+    font-family: var(--font-mono);
+    font-size: 18px;
+    color: #64748b;
+    transition: transform 0.18s ease, color 0.18s ease;
+  }
+
+  .ct-faq-item[open] .ct-faq-plus {
+    transform: rotate(45deg);
+    color: #070b14;
+  }
+
+  .ct-faq-item p {
+    margin: 0;
+    padding: 0 24px 20px 34px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #475569;
+  }
+</style>

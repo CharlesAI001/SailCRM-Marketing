@@ -1,0 +1,245 @@
+<!doctype html>
+<html
+  lang="zh-CN"
+  data-composition-variables='[
+    {"id":"drama-title","type":"string","label":"短剧标题","default":"不走系统提成清零！销冠当场把电脑推给老板"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>《“不走系统提成清零！”——销冠当场把电脑推给老板》· 纯真人竖屏短剧</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Noto Sans SC";
+        src: url("assets/fonts/NotoSansSC-VF.ttf") format("truetype");
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "DouyinSans";
+        src: url("assets/fonts/DouyinSansBold.otf") format("opentype");
+        font-weight: 700 900;
+        font-style: normal;
+        font-display: swap;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000000;
+        font-family: "Noto Sans SC", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="55"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+      data-motion-blur="on"
+    >
+      <!-- Frame 0 Dedicated Comedy High-CTR Cover Poster (0.000 - 0.033s, 1st frame @ 30fps) -->
+      <img
+        id="poster-cover-frame"
+        class="clip"
+        src="assets/images/cover-v7.jpg"
+        alt=""
+        data-start="0"
+        data-duration="0.033"
+        data-track-index="9"
+        data-track-kind="graphics"
+        data-layout-ignore
+        style="position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 999; pointer-events: none"
+      />
+
+      <!-- Shot 1 (0.00 - 6.00s): Boss Wang slams table threatening zero commission -->
+      <div
+        id="s01-live"
+        class="clip"
+        style="z-index: 10"
+        data-composition-id="s01-live"
+        data-composition-src="compositions/s01-live.html"
+        data-start="0"
+        data-duration="6"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Shot 2 (6.00 - 11.00s): Rep Aze pushes back; phone buzzes on table -->
+      <div
+        id="s02-live"
+        class="clip"
+        style="z-index: 10"
+        data-composition-id="s02-live"
+        data-composition-src="compositions/s02-live.html"
+        data-start="6"
+        data-duration="5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Shot 3 (11.00 - 19.00s): Aze stands up and slides laptop across table to Boss Wang -->
+      <div
+        id="s04-live"
+        class="clip"
+        style="z-index: 10"
+        data-composition-id="s04-live"
+        data-composition-src="compositions/s04-live.html"
+        data-start="11"
+        data-duration="8"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Shot 4 (19.00 - 25.00s): Full-screen Boss Wang typing & complaining about 30 mandatory fields / fax number -->
+      <div
+        id="s05-live"
+        class="clip"
+        style="z-index: 10"
+        data-composition-id="s05-live"
+        data-composition-src="compositions/s05-live.html"
+        data-start="19"
+        data-duration="6"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Shot 5 (25.00 - 31.00s): Full-screen Boss Wang clicks mouse -> eyes pop wide -> grabs head screaming over timeout wipe -->
+      <div
+        id="s06-live"
+        class="clip"
+        style="z-index: 10"
+        data-composition-id="s06-live"
+        data-composition-src="compositions/s06-live.html"
+        data-start="25"
+        data-duration="6"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Shot 6 (31.00 - 37.00s): Full-screen Boss Wang sweating & slamming mouse over 3-level approval -->
+      <div
+        id="s07-live"
+        class="clip"
+        style="z-index: 10"
+        data-composition-id="s07-live"
+        data-composition-src="compositions/s07-live.html"
+        data-start="31"
+        data-duration="6"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Shot 7 (37.00 - 43.00s): Full-screen live-action Aze checks phone & tells Boss Wang client wired deposit to competitor; Boss Wang freezes -->
+      <div
+        id="s08-live"
+        class="clip"
+        style="z-index: 10"
+        data-composition-id="s08-live"
+        data-composition-src="compositions/s08-live.html"
+        data-start="37"
+        data-duration="6"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Shot 8 (43.00 - 49.00s): Full-screen Boss Wang explodes on phone refunding software; Aze sips thermos -->
+      <div
+        id="s09-live"
+        class="clip"
+        style="z-index: 10"
+        data-composition-id="s09-live"
+        data-composition-src="compositions/s09-live.html"
+        data-start="43"
+        data-duration="6"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Shot 9 (49.00 - 55.00s): 3 Days Later Full-screen Boss Wang awkwardly clearing throat into phone -->
+      <div
+        id="s10-live"
+        class="clip"
+        style="z-index: 10"
+        data-composition-id="s10-live"
+        data-composition-src="compositions/s10-live.html"
+        data-start="49"
+        data-duration="6"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Standard Douyin Bottom Centered Stroked Drama Subtitles (0.00 - 55.00s) -->
+      <div
+        id="captions-overlay"
+        class="clip"
+        style="z-index: 80; pointer-events: none"
+        data-composition-id="captions-overlay"
+        data-composition-src="compositions/captions-overlay.html"
+        data-start="0"
+        data-duration="55"
+        data-track-index="2"
+        data-track-kind="captions"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Subtle TV-Drama Underscore BGM (cuts completely silent during S08 lost-deal shock 37.2 - 43.1s!) -->
+      <audio
+        id="bgm-drama"
+        class="clip"
+        src="assets/bgm/city-pulse.mp3"
+        data-timeline-role="music"
+        data-start="0"
+        data-duration="55"
+        data-track-index="3"
+        data-volume="1"
+        data-fx-chain="{&quot;version&quot;:1,&quot;nodes&quot;:[{&quot;type&quot;:&quot;highpass&quot;,&quot;id&quot;:&quot;hp1&quot;,&quot;label&quot;:&quot;Clean low end&quot;,&quot;params&quot;:{&quot;frequency&quot;:80}},{&quot;type&quot;:&quot;peaking&quot;,&quot;id&quot;:&quot;vp1&quot;,&quot;label&quot;:&quot;Voice clarity pocket&quot;,&quot;params&quot;:{&quot;frequency&quot;:2600,&quot;gain&quot;:-4.2,&quot;q&quot;:1.0}}]}"
+        data-automation="{&quot;version&quot;:1,&quot;lanes&quot;:[{&quot;target&quot;:&quot;volume&quot;,&quot;points&quot;:[{&quot;t&quot;:0,&quot;v&quot;:0.12},{&quot;t&quot;:0.6,&quot;v&quot;:0.09},{&quot;t&quot;:36.9,&quot;v&quot;:0.10},{&quot;t&quot;:37.15,&quot;v&quot;:0},{&quot;t&quot;:43.05,&quot;v&quot;:0},{&quot;t&quot;:43.3,&quot;v&quot;:0.12},{&quot;t&quot;:48.9,&quot;v&quot;:0.12},{&quot;t&quot;:49.2,&quot;v&quot;:0.09},{&quot;t&quot;:54.3,&quot;v&quot;:0.12},{&quot;t&quot;:54.96,&quot;v&quot;:0}]}]}"
+      ></audio>
+    </div>
+
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

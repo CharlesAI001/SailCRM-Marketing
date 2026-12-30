@@ -1,0 +1,1298 @@
+---
+import Icon from './Icon.astro';
+import { promoVideos } from '../../data/videos';
+
+const groups = [
+  {
+    id: 'paperwork',
+    name: '日常做单与审单',
+    video: promoVideos['ai-quote'],
+    scenes: [
+      {
+        id: 'one-min-pi',
+        tab: '生成 PI',
+        lead: '用公司老表格，',
+        focus: '1 分钟',
+        end: '出英文 PI。',
+        copy: '接着 Mark 的询盘做单。AI 提取数量、规格和印标要求，沿用公司的英文抬头、版式和印章。',
+        kicker: '英文形式发票 · 试算',
+        value: '$13,950.00',
+        note: '含 $350 定制费。切换数量，看看报价单怎么更新。',
+        action: '改为 3,000 只',
+        undo: '恢复 2,000 只',
+        next: '$20,750.00',
+        after: '数量已同步到 PI，定制费仍为 $350。',
+      },
+      {
+        id: 'lc-audit',
+        tab: '六单查错',
+        lead: '装船日期对不上？',
+        focus: '六单交叉核对',
+        end: '找冲突。',
+        copy: '对照信用证、销售合同、形式发票、商业发票、装箱单和提单草稿，逐项核对日期、金额和重量。',
+        kicker: '信用证 LC-8829 · 核对',
+        value: '交货晚了 2 天',
+        note: '最晚 5 月 18 日装船，工厂 20 日才交货。请先联系买家改证。',
+        action: '查看重量差异',
+        undo: '查看装船日期',
+        next: '毛重差 0.20 kg',
+        after: '装箱单和提单草稿的毛重不一致。金额、买家抬头和收款银行信息一致。',
+      },
+      {
+        id: 'image-to-sku',
+        tab: '看图找货',
+        lead: '买家只发了一张图，',
+        focus: '找到同款',
+        end: '和上次报价。',
+        copy: '粘贴客户照片，匹配公司产品库，核对规格、库存和历史售价。需要场景图时，也能用车间实拍图生成并放进报价单。',
+        kicker: '产品库 · TB500',
+        value: '库存 4,200 只',
+        note: '上次对美国客户报价 $6.80 / 只。现有库存足够这笔订单。',
+        action: '加入示例报价',
+        undo: '移出示例报价',
+        next: '已加入 2,000 只',
+        after: '商品小计 $13,600，未计入定制费用。',
+      },
+    ],
+  },
+  {
+    id: 'autonomous',
+    name: '自己改表格、定规则',
+    video: promoVideos['rules-private-db'],
+    scenes: [
+      {
+        id: 'zero-code',
+        tab: '添加字段',
+        lead: '要多一栏验货照？',
+        focus: '自己加一列',
+        end: '就行。',
+        copy: '54 张业务表格都能自己调整。选好字段，预览位置和内容，确认后再给团队使用，不用等外包排期。',
+        kicker: '验货记录 · 编辑预览',
+        value: '驻厂验货实拍图',
+        note: '在「验货数量」后面加一栏，让同事交单时附上现场照片。',
+        action: '＋ 添加验货照',
+        undo: '撤销添加',
+        next: '已新增 1 列',
+        after: '每批货的照片都能和数量放在一起。预览只改这份示例表。',
+      },
+      {
+        id: 'print-layout',
+        tab: '调整单据',
+        lead: '客户要专用箱单？',
+        focus: '改版式',
+        end: '，保留原单号。',
+        copy: '发票、装箱单等 15 类打印单据可以分别调整。保留客户指定的格式，导出 PDF、Word 或 Excel。',
+        kicker: '装箱单 · 打印预览',
+        value: 'PL-2026-1108',
+        note: '客户希望箱号排在品名之前。试着调换这两列的位置。',
+        action: '箱号移到首列',
+        undo: '恢复原顺序',
+        next: '单号保持不变',
+        after: '箱号已移到首列，品名、数量和单号都保留下来。',
+      },
+      {
+        id: 'rule-test',
+        tab: '试跑新规',
+        lead: '管理规则改了，',
+        focus: '拿 50 家老客',
+        end: '试跑。',
+        copy: '导入 Word 制度，模拟哪些客户会被列为重点客户。试跑不会修改真实客户资料。',
+        kicker: '规则模拟 · 抽看 3 家',
+        value: '原规则命中 0 家',
+        note: '原来只看单笔是否超过 3 万美元。试试把返单满两次或发过 3D 图纸也算进去。',
+        action: '试跑新规则',
+        undo: '对比原规则',
+        next: '新增 2 家重点客户',
+        after: 'MedPure 已返单 3 次，Keller 发过图纸。Nordic 仅询价，继续普通跟进。',
+      },
+    ],
+  },
+  {
+    id: 'owner',
+    name: '老板查账与审批',
+    scenes: [
+      {
+        id: 'boss-bi',
+        tab: '经营问数',
+        lead: '哪条线更赚钱？',
+        focus: '问一句',
+        end: '，看净利。',
+        copy: '“对比近三个月美国线与欧洲线的净利率。” AI 按财务记录出图，可追溯到原始水单，员工只能查看权限内的数据。',
+        kicker: '近三个月 · 净利率',
+        value: '美国线更高',
+        note: '美国线 32.4%，欧洲线 27.8%，相差 4.6 个百分点。',
+        action: '查看美国线明细',
+        undo: '返回两地对比',
+        next: '净利润 $32,400',
+        after: '示例收入 $100,000，扣除成本及费用 $67,600，净利率为 32.4%。',
+      },
+      {
+        id: 'price-review',
+        tab: '改单审批',
+        lead: 'AI 提出新报价，',
+        focus: '你点头',
+        end: '，才生效。',
+        copy: '改动前对照原值和建议值。审批时，低毛利或疑似重复付款会有提醒，未授权的员工看不到工厂底价。',
+        kicker: '对外报价 · 审批演示',
+        value: '等待人工确认',
+        note: '建议每件下调 $2.60。确认之前，报价单仍按 $61.00 计算。',
+        action: '确认示例改价',
+        undo: '重置审批演示',
+        next: '示例报价已更新',
+        after: '新单价 $58.40。这里只演示审批过程，不会改动真实单据。',
+      },
+      {
+        id: 'ai-budget',
+        tab: '费用管理',
+        lead: 'AI 每天花多少？',
+        focus: '设好额度',
+        end: '再用。',
+        copy: '按天查看团队调用费用，也可以选用国产模型。试着调整每日上限，看看今天还剩多少额度。',
+        kicker: '本月 AI 费用 · 示例',
+        value: '¥168.50',
+        note: '今天已用 ¥12，每日上限 ¥20，剩余 ¥8。',
+        action: '上限调至 ¥30',
+        undo: '恢复 ¥20 上限',
+        next: '¥168.50',
+        after: '今天剩余 ¥18。调整上限不会改变已发生的费用。',
+      },
+    ],
+  },
+];
+---
+
+{groups.map((group, index) => (
+  <section
+    class:list={['ai-bento-sec', 'workflow', { reverse: index === 1 }]}
+    id={group.id}
+    aria-label={group.name}
+  >
+    <div class="container layout">
+      <div class="intro">
+        <div class="label">
+          0{index + 1}　/　{group.name}
+        </div>
+        <div class="copy">
+          {group.scenes.map((scene, i) => (
+            <div aria-hidden={i !== 0}>
+              <!-- prettier-ignore -->
+              <h2><span>{scene.lead}</span><b><em>{scene.focus}</em>{scene.end}</b></h2>
+              <p>{scene.copy}</p>
+            </div>
+          ))}
+        </div>
+        <div class="options" role="group" aria-label={group.name}>
+          {group.scenes.map((scene, i) => (
+            <button
+              type="button"
+              id={scene.id}
+              aria-pressed={i === 0}
+              aria-controls={scene.id + '-demo'}
+            >
+              {scene.tab}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div class="demos">
+        {group.scenes.map((scene, i) => (
+          <div class="demo" id={scene.id + '-demo'} aria-hidden={i !== 0} data-changed="false">
+            <div class="visual" aria-hidden="true">
+              {scene.id === 'one-min-pi' && (
+                <div class="paper invoice">
+                  <div class="line">
+                    <b>PROFORMA INVOICE</b>
+                    <small>PI-1108</small>
+                  </div>
+                  <div class="item">
+                    <img
+                      width="54"
+                      height="54"
+                      src="/images/product/tumbler.jpg"
+                      alt=""
+                      loading="lazy"
+                    />
+                    <div>
+                      <b>Vacuum Tumbler</b>
+                      <small>500 mL　/　304 SS</small>
+                    </div>
+                  </div>
+                  <div class="line">
+                    <span>
+                      <span class="before">2,000</span>
+                      <span class="after">3,000</span> × $6.80
+                    </span>
+                    <b class="before">$13,600</b>
+                    <b class="after">$20,400</b>
+                  </div>
+                  <div class="line">
+                    <span>Laser logo &amp; box</span>
+                    <b>$350</b>
+                  </div>
+                  <div class="line total">
+                    <b>Total <span class="currency">USD</span></b>
+                    <b class="before">{scene.value}</b>
+                    <b class="after">{scene.next}</b>
+                  </div>
+                  <i class="seal">★ ★ ★<b>SAMPLE</b>SAIL</i>
+                  <i class="scan"></i>
+                </div>
+              )}
+              {scene.id === 'lc-audit' && (
+                <div class="paper audit">
+                  <div class="line">
+                    <b>LC-8829</b>
+                    <small>6 份单证</small>
+                  </div>
+                  <div class="line before">
+                    最晚装船<b>05 / 18</b>
+                  </div>
+                  <div class="line before">
+                    工厂交货<b>05 / 20</b>
+                  </div>
+                  <div class="line after">
+                    装箱单<b>850.00 kg</b>
+                  </div>
+                  <div class="line after">
+                    提单草稿<b>850.20 kg</b>
+                  </div>
+                  <div class="alert before">装船日期冲突</div>
+                  <div class="alert after">总毛重不一致</div>
+                  <i class="scan"></i>
+                </div>
+              )}
+              {scene.id === 'image-to-sku' && (
+                <div class="product">
+                  <img
+                    src="/images/product/tumbler.jpg"
+                    alt=""
+                    loading="lazy"
+                    width="198"
+                    height="198"
+                  />
+                  <i class="scan"></i>
+                  <b class="before">TB500　·　500 mL</b>
+                  <b class="after">✓　2,000 只</b>
+                </div>
+              )}
+              {scene.id === 'zero-code' && (
+                <div class="sheet inspection">
+                  <div class="line">
+                    <b><Icon name="table" size={17} />驻厂验货单</b>
+                    <small class="before">编辑字段</small>
+                    <small class="after">已添加验货照</small>
+                  </div>
+                  <div class="grid fields">
+                    {['产品型号', '验货数量', '实拍图'].map((title, j) => (
+                      <div>
+                        <b>
+                          {j === 2 ? (
+                            <>
+                              <span class="before">＋</span>
+                              <span class="after">实拍图</span>
+                            </>
+                          ) : (
+                            title
+                          )}
+                        </b>
+                        {['TB500', 'TB700', 'TB900'].map((sku, k) => (
+                          <span>
+                            {j === 0 ? (
+                              sku
+                            ) : j === 1 ? (
+                              ['2,000', '800', '300'][k]
+                            ) : (
+                              <>
+                                <i class="before">＋</i>
+                                <i class="after">
+                                  {k === 0 ? (
+                                    <img
+                                      src="/images/product/tumbler.jpg"
+                                      loading="lazy"
+                                      width="30"
+                                      height="30"
+                                      alt=""
+                                    />
+                                  ) : (
+                                    '待上传'
+                                  )}
+                                </i>
+                              </>
+                            )}
+                          </span>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+                  <div class="field-menu before">
+                    <small>选择字段类型</small>
+                    <span><Icon name="text" size={15} />单行文本</span>
+                    <span class="attachment"><Icon name="photo" size={15} />图片附件<Icon name="check" size={14} /></span>
+                    <span><Icon name="chart" size={15} />数字</span>
+                    <span class="cursor">
+                    <svg width="25" height="30" viewBox="0 0 25 30">
+                      <path
+                        d="M2 2L23 16H14L19 26L13 29L8 18L1 24Z"
+                        fill="#165bec"
+                        stroke="white"
+                        stroke-width="1.5"
+                      />
+                    </svg>
+                    </span>
+                  </div>
+                </div>
+              )}
+              {scene.id === 'print-layout' && (
+                <div class="sheet">
+                  <div class="line">
+                    <b>PACKING LIST</b>
+                    <small>PL-2026-1108</small>
+                  </div>
+                  <div class="grid packing">
+                    {[
+                      ['品名', 'TB500', 'TB700', 'TB900'],
+                      ['箱号', '01', '02', '03'],
+                      ['数量', '100', '50', '60'],
+                    ].map(([title, ...items]) => (
+                      <div>
+                        <b>{title}</b>
+                        {items.map((item) => (
+                          <span>{item}</span>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {scene.id === 'rule-test' && (
+                <div class="sheet rules">
+                  <div class="line">
+                    <b>客户分组预览</b>
+                    <small>模拟环境</small>
+                  </div>
+                  {['MedPure', 'Keller', 'Nordic'].map((name, j) => (
+                    <div class="line">
+                      <b>{name}</b>
+                      <small>{['返单 3 次', '3D 图纸', '询价'][j]}</small>
+                      <span class:list={{ before: j < 2 }}>普通</span>
+                      {j < 2 && <em class="after">重点</em>}
+                    </div>
+                  ))}
+                </div>
+              )}
+              {scene.id === 'boss-bi' && (
+                <div class="plot">
+                  <div class="line">
+                    <b class="before">美国线净利率领先</b>
+                    <b class="after">美国线 · 收入构成</b>
+                    <small>近三个月</small>
+                  </div>
+                  <div class="plot-summary">
+                    <span class="before"><strong>4.6</strong> 个百分点</span>
+                    <span class="after"><strong>$100,000</strong> 总收入</span>
+                  </div>
+                  {[
+                    ['美国线', '32.4%', '净利润', '32.4%'],
+                    ['欧洲线', '27.8%', '成本及费用', '67.6%'],
+                  ].map(([a, b, c, d], j) => (
+                    <div class="measure" style={`--size:${j ? 69.5 : 81}%;--updated:${d}`}>
+                      <div class="line">
+                        <span class="before">{a}</span>
+                        <span class="after">{c}</span>
+                        <strong class="before">{b}</strong>
+                        <strong class="after">{d}</strong>
+                      </div>
+                      <div class="track">
+                        <i />
+                      </div>
+                    </div>
+                  ))}
+                  <footer class="line axis">
+                    {[0, 1, 2, 3, 4].map((tick) => (
+                      <span><span class="before">{tick * 10}%</span><span class="after">{tick * 25}%</span></span>
+                    ))}
+                  </footer>
+                </div>
+              )}
+              {scene.id === 'price-review' && (
+                <div class="sheet">
+                  <div class="line">
+                    <b>报价单 · Q-108</b>
+                    <small class="before">待审批</small>
+                    <small class="after">已确认</small>
+                  </div>
+                  <div class="line">
+                    当前单价<b class="before">$61.00</b>
+                    <b class="after">$58.40</b>
+                  </div>
+                  <div class="line">
+                    建议单价<em>$58.40</em>
+                  </div>
+                  <div class="line">
+                    <img
+                      width="34"
+                      height="34"
+                      src="/images/product/avatar-boss.jpg"
+                      alt=""
+                      loading="lazy"
+                    />
+                    陈经理<span class="before">等待确认</span>
+                    <em class="after">已同意 ✓</em>
+                  </div>
+                </div>
+              )}
+              {scene.id === 'ai-budget' && (
+                <div class="gauge">
+                  <svg viewBox="0 0 220 220">
+                    <circle cx="110" cy="110" r="92" />
+                    <circle
+                      class="spent"
+                      cx="110"
+                      cy="110"
+                      r="92"
+                      pathLength="100"
+                      transform="rotate(-90 110 110)"
+                    />
+                  </svg>
+                  <div>
+                    <small>今日已用</small>
+                    <strong>¥12</strong>
+                    <b class="before">60%</b>
+                    <b class="after">40%</b>
+                  </div>
+                </div>
+              )}
+            </div>
+            <div class="result">
+              <small>{scene.kicker}</small>
+              <div aria-live="polite">
+                <strong class="before">{scene.value}</strong>
+                <strong class="after">{scene.next}</strong>
+                <p class="before">{scene.note}</p>
+                <p class="after">{scene.after}</p>
+              </div>
+              <button type="button" class="try">
+                <span class="before">{scene.action}</span>
+                <span class="after">{scene.undo}</span>
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+      {group.video && (
+        <div class="links">
+          <button
+            type="button"
+            data-open-video={group.video.bgmSrc}
+            data-video-vo={group.video.voSrc}
+            data-video-vo-label={group.video.voLabel}
+            data-video-badge={group.video.badge}
+            data-video-title={group.video.title}
+            data-video-hint={group.video.hint}
+            data-video-poster={group.video.poster}
+          >
+            <Icon name="play" size={13} />
+            观看{index ? '规则' : '报价'}演示
+          </button>
+          {index === 0 && (
+            <button type="button" aria-controls="extra-tools" aria-expanded="false">
+              更多工具
+            </button>
+          )}
+        </div>
+      )}
+    </div>
+    {index === 0 && (
+      <div class="container extras" id="extra-tools" hidden>
+        <dl>
+          <dt id="micro-tools">装柜与换算</dt>
+          <dd>选中数字，计算装柜量、汇率或客户所在地时间。</dd>
+          <dt id="mail-check">邮件检查</dt>
+          <dd>发送前检查附件、客户姓名和交期是否遇上长假。</dd>
+          <dt>长文档阅读</dt>
+          <dd>从英文长合同和跨国往来邮件中提取关键信息。</dd>
+          <dt>语音早报</dt>
+          <dd>通勤时收听昨日到账情况和风险订单。</dd>
+        </dl>
+      </div>
+    )}
+  </section>
+))}
+<script>
+  const tools = document.querySelector<HTMLButtonElement>('[aria-controls="extra-tools"]')!;
+  const extras = document.getElementById('extra-tools')!;
+  function showTools(open: boolean) {
+    extras.hidden = !open;
+    tools.setAttribute('aria-expanded', String(open));
+  }
+  tools.addEventListener('click', () => showTools(extras.hidden));
+  document.querySelectorAll<HTMLElement>('.workflow').forEach((section) => {
+    const choices = section.querySelectorAll<HTMLButtonElement>('.options button');
+    const copies = section.querySelectorAll('.copy > div');
+    const demos = section.querySelectorAll<HTMLElement>('.demo');
+    function select(index: number) {
+      choices.forEach((button, j) => {
+        button.setAttribute('aria-pressed', String(index === j));
+        copies[j].setAttribute('aria-hidden', String(index !== j));
+        demos[j].setAttribute('aria-hidden', String(index !== j));
+      });
+    }
+    choices.forEach((button, i) => {
+      button.addEventListener('click', () => select(i));
+      const demo = demos[i];
+      demo.querySelectorAll('.try, .fields > div:last-child, .attachment').forEach((target) =>
+        target.addEventListener('click', () => {
+          demo.dataset.changed = String(demo.dataset.changed !== 'true');
+        }),
+      );
+    });
+    function followHash() {
+      if (section.id === 'paperwork' && ['#micro-tools', '#mail-check'].includes(location.hash))
+        showTools(true);
+      choices.forEach((button, i) => {
+        if (location.hash === '#' + button.id) select(i);
+      });
+    }
+    followHash();
+    window.addEventListener('hashchange', followHash);
+  });
+</script>
+<style>
+  .workflow {
+    --blue: #165bec;
+    --line: #dbe6f6;
+    --muted: #52647c;
+    background: #fff;
+    color: #101f36;
+    font: 15px/1.65 var(--font-sans);
+  }
+  .reverse {
+    background: linear-gradient(115deg, #f5f9ff, #eaf3ff);
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 37% 59%;
+    gap: 0 4%;
+    padding-block: clamp(36px, 3.1vw, 52px);
+  }
+  .reverse .layout {
+    grid-template-columns: 59% 37%;
+  }
+  .intro {
+    align-self: end;
+  }
+  #owner .intro {
+    align-self: center;
+    grid-row: 1/3;
+  }
+  .demos {
+    grid-area: 1/2/3/3;
+    align-self: center;
+  }
+  .reverse .demos {
+    grid-column: 1;
+  }
+  .demos,
+  .copy {
+    display: grid;
+  }
+  .demo,
+  .copy > div {
+    grid-area: 1/1;
+    min-width: 0;
+  }
+  .demo {
+    display: grid;
+    grid-template-columns: 55% 43%;
+    gap: 2%;
+    align-items: center;
+  }
+  .demo[aria-hidden='true'],
+  .copy > div[aria-hidden='true'] {
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .demo[data-changed='false'] .after,
+  .demo[data-changed='true'] .before {
+    display: none;
+  }
+  .label,
+  .result small {
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    font-weight: 650;
+    color: var(--blue);
+  }
+  .workflow h2 {
+    font: 410 clamp(28px, 2.55vw, 42px)/1.3 var(--font-display);
+    letter-spacing: -0.035em;
+    margin: 12px 0;
+  }
+  .workflow b {
+    font-weight: 700;
+  }
+  h2 b {
+    display: block;
+  }
+  .workflow em {
+    font-style: normal;
+    color: var(--blue);
+    font-weight: 750;
+  }
+  .workflow p {
+    margin: 0;
+    font: inherit;
+    color: var(--muted);
+  }
+  .copy p {
+    max-width: 440px;
+  }
+  .options,
+  .links,
+  .links button,
+  .line,
+  .item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .options {
+    gap: clamp(14px, 2vw, 35px);
+    margin-top: 10px;
+  }
+  .workflow button {
+    scroll-margin-block: 110px;
+    font: 600 15px var(--font-sans);
+    background: none;
+    cursor: pointer;
+    border: 0;
+    padding: 10px 0;
+    color: var(--muted);
+  }
+  .options button {
+    border-bottom: 2px solid var(--line);
+  }
+  .options button[aria-pressed='true'],
+  .workflow button:hover {
+    color: var(--blue);
+    border-color: var(--blue);
+  }
+  .links {
+    align-self: start;
+    gap: 22px;
+    margin-top: 6px;
+  }
+  .links button {
+    color: #315b9e;
+    font-size: 13px;
+    gap: 6px;
+  }
+  .links button[aria-expanded]:after {
+    content: '＋';
+  }
+  .links button[aria-expanded='true']:after {
+    content: '−';
+  }
+  .result {
+    border-left: 1px solid #c7d9f0;
+    padding-left: clamp(16px, 2vw, 34px);
+  }
+  .result strong {
+    display: block;
+    font-size: clamp(20px, 1.7vw, 26px);
+    line-height: 1.35;
+    margin: 10px 0 6px;
+  }
+  .result .try {
+    color: var(--blue);
+    background: #ecf3ff;
+    border: 1px solid #cbdfff;
+    border-radius: 9px;
+    padding: 9px 14px;
+    margin-top: 16px;
+    font-size: 14px;
+  }
+  .reverse .try {
+    background: white;
+  }
+  .result .try:hover {
+    background: var(--blue);
+    color: white;
+  }
+  .visual {
+    display: grid;
+    place-items: center;
+    min-height: 300px;
+    background: radial-gradient(ellipse closest-side, #d8eaff, transparent);
+    font-size: 14px;
+    isolation: isolate;
+  }
+  .visual small {
+    display: block;
+    color: var(--muted);
+    font: 500 12px var(--font-sans);
+  }
+  .paper,
+  .sheet {
+    position: relative;
+    background: white;
+    border: 1px solid #d4e2f6;
+    box-shadow:
+      0 16px 38px #1d4b9014,
+      0 2px 5px #1d4b900a;
+  }
+  .paper {
+    width: min(84%, 315px);
+    padding: 20px 22px;
+    border-radius: 6px;
+    box-shadow:
+      0 14px 34px #1d4b9017,
+      7px -7px white,
+      8px -8px #dce8fa,
+      15px -15px #eaf2ff;
+  }
+  .line {
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .item {
+    margin: 15px 0 10px;
+  }
+  .item img,
+  .line img {
+    border-radius: 8px;
+  }
+  .invoice {
+    width: min(90%, 346px);
+    border-top: 4px solid var(--blue);
+    container-type: inline-size;
+    font-variant-numeric: tabular-nums;
+  }
+  .invoice .item {
+    gap: 10px;
+    margin-block: 17px;
+    font-size: clamp(12px, 4.8cqi, 15px);
+  }
+  .invoice .item small {
+    margin-top: 3px;
+    font-size: clamp(10px, 4cqi, 12px);
+  }
+  .currency {
+    font-size: 11px;
+    color: var(--muted);
+    margin-left: 5px;
+  }
+  .invoice .line {
+    font-size: 13px;
+  }
+  .invoice .line:first-child,
+  .total,
+  .sheet > .line:first-child,
+  .audit > .line:first-child {
+    color: var(--blue);
+  }
+  .invoice .total {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    font-size: 18px;
+  }
+  .seal {
+    position: absolute;
+    right: 6%;
+    top: 57px;
+    border: 3px double #c94c52;
+    border-radius: 50%;
+    height: 60px;
+    width: 60px;
+    padding: 4px;
+    display: grid;
+    place-items: center;
+    color: #c94c52;
+    font: bold 8px/1 Arial;
+    letter-spacing: 1px;
+    transform: rotate(-19deg);
+    opacity: 0.82;
+  }
+  .seal b {
+    font-size: 10px;
+    letter-spacing: .3px;
+    padding: 3px 0;
+    border-block: 1px solid;
+  }
+  @container (max-width: 275px) {
+    .invoice .item img { width: 42px; height: 42px; }
+    .seal { scale: .8; top: 45px; right: 2%; }
+    .invoice .line:first-child { font-size: 12px; }
+  }
+  @container (max-width: 225px) {
+    .seal { display: none; }
+  }
+  .scan {
+    position: absolute;
+    top: 4%;
+    height: 2px;
+    inset-inline: 1%;
+    background: linear-gradient(90deg, transparent, #408dff, transparent);
+    box-shadow: 0 -6px 18px #438aff73;
+    opacity: 0;
+  }
+  .audit .line,
+  .sheet > .line {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .alert {
+    margin-top: 14px;
+    background: #fff2ed;
+    border-radius: 6px;
+    padding: 7px 12px;
+    color: #a84019;
+    font-weight: 600;
+  }
+  .product {
+    position: relative;
+    text-align: center;
+  }
+  .product img {
+    border-radius: 22px;
+    display: block;
+  }
+  .product b {
+    display: block;
+    margin-top: 12px;
+    color: var(--blue);
+  }
+  .sheet,
+  .plot {
+    width: min(94%, 370px);
+  }
+  .sheet {
+    padding: 4px 17px 16px;
+    border-radius: 14px;
+  }
+  .grid {
+    display: flex;
+    text-align: center;
+    margin-top: 12px;
+  }
+  .grid > div {
+    flex: 1;
+    min-width: 0;
+  }
+  .grid b,
+  .grid > div > span {
+    display: grid;
+    place-items: center;
+    height: 39px;
+    border-bottom: 1px solid #e8eef7;
+  }
+  .grid b {
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .inspection > .line {
+    border: 0;
+    padding-bottom: 2px;
+  }
+  .inspection > .line b {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #132847;
+  }
+  .inspection > .line :global(svg) {
+    box-sizing: content-box;
+    padding: 6px;
+    color: var(--blue);
+    background: #eef5ff;
+    border-radius: 7px;
+  }
+  .fields {
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  [data-changed="false"] .fields > div:last-child { flex: 1.35; }
+  .fields b { background: #f5f8fc; font-size: 12px; }
+  .fields > div:last-child b { background: transparent; }
+  .field-menu {
+    position: absolute;
+    right: 2%;
+    bottom: 9px;
+    padding: 8px;
+    width: clamp(116px, 40%, 148px);
+    font-size: 12px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    box-shadow: 0 8px 22px #15386e26, 0 2px 4px #15386e0d;
+  }
+  .field-menu small { margin: 0 5px 4px; font-size: 11px; }
+  .field-menu > span:not(.cursor) {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    padding: 5px 3px;
+    height: 30px;
+  }
+  .attachment {
+    background: #edf5ff;
+    color: var(--blue);
+    font-weight: 650;
+    border-radius: 5px;
+  }
+  .attachment :global(svg:last-child) { margin-left: auto; }
+  .attachment,
+  .fields > div:last-child {
+    cursor: pointer;
+  }
+  .fields i.after {
+    font-size: 12px;
+    display: grid;
+    place-items: center;
+  }
+  .cursor {
+    pointer-events: none;
+  }
+  .fields > div:last-child,
+  .packing > div:nth-child(2) {
+    background: #edf5ff;
+    outline: 1px dashed #75a7f6;
+    border-radius: 6px;
+  }
+  .fields > div:last-child b,
+  .fields i {
+    font-style: normal;
+    color: var(--blue);
+  }
+  [data-changed='true'] .fields > div:last-child {
+    background: #ebfaf5;
+    outline: 1px solid #84cfbe;
+  }
+  [data-changed='true'] .fields i {
+    color: #00896c;
+  }
+  [data-changed='true'] .packing > div:first-child {
+    transform: translateX(100%);
+  }
+  [data-changed='true'] .packing > div:nth-child(2) {
+    transform: translateX(-100%);
+  }
+  .cursor {
+    position: absolute;
+    right: 2%;
+    bottom: 12px;
+    filter: drop-shadow(0 2px 2px #13315e40);
+  }
+  [data-changed='true'] .cursor {
+    display: none;
+  }
+  .plot {
+    padding: 20px 22px;
+    border-radius: 16px;
+    background: radial-gradient(ellipse at 100% 0, #244ea6, transparent 77%), #10264e;
+    color: white;
+    box-shadow: 0 14px 30px -12px #153c814d;
+    font-variant-numeric: tabular-nums;
+  }
+  .plot small, .axis { color: #c5d9ff; }
+  .plot-summary { color: #cee1ff; font-size: 13px; }
+  .plot-summary strong {
+    color: white;
+    font-size: 30px;
+    line-height: 1.45;
+    margin-right: 4px;
+  }
+  .axis { font-size: 11px; margin-top: 12px; }
+  .measure {
+    color: #dceaff;
+    margin-top: 14px;
+    font-size: 13px;
+  }
+  .plot .measure strong {
+    color: white;
+    font-size: 19px;
+  }
+  .measure strong,
+  .gauge strong {
+    font-size: 31px;
+    line-height: 1.25;
+    color: var(--blue);
+  }
+  .track {
+    margin-top: 6px;
+    background: #ffffff21;
+    height: 8px;
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  .track i {
+    display: block;
+    width: var(--size);
+    height: 100%;
+    border-radius: 5px;
+    background: linear-gradient(90deg, #4287ff, #67adff);
+    transform-origin: left;
+  }
+  [data-changed='true'] .track i {
+    width: var(--updated);
+  }
+  .measure:last-of-type .track i {
+    background: #acccff;
+  }
+  .gauge {
+    display: grid;
+    width: min(80%, 250px);
+    text-align: center;
+    align-items: center;
+  }
+  .gauge > * {
+    grid-area: 1/1;
+  }
+  .gauge circle {
+    fill: none;
+    stroke: #dfebff;
+    stroke-width: 14;
+  }
+  .gauge .spent {
+    stroke: var(--blue);
+    stroke-dasharray: 60 100;
+    stroke-linecap: round;
+  }
+  [data-changed='true'] .spent {
+    stroke-dasharray: 40 100;
+  }
+  .gauge strong {
+    display: block;
+    margin-block: 6px;
+  }
+  .extras {
+    padding-bottom: 30px;
+  }
+  .extras dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 12px 25px;
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+    margin: 0;
+  }
+  .extras dt {
+    font-weight: 650;
+  }
+  .extras dd {
+    color: var(--muted);
+    margin: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .workflow button,
+    .packing > div,
+    .track i,
+    .spent {
+      transition: all 0.4s cubic-bezier(0.2, 0.75, 0.2, 1);
+    }
+    .is-inview .demo[aria-hidden='false'] .visual > div,
+    .is-inview .copy > div[aria-hidden='false'] {
+      animation: enter 0.46s both;
+    }
+    .is-inview .demo[aria-hidden='false'] .result {
+      animation: enter 0.46s 0.18s both;
+    }
+    .is-inview .demo[aria-hidden='false'] .scan {
+      animation: scan 1.6s 0.2s both;
+    }
+    .is-inview .demo[aria-hidden='false'] .seal {
+      animation: stamp 0.45s 1.16s both;
+    }
+    .is-inview .demo[aria-hidden='false'] .cursor {
+      animation: point 3.8s 0.4s infinite;
+    }
+    .is-inview .demo[aria-hidden='false'] .track i {
+      animation: bar 0.85s 0.18s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+    .is-inview .demo[aria-hidden='false'] .measure:last-of-type i {
+      animation-delay: 0.35s;
+    }
+    [data-changed='true'] .after,
+    [data-changed='false'] .before {
+      animation: enter 0.36s both;
+    }
+    @keyframes enter {
+      from {
+        opacity: 0;
+        translate: 0 8px;
+      }
+    }
+    @keyframes scan {
+      10%,
+      75% {
+        opacity: 1;
+      }
+      to {
+        top: 96%;
+        opacity: 0;
+      }
+    }
+    @keyframes stamp {
+      from {
+        opacity: 0;
+        scale: 1.6;
+      }
+      75% {
+        scale: 0.92;
+      }
+    }
+    @keyframes point {
+      0%,
+      100% {
+        opacity: 0;
+        transform: translate(6px, 12px);
+      }
+      20%,
+      70% {
+        opacity: 1;
+        transform: translate(-6px, -11px);
+      }
+      42% {
+        transform: translate(-6px, -11px) scale(0.8);
+      }
+    }
+    @keyframes bar {
+      from {
+        transform: scaleX(0);
+      }
+    }
+  }
+  @media (max-width: 1160px) {
+    .demo {
+      grid-template-columns: 54% 44%;
+    }
+    .paper {
+      width: 93%;
+      padding: 14px;
+    }
+
+    .sheet {
+      padding-inline: 10px;
+    }
+    .result {
+      padding-left: 13px;
+    }
+    .options {
+      gap: 13px;
+    }
+    .options button,
+    .visual,
+    .workflow p {
+      font-size: 14px;
+    }
+  }
+  @media (max-width: 940px) {
+    .layout,
+    .reverse .layout {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      padding-block: 30px;
+      max-width: 690px;
+    }
+    .intro,
+    #owner .intro,
+    .demos {
+      align-self: stretch;
+    }
+    .copy p {
+      max-width: none;
+    }
+    h2 b {
+      display: inline-block;
+    }
+    .visual {
+      min-height: 265px;
+    }
+    .links {
+      margin: 0;
+    }
+  }
+  @media (max-width: 600px) {
+    .workflow h2 span {
+      display: inline-block;
+    }
+    .result small,
+    .result strong {
+      width: fit-content;
+      max-width: calc(100% - 128px);
+    }
+    .result p {
+      font-size: 13px;
+    }
+    .workflow .copy p {
+      line-height: 1.55;
+    }
+    .copy > div {
+      align-self: center;
+    }
+    .layout,
+    .reverse .layout {
+      gap: 10px;
+      padding-block: 24px;
+    }
+    .workflow h2 {
+      font-size: clamp(21px, 5.7vw, 28px);
+      margin: 8px 0;
+      text-wrap: balance;
+    }
+    .copy p {
+      font-size: 13px;
+    }
+    .options {
+      margin-top: 4px;
+      justify-content: space-between;
+    }
+    .demo {
+      grid-template-columns: 100%;
+      gap: 6px;
+      align-content: start;
+    }
+    .invoice { width: min(94%, 346px); margin-block: 18px 10px; }
+    .plot { width: 98%; padding: 16px; }
+    .visual {
+      min-height: 250px;
+    }
+    .paper {
+      width: min(90%, 300px);
+    }
+    .sheet {
+      width: 98%;
+    }
+    .gauge {
+      width: 210px;
+    }
+    .result {
+      padding: 10px 0 0;
+      border-left: 0;
+      border-top: 1px solid var(--line);
+      position: relative;
+    }
+    .result small {
+      font-size: 12px;
+    }
+    .result strong {
+      margin: 2px 0 10px;
+      font-size: clamp(15px, 4.6vw, 18px);
+    }
+    .result .try {
+      position: absolute;
+      right: 0;
+      top: 13px;
+      margin: 0;
+      font-size: 12px;
+      padding: 8px;
+    }
+    .extras dl {
+      gap: 10px;
+      font-size: 13px;
+    }
+  }
+</style>

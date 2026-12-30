@@ -1,0 +1,136 @@
+<!doctype html><meta charset="utf-8"><title>SailAI · 功能卡片对照</title><style>*{box-sizing:border-box}body{margin:0;background:#f1f6fd;color:#142949;font:14px "PingFang SC",sans-serif}main{width:816px;margin:auto;padding:26px 40px 36px}section{display:flex;gap:14px}h3{font-size:14px;margin:0 0 12px;font-weight:600}h3:not(:first-of-type){margin-top:26px;color:#1958dc}aside{width:236px;height:100px;background:linear-gradient(#fff,#f8fbff);display:grid;place-items:center;border-radius:14px;border:1px solid #dbe6f9}aside img.hls-art{width:220px;height:64px}img{object-fit:contain}#main .hl-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 236px;
+  padding: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(242, 247, 255, 0.94) 0%, rgba(255, 255, 255, 0.96) 52%);
+  border: 1px solid rgba(203, 220, 242, 0.9);
+  box-shadow:
+    0 8px 20px -15px rgba(15, 42, 82, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98);
+  color: #152b47;
+  text-decoration: none;
+  flex: none;
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.22s ease;
+}
+#main .hl-card:is(:hover, :focus-visible) {
+  background: linear-gradient(180deg, #eef5ff 0%, #ffffff 56%);
+  border-color: rgba(59, 130, 246, 0.44);
+  transform: translateY(-2px);
+  box-shadow:
+    0 14px 26px -14px rgba(22, 91, 236, 0.24),
+    inset 0 1px 0 #ffffff;
+  color: #10243e;
+  outline: none;
+}
+
+/* Seamless Minimalist Top Motif Zone (No Horizontal Divider Line) */
+.hl-scene {
+  position: relative;
+  height: 34px;
+  padding-top: 4px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.hls-art {
+  width: 200px;
+  height: 30px;
+  display: block;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#main .hl-card:is(:hover, :focus-visible) .hls-art {
+  transform: translateY(-1px) scale(1.04);
+}
+
+/* Bottom Copy Deck inside Seamless Card */
+.hl-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5px;
+  min-width: 0;
+  padding: 2px 14px 11px;
+}
+.hl-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.hl-card strong {
+  font-size: 14.5px;
+  line-height: 1.25;
+  font-weight: 680;
+  color: #122844;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.18s ease;
+}
+#main .hl-card:is(:hover, :focus-visible) strong {
+  color: var(--hl-accent, #165bec);
+}
+.hl-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #b0c1d8;
+  opacity: 0.55;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease,
+    color 0.2s ease;
+}
+#main .hl-card:is(:hover, :focus-visible) .hl-arrow {
+  color: var(--hl-accent, #165bec);
+  opacity: 1;
+  transform: translate(2px, -2px);
+}
+.hl-card b {
+  font-size: 12.4px;
+  line-height: 1.35;
+  font-weight: 480;
+  color: #4f6580;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#main .hl-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #cbddf2;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 6px 16px -6px rgba(15, 36, 68, 0.22);
+  color: #1c3d6e;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease,
+    background-color 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.18s ease;
+}
+#main .hl-nav-btn.is-prev {
+  left: clamp(10px, 1.8vw, 26px);
+}
+#main .hl-nav-btn.is-next {
+  right: clamp(10px, 1.8vw, 26px);
+}
+</style><svg width="0" height="0" style="position:absolute"><defs> <linearGradient id="sgb-blue" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#3B82F6"></stop><stop offset="52%" stop-color="#1E5EFF"></stop><stop offset="100%" stop-color="#1D4ED8"></stop></linearGradient><linearGradient id="sgb-indigo" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#9582F6"></stop><stop offset="100%" stop-color="#4F46E5"></stop></linearGradient></defs></svg><main id="main"><h3>原版</h3><section><div class="hl-card"  draggable="false" style="--hl-accent:#1e50b5;--hl-tint:#ebf2fe;"> <div class="hl-scene" aria-hidden="true">            <svg class="hls-art" viewBox="0 0 200 32" fill="none"> <circle cx="75" cy="17" r="6.5" fill="url(#sgb-blue)"></circle> <path d="M73.8 14.5L78 17L73.8 19.5V14.5Z" fill="#FFFFFF"></path> <rect x="88" y="15.5" width="46" height="3" rx="1.5" fill="#DCE9FD"></rect> <rect x="88" y="15.5" width="26" height="3" rx="1.5" fill="url(#sgb-blue)"></rect> </svg>  </div> <span class="hl-body"> <span class="hl-title-row"> <strong>手机语音早报</strong> <span class="hl-arrow" aria-hidden="true"> <svg viewBox="0 0 14 14" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"> <path d="M4.2 9.8 9.8 4.2M5.2 4.2h4.6v4.6"></path> </svg> </span> </span> <b>每日语音播报回款与风险订单</b> </span> </div><div class="hl-card"  draggable="false" style="--hl-accent:#2563eb;--hl-tint:#eaf2ff;"> <div class="hl-scene" aria-hidden="true">             <svg class="hls-art" viewBox="0 0 200 32" fill="none"> <rect x="86" y="6" width="12" height="9" rx="2.5" fill="url(#sgb-blue)"></rect> <rect x="101" y="6" width="12" height="9" rx="2.5" fill="#B9D3FA"></rect> <rect x="86" y="18" width="12" height="9" rx="2.5" fill="#D7E6FC"></rect> <rect x="101" y="18" width="12" height="9" rx="2.5" fill="#D7E6FC"></rect> </svg> </div> <span class="hl-body"> <span class="hl-title-row"> <strong>杂乱表格 AI 导入</strong> <span class="hl-arrow" aria-hidden="true"> <svg viewBox="0 0 14 14" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"> <path d="M4.2 9.8 9.8 4.2M5.2 4.2h4.6v4.6"></path> </svg> </span> </span> <b>非标表格不用改模板直接导入</b> </span> </div><div class="hl-card"  draggable="false" style="--hl-accent:#165bec;--hl-tint:#eaf2ff;"> <div class="hl-scene" aria-hidden="true"> <svg class="hls-art" viewBox="0 0 200 32" fill="none"> <rect x="64" y="7" width="34" height="11" rx="5.5" fill="#DCE9FD"></rect> <rect x="92" y="14" width="44" height="12" rx="6" fill="url(#sgb-blue)"></rect> </svg>             </div> <span class="hl-body"> <span class="hl-title-row"> <strong>AI 数字分身</strong> <span class="hl-arrow" aria-hidden="true"> <svg viewBox="0 0 14 14" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"> <path d="M4.2 9.8 9.8 4.2M5.2 4.2h4.6v4.6"></path> </svg> </span> </span> <b>模仿本人聊天语气自动接询盘</b> </span> </div></section><h3>新版</h3><section><div class="hl-card"  draggable="false" style="--hl-accent:#1e50b5;--hl-tint:#ebf2fe;"> <div class="hl-scene" aria-hidden="true">            <img class="hls-art" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMTAgMzIiIGZpbGw9Im5vbmUiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYiIgeDI9IjAuNDUiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM2OGNhZmYiLz48c3RvcCBvZmZzZXQ9IjAuMzMzMzMzMzMzMzMzMzMzMyIgc3RvcC1jb2xvcj0iIzM2N2VmZiIvPjxzdG9wIG9mZnNldD0iMC42NjY2NjY2NjY2NjY2NjY2IiBzdG9wLWNvbG9yPSIjMTU0YWYxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjczNWNlIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImkiIHgyPSIwLjQ1IiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZjRmZmZmIi8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNjNWU2ZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4N2JhZmYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0idiIgeDI9IjAuNDUiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjMmI0ZmYiLz48c3RvcCBvZmZzZXQ9IjAuNSIgc3RvcC1jb2xvcj0iIzg1NjdmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzUxNDFlZSIvPjwvbGluZWFyR3JhZGllbnQ+PGZpbHRlciBpZD0icyIgeD0iLTUwJSIgeT0iLTUwJSIgd2lkdGg9IjIwMCUiIGhlaWdodD0iMjAwJSI+PGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjEuMyIgc3RkRGV2aWF0aW9uPSIxLjE1IiBmbG9vZC1jb2xvcj0iIzI0NGJjNyIgZmxvb2Qtb3BhY2l0eT0iLjI0Ii8+PC9maWx0ZXI+PC9kZWZzPjxyZWN0IHg9IjExIiB5PSI1IiB3aWR0aD0iODgiIGhlaWdodD0iMjIiIHJ4PSIxMSIgZmlsbD0idXJsKCNpKSIgLz48cmVjdCB4PSIxMiIgeT0iNS43IiB3aWR0aD0iODYiIGhlaWdodD0iMjAiIHJ4PSIxMCIgZmlsbD0iI2Y1ZmFmZiIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIuODUiLz48cmVjdCB4PSIzNyIgeT0iMTQuNSIgd2lkdGg9IjIuNDUiIGhlaWdodD0iMyIgcng9IjEuMjMiIGZpbGw9InVybCgjYikiIC8+PHJlY3QgeD0iNDEuMDUiIHk9IjEyLjUiIHdpZHRoPSIyLjQ1IiBoZWlnaHQ9IjciIHJ4PSIxLjIzIiBmaWxsPSJ1cmwoI2IpIiAvPjxyZWN0IHg9IjQ1LjEiIHk9IjEwIiB3aWR0aD0iMi40NSIgaGVpZ2h0PSIxMiIgcng9IjEuMjMiIGZpbGw9InVybCgjYikiIC8+PHJlY3QgeD0iNDkuMTUiIHk9IjEzIiB3aWR0aD0iMi40NSIgaGVpZ2h0PSI2IiByeD0iMS4yMyIgZmlsbD0idXJsKCNiKSIgLz48cmVjdCB4PSI1My4yIiB5PSI4IiB3aWR0aD0iMi40NSIgaGVpZ2h0PSIxNiIgcng9IjEuMjMiIGZpbGw9InVybCgjYikiIC8+PHJlY3QgeD0iNTcuMjUiIHk9IjExIiB3aWR0aD0iMi40NSIgaGVpZ2h0PSIxMCIgcng9IjEuMjMiIGZpbGw9InVybCgjYikiIC8+PHJlY3QgeD0iNjEuMyIgeT0iMTMuNSIgd2lkdGg9IjIuNDUiIGhlaWdodD0iNSIgcng9IjEuMjMiIGZpbGw9InVybCgjYikiIC8+PHJlY3QgeD0iNjUuMzUiIHk9IjExLjUiIHdpZHRoPSIyLjQ1IiBoZWlnaHQ9IjkiIHJ4PSIxLjIzIiBmaWxsPSJ1cmwoI2IpIiAvPjxyZWN0IHg9IjY5LjQiIHk9IjkiIHdpZHRoPSIyLjQ1IiBoZWlnaHQ9IjE0IiByeD0iMS4yMyIgZmlsbD0idXJsKCN2KSIgLz48cmVjdCB4PSI3My40NDk5OTk5OTk5OTk5OSIgeT0iMTIuNSIgd2lkdGg9IjIuNDUiIGhlaWdodD0iNyIgcng9IjEuMjMiIGZpbGw9InVybCgjdikiIC8+PHJlY3QgeD0iNzcuNSIgeT0iMTQiIHdpZHRoPSIyLjQ1IiBoZWlnaHQ9IjQiIHJ4PSIxLjIzIiBmaWxsPSIjYjFjZWZmIiAvPjxyZWN0IHg9IjgxLjU1IiB5PSIxMSIgd2lkdGg9IjIuNDUiIGhlaWdodD0iMTAiIHJ4PSIxLjIzIiBmaWxsPSIjYjFjZWZmIiAvPjxyZWN0IHg9Ijg1LjYiIHk9IjEzIiB3aWR0aD0iMi40NSIgaGVpZ2h0PSI2IiByeD0iMS4yMyIgZmlsbD0iI2IxY2VmZiIgLz48cmVjdCB4PSI4OS42NSIgeT0iMTQuNSIgd2lkdGg9IjIuNDUiIGhlaWdodD0iMyIgcng9IjEuMjMiIGZpbGw9IiNiMWNlZmYiIC8+PGcgZmlsdGVyPSJ1cmwoI3MpIj48Y2lyY2xlIGN4PSIyMiIgY3k9IjE1LjUiIHI9IjEzIiBmaWxsPSJ1cmwoI2kpIi8+PGNpcmNsZSBjeD0iMjIiIGN5PSIxNS41IiByPSIxMS41IiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iMjIiIGN5PSIxNS41IiByPSIxMC41IiBmaWxsPSJ1cmwoI2IpIi8+PHBhdGggZD0iTTE5IDExLjZRMTkgMTAgMjAuNSAxMC45TDI3IDE0LjdRMjguNCAxNS41IDI3IDE2LjRMMjAuNSAyMC4yUTE5IDIxIDE5IDE5LjRaIiBmaWxsPSJ3aGl0ZSIvPjwvZz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5NyA2KSBzY2FsZSgwLjgpIiBmaWxsPSJ1cmwoI3YpIiBkPSJNMCAtNVEuOCAtLjggNSAwUS44IC44IDAgNVEtLjggLjggLTUgMFEtLjggLS44IDAgLTUiLz48L3N2Zz4=">  </div> <span class="hl-body"> <span class="hl-title-row"> <strong>手机语音早报</strong> <span class="hl-arrow" aria-hidden="true"> <svg viewBox="0 0 14 14" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"> <path d="M4.2 9.8 9.8 4.2M5.2 4.2h4.6v4.6"></path> </svg> </span> </span> <b>每日语音播报回款与风险订单</b> </span> </div><div class="hl-card"  draggable="false" style="--hl-accent:#2563eb;--hl-tint:#eaf2ff;"> <div class="hl-scene" aria-hidden="true">             <img class="hls-art" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMTAgMzIiIGZpbGw9Im5vbmUiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYiIgeDI9IjAuNDUiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM2OGNhZmYiLz48c3RvcCBvZmZzZXQ9IjAuMzMzMzMzMzMzMzMzMzMzMyIgc3RvcC1jb2xvcj0iIzM2N2VmZiIvPjxzdG9wIG9mZnNldD0iMC42NjY2NjY2NjY2NjY2NjY2IiBzdG9wLWNvbG9yPSIjMTU0YWYxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjczNWNlIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImkiIHgyPSIwLjQ1IiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZjRmZmZmIi8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNjNWU2ZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4N2JhZmYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0idiIgeDI9IjAuNDUiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjMmI0ZmYiLz48c3RvcCBvZmZzZXQ9IjAuNSIgc3RvcC1jb2xvcj0iIzg1NjdmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzUxNDFlZSIvPjwvbGluZWFyR3JhZGllbnQ+PGZpbHRlciBpZD0icyIgeD0iLTUwJSIgeT0iLTUwJSIgd2lkdGg9IjIwMCUiIGhlaWdodD0iMjAwJSI+PGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjEuMyIgc3RkRGV2aWF0aW9uPSIxLjE1IiBmbG9vZC1jb2xvcj0iIzI0NGJjNyIgZmxvb2Qtb3BhY2l0eT0iLjI0Ii8+PC9maWx0ZXI+PC9kZWZzPjxyZWN0IHg9IjE0IiB5PSI4IiB3aWR0aD0iOSIgaGVpZ2h0PSI3IiByeD0iMS45IiBmaWxsPSJ1cmwoI2kpIiB0cmFuc2Zvcm09InJvdGF0ZSgtMTQgMTggMTEpIi8+PHJlY3QgeD0iMjYiIHk9IjUiIHdpZHRoPSI5IiBoZWlnaHQ9IjciIHJ4PSIxLjkiIGZpbGw9InVybCgjdikiIHRyYW5zZm9ybT0icm90YXRlKDggMzAgOCkiLz48cmVjdCB4PSIxNiIgeT0iMTkiIHdpZHRoPSI5IiBoZWlnaHQ9IjciIHJ4PSIxLjkiIGZpbGw9InVybCgjYikiIHRyYW5zZm9ybT0icm90YXRlKDEyIDIwIDIyKSIvPjxyZWN0IHg9IjI5IiB5PSIxNyIgd2lkdGg9IjkiIGhlaWdodD0iNyIgcng9IjEuOSIgZmlsbD0idXJsKCNpKSIgdHJhbnNmb3JtPSJyb3RhdGUoLTggMzMgMjApIi8+PHJlY3QgeD0iMzkiIHk9IjExIiB3aWR0aD0iOSIgaGVpZ2h0PSI3IiByeD0iMS45IiBmaWxsPSJ1cmwoI2IpIiB0cmFuc2Zvcm09InJvdGF0ZSgwIDQzIDE0KSIvPjxwYXRoIGQ9Ik01MSAxNS41SDYyTTU4IDExLjVMNjIgMTUuNUw1OCAxOS41IiBzdHJva2U9IiM2NTk2ZmYiIHN0cm9rZS13aWR0aD0iMi4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48ZyBmaWx0ZXI9InVybCgjcykiPjxyZWN0IHg9IjY1IiB5PSIzIiB3aWR0aD0iMjkiIGhlaWdodD0iMjUiIHJ4PSI1IiBmaWxsPSJ1cmwoI2IpIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9Ii44NSIvPjxyZWN0IHg9IjY3LjUiIHk9IjEwIiB3aWR0aD0iMjQiIGhlaWdodD0iMTUuNSIgcng9IjIuNSIgZmlsbD0iI2ZmZiIgLz48cGF0aCBkPSJNNjggMTVIOTFNNjggMjBIOTFNNzUgMTFWMjVNODMgMTFWMjUiIHN0cm9rZT0iI2FlY2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSI3MCIgY3k9IjYuOSIgcj0iMSIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjczLjUiIGN5PSI2LjkiIHI9IjEiIGZpbGw9IiNhNmRlZmYiLz48Y2lyY2xlIGN4PSI5MiIgY3k9IjIyIiByPSI3LjYiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI5MiIgY3k9IjIyIiByPSI2LjQiIGZpbGw9InVybCgjdikiLz48cGF0aCBkPSJNODkgMjJMOTEuMiAyNC4yTDk1IDIwIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L2c+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDggNSkgc2NhbGUoMC44KSIgZmlsbD0idXJsKCN2KSIgZD0iTTAgLTVRLjggLS44IDUgMFEuOCAuOCAwIDVRLS44IC44IC01IDBRLS44IC0uOCAwIC01Ii8+PC9zdmc+"> </div> <span class="hl-body"> <span class="hl-title-row"> <strong>杂乱表格 AI 导入</strong> <span class="hl-arrow" aria-hidden="true"> <svg viewBox="0 0 14 14" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"> <path d="M4.2 9.8 9.8 4.2M5.2 4.2h4.6v4.6"></path> </svg> </span> </span> <b>非标表格不用改模板直接导入</b> </span> </div><div class="hl-card"  draggable="false" style="--hl-accent:#165bec;--hl-tint:#eaf2ff;"> <div class="hl-scene" aria-hidden="true"> <img class="hls-art" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMTAgMzIiIGZpbGw9Im5vbmUiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYiIgeDI9IjAuNDUiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM2OGNhZmYiLz48c3RvcCBvZmZzZXQ9IjAuMzMzMzMzMzMzMzMzMzMzMyIgc3RvcC1jb2xvcj0iIzM2N2VmZiIvPjxzdG9wIG9mZnNldD0iMC42NjY2NjY2NjY2NjY2NjY2IiBzdG9wLWNvbG9yPSIjMTU0YWYxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjczNWNlIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImkiIHgyPSIwLjQ1IiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZjRmZmZmIi8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNjNWU2ZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4N2JhZmYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0idiIgeDI9IjAuNDUiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjMmI0ZmYiLz48c3RvcCBvZmZzZXQ9IjAuNSIgc3RvcC1jb2xvcj0iIzg1NjdmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzUxNDFlZSIvPjwvbGluZWFyR3JhZGllbnQ+PGZpbHRlciBpZD0icyIgeD0iLTUwJSIgeT0iLTUwJSIgd2lkdGg9IjIwMCUiIGhlaWdodD0iMjAwJSI+PGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjEuMyIgc3RkRGV2aWF0aW9uPSIxLjE1IiBmbG9vZC1jb2xvcj0iIzI0NGJjNyIgZmxvb2Qtb3BhY2l0eT0iLjI0Ii8+PC9maWx0ZXI+PC9kZWZzPjxwYXRoIGQ9Ik0xMiAxNkg5NyIgc3Ryb2tlPSIjY2VlMmZmIiBzdHJva2Utd2lkdGg9IjEuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iMTIiIGN5PSIxNiIgcj0iMS44IiBmaWxsPSIjOTBiY2ZmIi8+PGNpcmNsZSBjeD0iOTgiIGN5PSIxNiIgcj0iMS44IiBmaWxsPSIjOTBiY2ZmIi8+PGcgZmlsdGVyPSJ1cmwoI3MpIj48Y2lyY2xlIGN4PSIzNCIgY3k9IjE2IiByPSIxMyIgZmlsbD0idXJsKCNpKSIvPjxjaXJjbGUgY3g9IjM0IiBjeT0iMTYiIHI9IjExLjciIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIzNCIgY3k9IjEyLjMiIHI9IjQuNSIgZmlsbD0idXJsKCNpKSIvPjxwYXRoIGQ9Ik0yNiAyM3ExIC00LjggOCAtNC44dDggNC44cS04IDcgLTE2IDAiIGZpbGw9InVybCgjaSkiLz48Y2lyY2xlIGN4PSI3NSIgY3k9IjE2IiByPSIxMy42IiBmaWxsPSJ1cmwoI2kpIi8+PGNpcmNsZSBjeD0iNzUiIGN5PSIxNiIgcj0iMTIuNCIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9Ijc1IiBjeT0iMTYiIHI9IjExLjUiIGZpbGw9InVybCgjYikiLz48Y2lyY2xlIGN4PSI3NSIgY3k9IjEyLjMiIHI9IjQuNSIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik02NyAyM3ExIC00LjggOCAtNC44dDggNC44cS04IDcgLTE2IDAiIGZpbGw9IiNmZmYiLz48L2c+PGNpcmNsZSBjeD0iNTAiIGN5PSIxNiIgcj0iMS40NSIgZmlsbD0iIzhiYmFmZiIvPjxjaXJjbGUgY3g9IjU1IiBjeT0iMTYiIHI9IjEuNDUiIGZpbGw9IiM1MjdhZmYiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjE2IiByPSIxLjQ1IiBmaWxsPSIjODE1YmZmIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODYgNykgc2NhbGUoMS40KSIgZmlsbD0iI2ZmZiIgZD0iTTAgLTVRLjggLS44IDUgMFEuOCAuOCAwIDVRLS44IC44IC01IDBRLS44IC0uOCAwIC01Ii8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODYgNykgc2NhbGUoMS4xNikiIGZpbGw9InVybCgjdikiIGQ9Ik0wIC01US44IC0uOCA1IDBRLjggLjggMCA1US0uOCAuOCAtNSAwUS0uOCAtLjggMCAtNSIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDkyIDEyKSBzY2FsZSgwLjUyKSIgZmlsbD0idXJsKCNiKSIgZD0iTTAgLTVRLjggLS44IDUgMFEuOCAuOCAwIDVRLS44IC44IC01IDBRLS44IC0uOCAwIC01Ii8+PC9zdmc+">             </div> <span class="hl-body"> <span class="hl-title-row"> <strong>AI 数字分身</strong> <span class="hl-arrow" aria-hidden="true"> <svg viewBox="0 0 14 14" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"> <path d="M4.2 9.8 9.8 4.2M5.2 4.2h4.6v4.6"></path> </svg> </span> </span> <b>模仿本人聊天语气自动接询盘</b> </span> </div></section><h3>新版细节 · 放大约 2 倍</h3><section><aside><img class="hls-art" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMTAgMzIiIGZpbGw9Im5vbmUiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYiIgeDI9IjAuNDUiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM2OGNhZmYiLz48c3RvcCBvZmZzZXQ9IjAuMzMzMzMzMzMzMzMzMzMzMyIgc3RvcC1jb2xvcj0iIzM2N2VmZiIvPjxzdG9wIG9mZnNldD0iMC42NjY2NjY2NjY2NjY2NjY2IiBzdG9wLWNvbG9yPSIjMTU0YWYxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjczNWNlIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImkiIHgyPSIwLjQ1IiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZjRmZmZmIi8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNjNWU2ZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4N2JhZmYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0idiIgeDI9IjAuNDUiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjMmI0ZmYiLz48c3RvcCBvZmZzZXQ9IjAuNSIgc3RvcC1jb2xvcj0iIzg1NjdmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzUxNDFlZSIvPjwvbGluZWFyR3JhZGllbnQ+PGZpbHRlciBpZD0icyIgeD0iLTUwJSIgeT0iLTUwJSIgd2lkdGg9IjIwMCUiIGhlaWdodD0iMjAwJSI+PGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjEuMyIgc3RkRGV2aWF0aW9uPSIxLjE1IiBmbG9vZC1jb2xvcj0iIzI0NGJjNyIgZmxvb2Qtb3BhY2l0eT0iLjI0Ii8+PC9maWx0ZXI+PC9kZWZzPjxyZWN0IHg9IjExIiB5PSI1IiB3aWR0aD0iODgiIGhlaWdodD0iMjIiIHJ4PSIxMSIgZmlsbD0idXJsKCNpKSIgLz48cmVjdCB4PSIxMiIgeT0iNS43IiB3aWR0aD0iODYiIGhlaWdodD0iMjAiIHJ4PSIxMCIgZmlsbD0iI2Y1ZmFmZiIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIuODUiLz48cmVjdCB4PSIzNyIgeT0iMTQuNSIgd2lkdGg9IjIuNDUiIGhlaWdodD0iMyIgcng9IjEuMjMiIGZpbGw9InVybCgjYikiIC8+PHJlY3QgeD0iNDEuMDUiIHk9IjEyLjUiIHdpZHRoPSIyLjQ1IiBoZWlnaHQ9IjciIHJ4PSIxLjIzIiBmaWxsPSJ1cmwoI2IpIiAvPjxyZWN0IHg9IjQ1LjEiIHk9IjEwIiB3aWR0aD0iMi40NSIgaGVpZ2h0PSIxMiIgcng9IjEuMjMiIGZpbGw9InVybCgjYikiIC8+PHJlY3QgeD0iNDkuMTUiIHk9IjEzIiB3aWR0aD0iMi40NSIgaGVpZ2h0PSI2IiByeD0iMS4yMyIgZmlsbD0idXJsKCNiKSIgLz48cmVjdCB4PSI1My4yIiB5PSI4IiB3aWR0aD0iMi40NSIgaGVpZ2h0PSIxNiIgcng9IjEuMjMiIGZpbGw9InVybCgjYikiIC8+PHJlY3QgeD0iNTcuMjUiIHk9IjExIiB3aWR0aD0iMi40NSIgaGVpZ2h0PSIxMCIgcng9IjEuMjMiIGZpbGw9InVybCgjYikiIC8+PHJlY3QgeD0iNjEuMyIgeT0iMTMuNSIgd2lkdGg9IjIuNDUiIGhlaWdodD0iNSIgcng9IjEuMjMiIGZpbGw9InVybCgjYikiIC8+PHJlY3QgeD0iNjUuMzUiIHk9IjExLjUiIHdpZHRoPSIyLjQ1IiBoZWlnaHQ9IjkiIHJ4PSIxLjIzIiBmaWxsPSJ1cmwoI2IpIiAvPjxyZWN0IHg9IjY5LjQiIHk9IjkiIHdpZHRoPSIyLjQ1IiBoZWlnaHQ9IjE0IiByeD0iMS4yMyIgZmlsbD0idXJsKCN2KSIgLz48cmVjdCB4PSI3My40NDk5OTk5OTk5OTk5OSIgeT0iMTIuNSIgd2lkdGg9IjIuNDUiIGhlaWdodD0iNyIgcng9IjEuMjMiIGZpbGw9InVybCgjdikiIC8+PHJlY3QgeD0iNzcuNSIgeT0iMTQiIHdpZHRoPSIyLjQ1IiBoZWlnaHQ9IjQiIHJ4PSIxLjIzIiBmaWxsPSIjYjFjZWZmIiAvPjxyZWN0IHg9IjgxLjU1IiB5PSIxMSIgd2lkdGg9IjIuNDUiIGhlaWdodD0iMTAiIHJ4PSIxLjIzIiBmaWxsPSIjYjFjZWZmIiAvPjxyZWN0IHg9Ijg1LjYiIHk9IjEzIiB3aWR0aD0iMi40NSIgaGVpZ2h0PSI2IiByeD0iMS4yMyIgZmlsbD0iI2IxY2VmZiIgLz48cmVjdCB4PSI4OS42NSIgeT0iMTQuNSIgd2lkdGg9IjIuNDUiIGhlaWdodD0iMyIgcng9IjEuMjMiIGZpbGw9IiNiMWNlZmYiIC8+PGcgZmlsdGVyPSJ1cmwoI3MpIj48Y2lyY2xlIGN4PSIyMiIgY3k9IjE1LjUiIHI9IjEzIiBmaWxsPSJ1cmwoI2kpIi8+PGNpcmNsZSBjeD0iMjIiIGN5PSIxNS41IiByPSIxMS41IiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iMjIiIGN5PSIxNS41IiByPSIxMC41IiBmaWxsPSJ1cmwoI2IpIi8+PHBhdGggZD0iTTE5IDExLjZRMTkgMTAgMjAuNSAxMC45TDI3IDE0LjdRMjguNCAxNS41IDI3IDE2LjRMMjAuNSAyMC4yUTE5IDIxIDE5IDE5LjRaIiBmaWxsPSJ3aGl0ZSIvPjwvZz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5NyA2KSBzY2FsZSgwLjgpIiBmaWxsPSJ1cmwoI3YpIiBkPSJNMCAtNVEuOCAtLjggNSAwUS44IC44IDAgNVEtLjggLjggLTUgMFEtLjggLS44IDAgLTUiLz48L3N2Zz4="></aside><aside><img class="hls-art" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMTAgMzIiIGZpbGw9Im5vbmUiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYiIgeDI9IjAuNDUiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM2OGNhZmYiLz48c3RvcCBvZmZzZXQ9IjAuMzMzMzMzMzMzMzMzMzMzMyIgc3RvcC1jb2xvcj0iIzM2N2VmZiIvPjxzdG9wIG9mZnNldD0iMC42NjY2NjY2NjY2NjY2NjY2IiBzdG9wLWNvbG9yPSIjMTU0YWYxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjczNWNlIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImkiIHgyPSIwLjQ1IiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZjRmZmZmIi8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNjNWU2ZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4N2JhZmYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0idiIgeDI9IjAuNDUiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjMmI0ZmYiLz48c3RvcCBvZmZzZXQ9IjAuNSIgc3RvcC1jb2xvcj0iIzg1NjdmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzUxNDFlZSIvPjwvbGluZWFyR3JhZGllbnQ+PGZpbHRlciBpZD0icyIgeD0iLTUwJSIgeT0iLTUwJSIgd2lkdGg9IjIwMCUiIGhlaWdodD0iMjAwJSI+PGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjEuMyIgc3RkRGV2aWF0aW9uPSIxLjE1IiBmbG9vZC1jb2xvcj0iIzI0NGJjNyIgZmxvb2Qtb3BhY2l0eT0iLjI0Ii8+PC9maWx0ZXI+PC9kZWZzPjxyZWN0IHg9IjE0IiB5PSI4IiB3aWR0aD0iOSIgaGVpZ2h0PSI3IiByeD0iMS45IiBmaWxsPSJ1cmwoI2kpIiB0cmFuc2Zvcm09InJvdGF0ZSgtMTQgMTggMTEpIi8+PHJlY3QgeD0iMjYiIHk9IjUiIHdpZHRoPSI5IiBoZWlnaHQ9IjciIHJ4PSIxLjkiIGZpbGw9InVybCgjdikiIHRyYW5zZm9ybT0icm90YXRlKDggMzAgOCkiLz48cmVjdCB4PSIxNiIgeT0iMTkiIHdpZHRoPSI5IiBoZWlnaHQ9IjciIHJ4PSIxLjkiIGZpbGw9InVybCgjYikiIHRyYW5zZm9ybT0icm90YXRlKDEyIDIwIDIyKSIvPjxyZWN0IHg9IjI5IiB5PSIxNyIgd2lkdGg9IjkiIGhlaWdodD0iNyIgcng9IjEuOSIgZmlsbD0idXJsKCNpKSIgdHJhbnNmb3JtPSJyb3RhdGUoLTggMzMgMjApIi8+PHJlY3QgeD0iMzkiIHk9IjExIiB3aWR0aD0iOSIgaGVpZ2h0PSI3IiByeD0iMS45IiBmaWxsPSJ1cmwoI2IpIiB0cmFuc2Zvcm09InJvdGF0ZSgwIDQzIDE0KSIvPjxwYXRoIGQ9Ik01MSAxNS41SDYyTTU4IDExLjVMNjIgMTUuNUw1OCAxOS41IiBzdHJva2U9IiM2NTk2ZmYiIHN0cm9rZS13aWR0aD0iMi4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48ZyBmaWx0ZXI9InVybCgjcykiPjxyZWN0IHg9IjY1IiB5PSIzIiB3aWR0aD0iMjkiIGhlaWdodD0iMjUiIHJ4PSI1IiBmaWxsPSJ1cmwoI2IpIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9Ii44NSIvPjxyZWN0IHg9IjY3LjUiIHk9IjEwIiB3aWR0aD0iMjQiIGhlaWdodD0iMTUuNSIgcng9IjIuNSIgZmlsbD0iI2ZmZiIgLz48cGF0aCBkPSJNNjggMTVIOTFNNjggMjBIOTFNNzUgMTFWMjVNODMgMTFWMjUiIHN0cm9rZT0iI2FlY2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSI3MCIgY3k9IjYuOSIgcj0iMSIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjczLjUiIGN5PSI2LjkiIHI9IjEiIGZpbGw9IiNhNmRlZmYiLz48Y2lyY2xlIGN4PSI5MiIgY3k9IjIyIiByPSI3LjYiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI5MiIgY3k9IjIyIiByPSI2LjQiIGZpbGw9InVybCgjdikiLz48cGF0aCBkPSJNODkgMjJMOTEuMiAyNC4yTDk1IDIwIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L2c+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDggNSkgc2NhbGUoMC44KSIgZmlsbD0idXJsKCN2KSIgZD0iTTAgLTVRLjggLS44IDUgMFEuOCAuOCAwIDVRLS44IC44IC01IDBRLS44IC0uOCAwIC01Ii8+PC9zdmc+"></aside><aside><img class="hls-art" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMTAgMzIiIGZpbGw9Im5vbmUiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYiIgeDI9IjAuNDUiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM2OGNhZmYiLz48c3RvcCBvZmZzZXQ9IjAuMzMzMzMzMzMzMzMzMzMzMyIgc3RvcC1jb2xvcj0iIzM2N2VmZiIvPjxzdG9wIG9mZnNldD0iMC42NjY2NjY2NjY2NjY2NjY2IiBzdG9wLWNvbG9yPSIjMTU0YWYxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjczNWNlIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImkiIHgyPSIwLjQ1IiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZjRmZmZmIi8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNjNWU2ZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4N2JhZmYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0idiIgeDI9IjAuNDUiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjMmI0ZmYiLz48c3RvcCBvZmZzZXQ9IjAuNSIgc3RvcC1jb2xvcj0iIzg1NjdmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzUxNDFlZSIvPjwvbGluZWFyR3JhZGllbnQ+PGZpbHRlciBpZD0icyIgeD0iLTUwJSIgeT0iLTUwJSIgd2lkdGg9IjIwMCUiIGhlaWdodD0iMjAwJSI+PGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjEuMyIgc3RkRGV2aWF0aW9uPSIxLjE1IiBmbG9vZC1jb2xvcj0iIzI0NGJjNyIgZmxvb2Qtb3BhY2l0eT0iLjI0Ii8+PC9maWx0ZXI+PC9kZWZzPjxwYXRoIGQ9Ik0xMiAxNkg5NyIgc3Ryb2tlPSIjY2VlMmZmIiBzdHJva2Utd2lkdGg9IjEuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iMTIiIGN5PSIxNiIgcj0iMS44IiBmaWxsPSIjOTBiY2ZmIi8+PGNpcmNsZSBjeD0iOTgiIGN5PSIxNiIgcj0iMS44IiBmaWxsPSIjOTBiY2ZmIi8+PGcgZmlsdGVyPSJ1cmwoI3MpIj48Y2lyY2xlIGN4PSIzNCIgY3k9IjE2IiByPSIxMyIgZmlsbD0idXJsKCNpKSIvPjxjaXJjbGUgY3g9IjM0IiBjeT0iMTYiIHI9IjExLjciIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIzNCIgY3k9IjEyLjMiIHI9IjQuNSIgZmlsbD0idXJsKCNpKSIvPjxwYXRoIGQ9Ik0yNiAyM3ExIC00LjggOCAtNC44dDggNC44cS04IDcgLTE2IDAiIGZpbGw9InVybCgjaSkiLz48Y2lyY2xlIGN4PSI3NSIgY3k9IjE2IiByPSIxMy42IiBmaWxsPSJ1cmwoI2kpIi8+PGNpcmNsZSBjeD0iNzUiIGN5PSIxNiIgcj0iMTIuNCIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9Ijc1IiBjeT0iMTYiIHI9IjExLjUiIGZpbGw9InVybCgjYikiLz48Y2lyY2xlIGN4PSI3NSIgY3k9IjEyLjMiIHI9IjQuNSIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik02NyAyM3ExIC00LjggOCAtNC44dDggNC44cS04IDcgLTE2IDAiIGZpbGw9IiNmZmYiLz48L2c+PGNpcmNsZSBjeD0iNTAiIGN5PSIxNiIgcj0iMS40NSIgZmlsbD0iIzhiYmFmZiIvPjxjaXJjbGUgY3g9IjU1IiBjeT0iMTYiIHI9IjEuNDUiIGZpbGw9IiM1MjdhZmYiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjE2IiByPSIxLjQ1IiBmaWxsPSIjODE1YmZmIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODYgNykgc2NhbGUoMS40KSIgZmlsbD0iI2ZmZiIgZD0iTTAgLTVRLjggLS44IDUgMFEuOCAuOCAwIDVRLS44IC44IC01IDBRLS44IC0uOCAwIC01Ii8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODYgNykgc2NhbGUoMS4xNikiIGZpbGw9InVybCgjdikiIGQ9Ik0wIC01US44IC0uOCA1IDBRLjggLjggMCA1US0uOCAuOCAtNSAwUS0uOCAtLjggMCAtNSIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDkyIDEyKSBzY2FsZSgwLjUyKSIgZmlsbD0idXJsKCNiKSIgZD0iTTAgLTVRLjggLS44IDUgMFEuOCAuOCAwIDVRLS44IC44IC01IDBRLS44IC0uOCAwIC01Ii8+PC9zdmc+"></aside></section></main>

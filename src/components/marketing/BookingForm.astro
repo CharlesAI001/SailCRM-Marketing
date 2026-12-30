@@ -1,0 +1,816 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../../data/site';
+import {
+  FIELD_LIMITS,
+  TEAM_SIZE_OPTIONS,
+} from '../../../services/contact/schema.mjs';
+
+interface Props {
+  idPrefix?: string;
+  defaultSource?: 'direct' | 'footer' | 'hero' | 'header' | 'config' | 'data';
+  submitLabel?: string;
+  showWechatAlt?: boolean;
+  wechatConsultSource?: string;
+  formId?: string;
+  className?: string;
+}
+
+const {
+  idPrefix = 'bf',
+  defaultSource = 'direct',
+  submitLabel = '立即提交 · 获取体验与演示',
+  showWechatAlt = false,
+  wechatConsultSource = '预约表单微信直连',
+  formId,
+  className = '',
+} = Astro.props;
+
+const advisorWechat = site.wechatId || 'sailcrm';
+const contactEmail = site.contactEmail;
+---
+
+<form
+  id={formId}
+  method="post"
+  action="/api/contact"
+  class:list={['bf-form', className]}
+  data-booking-form
+  data-public-ready={String(site.contactApiEnabled)}
+  data-default-source={defaultSource}
+  data-advisor-wechat={advisorWechat}
+  data-contact-email={contactEmail}
+  novalidate
+>
+  <div class="bf-pair" data-clarity-mask="true">
+    <div class="bf-row">
+      <label class="bf-label" for={`${idPrefix}-name`}>
+        称呼 <span aria-hidden="true">*</span>
+      </label>
+      <input
+        id={`${idPrefix}-name`}
+        name="name"
+        class="bf-input"
+        maxlength={FIELD_LIMITS.name}
+        autocomplete="name"
+        placeholder="如：陈总 / 林经理"
+        aria-describedby={`${idPrefix}-name-error`}
+        required
+      />
+      <p class="bf-error" id={`${idPrefix}-name-error`} data-bf-error="name" role="alert"></p>
+    </div>
+
+    <div class="bf-row">
+      <label class="bf-label" for={`${idPrefix}-company`}>
+        公司名称 <span aria-hidden="true">*</span>
+      </label>
+      <input
+        id={`${idPrefix}-company`}
+        name="company"
+        class="bf-input"
+        maxlength={FIELD_LIMITS.company}
+        autocomplete="organization"
+        placeholder="如：宁波远航工贸"
+        aria-describedby={`${idPrefix}-company-error`}
+        required
+      />
+      <p class="bf-error" id={`${idPrefix}-company-error`} data-bf-error="company" role="alert"></p>
+    </div>
+  </div>
+
+  <div class="bf-row" data-clarity-mask="true">
+    <label class="bf-label" id={`${idPrefix}-teamSize-label`} for={`${idPrefix}-teamSize-trigger`}>
+      公司人数 <span aria-hidden="true">*</span>
+    </label>
+    <div class="bf-select" data-bf-select>
+      <input type="hidden" name="teamSize" data-bf-select-value value="" />
+      <button
+        type="button"
+        id={`${idPrefix}-teamSize-trigger`}
+        class="bf-select-trigger"
+        data-bf-select-trigger
+        aria-haspopup="listbox"
+        aria-expanded="false"
+        aria-labelledby={`${idPrefix}-teamSize-label ${idPrefix}-teamSize-text`}
+        aria-describedby={`${idPrefix}-teamSize-error`}
+        aria-controls={`${idPrefix}-teamSize-listbox`}
+      >
+        <span
+          id={`${idPrefix}-teamSize-text`}
+          class="bf-select-text is-placeholder"
+          data-bf-select-text
+        >
+          请选择公司人数
+        </span>
+        <svg
+          class="bf-select-chevron"
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M4 6l4 4 4-4"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+
+      <ul
+        id={`${idPrefix}-teamSize-listbox`}
+        class="bf-select-menu"
+        role="listbox"
+        aria-labelledby={`${idPrefix}-teamSize-label`}
+        data-bf-select-menu
+        hidden
+      >
+        {TEAM_SIZE_OPTIONS.map((option) => (
+          <li
+            role="option"
+            class="bf-select-option"
+            data-bf-select-option={option}
+            aria-selected="false"
+            tabindex="-1"
+          >
+            <span>{option}</span>
+            <svg
+              class="bf-select-check"
+              width="15"
+              height="15"
+              viewBox="0 0 16 16"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M3.5 8.5l3 3 6-6.5"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <p class="bf-error" id={`${idPrefix}-teamSize-error`} data-bf-error="teamSize" role="alert"></p>
+  </div>
+
+  <div class="bf-row" data-clarity-mask="true">
+    <label class="bf-label" for={`${idPrefix}-phone`}>
+      手机号码 <span aria-hidden="true">*</span>
+    </label>
+    <input
+      id={`${idPrefix}-phone`}
+      name="phone"
+      type="tel"
+      class="bf-input"
+      maxlength={FIELD_LIMITS.contactValue}
+      autocomplete="tel"
+      placeholder="必填，方便注册体验账号与联系您"
+      aria-describedby={`${idPrefix}-phone-error`}
+      required
+    />
+    <p class="bf-error" id={`${idPrefix}-phone-error`} data-bf-error="phone" role="alert"></p>
+  </div>
+
+  <div class="bf-row" data-clarity-mask="true">
+    <label class="bf-label" for={`${idPrefix}-email`}>
+      邮箱地址 <span aria-hidden="true">*</span>
+    </label>
+    <input
+      id={`${idPrefix}-email`}
+      name="email"
+      type="email"
+      class="bf-input"
+      maxlength={FIELD_LIMITS.contactValue}
+      autocomplete="email"
+      placeholder="必填，方便注册体验账号并接收登录信息"
+      aria-describedby={`${idPrefix}-email-error`}
+      required
+    />
+    <p class="bf-error" id={`${idPrefix}-email-error`} data-bf-error="email" role="alert"></p>
+  </div>
+
+  <div class="bf-row" data-clarity-mask="true">
+    <label class="bf-label" for={`${idPrefix}-wechat`}>
+      微信号 <small>选填</small>
+    </label>
+    <input
+      id={`${idPrefix}-wechat`}
+      name="wechat"
+      type="text"
+      class="bf-input"
+      maxlength={FIELD_LIMITS.wechat}
+      autocomplete="off"
+      placeholder="选填，方便顾问微信发资料"
+      aria-describedby={`${idPrefix}-wechat-error`}
+    />
+    <p class="bf-error" id={`${idPrefix}-wechat-error`} data-bf-error="wechat" role="alert"></p>
+  </div>
+
+  <div class="bf-row" data-clarity-mask="true">
+    <label class="bf-label" for={`${idPrefix}-message`}>
+      一句话备注 <small>选填</small>
+    </label>
+    <textarea
+      id={`${idPrefix}-message`}
+      name="message"
+      rows="2"
+      class="bf-textarea"
+      maxlength={FIELD_LIMITS.textareaMessage}
+      placeholder="如：想重点了解海外找客户、工厂底价保密或按水单算真利润"
+      aria-describedby={`${idPrefix}-message-error`}
+    ></textarea>
+    <p class="bf-error" id={`${idPrefix}-message-error`} data-bf-error="message" role="alert"></p>
+  </div>
+
+  <div class="honeypot" aria-hidden="true">
+    <label for={`${idPrefix}-website`}>网站</label>
+    <input id={`${idPrefix}-website`} name="website" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <label class="bf-consent">
+    <input id={`${idPrefix}-consent`} type="checkbox" name="consent" checked />
+    <span>
+      我已阅读并同意 <a href="/privacy/" target="_blank" rel="noopener">隐私政策</a>，用于本次体验开通与咨询回复。
+    </span>
+  </label>
+  <p class="bf-error" id={`${idPrefix}-consent-error`} data-bf-error="consent" role="alert"></p>
+
+  <p class="bf-status" data-bf-status role="status" aria-live="polite"></p>
+
+  <div class:list={['bf-actions', { 'bf-actions--split': showWechatAlt }]}>
+    <button type="submit" class="button button-primary bf-submit">
+      {submitLabel}
+      <Icon name="arrow" size={16} />
+    </button>
+    {showWechatAlt && (
+      <button
+        type="button"
+        class="button button-outline bf-wechat-alt"
+        data-open-consult={wechatConsultSource}
+      >
+        顾问微信直连
+      </button>
+    )}
+  </div>
+</form>
+
+<style>
+  .bf-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .bf-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  @media (max-width: 560px) {
+    .bf-pair {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+  }
+
+  .bf-row {
+    margin: 0;
+    min-width: 0;
+  }
+
+  .bf-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 7px;
+    line-height: 1.35;
+  }
+
+  .bf-label span {
+    color: #2159cf;
+  }
+
+  .bf-label small {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: #64748b;
+    margin-left: 3px;
+  }
+
+  .bf-input,
+  .bf-textarea,
+  .bf-select-trigger {
+    width: 100%;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #0f172a;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition:
+      border-color 0.16s ease,
+      box-shadow 0.16s ease,
+      background 0.16s ease;
+  }
+
+  .bf-input {
+    height: 44px;
+    padding: 0 13px;
+  }
+
+  .bf-textarea {
+    min-height: 70px;
+    padding: 10px 13px;
+    resize: vertical;
+    line-height: 1.55;
+  }
+
+  .bf-input::placeholder,
+  .bf-textarea::placeholder {
+    color: #94a3b8;
+  }
+
+  .bf-input:hover,
+  .bf-textarea:hover,
+  .bf-select-trigger:hover {
+    border-color: #94a3b8;
+  }
+
+  .bf-input:focus,
+  .bf-textarea:focus,
+  .bf-select-trigger:focus-visible,
+  .bf-select.is-open .bf-select-trigger {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+  }
+
+  .bf-input[aria-invalid='true'],
+  .bf-textarea[aria-invalid='true'],
+  .bf-select-trigger[aria-invalid='true'] {
+    border-color: #dc2626;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.08);
+  }
+
+  /* Custom Styled Dropdown */
+  .bf-select {
+    position: relative;
+  }
+
+  .bf-select-trigger {
+    height: 44px;
+    padding: 0 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .bf-select-text {
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    color: #0f172a;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .bf-select-text.is-placeholder {
+    font-weight: 400;
+    color: #94a3b8;
+  }
+
+  .bf-select-chevron {
+    flex-shrink: 0;
+    color: #64748b;
+    transition: transform 0.18s ease, color 0.18s ease;
+  }
+
+  .bf-select.is-open .bf-select-chevron {
+    transform: rotate(180deg);
+    color: #2563eb;
+  }
+
+  .bf-select-menu {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 6px);
+    z-index: 40;
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1px solid #dbe4f0;
+    box-shadow:
+      0 18px 40px -12px rgba(15, 23, 42, 0.18),
+      0 4px 12px -4px rgba(15, 23, 42, 0.06);
+    animation: bfMenuIn 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .bf-select-menu[hidden] {
+    display: none;
+  }
+
+  @keyframes bfMenuIn {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .bf-select-option {
+    height: 38px;
+    padding: 0 12px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: #1e293b;
+    cursor: pointer;
+    transition: background 0.12s ease, color 0.12s ease;
+  }
+
+  .bf-select-option:hover,
+  .bf-select-option:focus-visible {
+    outline: none;
+    background: #f1f5ff;
+    color: #1d4ed8;
+  }
+
+  .bf-select-check {
+    opacity: 0;
+    color: #2563eb;
+    transform: scale(0.85);
+    transition: opacity 0.12s ease, transform 0.12s ease;
+  }
+
+  .bf-select-option[aria-selected='true'] {
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-weight: 650;
+  }
+
+  .bf-select-option[aria-selected='true'] .bf-select-check {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .bf-error {
+    color: #dc2626;
+    font-size: 12px;
+    margin: 5px 0 0;
+    line-height: 1.4;
+  }
+
+  .bf-error:empty,
+  .bf-status:empty {
+    display: none;
+  }
+
+  .bf-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 12px;
+    color: #64748b;
+    line-height: 1.65;
+    cursor: pointer;
+  }
+
+  .bf-consent input {
+    margin-top: 3px;
+    accent-color: #2159cf;
+  }
+
+  .bf-consent a {
+    color: #2159cf;
+    text-decoration: underline;
+  }
+
+  .bf-status {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: #b52f44;
+  }
+
+  .bf-status.is-success {
+    color: #047857;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    padding: 11px 14px;
+    border-radius: 10px;
+  }
+
+  .bf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 2px;
+  }
+
+  .bf-submit {
+    width: 100%;
+    min-height: 48px;
+    font-size: 14.5px;
+  }
+
+  .bf-actions--split .bf-submit {
+    width: auto;
+    flex: 1;
+  }
+
+  .bf-wechat-alt {
+    min-height: 48px;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 480px) {
+    .bf-actions--split {
+      flex-direction: column;
+    }
+    .bf-actions--split .bf-submit,
+    .bf-wechat-alt {
+      width: 100%;
+    }
+  }
+</style>
+
+<script>
+  import {
+    extractCampaignParams,
+    normalizeContactSource,
+    PRIVACY_VERSION,
+    validateContactValue,
+  } from '../../../services/contact/schema.mjs';
+  import {
+    setClarityTag,
+    trackClarityEvent,
+    upgradeClaritySession,
+  } from '../../scripts/shared/clarity';
+
+  function createRequestKey() {
+    if (typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+    const bytes = crypto.getRandomValues(new Uint8Array(16));
+    bytes[6] = (bytes[6] & 0x0f) | 0x40;
+    bytes[8] = (bytes[8] & 0x3f) | 0x80;
+    const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
+    return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+  }
+
+  document.querySelectorAll<HTMLFormElement>('[data-booking-form]').forEach((form) => {
+    const nameInput = form.querySelector<HTMLInputElement>('[name="name"]')!;
+    const companyInput = form.querySelector<HTMLInputElement>('[name="company"]')!;
+    const teamHidden = form.querySelector<HTMLInputElement>('[data-bf-select-value]')!;
+    const phoneInput = form.querySelector<HTMLInputElement>('[name="phone"]')!;
+    const emailInput = form.querySelector<HTMLInputElement>('[name="email"]')!;
+    const wechatInput = form.querySelector<HTMLInputElement>('[name="wechat"]')!;
+    const messageInput = form.querySelector<HTMLTextAreaElement>('[name="message"]')!;
+    const websiteInput = form.querySelector<HTMLInputElement>('[name="website"]')!;
+    const consentInput = form.querySelector<HTMLInputElement>('[name="consent"]')!;
+    const statusEl = form.querySelector<HTMLElement>('[data-bf-status]')!;
+
+    const selectWrap = form.querySelector<HTMLElement>('[data-bf-select]')!;
+    const selectTrigger = form.querySelector<HTMLButtonElement>('[data-bf-select-trigger]')!;
+    const selectText = form.querySelector<HTMLElement>('[data-bf-select-text]')!;
+    const selectMenu = form.querySelector<HTMLUListElement>('[data-bf-select-menu]')!;
+    const selectOptions = Array.from(
+      form.querySelectorAll<HTMLLIElement>('[data-bf-select-option]'),
+    );
+
+    let requestKey = createRequestKey();
+
+    // Custom dropdown behavior
+    const closeSelect = (returnFocus = false) => {
+      if (!selectWrap.classList.contains('is-open')) return;
+      selectWrap.classList.remove('is-open');
+      selectTrigger.setAttribute('aria-expanded', 'false');
+      selectMenu.hidden = true;
+      if (returnFocus) selectTrigger.focus();
+    };
+
+    const openSelect = () => {
+      selectWrap.classList.add('is-open');
+      selectTrigger.setAttribute('aria-expanded', 'true');
+      selectMenu.hidden = false;
+      const active =
+        selectOptions.find((opt) => opt.getAttribute('aria-selected') === 'true') ||
+        selectOptions[0];
+      active?.focus();
+    };
+
+    const chooseOption = (opt: HTMLLIElement) => {
+      const val = opt.dataset.bfSelectOption || '';
+      teamHidden.value = val;
+      selectText.textContent = val || '请选择公司人数';
+      selectText.classList.toggle('is-placeholder', !val);
+      selectOptions.forEach((o) =>
+        o.setAttribute('aria-selected', String(o === opt)),
+      );
+      setFieldError('teamSize', '', selectTrigger);
+      closeSelect(true);
+    };
+
+    selectTrigger.addEventListener('click', () => {
+      if (selectWrap.classList.contains('is-open')) closeSelect(false);
+      else openSelect();
+    });
+
+    selectTrigger.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openSelect();
+      }
+    });
+
+    selectOptions.forEach((opt, idx) => {
+      opt.addEventListener('click', () => chooseOption(opt));
+      opt.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          chooseOption(opt);
+        } else if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          selectOptions[(idx + 1) % selectOptions.length]?.focus();
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          selectOptions[(idx - 1 + selectOptions.length) % selectOptions.length]?.focus();
+        } else if (e.key === 'Escape') {
+          e.preventDefault();
+          closeSelect(true);
+        } else if (e.key === 'Tab') {
+          closeSelect(false);
+        }
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!selectWrap.contains(e.target as Node)) closeSelect(false);
+    });
+
+    function setFieldError(field: string, msg: string, control?: HTMLElement | null) {
+      const errEl = form.querySelector<HTMLElement>(`[data-bf-error="${field}"]`);
+      if (errEl) errEl.textContent = msg;
+      control?.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    }
+
+    function validate() {
+      const controls: Record<string, HTMLElement> = {
+        name: nameInput,
+        company: companyInput,
+        teamSize: selectTrigger,
+        phone: phoneInput,
+        email: emailInput,
+        wechat: wechatInput,
+        message: messageInput,
+        consent: consentInput,
+      };
+      Object.entries(controls).forEach(([key, el]) => setFieldError(key, '', el));
+
+      let firstInvalid: HTMLElement | null = null;
+      const mark = (field: string, msg: string) => {
+        if (!msg) return;
+        const el = controls[field];
+        setFieldError(field, msg, el);
+        if (!firstInvalid && el) firstInvalid = el;
+      };
+
+      if (!nameInput.value.trim()) mark('name', '请填写您的称呼');
+      if (!companyInput.value.trim()) mark('company', '请填写公司名称');
+      if (!teamHidden.value.trim()) mark('teamSize', '请选择公司人数');
+
+      mark('phone', validateContactValue('phone', phoneInput.value));
+      mark('email', validateContactValue('email', emailInput.value));
+
+      const wechatVal = wechatInput.value.trim();
+      if (wechatVal) mark('wechat', validateContactValue('wechat', wechatVal));
+
+      if (!consentInput.checked) mark('consent', '请先阅读并同意隐私政策');
+
+      if (firstInvalid) {
+        (firstInvalid as HTMLElement).focus();
+        return false;
+      }
+      return true;
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!validate()) return;
+
+      const nameVal = nameInput.value.trim();
+      const companyVal = companyInput.value.trim();
+      const teamSizeVal = teamHidden.value.trim();
+      const phoneVal = phoneInput.value.trim();
+      const emailVal = emailInput.value.trim();
+      const wechatVal = wechatInput.value.trim();
+      const noteVal = messageInput.value.trim();
+
+      const renderDirectChannelFallback = async () => {
+        setClarityTag('team_size', teamSizeVal);
+        setClarityTag('contact_channel', 'phone_email');
+        trackClarityEvent('submit_contact_form_fallback');
+        upgradeClaritySession('submit_contact_form');
+        const wechatId = form.dataset.advisorWechat || 'sailcrm';
+        const emailAddr = form.dataset.contactEmail || 'support@sailcrm.cn';
+        const mailLines = [
+          `称呼：${nameVal}`,
+          `公司名称：${companyVal}`,
+          `公司人数：${teamSizeVal}`,
+          `手机号码：${phoneVal}`,
+          `邮箱地址：${emailVal}`,
+          wechatVal ? `微信号：${wechatVal}` : '',
+          noteVal ? `备注：${noteVal}` : '',
+        ]
+          .filter(Boolean)
+          .join('\n');
+        try {
+          await navigator.clipboard.writeText(wechatId);
+        } catch {}
+        statusEl.classList.add('is-success');
+        statusEl.innerHTML = `✓ 已登记预约并复制顾问微信号 <b>${wechatId}</b>，打开微信粘贴即可直连；或 <a href="mailto:${emailAddr}?subject=${encodeURIComponent('预约 SailAI 实景演示：' + (companyVal || nameVal))}&body=${encodeURIComponent(mailLines)}" style="text-decoration:underline;font-weight:700;color:#047857;">点击一键发送预约邮件 →</a>`;
+      };
+
+      if (form.dataset.publicReady !== 'true') {
+        await renderDirectChannelFallback();
+        return;
+      }
+
+      const button = form.querySelector<HTMLButtonElement>('[type="submit"]')!;
+      const initialButtonHtml = button.innerHTML;
+      button.disabled = true;
+      button.setAttribute('aria-busy', 'true');
+      button.textContent = '正在提交…';
+      statusEl.textContent = '';
+      statusEl.classList.remove('is-success');
+
+      const params = new URLSearchParams(location.search);
+      const rawSource = params.get('source') || form.dataset.defaultSource || 'direct';
+      const source = normalizeContactSource(rawSource);
+
+      const body = {
+        contactType: 'phone',
+        contactValue: phoneVal,
+        email: emailVal,
+        wechat: wechatVal,
+        name: nameVal,
+        company: companyVal,
+        teamSize: teamSizeVal,
+        message: noteVal,
+        consent: true,
+        privacyVersion: PRIVACY_VERSION,
+        source,
+        website: websiteInput.value,
+        campaign: extractCampaignParams(params),
+      };
+
+      try {
+        const response = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Idempotency-Key': requestKey },
+          body: JSON.stringify(body),
+        });
+        if (response.ok) {
+          setClarityTag('team_size', teamSizeVal);
+          setClarityTag('contact_channel', 'phone_email');
+          trackClarityEvent('submit_contact_form');
+          upgradeClaritySession('submit_contact_form');
+          requestKey = createRequestKey();
+          location.assign('/thank-you/');
+          return;
+        }
+        if (response.status === 503 || response.status === 502 || response.status === 404) {
+          await renderDirectChannelFallback();
+          return;
+        }
+        statusEl.textContent = '暂时无法确认提交状态，请直接添加顾问微信联系。';
+      } catch {
+        await renderDirectChannelFallback();
+      } finally {
+        button.disabled = false;
+        button.removeAttribute('aria-busy');
+        button.innerHTML = initialButtonHtml;
+      }
+    });
+  });
+</script>

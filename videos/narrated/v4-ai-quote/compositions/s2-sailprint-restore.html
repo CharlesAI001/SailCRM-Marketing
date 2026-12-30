@@ -1,0 +1,800 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/NotoSansSC-VF.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "DingTalk JinBuTi";
+      src: url("assets/fonts/DingTalk-JinBuTi.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #090910;
+      font-family: "Outfit", "Noto Sans SC", sans-serif;
+      color: #f8fafc;
+    }
+    .s2-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(920px 560px at 66% 52%, rgba(124, 58, 237, 0.16) 0%, rgba(9, 9, 16, 0) 72%),
+        linear-gradient(90deg, rgba(124, 58, 237, 0.07) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(124, 58, 237, 0.07) 1px, transparent 1px),
+        #090910;
+      background-size: 100% 100%, 64px 64px, 64px 64px, 100% 100%;
+      pointer-events: none;
+    }
+    #s2-stage {
+      position: absolute;
+      inset: 0;
+    }
+    #s2-cam {
+      position: absolute;
+      inset: 0;
+    }
+
+    /* Technical HUD Header */
+    #s2-hud-header {
+      position: absolute;
+      left: 96px;
+      width: 1728px;
+      top: 48px;
+      height: 78px;
+      background: #12121f;
+      border: 1.5px solid #2e2b4a;
+      border-left: 6px solid #7c3aed;
+      border-radius: 12px;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 25;
+    }
+    .s2-hud-code {
+      font-family: "JetBrains Mono", "Noto Sans SC", monospace;
+      font-size: 28px;
+      font-weight: 800;
+      color: #67e8f9;
+      white-space: nowrap;
+    }
+    .s2-hud-title {
+      font-size: 31px;
+      font-weight: 800;
+      color: #f8fafc;
+      white-space: nowrap;
+    }
+
+    /* Left Dark Inspector Column */
+    #s2-inspector {
+      position: absolute;
+      left: 96px;
+      top: 150px;
+      width: 548px;
+      height: 836px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 14;
+    }
+    .s2-input-card {
+      background: #12121f;
+      border: 1.5px solid #2e2b4a;
+      border-radius: 16px;
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.65);
+    }
+    .s2-in-label {
+      font-size: 28px;
+      font-weight: 600;
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+    .s2-file-pill {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: #1a1a2e;
+      border: 1.5px solid #3b3763;
+    }
+    .s2-file-name {
+      font-family: "JetBrains Mono", "Noto Sans SC", monospace;
+      font-size: 29px;
+      font-weight: 800;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .s2-divider {
+      height: 1px;
+      background: #2e2b4a;
+      margin: 2px 0;
+    }
+    .s2-old-time {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      font-size: 28px;
+      font-weight: 600;
+      color: #94a3b8;
+      white-space: nowrap;
+    }
+    #s2-strike-bar {
+      position: absolute;
+      left: -4px;
+      right: -4px;
+      top: 52%;
+      height: 4px;
+      background: #ef4444;
+      border-radius: 2px;
+      transform-origin: left center;
+    }
+    #s2-new-time {
+      font-family: "DingTalk JinBuTi", "Noto Sans SC", sans-serif;
+      font-size: 38px;
+      color: #67e8f9;
+      white-space: nowrap;
+      letter-spacing: 0.01em;
+    }
+
+    .s2-cap-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .s2-cap-card {
+      background: #12121f;
+      border: 1.5px solid #2e2b4a;
+      border-left: 5px solid #7c3aed;
+      border-radius: 14px;
+      padding: 18px 22px;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.38;
+      color: #f8fafc;
+    }
+    .s2-cap-card em {
+      font-style: normal;
+      color: #67e8f9;
+      margin-right: 8px;
+    }
+
+    /* Right Dual-Layer A4 Before/After Laser Wipe Stage */
+    #s2-a4-wrap {
+      position: absolute;
+      left: 680px;
+      top: 150px;
+      width: 1144px;
+      height: 836px;
+      z-index: 15;
+    }
+    .s2-a4-corner {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      pointer-events: none;
+      z-index: 30;
+    }
+    .s2-c-tl { left: -12px; top: -12px; border-top: 4px solid #22d3ee; border-left: 4px solid #22d3ee; }
+    .s2-c-tr { right: -12px; top: -12px; border-top: 4px solid #22d3ee; border-right: 4px solid #22d3ee; }
+    .s2-c-bl { left: -12px; bottom: -12px; border-bottom: 4px solid #7c3aed; border-left: 4px solid #7c3aed; }
+    .s2-c-br { right: -12px; bottom: -12px; border-bottom: 4px solid #7c3aed; border-right: 4px solid #7c3aed; }
+
+    /* LAYER 1 (BEFORE): Aged Tactile Legacy Excel/Paper Printout */
+    #s2-legacy-sheet {
+      position: absolute;
+      inset: 0;
+      background: #efeadd;
+      color: #1e293b;
+      border-radius: 16px;
+      border: 2px solid #94a3b8;
+      overflow: hidden;
+      box-shadow: 0 38px 96px rgba(0, 0, 0, 0.85);
+      display: flex;
+      flex-direction: column;
+    }
+    .s2-legacy-tex {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+    .s2-xl-colbar {
+      position: relative;
+      z-index: 2;
+      height: 46px;
+      background: #d6d3c9;
+      border-bottom: 2px solid #94a3b8;
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      justify-content: space-between;
+      font-family: "JetBrains Mono", "Noto Sans SC", monospace;
+      font-size: 28px;
+      font-weight: 800;
+      color: #334155;
+    }
+    .s2-legacy-tag {
+      padding: 2px 14px;
+      border-radius: 6px;
+      background: #7f1d1d;
+      color: #fef2f2;
+      font-size: 28px;
+      font-weight: 800;
+    }
+    .s2-legacy-body {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      padding: 22px 32px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s2-legacy-headbox {
+      padding: 16px 22px;
+      border: 2.5px double #475569;
+      background: rgba(255, 255, 255, 0.62);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s2-legacy-co {
+      font-size: 32px;
+      font-weight: 900;
+      color: #1e293b;
+      white-space: nowrap;
+    }
+    .s2-legacy-merged {
+      padding: 5px 14px;
+      background: #fef3c7;
+      border: 1.5px solid #b45309;
+      color: #78350f;
+      font-size: 28px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .s2-legacy-grid {
+      border: 2px solid #64748b;
+      background: rgba(255, 255, 255, 0.56);
+      display: flex;
+      flex-direction: column;
+    }
+    .s2-lg-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1.5px dashed #64748b;
+      font-family: "JetBrains Mono", "Noto Sans SC", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    .s2-lg-row:last-child {
+      border-bottom: none;
+    }
+    .s2-lg-warn {
+      color: #991b1b;
+      font-weight: 800;
+    }
+    .s2-legacy-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      border: 2px solid #64748b;
+      background: rgba(255, 255, 255, 0.55);
+      font-size: 29px;
+      font-weight: 800;
+      color: #334155;
+    }
+    .s2-old-seal-faded {
+      position: absolute;
+      left: 446px;
+      bottom: 12px;
+      width: 148px;
+      height: 148px;
+      opacity: 0.42;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* LAYER 2 (AFTER): Stark Pure-White 288-DPI SailPrint Reconstructed Sheet (Wiped open by laser!) */
+    #s2-modern-sheet {
+      position: absolute;
+      inset: 0;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 16px;
+      border-top: 10px solid #6d28d9;
+      padding: 28px 38px 30px;
+      box-shadow: 0 38px 96px rgba(0, 0, 0, 0.85);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      z-index: 10;
+    }
+
+    /* Optical Laser Bar Across Both Layers */
+    #s2-a4-laser {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 76px;
+      pointer-events: none;
+      z-index: 26;
+    }
+    .s2-a4-laser-trail {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      bottom: 5px;
+      background: linear-gradient(180deg, rgba(124, 58, 237, 0) 0%, rgba(124, 58, 237, 0.22) 65%, rgba(34, 211, 238, 0.36) 100%);
+    }
+    .s2-a4-laser-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #7c3aed 0%, #22d3ee 50%, #7c3aed 100%);
+      box-shadow: 0 0 26px 7px rgba(34, 211, 238, 0.85);
+    }
+
+    .s2-doc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 18px;
+      border-bottom: 2px solid #cbd5e1;
+    }
+    .s2-doc-brand {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .s2-doc-h1 {
+      font-family: "Outfit", sans-serif;
+      font-size: 34px;
+      font-weight: 900;
+      color: #0f172a;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+    .s2-doc-meta {
+      font-family: "JetBrains Mono", "Noto Sans SC", monospace;
+      font-size: 28px;
+      font-weight: 600;
+      color: #475569;
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+    .s2-dpi-chip {
+      padding: 8px 20px;
+      border-radius: 10px;
+      background: #f5f3ff;
+      border: 1.5px solid #7c3aed;
+      color: #5b21b6;
+      font-family: "JetBrains Mono", "Noto Sans SC", monospace;
+      font-size: 28px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .s2-table {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .s2-thead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 22px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      border: 1.5px solid #cbd5e1;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 800;
+      color: #334155;
+    }
+    .s2-trow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 22px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+    }
+    .s2-item-name {
+      font-family: "Outfit", "Noto Sans SC", sans-serif;
+      font-size: 31px;
+      font-weight: 800;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+    .s2-item-spec {
+      font-family: "JetBrains Mono", "Noto Sans SC", monospace;
+      font-size: 28px;
+      font-weight: 500;
+      color: #475569;
+      margin-top: 4px;
+      white-space: nowrap;
+    }
+    .s2-item-amt {
+      font-family: "Outfit", sans-serif;
+      font-size: 36px;
+      font-weight: 900;
+      color: #0f172a;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .s2-terms-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 22px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+    }
+    .s2-terms-txt {
+      font-family: "JetBrains Mono", "Noto Sans SC", monospace;
+      font-size: 29px;
+      font-weight: 800;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+    .s2-cn-guard {
+      padding: 6px 16px;
+      border-radius: 8px;
+      background: #ecfdf5;
+      border: 1.5px solid #059669;
+      color: #065f46;
+      font-size: 28px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .s2-doc-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 16px;
+      border-top: 2px solid #cbd5e1;
+      position: relative;
+    }
+    .s2-total-lbl {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #475569;
+      white-space: nowrap;
+    }
+    #s2-total-val {
+      font-family: "Outfit", sans-serif;
+      font-size: 54px;
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.08;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    #s2-parity-badge {
+      padding: 12px 22px;
+      border-radius: 12px;
+      background: #ecfdf5;
+      border: 2px solid #059669;
+      color: #065f46;
+      font-size: 28px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    #s2-red-seal {
+      position: absolute;
+      left: 448px;
+      bottom: 8px;
+      width: 152px;
+      height: 152px;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    #s2-paper-expand {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, #e2e8f0 1px, transparent 1px),
+        linear-gradient(180deg, #e2e8f0 1px, transparent 1px),
+        #f8fafc;
+      background-size: 32px 32px, 32px 32px, 100% 100%;
+      transform-origin: 1252px 572px;
+      pointer-events: none;
+      z-index: 40;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s2-sailprint-restore" data-start="0" data-duration="10.98" data-width="1920" data-height="1080">
+    <div class="s2-bg" data-layout-ignore></div>
+
+    <div id="s2-stage" data-layout-allow-overflow>
+      <div id="s2-cam">
+        <div id="s2-hud-header">
+          <span class="s2-hud-code">[ENGINE 01 / SAILPRINT 288-DPI]</span>
+          <span class="s2-hud-title">1 分钟逆向还原老报价单与 PI，换系统不用改习惯</span>
+        </div>
+
+        <!-- Left Dark Inspector Column -->
+        <div id="s2-inspector">
+          <div id="s2-in-card" class="s2-input-card">
+            <div class="s2-in-label">上传沿用老样单（PDF / Excel / 扫描图）</div>
+            <div class="s2-file-pill">
+              <svg width="38" height="38" viewBox="0 0 40 40" fill="none" data-layout-ignore>
+                <rect x="3" y="4" width="34" height="32" rx="6" fill="#15803D" />
+                <path d="M11 13L19 27M19 13L11 27" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" />
+                <rect x="23" y="12" width="9" height="3.5" rx="1.5" fill="#BBF7D0" />
+                <rect x="23" y="18.5" width="9" height="3.5" rx="1.5" fill="#BBF7D0" />
+                <rect x="23" y="25" width="9" height="3.5" rx="1.5" fill="#BBF7D0" />
+              </svg>
+              <span class="s2-file-name">HarborHome_老报价单.xlsx</span>
+            </div>
+            <div class="s2-divider" data-layout-ignore></div>
+            <div class="s2-old-time">
+              40 分钟找实施调打印模板
+              <div id="s2-strike-bar" data-layout-ignore></div>
+            </div>
+            <div id="s2-new-time">01:00 像素级自动复刻</div>
+          </div>
+
+          <div class="s2-cap-list">
+            <div id="s2-cap-1" class="s2-cap-card">
+              <em>✓</em>保留老表头 Logo、<br />合并格公式与红色印章
+            </div>
+            <div id="s2-cap-2" class="s2-cap-card">
+              <em>✓</em>自动拦截外贸英文单据残留汉字
+            </div>
+            <div id="s2-cap-3" class="s2-cap-card">
+              <em>✓</em>288 DPI 真 PDF 视觉校样 ·<br />PDF / Word / Excel 同源
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Dual-Layer Before/After A4 Stage -->
+        <div id="s2-a4-wrap">
+          <div class="s2-a4-corner s2-c-tl" data-layout-ignore></div>
+          <div class="s2-a4-corner s2-c-tr" data-layout-ignore></div>
+          <div class="s2-a4-corner s2-c-bl" data-layout-ignore></div>
+          <div class="s2-a4-corner s2-c-br" data-layout-ignore></div>
+
+          <!-- LAYER 1 (BEFORE): Aged Tactile Scanned Legacy Excel Sheet -->
+          <div id="s2-legacy-sheet" data-layout-ignore>
+            <img class="s2-legacy-tex" src="assets/images/legacy_paper_tex.jpg" alt="" />
+            <div class="s2-xl-colbar">
+              <span>A ｜ B ｜ C (合并单元格) ｜ D ｜ E</span>
+              <span class="s2-legacy-tag">原始老 Excel 扫描样单</span>
+            </div>
+            <div class="s2-legacy-body">
+              <div class="s2-legacy-headbox">
+                <span class="s2-legacy-co">HARBOR HOME 老报价单模板 (2023)</span>
+                <span class="s2-legacy-merged">复杂跨列合并格</span>
+              </div>
+              <div class="s2-legacy-grid">
+                <div class="s2-lg-row">
+                  <span>Row 6: BT-01 保温杯 500ml</span>
+                  <span>=C6*D6 ($6,800)</span>
+                </div>
+                <div class="s2-lg-row">
+                  <span>Row 7: BT-02 随行杯 350ml</span>
+                  <span>=C7*D7 ($2,300)</span>
+                </div>
+                <div class="s2-lg-row">
+                  <span class="s2-lg-warn">备注：FOB宁波（混有中文待清洗）</span>
+                  <span>30% T/T</span>
+                </div>
+              </div>
+              <div class="s2-legacy-foot">
+                <span>合计公式: =SUM(E6:E7)</span>
+                <span>旧版手工排版 · 易跑版错位</span>
+              </div>
+              <svg class="s2-old-seal-faded" viewBox="0 0 160 160" fill="none">
+                <circle cx="80" cy="80" r="68" stroke="#B91C1C" stroke-width="4" stroke-dasharray="10 6" />
+                <polygon points="80,42 86,59 104,59 89,70 95,87 80,76 65,87 71,70 56,59 74,59" fill="#B91C1C" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- LAYER 2 (AFTER): Crisp 288-DPI SailPrint Reconstructed Sheet -->
+          <div id="s2-modern-sheet">
+            <div id="s2-doc-head" class="s2-doc-head">
+              <div class="s2-doc-brand">
+                <svg width="56" height="56" viewBox="0 0 56 56" fill="none" data-layout-ignore>
+                  <rect x="2" y="2" width="52" height="52" rx="12" fill="#1E1B4B" />
+                  <path d="M16 38V18H22V26H34V18H40V38H34V31H22V38H16Z" fill="#38BDF8" />
+                </svg>
+                <div>
+                  <div class="s2-doc-h1">QUOTATION · HARBOR HOME EXPORT</div>
+                  <div class="s2-doc-meta">NO. #Q-2026-1108 · FOB NINGBO</div>
+                </div>
+              </div>
+              <span class="s2-dpi-chip">288 DPI 校样</span>
+            </div>
+
+            <div class="s2-table">
+              <div class="s2-thead">
+                <span>ITEM &amp; SPECIFICATION</span>
+                <span>QTY × UNIT / SUBTOTAL</span>
+              </div>
+
+              <div id="s2-row-1" class="s2-trow">
+                <div>
+                  <div class="s2-item-name">BT-01 Vacuum Tumbler 500ml</div>
+                  <div class="s2-item-spec">1,000 pcs × $6.80 · 304 SS Double-Wall</div>
+                </div>
+                <div class="s2-item-amt">$6,800.00</div>
+              </div>
+
+              <div id="s2-row-2" class="s2-trow">
+                <div>
+                  <div class="s2-item-name">BT-02 Travel Mug 350ml</div>
+                  <div class="s2-item-spec">500 pcs × $4.60 · Powder-Coated Matte</div>
+                </div>
+                <div class="s2-item-amt">$2,300.00</div>
+              </div>
+
+              <div id="s2-row-3" class="s2-terms-row">
+                <span class="s2-terms-txt">TERMS: FOB NINGBO · 30% T/T</span>
+                <span id="s2-cn-chip" class="s2-cn-guard">✓ 0 残留汉字校验通过</span>
+              </div>
+            </div>
+
+            <div class="s2-doc-foot">
+              <div>
+                <div class="s2-total-lbl">TOTAL AMOUNT (USD)</div>
+                <div id="s2-total-val">$9,100.00</div>
+              </div>
+
+              <svg id="s2-red-seal" viewBox="0 0 160 160" fill="none" data-layout-ignore>
+                <circle cx="80" cy="80" r="70" stroke="#DC2626" stroke-width="4.5" opacity="0.88" />
+                <circle cx="80" cy="80" r="61" stroke="#DC2626" stroke-width="2" stroke-dasharray="6 4" opacity="0.80" />
+                <polygon points="80,38 86,57 106,57 90,69 96,88 80,76 64,88 70,69 54,57 74,57" fill="#DC2626" opacity="0.84" />
+                <text x="80" y="108" text-anchor="middle" fill="#DC2626" font-family="Outfit, sans-serif" font-size="11.2" font-weight="900" letter-spacing="0.8">HARBOR EXPORT</text>
+                <text x="80" y="124" text-anchor="middle" fill="#DC2626" font-family="JetBrains Mono, monospace" font-size="10.2" font-weight="800" letter-spacing="1.1">AUTHORIZED</text>
+              </svg>
+
+              <div id="s2-parity-badge">✓ PDF / Word / Excel 同源</div>
+            </div>
+          </div>
+
+          <!-- Optical Laser Bar Sweeping Legacy -> Modern Live -->
+          <div id="s2-a4-laser" data-layout-ignore>
+            <div class="s2-a4-laser-trail"></div>
+            <div class="s2-a4-laser-line"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="s2-paper-expand" data-layout-ignore data-layout-allow-occlusion></div>
+  </div>
+
+  <script>
+    gsap.set("#s2-cam", { transformOrigin: "960px 560px", scale: 1, x: 0, y: 0 });
+    gsap.set("#s2-strike-bar", { scaleX: 0 });
+    gsap.set("#s2-new-time", { autoAlpha: 0, x: -16 });
+    gsap.set(["#s2-cap-1", "#s2-cap-2", "#s2-cap-3"], { autoAlpha: 0.35, x: -12 });
+    gsap.set("#s2-modern-sheet", { clipPath: "inset(0% 0% 100% 0%)" });
+    gsap.set("#s2-a4-laser", { autoAlpha: 0, y: -40 });
+    gsap.set("#s2-cn-chip", { autoAlpha: 0, scale: 0.88 });
+    gsap.set("#s2-red-seal", { autoAlpha: 0, scale: 1.95, rotation: -26 });
+    gsap.set("#s2-parity-badge", { autoAlpha: 0, scale: 0.88 });
+    gsap.set("#s2-paper-expand", { autoAlpha: 0, scale: 0.35 });
+
+    const totalState = { val: 0 };
+    const totalNode = document.getElementById("s2-total-val");
+    const modernSheet = document.getElementById("s2-modern-sheet");
+    const renderVal = () => {
+      if (totalNode) {
+        totalNode.textContent = "$" + Math.round(totalState.val).toLocaleString("en-US") + ".00";
+      }
+    };
+    renderVal();
+
+    const tl = gsap.timeline({ paused: true });
+
+    /* Entrance: viewer immediately sees the aged Legacy Excel Quotation on the right! */
+    tl.fromTo("#s2-hud-header", { autoAlpha: 0, y: -22 }, { autoAlpha: 1, y: 0, duration: 0.34, ease: "power4.out" }, 0.02);
+    tl.fromTo("#s2-in-card", { autoAlpha: 0, x: -36 }, { autoAlpha: 1, x: 0, duration: 0.38, ease: "power4.out" }, 0.08);
+    tl.fromTo("#s2-a4-wrap", { autoAlpha: 0, scale: 0.94, x: 28 }, { autoAlpha: 1, scale: 1, x: 0, duration: 0.42, ease: "power4.out" }, 0.10);
+
+    /* Strike 40 min -> pop 01:00 (local 1.10s) */
+    tl.fromTo("#s2-strike-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.28, ease: "power3.out", immediateRender: false }, 1.10);
+    tl.fromTo("#s2-new-time", { autoAlpha: 0, x: -16 }, { autoAlpha: 1, x: 0, duration: 0.32, ease: "back.out(1.5)", immediateRender: false }, 1.30);
+
+    /* Synchronized Before -> After 288-DPI Laser Wipe (local 2.05s - 5.10s)! */
+    const wipeProxy = { p: 0 };
+    tl.fromTo("#s2-a4-laser", { autoAlpha: 0, y: -40 }, { autoAlpha: 1, y: -20, duration: 0.18, ease: "power2.out", immediateRender: false }, 2.05);
+    tl.fromTo(
+      wipeProxy,
+      { p: 0 },
+      {
+        p: 1,
+        duration: 2.86,
+        ease: "power1.inOut",
+        immediateRender: false,
+        onUpdate: () => {
+          const pct = Math.max(0, Math.min(100, wipeProxy.p * 100));
+          modernSheet.style.clipPath = `inset(0% 0% ${(100 - pct).toFixed(2)}% 0%)`;
+        },
+      },
+      2.24
+    );
+    tl.fromTo("#s2-a4-laser", { y: -20 }, { y: 768, duration: 2.86, ease: "power1.inOut", immediateRender: false }, 2.24);
+    tl.to("#s2-a4-laser", { autoAlpha: 0, duration: 0.22 }, 5.10);
+
+    /* Capability cards & rows light up as laser crosses each band */
+    tl.to("#s2-row-1", { borderColor: "#7C3AED", backgroundColor: "#F5F3FF", duration: 0.28 }, 2.85);
+    tl.to("#s2-cap-1", { autoAlpha: 1, x: 0, borderColor: "#7C3AED", duration: 0.30, ease: "power3.out" }, 2.85);
+    tl.to(totalState, { val: 6800, duration: 0.48, ease: "power2.out", onUpdate: renderVal }, 2.88);
+
+    tl.to("#s2-row-2", { borderColor: "#7C3AED", backgroundColor: "#F5F3FF", duration: 0.28 }, 3.85);
+    tl.to(totalState, { val: 9100, duration: 0.48, ease: "power2.out", onUpdate: renderVal }, 3.88);
+
+    tl.to("#s2-row-3", { borderColor: "#059669", backgroundColor: "#ECFDF5", duration: 0.28 }, 4.60);
+    tl.fromTo("#s2-cn-chip", { autoAlpha: 0, scale: 0.88 }, { autoAlpha: 1, scale: 1, duration: 0.30, ease: "back.out(1.6)", immediateRender: false }, 4.64);
+    tl.to("#s2-cap-2", { autoAlpha: 1, x: 0, borderColor: "#22D3EE", duration: 0.30, ease: "power3.out" }, 4.64);
+    tl.to("#s2-cap-3", { autoAlpha: 1, x: 0, borderColor: "#22D3EE", duration: 0.30, ease: "power3.out" }, 5.18);
+
+    /* Multi-Plane Z-Depth Focus onto A4 Footer right as the Red Seal stamps down on "红公章" (local 6.85s)! */
+    tl.to("#s2-cam", { scale: 1.022, x: -16, y: -8, duration: 0.62, ease: "power2.inOut" }, 6.12);
+    tl.to(".s2-bg", { scale: 1.05, x: -26, transformOrigin: "960px 540px", duration: 0.68, ease: "power2.inOut" }, 6.12);
+    tl.to("#s2-inspector", { scale: 0.978, x: 6, transformOrigin: "left center", duration: 0.62, ease: "power2.inOut" }, 6.12);
+    tl.to("#s2-a4-wrap", { scale: 1.026, x: -8, transformOrigin: "right center", duration: 0.54, ease: "power2.inOut" }, 6.12);
+
+    tl.fromTo(
+      "#s2-red-seal",
+      { autoAlpha: 0, scale: 1.95, rotation: -26 },
+      { autoAlpha: 1, scale: 1, rotation: -10, duration: 0.28, ease: "power4.out", immediateRender: false },
+      6.85
+    );
+    /* Tactile 2-frame stamp impact micro-jolt on the A4 sheet */
+    tl.to("#s2-a4-wrap", { y: 5, duration: 0.06, ease: "power2.out" }, 7.05);
+    tl.to("#s2-a4-wrap", { y: 0, duration: 0.16, ease: "back.out(2)" }, 7.11);
+
+    tl.fromTo("#s2-parity-badge", { autoAlpha: 0, scale: 0.88 }, { autoAlpha: 1, scale: 1, duration: 0.32, ease: "back.out(1.6)", immediateRender: false }, 7.02);
+
+    /* Smooth pull-back to show completed 1:1 restored workspace, then expand paper into Scene 3 desk */
+    tl.to(["#s2-cam", "#s2-inspector", "#s2-a4-wrap"], { scale: 1, x: 0, y: 0, duration: 1.85, ease: "sine.inOut" }, 8.10);
+    tl.to(".s2-bg", { scale: 1, x: 0, duration: 1.85, ease: "sine.inOut" }, 8.10);
+
+    tl.fromTo(
+      "#s2-paper-expand",
+      { autoAlpha: 0, scale: 0.55 },
+      { autoAlpha: 1, scale: 1.05, duration: 0.52, ease: "power3.inOut", immediateRender: false },
+      10.42
+    );
+
+    window.__timelines["s2-sailprint-restore"] = tl;
+  </script>
+</template>

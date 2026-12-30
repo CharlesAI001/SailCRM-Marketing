@@ -1,0 +1,222 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>SailAI · V012</title>
+<script src="assets/gsap.min.js"></script><script src="assets/motion-kit.js"></script><link rel="stylesheet" href="assets/motion-kit.css">
+<style>
+@font-face{font-family:N;src:url(assets/fonts/NotoSansSC-VF.ttf)}
+@font-face{font-family:D;src:url(assets/fonts/DouyinSansBold.otf)}
+@font-face{font-family:M;src:url(assets/fonts/Montserrat-ExtraBold.ttf)}
+@font-face{font-family:B;src:url(assets/fonts/Roboto_Condensed-Bold.ttf)}
+@font-face{font-family:T;src:url(assets/fonts/Staatliches-Regular.ttf)}
+@font-face{font-family:P;src:url(assets/fonts/PlayfairDisplay-Bold.ttf)}
+@font-face{font-family:R;src:url(assets/fonts/Montserrat-Medium.ttf)}
+*{box-sizing:border-box}body{margin:0;font:640 38px N;background:var(--bg);color:var(--ink)}
+main,section,.full{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden}
+section{opacity:0;background:var(--bg);padding:68px 105px 0}#start{opacity:1}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:110px/1.23 D,N;letter-spacing:-2px}h2{font-size:75px}h3{font-size:50px}
+em{font-style:normal;color:var(--accent)}b{font-family:M,N}small{font:560 29px N}
+.row,.bar,.brand{display:flex;align-items:center;gap:22px}.bar{justify-content:space-between}.brand{font:44px M;letter-spacing:-2px;gap:12px}.brand img{width:59px}
+.top{font:600 29px N;letter-spacing:1px}
+#cursor{width:60px;position:absolute;left:0;top:0;opacity:0;z-index:50;filter:drop-shadow(0 4px 7px #15142155)}
+.sub{position:absolute;bottom:32px;width:100%;text-align:center;opacity:0;z-index:99}
+.sub span{display:inline-block;color:white;background:#101319ed;border-radius:12px;padding:10px 34px 14px;font:630 43px N}
+#cta{font:36px M;gap:39px}#cta b{background:var(--accent);color:white;font:42px D,N;padding:21px 46px;border-radius:17px}
+:root{--bg:#311647;--ink:#fff6fb;--accent:#a32c72}
+#start,#end{background:radial-gradient(ellipse at 50% 45%,#874273,#3e184d 74%)}
+#orbit{position:absolute;inset:0}
+#orbit i{position:absolute;left:50%;top:50%;border:3px solid #ffb4dc44;border-radius:50%;transform:translate(-50%,-50%)}
+#center{position:absolute;left:0;right:0;top:313px;text-align:center}
+#center b{font:174px/1.2 M;letter-spacing:-9px;color:#ffdfa3}
+#center h2{font-size:67px;margin-top:20px}
+.bub{position:absolute;border-radius:48px 48px 48px 6px;background:#fff6f3;color:#371640;padding:27px 35px;font-size:37px;box-shadow:0 17px 48px #2208354d}
+.bub b{font-size:28px;color:var(--c);display:block;margin-bottom:5px}
+#r1{left:93px;top:201px;transform:rotate(-7deg)}#r2{right:116px;top:190px;transform:rotate(6deg)}
+#r3{left:155px;top:724px;transform:rotate(5deg)}#r4{right:122px;top:707px;transform:rotate(-5deg)}
+#question{position:absolute;left:0;right:0;top:322px;text-align:center}
+#question h2{color:#ffdfa3;font-size:91px;margin-top:32px}
+#inbox{background:#f5edf6;color:#382244;padding:51px 106px}
+#inbox h2{font-size:63px;margin:29px 0 42px}
+#desktop{display:grid;grid-template-columns:540px 1fr;background:white;border-radius:38px;overflow:hidden;height:668px;box-shadow:0 34px 90px #67286820}
+#rail{background:#391945;padding:35px 26px;color:white}
+#rail>p{font-size:30px;padding:0 19px 21px;color:#dfcce6}
+.ch{display:flex;gap:19px;align-items:center;padding:19px 15px;height:132px;border-radius:19px}
+.ch b{font-size:33px}.ch small{display:block;color:#f3d7f1;font-size:25px}
+.icon{display:grid;place-items:center;min-width:74px;height:74px;background:var(--c);border-radius:50%;font:32px M;color:white}
+#chat{position:relative;overflow:hidden;padding:36px 55px}
+#chat .bar{padding-bottom:22px;border-bottom:2px solid #efe6ec}
+#channel{border-radius:40px;color:white;padding:10px 25px;background:#027b5a;font-size:27px}
+#placeholder{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:white}
+#placeholder h3{font-size:62px;margin:36px 0}
+#dots{display:flex;justify-content:center;gap:17px}
+#dots i{width:58px;height:58px;border-radius:50%}
+#thread{margin-top:30px}
+.message{font:34px/1.44 R,N;background:#f4eff6;border-radius:0 26px 26px 26px;padding:22px 31px;max-width:992px;width:fit-content}
+.message small{font:560 29px N;display:block;color:#8b3169;margin-top:12px}
+#file,#answer{margin-top:21px;margin-left:auto;background:#fddde9;border-radius:24px 24px 0 24px}
+#file{font-size:32px}#file b{font-size:28px;background:#bd3566;color:white;padding:8px 12px;border-radius:9px}
+#hint{position:absolute;bottom:48px;left:55px;color:#683885;font-size:32px}
+#pair{opacity:0;position:absolute;inset:0;background:#fff8f4;display:flex;justify-content:center;align-items:center;gap:74px}
+#pair h3{margin:18px 0 32px}
+#scan{width:265px;height:265px;border:16px solid white;box-shadow:0 15px 50px #48153124;display:grid;grid-template-columns:repeat(21,1fr);grid-template-rows:repeat(21,1fr);position:relative}
+#laser{position:absolute;left:0;right:0;height:4px;background:#ff4584;box-shadow:0 0 13px #ff4584}
+#today{position:absolute;inset:124px 0 0;padding:46px 55px;background:white}
+#today p{font-size:28px;color:#7e6a84;text-align:center;margin-bottom:23px}
+#today .message{margin:16px auto}
+#return{font:38px D,N;text-align:center;margin-top:70px;color:#7d2971}
+#end{text-align:center;padding-top:168px}#end .brand,#end #cta{justify-content:center}
+#end .brand{font-size:70px}#end .brand img{width:92px}#end h1{margin:79px 0 60px}#end em{color:#ffdfa3}
+#end #cta b{background:#ffdfa3;color:#361447;border-radius:50px}
+.float{position:absolute;font:57px M;width:143px;height:143px;border-radius:50%;display:grid;place-items:center;background:var(--c);box-shadow:0 15px 32px #12032138}
+
+</style></head><body><main id="film" data-composition-id="film" data-start="0" data-duration="72" data-width="1920" data-height="1080" data-fps="30">
+
+<section id="start"><div id="orbit"></div><div class="brand"></div>
+<div id="center"><b>09:00</b><h2>四个平台，同时来消息。</h2></div>
+<div class="bub" id="r1" style="--c:#00795c"><b>WhatsApp</b>有最新产品目录吗？</div>
+<div class="bub" id="r2" style="--c:#bc5412"><b>阿里国际站</b>样品什么时候发？</div>
+<div class="bub" id="r3" style="--c:#275bd7"><b>Facebook</b>还有别的颜色吗？</div>
+<div class="bub" id="r4" style="--c:#076d98"><b>LinkedIn</b>明天视频聊一下？</div>
+<div id="question"><h3>同事接班时问你</h3><h2>“客户要的是哪份文件？”</h2></div></section>
+<section id="inbox"><div class="top bar"><div class="brand"></div>全渠道沟通　 /　 示例会话</div><h2 id="title">四个渠道，在一处看。</h2>
+<div id="desktop"><div id="rail"><p>渠道　 /　 客户</p></div>
+<div id="chat"><div class="bar"><b id="person">Lucía García</b><div id="channel">WhatsApp</div></div>
+<div id="thread"><div id="incoming" class="message"><span id="raw">¿Me envías el catálogo actualizado?</span><small id="translation">译文　可以把最新版目录发给我吗？</small></div>
+<div id="file" class="message"><b>PDF</b>　Catalog_2026.pdf</div>
+<div class="message" id="answer">Aquí tienes el catálogo actualizado.<small>新版目录已发，请查收。</small></div></div>
+<div id="hint">文件和对话保留在同一会话里</div>
+<div id="placeholder"><div id="dots"><i style="background:#0ca881"></i><i style="background:#fe922c"></i><i style="background:#3f78f9"></i><i style="background:#16739d"></i></div><h3>从左侧选择消息来源</h3><small>按渠道查看客户对话</small></div>
+<div id="pair"><div id="scan"><div id="laser"></div></div><div><small>首次连接　 /　 扫码示意</small><h3>手机扫码，电脑回复。</h3><em id="paired">✓　WhatsApp 已连接</em></div></div>
+<div id="today"><p>今天　09:05</p><div class="message">¿Puedo volver a ver el catálogo de ayer?<small>昨天的目录还能再看一下吗？</small></div><div id="return">↑　查看昨天的对话</div></div>
+</div></div></section>
+<section id="end"><div class="brand"></div><h1>消息分头来，<br><em>跟进有出处。</em></h1><div id="cta" class="row"><b>预约演示　→</b>sailcrm.cn</div></section>
+
+<svg id="cursor" viewBox="0 0 58 65"><path d="M5 4L50 35 31 37 42 56 32 61 21 41 6 55Z" fill="#151820" stroke="white" stroke-width="4" stroke-linejoin="round"/></svg>
+<audio class="clip" id="voice0" data-start="0.320" data-duration="5.443" data-track-index="3" data-volume="1" src="assets/vo/fast0.wav" ></audio>
+<audio class="clip" id="voice1" data-start="6.083" data-duration="4.483" data-track-index="3" data-volume="1" src="assets/vo/fast1.wav" ></audio>
+<audio class="clip" id="voice2" data-start="10.885" data-duration="4.645" data-track-index="3" data-volume="1" src="assets/vo/fast2.wav" ></audio>
+<audio class="clip" id="voice3" data-start="15.850" data-duration="7.323" data-track-index="3" data-volume="1" src="assets/vo/fast3.wav" ></audio>
+<audio class="clip" id="voice4" data-start="23.493" data-duration="5.743" data-track-index="3" data-volume="1" src="assets/vo/fast4.wav" ></audio>
+<audio class="clip" id="voice5" data-start="29.556" data-duration="4.182" data-track-index="3" data-volume="1" src="assets/vo/fast5.wav" ></audio>
+<audio class="clip" id="voice6" data-start="34.059" data-duration="6.383" data-track-index="3" data-volume="1" src="assets/vo/fast6.wav" ></audio>
+<audio class="clip" id="voice7" data-start="40.762" data-duration="6.462" data-track-index="3" data-volume="1" src="assets/vo/fast7.wav" ></audio>
+<audio class="clip" id="voice8" data-start="47.544" data-duration="6.663" data-track-index="3" data-volume="1" src="assets/vo/fast8.wav" ></audio>
+<audio class="clip" id="voice9" data-start="54.527" data-duration="3.985" data-track-index="3" data-volume="1" src="assets/vo/fast9.wav" ></audio>
+<audio class="clip" id="voice10" data-start="58.832" data-duration="6.023" data-track-index="3" data-volume="1" src="assets/vo/fast10.wav" ></audio>
+<audio class="clip" id="voice11" data-start="65.176" data-duration="5.083" data-track-index="3" data-volume="1" src="assets/vo/fast11.wav" ></audio>
+<audio class="clip" id="music" data-start="0.000" data-duration="72.000" data-track-index="2" data-volume="0.106" src="assets/bgm/Viral_Beat.mp3" data-fade-out="1.6"></audio>
+<audio class="clip" id="fx0" data-start="0.220" data-duration="1.200" data-track-index="4" data-volume="0.126" src="assets/sfx/notification.mp3" ></audio>
+<audio class="clip" id="fx1" data-start="1.000" data-duration="0.480" data-track-index="5" data-volume="0.126" src="assets/sfx/pop.mp3" ></audio>
+<audio class="clip" id="fx2" data-start="1.660" data-duration="0.480" data-track-index="6" data-volume="0.126" src="assets/sfx/pop.mp3" ></audio>
+<audio class="clip" id="fx3" data-start="2.340" data-duration="0.480" data-track-index="7" data-volume="0.126" src="assets/sfx/pop.mp3" ></audio>
+<audio class="clip" id="fx4" data-start="6.100" data-duration="0.480" data-track-index="8" data-volume="0.126" src="assets/sfx/whoosh-short.mp3" ></audio>
+<audio class="clip" id="fx5" data-start="10.420" data-duration="0.490" data-track-index="9" data-volume="0.126" src="assets/sfx/whoosh.mp3" ></audio>
+<audio class="clip" id="fx6" data-start="14.330" data-duration="0.620" data-track-index="10" data-volume="0.126" src="assets/sfx/ping.mp3" ></audio>
+<audio class="clip" id="fx7" data-start="16.710" data-duration="0.480" data-track-index="4" data-volume="0.126" src="assets/sfx/pop.mp3" ></audio>
+<audio class="clip" id="fx8" data-start="18.140" data-duration="0.480" data-track-index="5" data-volume="0.126" src="assets/sfx/pop.mp3" ></audio>
+<audio class="clip" id="fx9" data-start="19.340" data-duration="0.480" data-track-index="6" data-volume="0.126" src="assets/sfx/pop.mp3" ></audio>
+<audio class="clip" id="fx10" data-start="20.170" data-duration="0.480" data-track-index="7" data-volume="0.126" src="assets/sfx/pop.mp3" ></audio>
+<audio class="clip" id="fx11" data-start="22.130" data-duration="0.300" data-track-index="8" data-volume="0.126" src="assets/sfx/click.mp3" ></audio>
+<audio class="clip" id="fx12" data-start="23.460" data-duration="1.200" data-track-index="9" data-volume="0.126" src="assets/sfx/notification.mp3" ></audio>
+<audio class="clip" id="fx13" data-start="26.040" data-duration="0.620" data-track-index="10" data-volume="0.126" src="assets/sfx/ping.mp3" ></audio>
+<audio class="clip" id="fx14" data-start="29.550" data-duration="0.480" data-track-index="4" data-volume="0.126" src="assets/sfx/whoosh-short.mp3" ></audio>
+<audio class="clip" id="fx15" data-start="32.530" data-duration="1.600" data-track-index="5" data-volume="0.126" src="assets/sfx/chime.mp3" ></audio>
+<audio class="clip" id="fx16" data-start="36.400" data-duration="0.300" data-track-index="6" data-volume="0.126" src="assets/sfx/click.mp3" ></audio>
+<audio class="clip" id="fx17" data-start="37.700" data-duration="0.720" data-track-index="7" data-volume="0.126" src="assets/sfx/typing.mp3" ></audio>
+<audio class="clip" id="fx18" data-start="39.600" data-duration="0.480" data-track-index="8" data-volume="0.126" src="assets/sfx/pop.mp3" ></audio>
+<audio class="clip" id="fx19" data-start="41.400" data-duration="0.300" data-track-index="9" data-volume="0.126" src="assets/sfx/click.mp3" ></audio>
+<audio class="clip" id="fx20" data-start="47.900" data-duration="0.300" data-track-index="10" data-volume="0.126" src="assets/sfx/click.mp3" ></audio>
+<audio class="clip" id="fx21" data-start="50.620" data-duration="0.300" data-track-index="4" data-volume="0.126" src="assets/sfx/click.mp3" ></audio>
+<audio class="clip" id="fx22" data-start="54.700" data-duration="1.200" data-track-index="5" data-volume="0.126" src="assets/sfx/notification.mp3" ></audio>
+<audio class="clip" id="fx23" data-start="59.320" data-duration="0.300" data-track-index="6" data-volume="0.126" src="assets/sfx/click.mp3" ></audio>
+<audio class="clip" id="fx24" data-start="62.400" data-duration="0.620" data-track-index="7" data-volume="0.126" src="assets/sfx/ping.mp3" ></audio>
+<audio class="clip" id="fx25" data-start="65.000" data-duration="0.490" data-track-index="8" data-volume="0.126" src="assets/sfx/whoosh.mp3" ></audio>
+<audio class="clip" id="fx26" data-start="68.000" data-duration="1.600" data-track-index="9" data-volume="0.126" src="assets/sfx/chime.mp3" ></audio>
+<div class="sub" data-a="0.320" data-b="3.041"><span>上午九点，四个平台同时来消息</span></div>
+<div class="sub" data-a="3.041" data-b="5.763"><span>刚回完一个，另外三个去哪儿找？</span></div>
+<div class="sub" data-a="6.083" data-b="8.227"><span>同事来接班，还得问你</span></div>
+<div class="sub" data-a="8.227" data-b="10.565"><span>客户要的到底是哪份文件？</span></div>
+<div class="sub" data-a="10.885" data-b="12.876"><span>在 SailAI 里</span></div>
+<div class="sub" data-a="12.876" data-b="15.530"><span>把四个渠道的客户消息集中起来看</span></div>
+<div class="sub" data-a="15.850" data-b="21.159"><span>左边这列，分别是WhatsApp、阿里国际站、脸书和领英</span></div>
+<div class="sub" data-a="21.159" data-b="23.173"><span>点一下，就能切换来源</span></div>
+<div class="sub" data-a="23.493" data-b="25.791"><span>先处理这条西班牙语消息</span></div>
+<div class="sub" data-a="25.791" data-b="29.236"><span>看下方翻译，客户想要最新的产品目录</span></div>
+<div class="sub" data-a="29.556" data-b="31.498"><span>第一次接入时，用手机扫码</span></div>
+<div class="sub" data-a="31.498" data-b="33.739"><span>连接你的WhatsApp账号</span></div>
+<div class="sub" data-a="34.059" data-b="37.734"><span>现在回到电脑，选中客户，附上新版目录</span></div>
+<div class="sub" data-a="37.734" data-b="40.442"><span>再回一句，文件已发，请查收</span></div>
+<div class="sub" data-a="40.762" data-b="42.977"><span>接下来，切到阿里国际站</span></div>
+<div class="sub" data-a="42.977" data-b="45.008"><span>采购商问的是样品交期</span></div>
+<div class="sub" data-a="45.008" data-b="47.224"><span>跟刚才那份目录是两件事</span></div>
+<div class="sub" data-a="47.544" data-b="49.159"><span>再看脸书和领英</span></div>
+<div class="sub" data-a="49.159" data-b="52.188"><span>一位问颜色，另一位约视频会议</span></div>
+<div class="sub" data-a="52.188" data-b="54.207"><span>每条消息都标着来源</span></div>
+<div class="sub" data-a="54.527" data-b="56.157"><span>客户第二天又来问</span></div>
+<div class="sub" data-a="56.157" data-b="58.512"><span>昨天那份目录能再看一下吗？</span></div>
+<div class="sub" data-a="58.832" data-b="60.969"><span>回到他的会话，往上翻</span></div>
+<div class="sub" data-a="60.969" data-b="64.856"><span>昨天的原话、译文和发过的目录，都能找到</span></div>
+<div class="sub" data-a="65.176" data-b="67.913"><span>SailAI 全渠道沟通</span></div>
+<div class="sub" data-a="67.913" data-b="70.259"><span>消息分头来，跟进有出处</span></div>
+</main>
+<script>
+const tl=gsap.timeline({paused:true}),$=s=>document.querySelector(s),all=s=>document.querySelectorAll(s),fx=SailMotionKit.transitions,t=[0.32, 6.083, 10.885, 15.85, 23.493, 29.556, 34.059, 40.762, 47.544, 54.527, 58.832, 65.176]
+all('.brand').forEach(e=>e.innerHTML='<img src="assets/sailcrm-128.png">SailAI')
+all('.sub').forEach(e=>tl.set(e,{opacity:1},+e.dataset.a).set(e,{opacity:0},+e.dataset.b))
+function up(s,a,d=.53){tl.from(s,{opacity:0,y:44,duration:d,ease:'power3.out',stagger:.14},a)}
+function pop(s,a){tl.from(s,{scale:.75,opacity:0,duration:.44,ease:'back.out(1.35)'},a)}
+function off(s,a){tl.to(s,{opacity:0,y:-29,duration:.27},a)}
+function pulse(s,a){tl.to(s,{scale:1.065,yoyo:true,repeat:1,duration:.29},a)}
+function txt(s,str,a){tl.set(s,{textContent:str},a)}
+function reveal(s,a,dir='left'){const opts={at:a-.44,duration:.91,direction:dir,ease:'power3.inOut'}
+ if(dir==='iris')fx.radialIris(tl,$(s),{...opts,cx:54,cy:47})
+ else if(dir==='split')fx.verticalSplitReveal(tl,$(s),opts)
+ else if(dir==='fade')tl.to(s,{opacity:1,duration:.64},a-.32)
+ else fx.wipeReveal(tl,$(s),opts)}
+function click(x,y,a){
+tl.fromTo('#cursor',{x:x+99,y:y+87,opacity:0},{x,y,opacity:1,duration:.47,ease:'power2.out',immediateRender:false},a-.49)
+.to('#cursor',{scale:.74,duration:.105,yoyo:true,repeat:1},a-.1)
+.to('#cursor',{opacity:0,duration:.21},a+.15)}
+
+const names=['WhatsApp','阿里国际站','Facebook','LinkedIn'],colors=['#008766','#ce5a10','#2a60ce','#026b99'],people=['Lucía García','Alex Lee','Emma Park','Noah Kim'],icons=['WA','阿','f','in']
+for(let i=0;i<4;i++){
+ const w=470+i*390
+ $('#orbit').insertAdjacentHTML('beforeend','<i style="width:'+w+'px;height:'+w+'px"></i>')
+ $('#rail').insertAdjacentHTML('beforeend','<div class="ch"><div class="icon" style="--c:'+colors[i]+'">'+icons[i]+'</div><div><b>'+names[i]+'</b><small>'+people[i]+'</small></div></div>')
+ $('#end').insertAdjacentHTML('beforeend','<div class="float" style="--c:'+colors[i]+';left:'+[192,1533,301,1463][i]+'px;top:'+[240,207,690,704][i]+'px">'+icons[i]+'</div>')
+}
+for(let i=0;i<441;i++)$('#scan').insertAdjacentHTML('beforeend','<i style="background:'+(Math.sin(i*82.3)+Math.cos(i*2.34)>0?'#30223a':'white')+'"></i>')
+up('#center b',.14);up('#center h2',1.81)
+all('.bub').forEach((e,i)=>{pop(e,.36+i*.66);tl.to(e,{y:-22,duration:1.32+i*.2,repeat:3,yoyo:true},3.1)})
+off('#center',5.81);up('#question h3,#question h2',6.28)
+tl.to('.bub',{x:i=>[650,-645,630,-620][i],y:i=>i<2?260:-250,rotation:0,scale:.36,opacity:0,duration:.76,ease:'power3.in'},9.68)
+reveal('#inbox',10.84,'iris');up('#title',11.21);up('#desktop',11.8);up('#dots i',12.71)
+up('.ch',13.21)
+all('.icon').forEach((e,i)=>pulse(e,[16.7,18.14,19.34,20.17][i]))
+function active(i,a){tl.set('.ch',{backgroundColor:'transparent'},a);tl.to(all('.ch')[i],{backgroundColor:'#7a4078',duration:.23},a);txt('#person',people[i],a);txt('#channel',names[i],a);tl.set('#channel',{backgroundColor:colors[i]},a)}
+click(381,435,22.13);active(0,22.19);off('#placeholder',22.24)
+up('#incoming',23.46);up('#translation',26.03)
+tl.fromTo('#pair',{opacity:0,x:880},{opacity:1,x:0,duration:.53},29.42)
+tl.from('#laser',{y:218,duration:1.2,yoyo:true,repeat:1},29.92)
+pop('#paired',32.51);off('#pair',33.61);txt('#title','回到电脑，发出最新目录。',34)
+pulse('#person',34.93);pop('#file',36.4);up('#answer',38.14);up('#hint',39.48)
+function thread(i,a,raw,tr,tip){
+ active(i,a);txt('#raw',raw,a);txt('#translation','译文　'+tr,a);txt('#hint',tip,a)
+ tl.fromTo('#incoming',{x:87,opacity:0},{x:0,opacity:1,duration:.39,immediateRender:false},a)
+}
+off('#file,#answer',40.9);txt('#title','切换渠道，分清每条需求。',40.84)
+click(380,566,41.4);thread(1,41.53,'When can you ship the samples?','样品什么时候能发货？','待跟进　 /　 确认样品交期')
+click(380,700,47.9);thread(2,47.96,'Do you have any other colors?','还有别的颜色吗？','待跟进　 /　 提供产品色卡')
+click(380,829,50.62);thread(3,50.69,'Can we have a video call tomorrow?','明天可以视频聊一下吗？','待跟进　 /　 约定会议时间')
+pulse('#channel',52.46)
+active(0,54.56);txt('#title','第二天，客户又来问目录。',54.54)
+tl.from('#today',{opacity:0,y:355,duration:.37},54.46)
+up('#today .message',55.24);up('#return',57.54)
+txt('#raw','¿Me envías el catálogo actualizado?',56);txt('#translation','译文　可以把最新版目录发给我吗？',56);txt('#hint','昨天　09:00',56)
+tl.set('#file,#answer',{opacity:1,y:0},57)
+click(1217,697,59.32)
+tl.to('#today',{y:622,duration:.76},59.45)
+tl.fromTo('#thread',{y:-125,opacity:0},{y:0,opacity:1,duration:.84,immediateRender:false},59.45)
+txt('#title','同一会话，找到昨天的原话和文件。',59.87);pulse('#file',62.4)
+reveal('#end',65.11,'split');up('#end .brand,#end h1',65.43);up('#cta',68.1)
+all('.float').forEach((e,i)=>{pop(e,65.56+i*.27);tl.to(e,{y:28,rotation:9,repeat:2,yoyo:true,duration:1.4},67.19)})
+
+window.__timelines={film:tl}
+</script></body></html>

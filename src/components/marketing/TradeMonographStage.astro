@@ -1,0 +1,743 @@
+---
+import Icon from './Icon.astro';
+
+const chainStages = [
+  {
+    step: '01',
+    domain: '海外找客与谈单',
+    metric: '深挖买家官网 · 群发不伤主邮箱',
+    href: '/marketing-system/',
+  },
+  {
+    step: '02',
+    domain: '多厂比价与算成本',
+    metric: '锁死工厂底价 · 1 分钟出英文 PI',
+    href: '/product/quotation/',
+  },
+  {
+    step: '03',
+    domain: '生产验货与报关单证',
+    metric: '验货不过不准发 · 信用证自动查错',
+    href: '/product/delivery/',
+  },
+  {
+    step: '04',
+    domain: '出口退税与算真利润',
+    metric: '水单真实对账 · 一眼看清每单净利',
+    href: '/product/insights/',
+  },
+];
+---
+
+<section class="vs-sec-dark" id="full-chain" aria-labelledby="fcs-suite-heading">
+  <div class="container vs-rel">
+    <div class="vs-head">
+      <div class="vs-head-copy">
+        <span class="vs-kicker vs-kicker--dark">全链路打通 · 告别多套软件来回导表</span>
+        <h2 class="vs-title" id="fcs-suite-heading">
+          <span class="tw-light">从海外找买家、车间排产到水单算利润，</span><br />
+          <span class="tw-strong">一套系统全打通。</span>
+        </h2>
+        <p class="vs-sub">
+          告别“一套软件发邮件、一套软件管库存、月底财务熬夜凑 Excel”的折腾。
+        </p>
+      </div>
+    </div>
+
+    <!-- =======================================================================
+         ROW 1: Asymmetric 7 / 5 Bento (Photo-Backed Full-Chain Card + Zero-Code Motion Loop)
+         ======================================================================= -->
+    <div class="tms-bento-row1">
+      <!-- Left 7-Col: Full-Bleed Industrial-to-Port Master Photo Card + 4-Stage Rail -->
+      <div class="tms-photo-bento">
+        <img
+          src="/images/editorial/trade-manufacturing-chain.jpg"
+          alt="精密工贸质检车间与远洋集装箱出运港口全链路"
+          width="960"
+          height="540"
+          loading="lazy"
+        />
+        <div class="tms-photo-scrim" aria-hidden="true"></div>
+
+        <div class="tms-photo-top vs-num">
+          <span class="tms-live-pill"><i></i> 四大业务环节数据自动流转</span>
+        </div>
+
+        <div class="tms-photo-bottom">
+          <div class="tms-stage-rail">
+            {chainStages.map((st) => (
+              <a href={st.href} class="tms-rail-card">
+                <div class="tms-rail-head vs-num">
+                  <span>{st.step}</span>
+                  <Icon name="arrow" size={13} />
+                </div>
+                <strong>{st.domain}</strong>
+                <small>{st.metric}</small>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- Right 5-Col: Clean Two-Element Bento Card — Zero-Code & Sandbox -->
+      <a href="/product/collaboration/" class="tms-motion-bento">
+        <div class="tms-motion-viewport">
+          <video
+            data-loop-video
+            data-src="/media/loop-bento-zerocode-light.mp4"
+            muted
+            loop
+            playsinline
+            preload="none"
+            poster="/images/clean/loop-zerocode-light.jpg"
+          ></video>
+        </div>
+
+        <div class="tms-motion-body">
+          <h3>不懂技术也能自己改表格，新规矩试准了当天就用。</h3>
+          <p>加产品字段、调审批人、改大客户专属报价格式，鼠标拖一拖马上生效，省下高昂定制费。</p>
+          <span class="tms-bento-more">查看权限与自定义 <Icon name="arrow" size={13} /></span>
+        </div>
+      </a>
+    </div>
+
+    <!-- =======================================================================
+         ROW 2: Asymmetric 5 / 7 Bento (Private DB Motion Loop + 4 Daily Micro-Tools)
+         ======================================================================= -->
+    <div class="tms-bento-row2">
+      <!-- Left 5-Col: Clean Two-Element Bento Card — 100% Dedicated Private DB -->
+      <a
+        href="/contact/?source=data&topic=4"
+        class="tms-motion-bento tms-motion-bento--vault"
+      >
+        <div class="tms-motion-viewport">
+          <video
+            data-loop-video
+            data-src="/media/loop-bento-vault-light.mp4"
+            muted
+            loop
+            playsinline
+            preload="none"
+            poster="/images/clean/loop-vault-light.jpg"
+          ></video>
+        </div>
+
+        <div class="tms-motion-body">
+          <h3>每家企业独立专属数据库，绝不跟同行混在一个库。</h3>
+          <p>支持其他系统的历史数据迁入，一台普通云服务器免 IT 维护就能稳带百人团队。</p>
+          <span class="tms-bento-more">咨询配置与老数据迁入 <Icon name="arrow" size={13} /></span>
+        </div>
+      </a>
+
+      <!-- Right 7-Col: 4 Daily Zero-Friction Copilot Micro-HUD Widgets -->
+      <div class="tms-copilot-panel">
+        <div class="tms-copilot-head">
+          <h3>不用专门培训，每天顺手省下两小时的高频小工具。</h3>
+          <a href="/ai/" class="tms-top-ghost">查看全部 AI 工具 ↗</a>
+        </div>
+
+        <div class="tms-hud-grid">
+          <!-- Widget 1 -->
+          <div class="tms-hud-card vs-num">
+            <div class="tms-hud-illust">
+              <div class="tms-sel-text">“1,200 箱 · 48×36×32cm · $48,500”</div>
+              <div class="tms-cbm-meter">
+                <div class="tms-cbm-row">
+                  <b>总计 66.36 方</b>
+                  <em>刚好 1 个高柜 (98%)</em>
+                </div>
+                <i><span style="width:94%"></span></i>
+              </div>
+            </div>
+            <strong>划词秒算装柜与汇率</strong>
+            <small>看邮件顺手一划，装柜体积、汇率与客户当地时差即刻算出。</small>
+          </div>
+
+          <!-- Widget 2 -->
+          <div class="tms-hud-card">
+            <div class="tms-hud-illust">
+              <div class="tms-guard-toast">
+                <span class="tms-guard-icon">!</span>
+                <div>
+                  <b>发信已拦住：忘了挂报价单附件</b>
+                  <small>正文提及附件但附件栏为空</small>
+                </div>
+                <em>补挂</em>
+              </div>
+            </div>
+            <strong>发邮件前自动防错检查</strong>
+            <small>忘挂附件、写错客户称呼或交期撞上长假都会提前提醒。</small>
+          </div>
+
+          <!-- Widget 3 -->
+          <div class="tms-hud-card vs-num">
+            <div class="tms-hud-illust">
+              <div class="tms-sku-scan">
+                <div class="tms-sku-thumb">
+                  <i></i>
+                  <span>识图</span>
+                </div>
+                <div class="tms-sku-info">
+                  <b>匹配同款 #MD-402 · 相似度 98%</b>
+                  <small>历史报价 $67.20 · 现货 1,420 件</small>
+                </div>
+              </div>
+            </div>
+            <strong>贴模糊产品图秒找老款</strong>
+            <small>顺带查出上次报价与仓库现货，不用到处翻产品总表。</small>
+          </div>
+
+          <!-- Widget 4 -->
+          <div class="tms-hud-card vs-num">
+            <div class="tms-hud-illust">
+              <div class="tms-wave-box">
+                <span class="tms-wave-play">▶</span>
+                <div class="tms-wave-bars" aria-hidden="true">
+                  <i style="height:10px"></i><i style="height:20px"></i><i style="height:24px"></i>
+                  <i style="height:14px"></i><i style="height:22px"></i><i style="height:16px"></i>
+                  <i style="height:23px"></i><i style="height:12px"></i><i style="height:19px"></i>
+                  <i style="height:14px"></i><i style="height:21px"></i><i style="height:11px"></i>
+                </div>
+                <b>01:24 · 到账 ¥64.2万</b>
+              </div>
+            </div>
+            <strong>老板 90 秒语音早报</strong>
+            <small>通勤 1 分钟听完昨日水单到账；批单自动提示低毛利风险。</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tms-head-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  /* ==========================================================================
+     ROW 1: 7 / 5 Asymmetric Bento Grid
+     ========================================================================== */
+  .tms-bento-row1 {
+    display: grid;
+    grid-template-columns: 1.38fr 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+
+  .tms-photo-bento {
+    position: relative;
+    min-height: 510px;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid #d6e3f1;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      0 32px 70px -24px rgba(30, 72, 123, 0.12);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 28px;
+    background: #edf4fc;
+  }
+
+  .tms-photo-bento > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: contrast(1.06) saturate(1.08);
+    transition: transform 0.6s var(--ease-out);
+  }
+
+  .tms-photo-bento:hover > img {
+    transform: scale(1.025);
+  }
+
+  .tms-photo-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(15, 29, 51, 0.16) 0%,
+      rgba(15, 29, 51, 0.03) 44%,
+      rgba(237, 244, 252, 0.78) 76%,
+      rgba(237, 244, 252, 0.96) 100%
+    );
+    pointer-events: none;
+  }
+
+  .tms-photo-top,
+  .tms-photo-bottom {
+    position: relative;
+    z-index: 2;
+  }
+
+  .tms-photo-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .tms-live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.16);
+    backdrop-filter: blur(12px);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 650;
+    color: #132943;
+  }
+
+  .tms-live-pill i {
+    width: 6.5px;
+    height: 6.5px;
+    border-radius: 50%;
+    background: #2563eb;
+  }
+
+  .tms-top-ghost {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #195abc;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: #f4f8fe;
+    border: 1px solid #d6e3f1;
+    transition: background 0.16s ease, color 0.16s ease;
+  }
+
+  .tms-top-ghost:hover {
+    background: #f4f8fe;
+    color: #132943;
+  }
+
+  .tms-stage-rail {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+
+  .tms-rail-card {
+    position: relative;
+    padding: 14px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(214, 227, 241, 0.95);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.7),
+      0 10px 24px -14px rgba(19, 41, 67, 0.14);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    transition: transform 0.22s var(--ease-out), border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .tms-rail-card :global(svg) {
+    transition: transform 0.22s var(--ease-out);
+  }
+
+  .tms-rail-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(96, 165, 250, 0.72);
+    background: #ffffff;
+    box-shadow:
+      inset 0 1px 0 rgba(191, 219, 254, 0.35),
+      0 14px 28px -10px rgba(30, 72, 123, 0.12);
+  }
+
+  .tms-rail-card:hover :global(svg) {
+    transform: translateX(3px);
+  }
+
+  .tms-rail-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #195abc;
+  }
+
+  .tms-rail-card strong {
+    font-size: 14px;
+    font-weight: 750;
+    color: #132943;
+    line-height: 1.3;
+  }
+
+  .tms-rail-card small {
+    font-size: 11.5px;
+    line-height: 1.42;
+    color: #526680;
+  }
+
+  /* --- Motion Loop Bento Card --- */
+  .tms-motion-bento {
+    border-radius: 14px;
+    background: #ffffff;
+    border: 1px solid #d6e3f1;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .tms-motion-bento:hover {
+    border-color: rgba(147, 197, 253, 0.4);
+    transform: translateY(-2px);
+  }
+
+  .tms-motion-bento--vault:hover {
+    border-color: rgba(110, 231, 183, 0.4);
+  }
+
+  .tms-motion-viewport {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    background: #edf4fc;
+    border-bottom: 1px solid #d6e3f1;
+    overflow: hidden;
+  }
+
+  .tms-motion-viewport video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .tms-motion-body {
+    padding: 24px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+
+  .tms-motion-body h3 {
+    margin: 0;
+    font-size: 18.5px;
+    font-weight: 650;
+    line-height: 1.38;
+    color: #132943;
+  }
+
+  .tms-motion-body p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.68;
+    color: #526680;
+  }
+
+  .tms-bento-more {
+    margin-top: auto;
+    padding-top: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #195abc;
+  }
+
+  .tms-motion-bento--vault .tms-bento-more {
+    color: #04745c;
+  }
+
+  /* ==========================================================================
+     ROW 2: 5 / 7 Asymmetric Bento Grid
+     ========================================================================== */
+  .tms-bento-row2 {
+    display: grid;
+    grid-template-columns: 1fr 1.38fr;
+    gap: 24px;
+  }
+
+  .tms-copilot-panel {
+    border-radius: 14px;
+    padding: 26px;
+    background: #ffffff;
+    border: 1px solid #d6e3f1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+  }
+
+  .tms-copilot-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .tms-copilot-head h3 {
+    margin: 0;
+    font-size: 18.5px;
+    font-weight: 650;
+    letter-spacing: 0.008em;
+    color: #132943;
+  }
+
+  .tms-hud-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .tms-hud-card {
+    padding: 18px;
+    border-radius: 13px;
+    background: #ffffff;
+    border: 1px solid #d6e3f1;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    transition: border-color 0.18s ease, background 0.18s ease;
+  }
+
+  .tms-hud-card:hover {
+    border-color: rgba(96, 165, 250, 0.42);
+    background: #ffffff;
+  }
+
+  .tms-hud-illust {
+    min-height: 66px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    background: #edf4fc;
+    border: 1px solid #d6e3f1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-bottom: 3px;
+  }
+
+  .tms-hud-card > strong {
+    font-size: 14.5px;
+    font-weight: 750;
+    color: #132943;
+  }
+
+  .tms-hud-card > small {
+    font-size: 12px;
+    line-height: 1.55;
+    color: #526680;
+  }
+
+  /* Micro-HUD 1: Container Load Meter */
+  .tms-sel-text {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: rgba(37, 99, 235, 0.09);
+    border: 1px solid rgba(96, 165, 250, 0.35);
+    font-size: 10.5px;
+    color: #405973;
+    margin-bottom: 7px;
+  }
+
+  .tms-cbm-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    margin-bottom: 4px;
+  }
+
+  .tms-cbm-row b { color: #132943; }
+  .tms-cbm-row em { font-style: normal; color: #04745c; font-weight: 650; }
+
+  .tms-cbm-meter i {
+    display: block;
+    height: 6px;
+    border-radius: 99px;
+    background: #d6e4f3;
+    overflow: hidden;
+  }
+
+  .tms-cbm-meter i span {
+    display: block;
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #3b82f6, #10b981);
+  }
+
+  /* Micro-HUD 2: Pre-Send Alert Toast */
+  .tms-guard-toast {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 6px 8px;
+    border-radius: 7px;
+    background: rgba(239, 68, 68, 0.11);
+    border: 1px solid rgba(248, 113, 113, 0.28);
+  }
+
+  .tms-guard-icon {
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: #ef4444;
+    color: #ffffff;
+    font-size: 11.5px;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .tms-guard-toast b {
+    display: block;
+    font-size: 11.5px;
+    color: #ba3547;
+  }
+
+  .tms-guard-toast small {
+    display: block;
+    font-size: 10px;
+    color: #405973;
+  }
+
+  .tms-guard-toast em {
+    margin-left: auto;
+    font-style: normal;
+    padding: 2.5px 7px;
+    border-radius: 4px;
+    background: rgba(239, 68, 68, 0.22);
+    border: 1px solid rgba(248, 113, 113, 0.35);
+    color: #ba3547;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* Micro-HUD 3: Visual SKU Match */
+  .tms-sku-scan {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .tms-sku-thumb {
+    position: relative;
+    width: 42px;
+    height: 42px;
+    border-radius: 7px;
+    background: rgba(34, 211, 238, 0.12);
+    border: 1px solid rgba(103, 232, 249, 0.35);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .tms-sku-thumb i {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1.5px dashed rgba(103, 232, 249, 0.7);
+  }
+
+  .tms-sku-thumb span {
+    position: absolute;
+    bottom: 2px;
+    font-family: var(--font-mono);
+    font-size: 8px;
+    font-weight: 600;
+    color: #195abc;
+  }
+
+  .tms-sku-info b {
+    display: block;
+    font-size: 12px;
+    color: #405973;
+    margin-bottom: 2px;
+  }
+
+  .tms-sku-info small {
+    display: block;
+    font-size: 10.5px;
+    color: #526680;
+  }
+
+  /* Micro-HUD 4: Executive Morning Audio Waveform */
+  .tms-wave-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .tms-wave-play {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 9.5px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .tms-wave-bars {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 26px;
+    flex: 1;
+  }
+
+  .tms-wave-bars i {
+    display: block;
+    flex: 1;
+    min-width: 3px;
+    border-radius: 2px;
+    background: rgba(96, 165, 250, 0.65);
+  }
+
+  .tms-wave-box b {
+    font-size: 11px;
+    color: #405973;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 1060px) {
+    .tms-bento-row1,
+    .tms-bento-row2 {
+      grid-template-columns: 1fr;
+    }
+    .tms-stage-rail {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .tms-stage-rail,
+    .tms-hud-grid {
+      grid-template-columns: 1fr;
+    }
+    .tms-photo-bento {
+      min-height: 440px;
+      padding: 18px;
+    }
+  }
+</style>

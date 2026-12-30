@@ -1,0 +1,433 @@
+---
+import clips from '../../components/showcase/clips.json';
+import Demos from '../../components/showcase/Demos.astro';
+import Site from '../../layouts/Site.astro';
+import { topics, type ProductTopic } from '../../data/topics';
+import { promoVideos, buildVideoJsonLd } from '../../data/videos';
+import { site } from '../../data/site';
+import ProductModuleStage from '../../components/marketing/ProductModuleStage.astro';
+import ProductQuestions from '../../components/marketing/ProductQuestions.astro';
+import SubpageDarkFinale from '../../components/marketing/SubpageDarkFinale.astro';
+import '../../styles/subpages-precision.css';
+
+export function getStaticPaths() {
+  return topics.map((topic) => ({ params: { slug: topic.slug }, props: { topic } }));
+}
+
+interface Props {
+  topic: ProductTopic;
+}
+
+const { topic } = Astro.props;
+const currentIndex = topics.findIndex((t) => t.slug === topic.slug);
+const isLastTopic = currentIndex === topics.length - 1;
+const nextTopic = topics[(currentIndex + 1) % topics.length];
+const video = promoVideos[topic.videoId];
+const siteOrigin = new URL('/', Astro.site).href;
+const structuredData = [
+  buildVideoJsonLd(video, siteOrigin),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: `SailAI · ${topic.short}`,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web, Android',
+    inLanguage: 'zh-CN',
+    url: new URL(`/product/${topic.slug}/`, Astro.site).href,
+    image: new URL(topic.previewImage, Astro.site).href,
+    description: `${topic.title} ${topic.lead}`,
+    featureList: topic.painFixes.map(([, fix]) => fix),
+    publisher: {
+      '@type': 'Organization',
+      name: 'SailAI',
+      legalName: site.companyNameZh,
+      url: siteOrigin,
+    },
+    offers: {
+      '@type': 'Offer',
+      name: '7 天免费独立私有体验环境',
+      price: '0',
+      priceCurrency: 'CNY',
+      availability: 'https://schema.org/InStock',
+      url: new URL('/contact/', Astro.site).href,
+      description: '免费开通 7 天独立私有试用账号，按团队规模配置正式方案',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: topic.faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a,
+      },
+    })),
+  },
+];
+---
+
+<Site
+  title={`${topic.short} - ${topic.tagline}｜SailAI (SailCRM)`}
+  description={`${topic.title} ${topic.lead}`}
+  structuredData={structuredData}
+  headerTone="light"
+>
+  <div class="business-page">
+    <Demos slug={topic.slug} />
+  </div>
+  <ProductModuleStage slug={topic.slug} />
+  <ProductQuestions topic={topic} />
+
+  <!-- Seamless Full-Bleed Dark Architectural Finale -->
+  <SubpageDarkFinale
+    title={topic.hookQuestion}
+    subtitle={topic.hookSub}
+    demoSource={`模块底部预约：${topic.short}`}
+    primaryLabel={topic.hookCta}
+    nextEyebrow={isLastTopic ? '产品实机演示中心' : `下一业务模块 0${currentIndex + 2}`}
+    nextTitle={
+      isLastTopic
+        ? `即点即播 ${Object.keys(clips).length} 部业务短片与 ${Object.keys(promoVideos).length} 部全景讲解`
+        : `${nextTopic.short}：${nextTopic.tagline}`
+    }
+    nextDesc={
+      isLastTopic
+        ? '按真实外贸场景随时点播实机操作画面，支持按章节跳看关键步骤。'
+        : nextTopic.previewSummary
+    }
+    nextHref={isLastTopic ? '/videos/' : `/product/${nextTopic.slug}/`}
+  />
+</Site>
+
+<style is:global>
+  .business-page .sail-motion.sub .sceneHero > .wrap {
+    padding-block: calc(var(--ps-header-h) + 26px) 34px;
+  }
+  @media (min-width: 901px) and (max-height: 750px) {
+    .business-page .sail-motion.sub .sceneHero > .wrap {
+      padding-block: calc(var(--ps-header-h) + 14px) 18px;
+    }
+    .business-page .sail-motion.sub .sceneHero h1 {
+      font-size: clamp(27px, min(2.9vw, 6svh), 42px);
+      margin-block: 8px 12px;
+    }
+    .business-page .sail-motion .sceneHero .buttons {
+      margin-top: 14px;
+    }
+    .business-page .sail-motion.insights .accounts {
+      margin: 12px 0;
+      padding: 16px 20px;
+    }
+    .business-page .sail-motion .manifest {
+      margin-top: 22px;
+    }
+    .business-page .sail-motion .runway {
+      margin-top: 38px;
+    }
+    .business-page .sail-motion .paperQ {
+      padding: 22px 24px;
+    }
+  }
+  .business-page .sail-motion.sub .sceneHero h1 {
+    font-size: clamp(30px, 3.05vw, 48px);
+    margin-block: 12px 16px;
+    text-wrap: balance;
+  }
+  .business-page .sail-motion .sceneHero .pitch p {
+    font-size: 16px;
+    line-height: 1.75;
+  }
+  .business-page .sail-motion .sceneHero .buttons {
+    margin-top: 20px;
+  }
+  .business-page .sail-motion.insights .dashboardHead {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 18px;
+  }
+  .business-page .sail-motion.insights .dashboardHead h1 br {
+    display: block;
+  }
+  .business-page .sail-motion.insights .dashboardHead .buttons {
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+  }
+  .business-page .sail-motion.insights .pitch p {
+    max-width: 48em;
+  }
+  .business-page .sail-motion.insights .accounts {
+    margin: 18px 0;
+    padding: 22px;
+  }
+  .business-page .sail-motion.sub #cases {
+    padding-block: 38px;
+    scroll-margin-top: var(--ps-header-h);
+  }
+  .business-page .sail-motion.sub #cases .wrap {
+    display: grid;
+    grid-template-columns: 36% minmax(0, 60%);
+    grid-template-rows: 1fr auto auto 1fr;
+    gap: 0 4%;
+    align-content: center;
+  }
+  .business-page .sail-motion.sub #cases .screening {
+    display: contents;
+  }
+  .business-page .sail-motion.sub #cases .eyebrow {
+    justify-content: flex-start;
+    text-align: left;
+    margin: 0;
+    align-self: end;
+  }
+  .business-page .sail-motion.sub #cases h2 {
+    grid-column: 1;
+    text-align: left;
+    font-size: clamp(25px, 2.2vw, 34px);
+    margin: 8px 0 16px;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+  .business-page .sail-motion.sub #cases .stage {
+    grid-column: 2;
+    grid-row: 1/5;
+    width: 100%;
+    align-self: center;
+  }
+  .business-page .sail-motion.sub #cases .choices {
+    grid-column: 1;
+    grid-row: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-self: start;
+  }
+  .business-page .sail-motion.sub #cases .choices button {
+    display: grid;
+    grid-template-columns: 26% 1fr;
+    gap: 1px 14px;
+    text-align: left;
+    align-items: center;
+    justify-content: normal;
+    flex: auto;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+  }
+  .business-page .sail-motion.sub #cases .choices button[aria-pressed='true'] {
+    background: #fff;
+    border-color: #cfdef8;
+    box-shadow: 0 5px 14px #2649860a;
+  }
+  .business-page .sail-motion.sub #cases .choices button:hover {
+    background: #ffffffb8;
+  }
+  .business-page .sail-motion.sub #cases .choices img {
+    width: 100%;
+    grid-row: 1/3;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    border-radius: 6px;
+    box-shadow: 0 0 0 1px #d2dff0;
+  }
+  .business-page .sail-motion.sub #cases .choices b {
+    font-size: 16px;
+    align-self: end;
+  }
+  .business-page .sail-motion.sub #cases .choices small {
+    display: block;
+    align-self: start;
+    font-size: 13px;
+    margin: 0;
+  }
+  .business-page .sail-motion.sub #cases #watch {
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+    width: 64px;
+    height: 64px;
+    color: white;
+    background: #165bec;
+    border-radius: 50%;
+    padding: 0;
+    box-shadow:
+      0 0 0 6px #ffffff88,
+      0 8px 25px #144cbb45;
+    font-size: 0;
+  }
+  .business-page .sail-motion.sub #cases #watch:after {
+    content: '';
+    border-left: 18px solid white;
+    border-block: 12px solid transparent;
+    margin-left: 5px;
+  }
+  .business-page .sail-motion.sub #cases #watch:hover {
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+  .business-page #cases .cuts {
+    margin-top: 14px;
+    gap: 8px;
+  }
+  .business-page #cases .cuts button {
+    position: relative;
+    padding: 7px 0;
+    border-top: 2px solid #cadaee;
+    scroll-margin-block: 100px;
+  }
+  .business-page #cases .cuts button:before {
+    content: '';
+    position: absolute;
+    inset: -2px 0 auto;
+    height: 2px;
+    background: #165bec;
+    transform: scaleX(var(--played, 0));
+    transform-origin: left;
+  }
+  .business-page #cases .cuts small {
+    display: inline;
+    margin-right: 7px;
+  }
+  .business-page #cases .movie-meta {
+    margin-top: 4px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .business-page #cases .cuts button:before {
+      transition: transform 0.22s linear;
+    }
+    .business-page #cases .choices img {
+      transition: transform 0.3s;
+    }
+    .business-page #cases .choices button:hover img {
+      transform: scale(1.04);
+    }
+    .business-page #cases .choices button[aria-pressed='true'] img {
+      animation: pd-reveal 0.35s both;
+    }
+    @keyframes pd-reveal {
+      from {
+        opacity: 0.45;
+        translate: -5px 0;
+      }
+    }
+  }
+  @media (max-width: 1100px) {
+    .business-page .sail-motion.sub #cases .choices button {
+      padding: 6px 8px;
+    }
+    .business-page .sail-motion.sub #cases .choices small {
+      line-height: 1.4;
+      font-size: 12px;
+    }
+    .business-page .sail-motion.sub #cases .choices b {
+      font-size: 14px;
+    }
+  }
+  .business-page .clip-duration {
+    display: none;
+  }
+  @media (max-width: 900px) {
+    .business-page .sail-motion.sub #cases .choices .clip-duration {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.3;
+      opacity: 0.82;
+    }
+    .business-page
+      .sail-motion.sub
+      #cases
+      .choices
+      button[aria-pressed='true']
+      .clip-duration:before {
+      content: '▶ ';
+      font-size: 9px;
+    }
+
+    .business-page .sail-motion.insights .dashboardHead {
+      display: block;
+    }
+    .business-page .sail-motion.insights .dashboardHead .buttons {
+      flex-direction: row;
+      margin-top: 14px;
+    }
+    .business-page .sail-motion.sub .sceneHero > .wrap {
+      padding-block: calc(var(--ps-header-h) + 22px) 26px;
+      gap: 16px;
+    }
+    .business-page .sail-motion.sub .sceneHero h1 {
+      font-size: clamp(24px, 6.2vw, 36px);
+      margin: 9px 0;
+    }
+    .business-page .sail-motion .sceneHero .pitch p {
+      font-size: 14px;
+    }
+    .business-page .sail-motion .sceneHero .buttons {
+      margin: 14px 0 0;
+    }
+    .business-page .sail-motion.insights .accounts {
+      margin: 0;
+      padding: 16px;
+    }
+    .business-page .sail-motion.sub #cases {
+      padding-block: 24px;
+    }
+    .business-page .sail-motion.sub #cases .wrap {
+      display: block;
+    }
+    .business-page .sail-motion.sub #cases h2 {
+      font-size: clamp(21px, 5.4vw, 26px);
+      margin: 6px 0 12px;
+    }
+    .business-page .sail-motion.sub #cases .choices {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      margin-bottom: 14px;
+      justify-content: flex-start;
+    }
+    .business-page .sail-motion.sub #cases .choices button {
+      width: auto;
+      display: block;
+      padding: 6px 0;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      flex: none;
+      font-size: 13px;
+    }
+    .business-page .sail-motion.sub #cases .choices button[aria-pressed='true'] {
+      color: #165bec;
+      border-color: #165bec;
+      background: none;
+      box-shadow: none;
+    }
+    .business-page .sail-motion.sub #cases .choices b {
+      font-size: 13px;
+    }
+    .business-page .sail-motion.sub #cases .choices :is(img, small) {
+      display: none;
+    }
+    .business-page .sail-motion.sub #cases #watch {
+      height: 47px;
+      width: 47px;
+    }
+    .business-page .sail-motion.sub #cases #watch:after {
+      border-left-width: 13px;
+      border-block-width: 9px;
+    }
+    .business-page #cases .cuts {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+    .business-page #cases .cuts small {
+      display: block;
+      font-size: 11px;
+    }
+    .business-page #cases .cuts button {
+      font-size: 12px;
+    }
+  }
+</style>

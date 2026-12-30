@@ -1,0 +1,217 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>SailAI · V018</title>
+<script src="assets/gsap.min.js"></script><script src="assets/motion-kit.js"></script><link rel="stylesheet" href="assets/motion-kit.css">
+<style>
+@font-face{font-family:N;src:url(assets/fonts/NotoSansSC-VF.ttf)}
+@font-face{font-family:D;src:url(assets/fonts/DouyinSansBold.otf)}
+@font-face{font-family:M;src:url(assets/fonts/Montserrat-ExtraBold.ttf)}
+@font-face{font-family:B;src:url(assets/fonts/Roboto_Condensed-Bold.ttf)}
+@font-face{font-family:T;src:url(assets/fonts/Staatliches-Regular.ttf)}
+@font-face{font-family:P;src:url(assets/fonts/PlayfairDisplay-Bold.ttf)}
+@font-face{font-family:R;src:url(assets/fonts/Montserrat-Medium.ttf)}
+*{box-sizing:border-box}body{margin:0;font:640 38px N;background:var(--bg);color:var(--ink)}
+main,section,.full{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden}
+section{opacity:0;background:var(--bg);padding:68px 105px 0}#start{opacity:1}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:110px/1.23 D,N;letter-spacing:-2px}h2{font-size:75px}h3{font-size:50px}
+em{font-style:normal;color:var(--accent)}b{font-family:M,N}small{font:560 29px N}
+.row,.bar,.brand{display:flex;align-items:center;gap:22px}.bar{justify-content:space-between}.brand{font:44px M;letter-spacing:-2px;gap:12px}.brand img{width:59px}
+.top{font:600 29px N;letter-spacing:1px}
+#cursor{width:60px;position:absolute;left:0;top:0;opacity:0;z-index:50;filter:drop-shadow(0 4px 7px #15142155)}
+.sub{position:absolute;bottom:32px;width:100%;text-align:center;opacity:0;z-index:99}
+.sub span{display:inline-block;color:white;background:#101319ed;border-radius:12px;padding:10px 34px 14px;font:630 43px N}
+#cta{font:36px M;gap:39px}#cta b{background:var(--accent);color:white;font:42px D,N;padding:21px 46px;border-radius:17px}
+:root{--bg:#151620;--ink:#fff;--accent:#fc4838}
+#start,#practice{background:linear-gradient(114deg,#1249bf 49.8%,white 49.9% 50.1%,#d33223 50.2%)}
+#start:before,#practice:before{content:'';position:absolute;inset:0;background:radial-gradient(#06061b30 2px,transparent 2.5px);background-size:14px 14px}
+.top{position:relative}
+.player{position:absolute;top:190px;text-align:center;width:730px}
+#buyer{left:83px}#rep{right:83px}
+.player img{width:338px;height:338px;object-fit:cover;border:10px solid white;border-radius:50%;box-shadow:0 16px 0 #03052648}
+.player p{font:40px D,N;margin:25px 0 29px}
+.player h2{font-size:63px}
+#vs{position:absolute;left:840px;top:334px;transform:skewX(-10deg);background:#111322;color:#ffe650;padding:10px 46px;font:136px T}
+#pause{position:absolute;left:158px;right:158px;top:354px;background:#11131af7;text-align:center;transform:rotate(-5deg);padding:41px;border-top:7px solid #ffe650;border-bottom:7px solid #ffe650}
+#pause b{font:124px T;color:#ffe650;vertical-align:middle}
+#game{background:#151620}
+#game h2{margin:48px 0 54px}
+#replay{background:#272937;padding:45px 60px;display:flex;justify-content:space-between;align-items:center;border-left:10px solid #356cfa}
+#replay p{font:44px R}
+.btn{font:36px D,N;background:#174fda;padding:19px 36px;display:inline-block;transform:skewX(-6deg)}
+#scores{display:grid;grid-template-columns:1fr 365px 1fr;margin-top:46px;align-items:center;text-align:center}
+.score{padding:33px 17px;background:#153fa9;transform:skewX(-5deg)}
+.score:last-child{background:#c6251b}.score b{display:block;font:142px T;line-height:1.17}
+#minus{font:86px T;color:#ffde48}
+#tactics{background:linear-gradient(120deg,#0b5644,#133d3b)}
+#board{position:absolute;inset:160px 100px 148px;border:4px solid #ffffff47;overflow:hidden}
+#board:before{content:'';position:absolute;top:0;bottom:0;left:50%;border-left:4px solid #ffffff30}
+#board:after{content:'';position:absolute;top:50%;left:50%;width:500px;height:500px;border-radius:50%;border:4px solid #ffffff30;transform:translate(-50%,-50%)}
+#board h2{position:absolute;top:70px;left:0;right:0;text-align:center}
+#plays{display:flex;gap:169px;justify-content:center;position:relative;top:262px;z-index:2}
+#plays div{border:8px solid white;background:#126654;border-radius:50%;width:196px;height:196px;display:grid;place-items:center;font:53px D,N}
+#playline{position:absolute;top:267px;left:297px}
+#move{position:absolute;bottom:63px;left:0;right:0;text-align:center;font:55px D,N;color:#ffe97a}
+#coach{background:#eef2ff;color:#111e3f}
+#coach h2{margin:55px 0}
+#compare{display:grid;grid-template-columns:1fr 1.22fr;gap:36px}
+#compare article{padding:47px;background:#17213b;color:white;height:533px;border-top:10px solid #edb427}
+#compare article:last-child{background:white;color:#162a53;border-color:#1f50cc}
+#compare h3{font-size:39px;margin-bottom:35px}
+#compare p{font-size:42px;line-height:1.55}#compare .english{font:42px/1.43 R}
+#compare .btn{color:white;margin-top:34px;font-size:30px}
+#compare small{display:block;margin-top:23px;color:#b3c6fc}
+#offer{position:absolute;top:315px;left:106px;right:106px}
+#offer .row{background:white;padding:35px 44px;font:34px R,N}
+#offer img{width:99px;height:99px;object-fit:cover;border-radius:50%}
+#tiers{margin:28px 0;justify-content:center;gap:72px}
+#tiers b{font:96px T;color:#164ece}
+#proposal{font:38px R,N;background:#174ac7;color:white;padding:27px 41px;line-height:1.45}
+#practice{background:linear-gradient(120deg,#113b9a,#15203c)}
+#practice h1{font-size:91px;margin-top:87px}
+#practice .row img{width:383px;height:383px;object-fit:cover;border-radius:50%;border:10px solid white}
+#practice .row{gap:84px;margin-top:64px}
+#practice p{font-size:61px;line-height:1.47}
+#practice small{display:block;color:#ffd951;font-size:33px;margin-bottom:31px}
+#review{background:#faf8f0;color:#161922}
+#review h2{margin:48px 0}
+.reviewrow{display:grid;grid-template-columns:348px 1fr;align-items:center;padding:54px 40px;background:white;border-left:12px solid var(--c);margin-top:31px}
+.reviewrow b{font:48px D,N;color:var(--c)}
+.reviewrow p{font-size:44px}.reviewrow small{display:block;margin-top:18px;color:#484e5e}
+#end{background:linear-gradient(112deg,#142558 64%,#235ae7 64%)}
+#end .brand{font-size:65px;margin:90px 0}#end .brand img{width:86px}
+#end h1{margin-bottom:88px;font-size:92px}
+#end em{color:#ffe058}
+#end #winner{position:absolute;right:113px;top:220px;width:532px;height:532px;border-radius:50%;border:12px solid white;object-fit:cover}
+
+</style></head><body><main id="film" data-composition-id="film" data-start="0" data-duration="75" data-width="1920" data-height="1080" data-fps="30">
+
+<section id="start"><div class="top bar"><div class="brand"></div>谈判现场　 /　 模拟对话</div>
+<div class="player" id="buyer"><img src="assets/buyer_mark_tight.jpg"><p>采购商　 /　 Mark</p><h2>别家便宜 10%，<br>你能跟吗？</h2></div>
+<div id="vs">VS</div><div class="player" id="rep"><img src="assets/sales_overwhelmed_tight.jpg"><p>销售新人　 /　 Leo</p><h2>没问题，<br>给您打九折！</h2></div>
+<div id="pause"><h2>先等等！这一句，少了 <b>$1,000</b></h2></div></section>
+<section id="game"><div class="top bar"><div class="brand"></div>01　 /　 砍价回放</div>
+<h2>这句回复，代价是多少？</h2>
+<div id="replay"><p>“Sure, we can offer 10% off.”</p><div class="btn">九招销售教练　→</div></div>
+<div id="scores"><div class="score">原报价　1,000 件 × $10<b>$10,000</b></div><div id="minus">− $1,000</div><div class="score">打九折　1,000 件 × $9<b>$9,000</b></div></div></section>
+<section id="tactics"><div class="top bar"><div class="brand"></div>02　 /　 教练战术板</div>
+<div id="board"><h2>两份报价，比的是同样的东西吗？</h2>
+<svg id="playline" width="1140" height="217"><path d="M160 95Q311 -28 522 95T910 95" stroke="#ffdf56" stroke-width="8" fill="none" stroke-dasharray="18 17"/></svg>
+<div id="plays"><div>材质</div><div>包装</div><div>交期</div></div>
+<div id="move">第 5 招　 /　 引导指标</div></div></section>
+<section id="coach"><div class="bar top"><div class="brand"></div>03　 /　 回复建议　·　示例</div><h2 id="title">内部建议和客户回复，分开看。</h2>
+<div id="compare"><article><h3>仅自己可见　 /　 策略</h3><p>先核实对方的报价条件，再考虑是否调价。</p><small>别提前承诺折扣。</small></article>
+<article><h3>发给客户　 /　 英文草稿</h3><p class="english">Does the other offer include the same materials, packaging and delivery schedule?</p><div class="btn">检查回复　→</div></article></div>
+<div id="offer"><div class="row"><img src="assets/buyer_mark_tight.jpg">Mark　 /　 Yes, the specs are identical.　规格相同。</div>
+<div id="tiers" class="row"><b>1,000</b> 件　→　<b>2,000</b> 件</div>
+<div id="proposal">Would you consider 2,000 units so we can review volume pricing?<br>如果增至两千件，您愿意一起看看阶梯报价吗？</div></div></section>
+<section id="practice"><div class="bar top"><div class="brand"></div>04　 /　 模拟陪练</div>
+<h1>换你来接下一句。</h1><div class="row"><img src="assets/buyer_mark_tight.jpg"><div><small>AI 扮演采购商　 /　 Mark</small><p>“数量不变，<br>你还能给我什么方案？”</p></div></div></section>
+<section id="review"><div class="bar top"><div class="brand"></div>05　 /　 对话复盘</div>
+<h2>把建议放回原话里。</h2>
+<div class="reviewrow" style="--c:#c7322d"><b>过早让价</b><p>“没问题，给您打九折。”<small>没问清条件，就先承诺了折扣。</small></p></div>
+<div class="reviewrow" style="--c:#0b7558"><b>换个问法</b><p>“材质、包装和交期都相同吗？”<small>先确认报价口径，再讨论数量和价格。</small></p></div></section>
+<section id="end"><div class="brand"></div><img id="winner" src="assets/sales_winner_tight.jpg"><h1>九招销售教练<br><em>把砍价变成实战训练。</em></h1><div class="row" id="cta"><b>预约演示　→</b>sailcrm.cn</div></section>
+
+<svg id="cursor" viewBox="0 0 58 65"><path d="M5 4L50 35 31 37 42 56 32 61 21 41 6 55Z" fill="#151820" stroke="white" stroke-width="4" stroke-linejoin="round"/></svg>
+<audio class="clip" id="voice0" data-start="0.320" data-duration="4.242" data-track-index="3" data-volume="1" src="assets/vo/fast0.wav" ></audio>
+<audio class="clip" id="voice1" data-start="4.882" data-duration="6.422" data-track-index="3" data-volume="1" src="assets/vo/fast1.wav" ></audio>
+<audio class="clip" id="voice2" data-start="11.624" data-duration="4.906" data-track-index="3" data-volume="1" src="assets/vo/fast2.wav" ></audio>
+<audio class="clip" id="voice3" data-start="16.850" data-duration="6.142" data-track-index="3" data-volume="1" src="assets/vo/fast3.wav" ></audio>
+<audio class="clip" id="voice4" data-start="23.312" data-duration="5.324" data-track-index="3" data-volume="1" src="assets/vo/fast4.wav" ></audio>
+<audio class="clip" id="voice5" data-start="28.956" data-duration="4.763" data-track-index="3" data-volume="1" src="assets/vo/fast5.wav" ></audio>
+<audio class="clip" id="voice6" data-start="34.039" data-duration="7.225" data-track-index="3" data-volume="1" src="assets/vo/fast6.wav" ></audio>
+<audio class="clip" id="voice7" data-start="41.584" data-duration="4.842" data-track-index="3" data-volume="1" src="assets/vo/fast7.wav" ></audio>
+<audio class="clip" id="voice8" data-start="46.746" data-duration="5.103" data-track-index="3" data-volume="1" src="assets/vo/fast8.wav" ></audio>
+<audio class="clip" id="voice9" data-start="52.169" data-duration="6.585" data-track-index="3" data-volume="1" src="assets/vo/fast9.wav" ></audio>
+<audio class="clip" id="voice10" data-start="59.073" data-duration="7.983" data-track-index="3" data-volume="1" src="assets/vo/fast10.wav" ></audio>
+<audio class="clip" id="voice11" data-start="67.376" data-duration="5.664" data-track-index="3" data-volume="1" src="assets/vo/fast11.wav" ></audio>
+<audio class="clip" id="music" data-start="0.000" data-duration="75.000" data-track-index="2" data-volume="0.106" src="assets/bgm/City_Pulse.mp3" data-fade-out="1.6"></audio>
+<audio class="clip" id="fx0" data-start="0.140" data-duration="0.720" data-track-index="4" data-volume="0.126" src="assets/sfx/impact-bass-1.mp3" ></audio>
+<audio class="clip" id="fx1" data-start="1.200" data-duration="0.480" data-track-index="5" data-volume="0.126" src="assets/sfx/pop.mp3" ></audio>
+<audio class="clip" id="fx2" data-start="4.980" data-duration="0.480" data-track-index="6" data-volume="0.126" src="assets/sfx/whoosh-short.mp3" ></audio>
+<audio class="clip" id="fx3" data-start="5.900" data-duration="0.480" data-track-index="7" data-volume="0.126" src="assets/sfx/pop.mp3" ></audio>
+<audio class="clip" id="fx4" data-start="7.680" data-duration="0.360" data-track-index="8" data-volume="0.126" src="assets/sfx/error.mp3" ></audio>
+<audio class="clip" id="fx5" data-start="8.770" data-duration="0.720" data-track-index="9" data-volume="0.126" src="assets/sfx/impact-bass-1.mp3" ></audio>
+<audio class="clip" id="fx6" data-start="11.490" data-duration="0.490" data-track-index="10" data-volume="0.126" src="assets/sfx/whoosh.mp3" ></audio>
+<audio class="clip" id="fx7" data-start="14.690" data-duration="0.300" data-track-index="4" data-volume="0.126" src="assets/sfx/click.mp3" ></audio>
+<audio class="clip" id="fx8" data-start="17.290" data-duration="0.480" data-track-index="5" data-volume="0.126" src="assets/sfx/pop.mp3" ></audio>
+<audio class="clip" id="fx9" data-start="20.480" data-duration="0.720" data-track-index="6" data-volume="0.126" src="assets/sfx/impact-bass-1.mp3" ></audio>
+<audio class="clip" id="fx10" data-start="23.020" data-duration="0.480" data-track-index="7" data-volume="0.126" src="assets/sfx/whoosh-short.mp3" ></audio>
+<audio class="clip" id="fx11" data-start="25.840" data-duration="0.480" data-track-index="8" data-volume="0.126" src="assets/sfx/pop.mp3" ></audio>
+<audio class="clip" id="fx12" data-start="26.660" data-duration="0.480" data-track-index="9" data-volume="0.126" src="assets/sfx/pop.mp3" ></audio>
+<audio class="clip" id="fx13" data-start="27.430" data-duration="0.480" data-track-index="10" data-volume="0.126" src="assets/sfx/pop.mp3" ></audio>
+<audio class="clip" id="fx14" data-start="29.100" data-duration="0.620" data-track-index="4" data-volume="0.126" src="assets/sfx/ping.mp3" ></audio>
+<audio class="clip" id="fx15" data-start="33.690" data-duration="0.490" data-track-index="5" data-volume="0.126" src="assets/sfx/whoosh.mp3" ></audio>
+<audio class="clip" id="fx16" data-start="36.700" data-duration="0.720" data-track-index="6" data-volume="0.126" src="assets/sfx/typing.mp3" ></audio>
+<audio class="clip" id="fx17" data-start="40.340" data-duration="0.300" data-track-index="7" data-volume="0.126" src="assets/sfx/click.mp3" ></audio>
+<audio class="clip" id="fx18" data-start="41.760" data-duration="1.200" data-track-index="8" data-volume="0.126" src="assets/sfx/notification.mp3" ></audio>
+<audio class="clip" id="fx19" data-start="44.130" data-duration="0.480" data-track-index="9" data-volume="0.126" src="assets/sfx/pop.mp3" ></audio>
+<audio class="clip" id="fx20" data-start="48.130" data-duration="0.620" data-track-index="10" data-volume="0.126" src="assets/sfx/ping.mp3" ></audio>
+<audio class="clip" id="fx21" data-start="51.880" data-duration="0.480" data-track-index="4" data-volume="0.126" src="assets/sfx/whoosh-short.mp3" ></audio>
+<audio class="clip" id="fx22" data-start="55.540" data-duration="1.200" data-track-index="5" data-volume="0.126" src="assets/sfx/notification.mp3" ></audio>
+<audio class="clip" id="fx23" data-start="59.000" data-duration="0.490" data-track-index="6" data-volume="0.126" src="assets/sfx/whoosh.mp3" ></audio>
+<audio class="clip" id="fx24" data-start="60.420" data-duration="0.480" data-track-index="7" data-volume="0.126" src="assets/sfx/pop.mp3" ></audio>
+<audio class="clip" id="fx25" data-start="62.430" data-duration="1.600" data-track-index="8" data-volume="0.126" src="assets/sfx/chime.mp3" ></audio>
+<audio class="clip" id="fx26" data-start="67.000" data-duration="0.720" data-track-index="9" data-volume="0.126" src="assets/sfx/impact-bass-1.mp3" ></audio>
+<audio class="clip" id="fx27" data-start="70.940" data-duration="0.620" data-track-index="10" data-volume="0.126" src="assets/sfx/ping.mp3" ></audio>
+<div class="sub" data-a="0.320" data-b="2.946"><span>客户说，别家便宜百分之十</span></div>
+<div class="sub" data-a="2.946" data-b="4.562"><span>你能跟这个价吗？</span></div>
+<div class="sub" data-a="4.882" data-b="7.606"><span>新人回，没问题，给您打九折</span></div>
+<div class="sub" data-a="7.606" data-b="11.304"><span>先等等，这一句，可能就让掉了一千美元</span></div>
+<div class="sub" data-a="11.624" data-b="14.631"><span>在 SailAI 里，打开这段对话</span></div>
+<div class="sub" data-a="14.631" data-b="16.530"><span>看看九招销售教练怎么拆</span></div>
+<div class="sub" data-a="16.850" data-b="18.968"><span>一千件，每件十美元</span></div>
+<div class="sub" data-a="18.968" data-b="22.992"><span>直接打九折，订单金额就从一万变成九千</span></div>
+<div class="sub" data-a="23.312" data-b="25.974"><span>教练先提醒你，客户说的便宜</span></div>
+<div class="sub" data-a="25.974" data-b="28.636"><span>是同样的材质、包装和交期吗？</span></div>
+<div class="sub" data-a="28.956" data-b="31.027"><span>用第五招，引导指标</span></div>
+<div class="sub" data-a="31.027" data-b="33.719"><span>先把双方比较的条件问清楚</span></div>
+<div class="sub" data-a="34.039" data-b="36.511"><span>左边是给业务员的谈判建议</span></div>
+<div class="sub" data-a="36.511" data-b="39.172"><span>右边才是给客户看的英文回复</span></div>
+<div class="sub" data-a="39.172" data-b="41.264"><span>发之前，自己再过一遍</span></div>
+<div class="sub" data-a="41.584" data-b="43.689"><span>客户确认，规格相同</span></div>
+<div class="sub" data-a="43.689" data-b="46.426"><span>接下来，试着用数量换价格</span></div>
+<div class="sub" data-a="46.746" data-b="49.561"><span>你可以问，如果订单增加到两千件</span></div>
+<div class="sub" data-a="49.561" data-b="51.849"><span>是否愿意一起评估阶梯报价？</span></div>
+<div class="sub" data-a="52.169" data-b="55.760"><span>想练一遍？让教练扮演客户，继续追问</span></div>
+<div class="sub" data-a="55.760" data-b="58.753"><span>数量不变，你还能给我什么方案？</span></div>
+<div class="sub" data-a="59.073" data-b="60.436"><span>练完再看复盘</span></div>
+<div class="sub" data-a="60.436" data-b="63.746"><span>哪句话太早让价，哪一句问出了条件</span></div>
+<div class="sub" data-a="63.746" data-b="67.056"><span>对着原话改，新人下次就知道怎么接</span></div>
+<div class="sub" data-a="67.376" data-b="70.208"><span>SailAI 九招销售教练</span></div>
+<div class="sub" data-a="70.208" data-b="73.040"><span>把一次砍价，变成一次实战训练</span></div>
+</main>
+<script>
+const tl=gsap.timeline({paused:true}),$=s=>document.querySelector(s),all=s=>document.querySelectorAll(s),fx=SailMotionKit.transitions,t=[0.32, 4.882, 11.624, 16.85, 23.312, 28.956, 34.039, 41.584, 46.746, 52.169, 59.073, 67.376]
+all('.brand').forEach(e=>e.innerHTML='<img src="assets/sailcrm-128.png">SailAI')
+all('.sub').forEach(e=>tl.set(e,{opacity:1},+e.dataset.a).set(e,{opacity:0},+e.dataset.b))
+function up(s,a,d=.53){tl.from(s,{opacity:0,y:44,duration:d,ease:'power3.out',stagger:.14},a)}
+function pop(s,a){tl.from(s,{scale:.75,opacity:0,duration:.44,ease:'back.out(1.35)'},a)}
+function off(s,a){tl.to(s,{opacity:0,y:-29,duration:.27},a)}
+function pulse(s,a){tl.to(s,{scale:1.065,yoyo:true,repeat:1,duration:.29},a)}
+function txt(s,str,a){tl.set(s,{textContent:str},a)}
+function reveal(s,a,dir='left'){const opts={at:a-.44,duration:.91,direction:dir,ease:'power3.inOut'}
+ if(dir==='iris')fx.radialIris(tl,$(s),{...opts,cx:54,cy:47})
+ else if(dir==='split')fx.verticalSplitReveal(tl,$(s),opts)
+ else if(dir==='fade')tl.to(s,{opacity:1,duration:.64},a-.32)
+ else fx.wipeReveal(tl,$(s),opts)}
+function click(x,y,a){
+tl.fromTo('#cursor',{x:x+99,y:y+87,opacity:0},{x,y,opacity:1,duration:.47,ease:'power2.out',immediateRender:false},a-.49)
+.to('#cursor',{scale:.74,duration:.105,yoyo:true,repeat:1},a-.1)
+.to('#cursor',{opacity:0,duration:.21},a+.15)}
+
+pop('#buyer img',.12);up('#buyer p,#buyer h2',.61);pop('#vs',2.62);pop('#rep img',4.76);up('#rep p,#rep h2',5.32)
+tl.from('#pause',{scale:2.1,opacity:0,duration:.38,ease:'power4.in'},7.46);pulse('#pause b',8.86)
+reveal('#game',11.6,'split');up('#game h2,#replay',11.94);click(1581,402,14.68);pulse('#replay .btn',14.71)
+up('.score:first-child',16.95);up('.score:last-child',19.32);pop('#minus',20.62);pulse('#minus',22)
+reveal('#tactics',23.31,'up');up('#board h2',23.59)
+all('#plays div').forEach((e,i)=>pop(e,25.75+i*.85))
+tl.from('#playline',{clipPath:'inset(0 100% 0 0)',duration:1.8},25.97)
+up('#move',29);pulse('#move',31.32)
+reveal('#coach',34,'right');up('#title',34.2);up('#compare article:first-child',34.63);up('#compare article:last-child',36.54);up('#compare .btn',39);click(1060,722,40.34)
+off('#compare',41.25);txt('#title','规格相同，再谈数量。',41.63)
+up('#offer .row:first-child',41.76);up('#tiers',43.89);pop('#tiers b:last-child',47.98);up('#proposal',48.95)
+reveal('#practice',52.1,'iris');up('#practice h1',52.47);pop('#practice .row img',53.85);up('#practice small',54.52);up('#practice p',55.52)
+reveal('#review',59,'up');up('#review h2',59.42);up('.reviewrow:nth-child(3)',60.34);up('.reviewrow:last-child',62.43)
+reveal('#end',67.35,'left');pop('#winner',67.69);up('#end .brand,#end h1',67.87);up('#cta',70.93)
+
+window.__timelines={film:tl}
+</script></body></html>

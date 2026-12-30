@@ -1,0 +1,343 @@
+---
+import './showcase.css';
+import { heroHighlights } from '../../data/hero-highlights';
+import Voyage from './Voyage.astro';
+import HighlightSceneStage from '../marketing/HighlightSceneStage.astro';
+
+---
+
+<div class="sail-motion" data-sail-home>
+  <section id="hero" class="has-hero-right">
+    <video
+      class="sea"
+      muted
+      playsinline
+      loop
+      poster="/images/hero-dawn-voyage.webp"
+      src="/media/hero-dawn-voyage.mp4"
+    ></video>
+    <div class="wrap">
+      <div class="intro">
+        <div class="eyebrow">为外贸团队与工贸工厂打造</div>
+        <h1>
+          把繁琐交给 <span class="hero-ai">AI</span>
+          <br />
+          <b>让外贸全力远航</b>
+        </h1>
+        <p>
+          <strong style="white-space: nowrap">SailAI 营销教练</strong>，让团队从获客到成交有章可循。
+          <br />
+          从报价到出运、回款，AI 自动制单、核对数据。
+        </p>
+        <div class="buttons">
+          <a
+            class="primary hero-cta"
+            href="/contact/?source=hero"
+            data-hero-cta
+          >
+            <span class="hero-cta-fx" aria-hidden="true">
+              <span class="hero-cta-sheen"></span>
+            </span>
+            <span class="hero-cta-label">免费申请 7 天试用</span>
+            <span class="hero-cta-arrow" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="16" height="16" fill="none">
+                <path
+                  d="M3.25 8h9.5m-3.8-3.8L12.75 8l-3.8 3.8"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+          </a>
+          <button class="play" id="film" type="button">
+            70 秒看懂全流程
+          </button>
+        </div>
+      </div>
+
+      <Voyage />
+    </div>
+    <div class="hero-highlights" aria-label="差异化核心功能亮点">
+      <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+        <defs>
+          <linearGradient id="hl-violet" x2="0.45" y2="1">
+            <stop offset="0" stop-color="#9988ff"/>
+            <stop offset="1" stop-color="#6354e9"/>
+          </linearGradient>
+          <linearGradient id="hl-blue" x2="0.45" y2="1">
+            <stop offset="0" stop-color="#55baff"/>
+            <stop offset="1" stop-color="#2563f5"/>
+          </linearGradient>
+          <linearGradient id="hl-teal" x2="0.45" y2="1">
+            <stop offset="0" stop-color="#42d8bd"/>
+            <stop offset="1" stop-color="#0697ae"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="hero-ticker" data-hl-ticker>
+        <button
+          type="button"
+          class="hl-nav-btn is-prev"
+          data-hl-prev
+          aria-label="向左查看功能亮点"
+        >
+          <svg
+            viewBox="0 0 16 16"
+            width="15"
+            height="15"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M10 3.5 5.5 8 10 12.5" />
+          </svg>
+        </button>
+
+        <div class="hero-ticker-viewport" data-hl-viewport>
+          <div class="hero-ticker-track" data-hl-track>
+            {[false, true].map((isClone) => (
+              <div
+                class="hero-ticker-group"
+                data-hl-group={isClone ? 'clone' : 'primary'}
+                aria-hidden={isClone ? 'true' : undefined}
+              >
+                {heroHighlights.map((item, idx) => (
+                  <a
+                    href={item.href}
+                    class="hl-card"
+                    data-hl-card={idx}
+                    draggable="false"
+                    tabindex={isClone ? -1 : undefined}
+                    style={`--hl-accent:${item.accent};--hl-tint:${item.tint};`}
+                  >
+                    <HighlightSceneStage id={item.id} />
+                    <span class="hl-body">
+                      <span class="hl-title-row">
+                        <strong>{item.title}</strong>
+                        <span class="hl-arrow" aria-hidden="true">
+                          <svg
+                            viewBox="0 0 14 14"
+                            width="12"
+                            height="12"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <path d="M4.2 9.8 9.8 4.2M5.2 4.2h4.6v4.6" />
+                          </svg>
+                        </span>
+                      </span>
+                      <b>{item.desc}</b>
+                    </span>
+                  </a>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="hl-nav-btn is-next"
+          data-hl-next
+          aria-label="向右查看更多功能亮点"
+        >
+          <svg
+            viewBox="0 0 16 16"
+            width="15"
+            height="15"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M6 3.5 10.5 8 6 12.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+  <section id="films" data-seascape="harbor">
+    <div class="wrap">
+      <div class="eyebrow">产品演示</div>
+      <h2>一笔外贸订单，六个实战场景</h2>
+      <p class="lead">
+        从六部全景演示开始，或进入
+        <a class="link" href="/videos/">
+          演示中心看全部功能短片 →
+        </a>
+      </p>
+      <div class="screening">
+        <div class="choices"></div>
+        <div class="stage">
+          <div class="player">
+            <video id="feature" preload="none" playsinline></video>
+            <div id="intro"></div>
+            <button id="watch" aria-label="播放当前演示">
+              ▶　播放讲解
+            </button>
+          </div>
+          <div class="cuts"></div>
+          <div class="movie-meta between">
+            <span id="desc"></span>
+            <div class="row">
+              <a id="film-more" class="link" href="/videos/">
+                进入演示中心 →
+              </a>
+              <a id="download" download>
+                下载视频 ↓
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="ai" data-seascape="dawn">
+    <div class="wrap">
+      <div class="eyebrow">AI 智能报价</div>
+      <h2>从一条询盘到一张报价单</h2>
+      <p class="lead">从消息和附件里提取型号、数量。缺少目的港时，先提醒你向客户确认。</p>
+      <div class="demo">
+        <div>
+          <div class="sender">
+            <img src="/media/showcase/posters/mark.jpg" alt="Mark Wilson" />
+            <div>
+              <b>Mark Wilson</b>
+              <small>Atlas Imports　·　WhatsApp</small>
+            </div>
+          </div>
+          <div class="chat">
+            Could you quote <em>2,000 pcs</em> of the <em>500 mL</em> tumbler with our logo?
+          </div>
+          <div class="file">
+            <b>PDF</b> BT-01 · 产品规格书
+          </div>
+        </div>
+        <div class="magic">
+          <img src="/images/brand/sailai-suffix-vertical.svg" alt="SailAI" />
+        </div>
+        <div class="paper">
+          <div class="between">
+            <div>
+              <h3>QUOTATION</h3>
+              <small>QT-026　 /　Atlas Imports</small>
+            </div>
+            <span class="stamp">待补充</span>
+          </div>
+          <div class="product">
+            <img src="/images/product/tumbler.jpg" alt="保温杯" />
+            <div>
+              <b>BT-01 · 500 mL</b>
+              <small>激光刻标　× 2,000</small>
+            </div>
+            <div>
+              <small>示例单价 $4.80</small>
+              <b class="total">$9,600.00</b>
+            </div>
+          </div>
+          <div class="between">
+            <label for="port">目的港</label>
+            <select id="port">
+              <option value="">请选择客户确认的港口</option>
+              <option>美国 · 长滩港</option>
+              <option>德国 · 汉堡港</option>
+              <option>荷兰 · 鹿特丹港</option>
+            </select>
+          </div>
+          <p aria-live="polite" id="tip">
+            建议追问　Which port should we quote for?
+          </p>
+        </div>
+      </div>
+      <div class="between under">
+        <span>模拟演示 · 金额为货值，未计运费</span>
+        <div class="row">
+          <button id="replay" type="button">↻　重新演示</button>
+          <button
+            class="link"
+            id="quote"
+            type="button"
+            data-open-video="/media/showcase/V007.mp4"
+            data-video-title="AI 智能报价：三份询价资料整理成一张报价单"
+            data-video-poster="/media/showcase/posters/7.jpg"
+            data-video-chapters='[[0,"开场"],[13,"提取信息"],[37,"补目的港"],[51,"确认单价"]]'
+            data-video-page-url="/product/quotation/"
+            data-video-page-label="进入「比价与报价」专页 →"
+          >
+            ▶　看询盘转报价 · 71 秒
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="features" data-seascape="routes">
+    <div class="wrap">
+      <div class="between">
+        <div>
+          <div class="eyebrow">外贸与工贸核心能力全景</div>
+          <h2>按您团队的真实业务，灵活裁剪启用</h2>
+          <p class="lead">无论是纯外贸团队还是工贸一体工厂，均在同一套独立私有库按需开启模块，界面干净不冗余。</p>
+        </div>
+        <button
+          type="button"
+          class="primary"
+          data-open-consult="首页功能全景区咨询团队专属配置方案"
+        >
+          定制团队专属方案　→
+        </button>
+      </div>
+      <div class="grid"></div>
+      <div class="between under">
+        <span>点击上方任意业务模块卡片，查看核心代表能力</span>
+        <button
+          type="button"
+          class="link"
+          data-open-consult="首页功能全景底部获取专属配置与报价"
+        >
+          联系顾问获取专属配置与报价 →
+        </button>
+      </div>
+    </div>
+  </section>
+  <dialog class="feature-dialog" aria-labelledby="caption">
+    <div class="fd-shell">
+      <div class="fd-head">
+        <div class="fd-head-top">
+          <div class="fd-title-group">
+            <span class="fd-kicker" id="fd-kicker"></span>
+            <h3 id="caption"></h3>
+            <p class="fd-sub" id="fd-sub"></p>
+          </div>
+          <button type="button" class="fd-close" id="fd-close" aria-label="关闭窗口">
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="fd-body" id="content"></div>
+      <div class="fd-foot" id="fd-foot"></div>
+    </div>
+  </dialog>
+</div>
+<script src="./home.js"></script>

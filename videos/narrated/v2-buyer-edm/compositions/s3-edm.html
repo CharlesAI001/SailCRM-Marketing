@@ -1,0 +1,872 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/NotoSansSC-VF.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0b161e;
+      font-family: "Outfit", "Noto Sans SC", sans-serif;
+      color: #f1f5f9;
+    }
+    .s3-board-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(960px 540px at 50% 10%, rgba(14, 116, 144, 0.18) 0%, rgba(11, 22, 30, 0) 70%),
+        #0b161e;
+      pointer-events: none;
+    }
+    .s3-board-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+    #s3-stage-wrap {
+      position: absolute;
+      inset: 0;
+    }
+    #s3-cam {
+      position: absolute;
+      inset: 0;
+    }
+
+    /* Top Continuous Pipeline Stepper */
+    #s3-stepper {
+      position: absolute;
+      left: 64px;
+      right: 64px;
+      top: 36px;
+      height: 76px;
+      background: #132430;
+      border: 1.5px solid #234254;
+      border-radius: 20px;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      z-index: 25;
+    }
+    .s3-brand-mini {
+      display: inline-flex;
+      align-items: center;
+      padding-right: 14px;
+      border-right: 1.5px solid #234254;
+    }
+    .s3-step-done {
+      font-size: 28px;
+      font-weight: 800;
+      color: #34d399;
+      white-space: nowrap;
+    }
+    .s3-step-active {
+      padding: 10px 24px;
+      border-radius: 12px;
+      background: #0e7490;
+      border: 1.5px solid #38bdf8;
+      color: #ffffff;
+      font-size: 29px;
+      font-weight: 800;
+      white-space: nowrap;
+      box-shadow: 0 10px 24px -10px rgba(56, 189, 248, 0.45);
+    }
+    .s3-step-idle {
+      font-size: 28px;
+      font-weight: 700;
+      color: #94b4c4;
+      white-space: nowrap;
+    }
+    .s3-line-done {
+      flex: 1;
+      height: 3px;
+      background: #0891b2;
+      border-radius: 2px;
+    }
+    .s3-line-idle {
+      flex: 1;
+      height: 3px;
+      background: #234254;
+      border-radius: 2px;
+    }
+
+    /* Top Dual-Lane Routing Architecture with Live Optical Packets */
+    #s3-top-panel {
+      position: absolute;
+      left: 64px;
+      right: 64px;
+      top: 130px;
+      height: 386px;
+      background: #132430;
+      border: 1.5px solid #234254;
+      border-radius: 24px;
+      padding: 22px 28px;
+      display: flex;
+      gap: 26px;
+      z-index: 12;
+    }
+
+    #s3-gauge-box {
+      width: 420px;
+      background: #0d1a24;
+      border: 1.5px solid #1e4b5f;
+      border-radius: 20px;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .s3-gauge-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .s3-gauge-kicker {
+      font-size: 28px;
+      font-weight: 800;
+      color: #38bdf8;
+      white-space: nowrap;
+    }
+    .s3-pass-pill {
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: #064e3b;
+      border: 1.5px solid #34d399;
+      color: #a7f3d0;
+      font-size: 28px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    #s3-score-text {
+      font-size: 64px;
+      font-weight: 900;
+      line-height: 1.05;
+      color: #34d399;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .s3-gauge-bar {
+      width: 100%;
+      height: 14px;
+      border-radius: 999px;
+      background: #173040;
+      overflow: hidden;
+    }
+    #s3-gauge-fill {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0891b2 0%, #34d399 100%);
+      transform-origin: left center;
+    }
+    .s3-gauge-specs {
+      font-size: 28px;
+      font-weight: 700;
+      color: #f1f5f9;
+      white-space: nowrap;
+    }
+    .s3-gauge-specs-sub {
+      font-size: 28px;
+      font-weight: 700;
+      color: #94b4c4;
+      white-space: nowrap;
+      margin-top: 4px;
+    }
+
+    .s3-lanes-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    #s3-lane-out {
+      position: relative;
+      flex: 1;
+      background: #0d212d;
+      border: 1.5px solid #0891b2;
+      border-radius: 18px;
+      padding: 14px 24px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    #s3-lane-in {
+      position: relative;
+      flex: 1;
+      background: #211716;
+      border: 1.5px solid #ea580c;
+      border-radius: 18px;
+      padding: 14px 24px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .s3-lane-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .s3-lane-label-teal {
+      font-size: 28px;
+      font-weight: 800;
+      color: #38bdf8;
+      white-space: nowrap;
+    }
+    .s3-lane-label-coral {
+      font-size: 28px;
+      font-weight: 800;
+      color: #fdba74;
+      white-space: nowrap;
+    }
+    .s3-lane-route {
+      font-size: 29px;
+      font-weight: 800;
+      color: #f1f5f9;
+      white-space: nowrap;
+    }
+    .s3-mono-teal {
+      font-family: "JetBrains Mono", monospace;
+      color: #38bdf8;
+    }
+    .s3-mono-coral {
+      font-family: "JetBrains Mono", monospace;
+      color: #fdba74;
+    }
+    .s3-shield-pill {
+      padding: 5px 16px;
+      border-radius: 12px;
+      background: #064e3b;
+      border: 1.5px solid #10b981;
+      color: #d1fae5;
+      font-size: 28px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .s3-reply-pill {
+      padding: 5px 16px;
+      border-radius: 12px;
+      background: #431407;
+      border: 1.5px solid #f97316;
+      color: #ffedd5;
+      font-size: 28px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .s3-pipe-track {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 8px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(148, 180, 196, 0.16);
+      overflow: hidden;
+    }
+    .s3-pkt-teal {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 140px;
+      height: 5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0) 0%, #22d3ee 75%, #ffffff 100%);
+    }
+    .s3-pkt-coral {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 140px;
+      height: 5px;
+      border-radius: 999px;
+      background: linear-gradient(270deg, rgba(251, 146, 60, 0) 0%, #f97316 75%, #ffedd5 100%);
+    }
+
+    /* Bottom Precision Delivery & High-Intent Tracking */
+    .s3-bottom-grid {
+      position: absolute;
+      left: 64px;
+      right: 64px;
+      top: 534px;
+      bottom: 48px;
+      display: flex;
+      gap: 28px;
+      z-index: 12;
+    }
+
+    #s3-mail-compose {
+      width: 904px;
+      background: #132430;
+      border: 1.5px solid #234254;
+      border-radius: 24px;
+      padding: 22px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .s3-compose-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .s3-compose-h {
+      font-size: 29px;
+      font-weight: 800;
+      color: #f1f5f9;
+      white-space: nowrap;
+    }
+    .s3-tz-badge {
+      padding: 7px 18px;
+      border-radius: 999px;
+      background: #0d2b38;
+      border: 1.5px solid #38bdf8;
+      color: #7dd3fc;
+      font-size: 28px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .s3-compose-to {
+      font-family: "JetBrains Mono", "Noto Sans SC", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #94b4c4;
+      white-space: nowrap;
+    }
+    .s3-compose-body {
+      background: #0b161e;
+      border: 1.5px solid #234254;
+      border-radius: 18px;
+      padding: 18px 22px;
+      font-size: 28px;
+      font-weight: 600;
+      line-height: 1.42;
+      color: #f1f5f9;
+    }
+    .s3-hl-cyan {
+      color: #38bdf8;
+      font-weight: 800;
+    }
+    .s3-hl-green {
+      color: #34d399;
+      font-weight: 800;
+    }
+    .s3-compose-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .s3-spec-attach {
+      font-size: 28px;
+      font-weight: 700;
+      color: #94b4c4;
+      white-space: nowrap;
+    }
+    #s3-send-btn {
+      height: 70px;
+      padding: 0 34px;
+      border-radius: 16px;
+      background: #0e7490;
+      border: 1.5px solid #38bdf8;
+      color: #ffffff;
+      font-size: 29px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      box-shadow: 0 14px 32px -12px rgba(8, 145, 178, 0.6);
+    }
+
+    .s3-track-slot {
+      flex: 1;
+      position: relative;
+    }
+    #s3-track-standby {
+      position: absolute;
+      inset: 0;
+      background: #132430;
+      border: 1.5px dashed #234254;
+      border-radius: 24px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      text-align: center;
+    }
+    .s3-standby-ring-wrap {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #s3-radar-ping {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2.5px solid #38bdf8;
+    }
+    .s3-standby-ring {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: #0d212d;
+      border: 3px solid #0891b2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #38bdf8;
+      font-size: 28px;
+      font-weight: 800;
+    }
+    .s3-standby-txt {
+      font-size: 29px;
+      font-weight: 700;
+      color: #94b4c4;
+      white-space: nowrap;
+    }
+
+    #s3-intent-alert {
+      position: absolute;
+      inset: 0;
+      background: #1b1516;
+      border: 2.5px solid #f97316;
+      border-radius: 24px;
+      padding: 20px 26px;
+      box-shadow: 0 28px 64px -16px rgba(249, 115, 22, 0.42);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s3-alert-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .s3-fire-pill {
+      padding: 8px 20px;
+      border-radius: 999px;
+      background: #c2410c;
+      color: #ffffff;
+      font-size: 28px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .s3-geo-tag {
+      font-family: "JetBrains Mono", "Noto Sans SC", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #fdba74;
+      white-space: nowrap;
+    }
+    .s3-alert-buyer {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .s3-alert-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 2.5px solid #f97316;
+      object-fit: cover;
+      object-position: center 18%;
+      flex-shrink: 0;
+    }
+    .s3-alert-main {
+      font-size: 30px;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.32;
+    }
+    .s3-spec-hit-row {
+      padding: 12px 18px;
+      border-radius: 16px;
+      background: #2b1610;
+      border: 1.5px solid #ea580c;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .s3-spec-thumb {
+      width: 58px;
+      height: 58px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1.5px solid #fdba74;
+      flex-shrink: 0;
+    }
+    .s3-spec-hit-meta {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .s3-click-proof {
+      color: #ffedd5;
+      font-size: 28px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .s3-read-bar-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #431407;
+      overflow: hidden;
+    }
+    #s3-read-bar-fill {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f97316 0%, #34d399 100%);
+      transform-origin: left center;
+    }
+    .s3-alert-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 28px;
+      font-weight: 700;
+      color: #cbd5e1;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .s3-alert-next {
+      color: #34d399;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* Flying Packet from Send Button to Live Tracker */
+    #s3-fly-mail {
+      position: absolute;
+      left: 880px;
+      top: 940px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: #0891b2;
+      border: 2px solid #7dd3fc;
+      color: #ffffff;
+      font-size: 28px;
+      font-weight: 800;
+      white-space: nowrap;
+      z-index: 28;
+      pointer-events: none;
+    }
+
+    #s3-sunlit-wipe {
+      position: absolute;
+      inset: 0;
+      background: #f2f9f9;
+      z-index: 32;
+      pointer-events: none;
+    }
+    #s3-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 58px;
+      height: 58px;
+      z-index: 35;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s3-edm" data-start="0" data-duration="14.74" data-width="1920" data-height="1080">
+    <div class="s3-board-bg" data-layout-ignore></div>
+    <div class="s3-board-grid" data-layout-ignore></div>
+
+    <div id="s3-stage-wrap" data-layout-allow-overflow>
+      <div id="s3-cam">
+        <div id="s3-stepper">
+          <div class="s3-brand-mini">
+            <svg viewBox="218 158 598 542" fill="none" width="38" height="38" data-layout-ignore>
+              <path d="M319.90 401.91C369.05 427.55 399.15 481.83 389.51 537.78C376.06 615.82 297.40 635.70 229.92 623.10C282.02 560.38 331.29 487.91 319.90 401.91Z" fill="#9582F6" />
+              <path d="M363.40 295.05C457.95 320.91 541.56 409.84 521.66 513.45C504.15 604.68 411.26 651.16 326.55 660.10C442.08 569.61 424.54 411.95 363.40 295.05Z" fill="#575CD1" />
+              <path d="M425.40 170.75C519.21 198.03 609.43 245.01 679.09 314.11C741.17 375.68 824.82 468.46 801.30 557.00C767.60 683.86 530.52 675.96 416.00 686.70C510.03 634.03 555.80 545.46 537.35 437.00C521.09 341.42 485.82 247.08 425.40 170.75Z" fill="#276AED" />
+            </svg>
+          </div>
+          <span class="s3-step-done">✓ ① 官网 10 页背调</span>
+          <span class="s3-line-done" data-layout-ignore></span>
+          <span class="s3-step-active">② 独立子域 100 分发信 &amp; 实时追踪</span>
+          <span class="s3-line-idle" data-layout-ignore></span>
+          <span class="s3-step-idle">③ AI 分身夜守 &amp; 全归档</span>
+        </div>
+
+        <div id="s3-top-panel">
+          <div id="s3-gauge-box">
+            <div class="s3-gauge-top">
+              <span class="s3-gauge-kicker">反垃圾预检</span>
+              <span class="s3-pass-pill">✓ 预检通过</span>
+            </div>
+            <div id="s3-score-text">100 / 100</div>
+            <div class="s3-gauge-bar"><div id="s3-gauge-fill"></div></div>
+            <div>
+              <div class="s3-gauge-specs">SPF · DKIM · DMARC 认证</div>
+              <div class="s3-gauge-specs-sub">0 敏感词 · A/B 主题轮换</div>
+            </div>
+          </div>
+
+          <div class="s3-lanes-col">
+            <div id="s3-lane-out">
+              <div class="s3-lane-head">
+                <span class="s3-lane-label-teal">OUTBOUND 独立发信通道</span>
+                <span id="s3-shield-pill" class="s3-shield-pill">🛡️ 公司主域 @volt-export.com 100% 隔离零风险</span>
+              </div>
+              <div class="s3-lane-route">
+                批量开发信 → 独立营销子域 <span class="s3-mono-teal">reach.volt-mail.com</span>
+              </div>
+              <div class="s3-pipe-track" data-layout-ignore>
+                <div id="s3-pkt-out1" class="s3-pkt-teal"></div>
+                <div id="s3-pkt-out2" class="s3-pkt-teal"></div>
+              </div>
+            </div>
+
+            <div id="s3-lane-in">
+              <div class="s3-lane-head">
+                <span class="s3-lane-label-coral">INBOUND 个人直连回流</span>
+                <span class="s3-reply-pill">↩ 无感回流个人工作台</span>
+              </div>
+              <div class="s3-lane-route">
+                买家点击回复 → Reply-To 自动回流业务员个人邮箱 <span class="s3-mono-coral">chen@volt-export.com</span>
+              </div>
+              <div class="s3-pipe-track" data-layout-ignore>
+                <div id="s3-pkt-in1" class="s3-pkt-coral"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="s3-bottom-grid" data-layout-allow-caption-zone>
+          <div id="s3-mail-compose">
+            <div class="s3-compose-top">
+              <span class="s3-compose-h">AI 定制英文破冰信</span>
+              <span class="s3-tz-badge">🕒 按美国丹佛时区 09:15 AM 定时送达</span>
+            </div>
+            <div class="s3-compose-to">To: m.sullivan@voltpeak.us · UL2743 1200W OEM</div>
+            <div class="s3-compose-body">
+              "Hi Mark — Saw <span class="s3-hl-cyan">VoltPeak 380+ retail stores</span> expanding outdoor power lines. Our <span class="s3-hl-green">UL2743 1200W LiFePO4</span> station is ready for 28-day LA delivery..."
+            </div>
+            <div class="s3-compose-foot">
+              <span class="s3-spec-attach">📎 1200W-UL2743-Spec.pdf</span>
+              <div id="s3-send-btn"><span id="s3-send-label">安全通道发送 →</span></div>
+            </div>
+          </div>
+
+          <div class="s3-track-slot">
+            <div id="s3-track-standby">
+              <div class="s3-standby-ring-wrap">
+                <div id="s3-radar-ping" data-layout-ignore></div>
+                <div class="s3-standby-ring">LIVE</div>
+              </div>
+              <div class="s3-standby-txt">海外打开与规格书点击追踪待命...</div>
+            </div>
+
+            <div id="s3-intent-alert">
+              <div class="s3-alert-top">
+                <span class="s3-fire-pill">🔥 高意向追踪提醒</span>
+                <span class="s3-geo-tag">Denver, US · 企业 IP</span>
+              </div>
+              <div class="s3-alert-buyer">
+                <img class="s3-alert-avatar" src="assets/images/buyer_mark_tight.jpg" alt="Mark Sullivan" />
+                <div id="s3-open-count" class="s3-alert-main">Mark Sullivan 1 小时内连续查阅 3 次</div>
+              </div>
+              <div class="s3-spec-hit-row">
+                <img class="s3-spec-thumb" src="assets/images/product_powerstation.jpg" alt="1200W Spec PDF" />
+                <div class="s3-spec-hit-meta">
+                  <div class="s3-click-proof">✓ 已点击审阅 1200W 规格书 PDF</div>
+                  <div class="s3-read-bar-track" data-layout-ignore><div id="s3-read-bar-fill"></div></div>
+                </div>
+              </div>
+              <div class="s3-alert-foot">
+                <span id="s3-read-timer">阅读时长 04m 38s</span>
+                <span class="s3-alert-next">→ 高意向询盘即将抵达</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="s3-fly-mail" data-layout-ignore>✉️ 100分隔离投递</div>
+
+        <div id="s3-cursor" data-layout-ignore>
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M10 6L39 22.5L24.5 26.5L19 41L10 6Z" fill="#0B1922" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </div>
+
+      <div id="s3-sunlit-wipe" data-layout-ignore></div>
+    </div>
+  </div>
+
+  <script>
+    const scoreEl = document.getElementById("s3-score-text");
+    const sendLabelEl = document.getElementById("s3-send-label");
+    const readTimerEl = document.getElementById("s3-read-timer");
+
+    gsap.set("#s3-cam", { transformOrigin: "960px 540px", scale: 1, x: 0, y: 0 });
+    gsap.set("#s3-pkt-out1", { x: -160 });
+    gsap.set("#s3-pkt-out2", { x: -160 });
+    gsap.set("#s3-pkt-in1", { x: 1280 });
+    gsap.set("#s3-track-standby", { autoAlpha: 0 });
+    gsap.set("#s3-radar-ping", { scale: 0.9, autoAlpha: 0.8 });
+    gsap.set("#s3-intent-alert", { autoAlpha: 0, scale: 0.96 });
+    gsap.set("#s3-read-bar-fill", { scaleX: 0.22 });
+    gsap.set("#s3-fly-mail", { autoAlpha: 0, x: 0, y: 0, scale: 0.85 });
+    gsap.set("#s3-sunlit-wipe", { clipPath: "circle(0% at 74% 72%)", autoAlpha: 0 });
+    gsap.set("#s3-cursor", { autoAlpha: 0, x: 640, y: 760 });
+
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s3-stepper", { y: -18, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.35, ease: "power2.out" }, 0.04);
+    tl.fromTo("#s3-top-panel", { y: 18, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.42, ease: "power3.out" }, 0.12);
+
+    const scoreState = { val: 72 };
+    tl.fromTo(
+      scoreState,
+      { val: 72 },
+      {
+        val: 100,
+        duration: 1.00,
+        ease: "power2.out",
+        onUpdate: () => {
+          scoreEl.textContent = `${Math.round(scoreState.val)} / 100`;
+        },
+      },
+      0.36
+    );
+    tl.fromTo("#s3-gauge-fill", { scaleX: 0.25 }, { scaleX: 1, duration: 1.02, ease: "power3.out" }, 0.36);
+
+    tl.fromTo("#s3-lane-out", { x: 24, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.42, ease: "power2.out" }, 2.10);
+    tl.fromTo("#s3-lane-in", { x: 24, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.42, ease: "power2.out" }, 4.60);
+
+    /* Continuous optical signal packets cruising across outbound & inbound lanes */
+    tl.fromTo("#s3-pkt-out1", { x: -160 }, { x: 1320, duration: 1.95, repeat: 5, ease: "none", immediateRender: false }, 2.35);
+    tl.fromTo("#s3-pkt-out2", { x: -160 }, { x: 1320, duration: 2.15, repeat: 4, ease: "none", immediateRender: false }, 3.30);
+    tl.fromTo("#s3-pkt-in1", { x: 1320 }, { x: -160, duration: 2.30, repeat: 3, ease: "none", immediateRender: false }, 4.85);
+
+    tl.fromTo("#s3-mail-compose", { y: 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.46, ease: "power3.out" }, 5.30);
+    tl.fromTo("#s3-track-standby", { y: 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.46, ease: "power3.out", immediateRender: false }, 5.55);
+    tl.fromTo(
+      "#s3-radar-ping",
+      { scale: 0.92, autoAlpha: 0.85 },
+      { scale: 1.55, autoAlpha: 0, duration: 0.95, repeat: 2, ease: "power2.out", immediateRender: false },
+      5.70
+    );
+
+    /* Cursor clicks Send at 7.52s -> launches mail pulse across into tracker */
+    tl.fromTo(
+      "#s3-cursor",
+      { autoAlpha: 0, x: 640, y: 820, scale: 1 },
+      { autoAlpha: 1, x: 916, y: 958, duration: 0.64, ease: "power3.out", immediateRender: false },
+      6.82
+    );
+    tl.to("#s3-cursor", { scale: 0.86, duration: 0.08, ease: "power2.in" }, 7.50);
+    tl.to("#s3-cursor", { scale: 1, duration: 0.16, ease: "back.out(2)" }, 7.58);
+
+    tl.to("#s3-send-btn", { scale: 0.96, duration: 0.08, ease: "power2.in" }, 7.52);
+    tl.to(
+      "#s3-send-btn",
+      {
+        scale: 1,
+        backgroundColor: "#047857",
+        borderColor: "#34D399",
+        duration: 0.20,
+        ease: "back.out(2)",
+        onStart: () => {
+          sendLabelEl.textContent = "✓ 已定时精准送达";
+        },
+        onReverseComplete: () => {
+          sendLabelEl.textContent = "安全通道发送 →";
+        },
+      },
+      7.60
+    );
+    tl.to("#s3-cursor", { autoAlpha: 0, x: 970, y: 1005, duration: 0.26 }, 7.88);
+
+    tl.fromTo(
+      "#s3-fly-mail",
+      { autoAlpha: 1, x: 0, y: 0, scale: 0.9 },
+      { autoAlpha: 1, x: 420, y: -165, scale: 1.05, duration: 0.44, ease: "power2.inOut", immediateRender: false },
+      7.62
+    );
+    tl.to("#s3-fly-mail", { autoAlpha: 0, scale: 1.25, duration: 0.14 }, 8.06);
+
+    /* Multi-Plane Z-Depth Focus onto Coral-Orange High-Intent Tracking Alert */
+    tl.to("#s3-cam", { scale: 1.022, x: -16, y: -10, duration: 0.64, ease: "power3.inOut" }, 8.02);
+    tl.to(".s3-board-grid", { x: -32, y: -18, scale: 1.05, transformOrigin: "960px 540px", duration: 0.72, ease: "power3.inOut" }, 8.02);
+    tl.to("#s3-top-panel", { scale: 0.98, y: 4, transformOrigin: "center top", duration: 0.62, ease: "power3.inOut" }, 8.02);
+    tl.to("#s3-mail-compose", { scale: 0.975, x: 6, transformOrigin: "left bottom", duration: 0.62, ease: "power3.inOut" }, 8.02);
+
+    tl.to("#s3-track-standby", { autoAlpha: 0, duration: 0.18 }, 8.16);
+    tl.fromTo(
+      "#s3-intent-alert",
+      { autoAlpha: 0, scale: 0.94, y: 16 },
+      { autoAlpha: 1, scale: 1.032, x: -8, y: -6, transformOrigin: "right bottom", duration: 0.46, ease: "back.out(1.4)", immediateRender: false },
+      8.22
+    );
+
+    /* Live Spec-PDF reading progress bar & reading duration counter */
+    tl.fromTo(
+      "#s3-read-bar-fill",
+      { scaleX: 0.24 },
+      { scaleX: 1, duration: 4.20, ease: "power2.out", immediateRender: false },
+      8.55
+    );
+    const readSec = { s: 74 };
+    tl.fromTo(
+      readSec,
+      { s: 74 },
+      {
+        s: 278,
+        duration: 4.20,
+        ease: "power2.out",
+        immediateRender: false,
+        onUpdate: () => {
+          const total = Math.round(readSec.s);
+          const m = String(Math.floor(total / 60)).padStart(2, "0");
+          const sec = String(total % 60).padStart(2, "0");
+          readTimerEl.textContent = `阅读时长 ${m}m ${sec}s`;
+        },
+      },
+      8.55
+    );
+
+    tl.to(["#s3-cam", "#s3-top-panel", "#s3-mail-compose", "#s3-intent-alert"], { scale: 1, x: 0, y: 0, duration: 0.56, ease: "power2.inOut" }, 13.45);
+    tl.to(".s3-board-grid", { x: 0, y: 0, scale: 1, duration: 0.56, ease: "power2.inOut" }, 13.45);
+
+    /* Radial iris expansion from the tracking alert into Scene 4! */
+    tl.fromTo(
+      "#s3-sunlit-wipe",
+      { autoAlpha: 1, clipPath: "circle(0% at 74% 72%)" },
+      { autoAlpha: 1, clipPath: "circle(135% at 74% 72%)", duration: 0.38, ease: "power3.inOut", immediateRender: false },
+      14.34
+    );
+
+    window.__timelines["s3-edm"] = tl;
+  </script>
+</template>

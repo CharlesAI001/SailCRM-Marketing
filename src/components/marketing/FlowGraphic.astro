@@ -1,0 +1,393 @@
+---
+interface Props {
+  kind: string;
+  initial: number;
+}
+const { kind, initial } = Astro.props;
+const points = (values: number[]) =>
+  values
+    .map((r, j) =>
+      [200 + Math.sin((j * Math.PI) / 3) * r, 146 - Math.cos((j * Math.PI) / 3) * r].join(','),
+    )
+    .join(' ');
+const skills = ['破冰', '摸底', '报价', '抗砍价', '回款', '跟进'];
+const scores = [88, 80, 86, 62, 90, 83];
+const journeys = [
+  {
+    steps: ['买家官网', '团队页', '采购部'],
+    name: 'Mark Stevens',
+    role: 'VoltPeak · 采购副总裁',
+    status: '联系人已核对',
+    photo: '/media/showcase/posters/mark.jpg',
+  },
+  {
+    steps: ['独立发信', '邮件已读', '打开附件'],
+    name: 'Mark Stevens',
+    role: '已读 4 次 · 查看认证',
+    status: '已通知业务员',
+    photo: '/media/showcase/posters/mark.jpg',
+  },
+  {
+    steps: ['夜间询盘', 'AI 接待', '转交真人'],
+    name: 'Leo',
+    role: '500 台 · 价格待确认',
+    status: '已接收询盘',
+    photo: '/images/product/avatar-sales.jpg',
+  },
+];
+const labels = [
+  [200, 23],
+  [342, 84],
+  [342, 216],
+  [200, 277],
+  [58, 216],
+  [58, 84],
+];
+---
+
+<div class="plot" data-step={initial} data-kind={kind}>
+  <svg
+    viewBox="0 0 400 296"
+    fill="none"
+    role="img"
+    aria-hidden={kind !== 'team-coaching'}
+    aria-label={kind === 'team-coaching'
+      ? '团队复盘示例，' + skills.map((name, j) => name + scores[j] + '分').join('，')
+      : undefined}
+  >
+    {kind === 'buyer' ? (
+      <>
+        <defs>
+          <clipPath id="buyer-circle">
+            <circle cx="286" cy="104" r="43" />
+          </clipPath>
+          <linearGradient id="buyer-paper" x2="0" y2="1">
+            <stop stop-color="#e9f2ff" />
+            <stop offset=".46" stop-color="white" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M34 77V219H146Q169 219 169 196V171Q169 148 192 148"
+          stroke="#a5c5ff"
+          stroke-width="2"
+        />
+        <path
+          class="route"
+          d="M34 77V219H146Q169 219 169 196V171Q169 148 192 148"
+          stroke="#165bec"
+          stroke-width="2"
+          stroke-dasharray="5 7"
+        />
+        <g class="paper">
+          <rect
+            x="183"
+            y="34"
+            width="206"
+            height="228"
+            rx="21"
+            fill="url(#buyer-paper)"
+            stroke="#c8dcfb"
+          />
+          <path d="M184 112Q286 82 388 112" stroke="white" stroke-width="2" />
+          <circle cx="286" cy="104" r="48" fill="white" />
+        </g>
+        <rect x="207" y="213" width="158" height="33" rx="16.5" fill="#e9f2ff" />
+        <g stroke="#165bec" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M224 230l4 4 8-9" />
+        </g>
+        {journeys.map(({ steps, name, role, status, photo }, i) => (
+          <g class={'phase p' + i}>
+            {steps.map((step, j) => (
+              <g transform={`translate(0 ${49 + 71 * j})`}>
+                <rect
+                  x="10"
+                  width="139"
+                  height="50"
+                  rx="14"
+                  fill={j === 2 ? '#165bec' : 'white'}
+                  stroke={j === 2 ? '#165bec' : '#cbdffa'}
+                />
+                <circle cx="34" cy="25" r="13" fill={j === 2 ? '#fff' : '#edf4ff'} />
+                <text class="index" x="34" y="31">
+                  {j + 1}
+                </text>
+                <text class:list={['stage', { selected: j === 2 }]} x="94" y="32">
+                  {step}
+                </text>
+              </g>
+            ))}
+            <image
+              href={photo}
+              clip-path="url(#buyer-circle)"
+              x="243"
+              y="61"
+              width="86"
+              height="86"
+              preserveAspectRatio="xMidYMid slice"
+            />
+            <text class="contact" x="286" y="174">
+              {name}
+            </text>
+            <text class="detail" x="286" y="200">
+              {role}
+            </text>
+            <text class="verified" x="299" y="236">
+              {status}
+            </text>
+          </g>
+        ))}
+        <circle cx="318" cy="135" r="12" stroke="white" stroke-width="3" fill="#09af87" />
+        <path
+          d="M313 135l3.5 3.5 6.5-7"
+          stroke="white"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </>
+    ) : kind === 'nine-moves' ? (
+      <>
+        <defs>
+          <linearGradient id="rebate" x2="0" y2="1">
+            <stop stop-color="#418afa" />
+            <stop offset="1" stop-color="#165bec" />
+          </linearGradient>
+        </defs>
+        <path d="M26 244H374" stroke="#aec5e6" />
+        <path d="M30 76H370M30 160H370" stroke="#cadaef" stroke-dasharray="4 6" />
+        {[168, 67.2].map((h, j) => (
+          <g class={'column column-' + j} style={`--delay:${j * 0.46}s`}>
+            <rect
+              class="bar"
+              x={50 + j * 202}
+              y={244 - h}
+              width="98"
+              height={h}
+              rx="10"
+              fill={j ? 'url(#rebate)' : '#91b6f4'}
+            />
+            <text class="number" x={99 + j * 202} y={228 - h}>
+              {j ? '4%' : '10%'}
+            </text>
+            <text x={99 + j * 202} y="276">
+              {j ? '条件返利' : '客户要求'}
+            </text>
+          </g>
+        ))}
+        <path
+          class="arrow"
+          pathLength="1"
+          d="M159 78Q225 78 240 156M228 145L240 156 246 141"
+          stroke="#165bec"
+          stroke-width="2.5"
+          stroke-linecap="round"
+        />
+      </>
+    ) : (
+      <>
+        <defs>
+          <linearGradient id="score-fill" x2="0" y2="1">
+            <stop stop-color="#67baff" stop-opacity=".12" />
+            <stop offset="1" stop-color="#165bec" stop-opacity=".32" />
+          </linearGradient>
+        </defs>
+        {[25, 50, 75, 100].map((v) => (
+          <polygon
+            points={points(Array(6).fill(v))}
+            stroke="#a9c6ef"
+            stroke-dasharray={v === 100 ? 'none' : '3 3'}
+          />
+        ))}
+        {skills.map((_, j) => (
+          <path transform={`rotate(${60 * j} 200 146)`} d="M200 146V46" stroke="#bdd5f6" />
+        ))}
+        <g class="area">
+          <polygon
+            points={points(scores)}
+            fill="url(#score-fill)"
+            stroke="#165bec"
+            stroke-width="2.7"
+            stroke-linejoin="round"
+          />
+          {scores.map((score, j) => (
+            <g transform={`rotate(${60 * j} 200 146)`}>
+              <circle
+                cx="200"
+                cy={146 - score}
+                r="4.5"
+                fill="white"
+                stroke="#165bec"
+                stroke-width="2.5"
+              />
+            </g>
+          ))}
+          <path d="M200 208V258" stroke="#165bec" stroke-dasharray="3 3" stroke-width="1.6" />
+          <circle class="pulse" cx="200" cy="208" r="8" fill="#165bec" />
+          <circle cx="200" cy="208" r="9" fill="#165bec" stroke="white" stroke-width="3" />
+        </g>
+        <rect x="129" y="257" width="142" height="38" rx="19" fill="#165bec" />
+        {skills.map((name, j) => (
+          <text class:list={['axis', { selected: j === 3 }]} x={labels[j][0]} y={labels[j][1] + 6}>
+            {name}
+            <tspan dx="8" class="score">
+              {scores[j]}
+            </tspan>
+          </text>
+        ))}
+      </>
+    )}
+  </svg>
+</div>
+<style>
+  .plot {
+    background: radial-gradient(ellipse closest-side, #deebff, transparent);
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 302px;
+    overflow: visible;
+  }
+  text {
+    font: 550 17px var(--font-sans);
+    fill: #415778;
+    text-anchor: middle;
+  }
+  .number,
+  .index,
+  .verified {
+    fill: #165bec;
+    font-weight: 750;
+  }
+  .number {
+    font-size: 34px;
+  }
+  .paper {
+    filter: drop-shadow(0 7px 10px #10396526);
+  }
+  .stage,
+  .axis {
+    font-size: 19px;
+    font-weight: 650;
+  }
+  .contact,
+  .score {
+    fill: #142d54;
+    font-size: 24px;
+    font-weight: 750;
+  }
+  .detail,
+  .verified,
+  .index {
+    font-size: 17px;
+  }
+  .selected,
+  .selected .score {
+    fill: white;
+  }
+  .phase {
+    opacity: 0;
+  }
+  [data-step='0'] .p0,
+  [data-step='1'] .p1,
+  [data-step='2'] .p2 {
+    opacity: 1;
+  }
+  [data-step='0'] .column-1 {
+    opacity: 0.45;
+  }
+  [data-step='2'] .column-0 {
+    opacity: 0.55;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .column,
+    .phase {
+      transition: opacity 0.38s;
+    }
+    .bar,
+    .pulse {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+    }
+    .pulse {
+      transform-origin: center;
+      opacity: 0;
+    }
+    .area {
+      transform-origin: 200px 146px;
+    }
+    :global(.is-inview) .route {
+      animation: flow 3s linear infinite;
+    }
+    :global(.is-inview) .pulse {
+      animation: ping 2.8s ease-out calc(0.65s + var(--delay, 0s)) infinite;
+    }
+    :global(.is-inview) .bar {
+      animation: grow 0.72s cubic-bezier(0.22, 1, 0.36, 1) var(--delay) both;
+    }
+    :global(.is-inview) .number {
+      animation: lift 0.45s ease-out calc(0.2s + var(--delay)) both;
+    }
+    :global(.is-inview) .arrow {
+      stroke-dasharray: 1;
+      animation: draw 0.62s ease 0.32s both;
+    }
+    :global(.is-inview) .area {
+      animation: spread 0.92s cubic-bezier(0.19, 1, 0.32, 1) both;
+    }
+    @keyframes flow {
+      to {
+        stroke-dashoffset: -60;
+      }
+    }
+    @keyframes ping {
+      0% {
+        opacity: 0.45;
+      }
+      65%,
+      100% {
+        opacity: 0;
+        transform: scale(3);
+      }
+    }
+    @keyframes grow {
+      from {
+        transform: scaleY(0);
+      }
+    }
+    @keyframes lift {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+    }
+    @keyframes draw {
+      from {
+        stroke-dashoffset: 1;
+      }
+    }
+    @keyframes spread {
+      from {
+        transform: scale(0.3);
+        opacity: 0;
+      }
+    }
+  }
+  @media (max-width: 820px) {
+    text {
+      font-size: 20px;
+    }
+  }
+  @media (max-width: 560px) {
+    svg {
+      height: 174px;
+    }
+    .plot:not([data-kind='nine-moves']) svg {
+      height: min(56vw, 224px);
+    }
+    .number {
+      font-size: 38px;
+    }
+  }
+</style>

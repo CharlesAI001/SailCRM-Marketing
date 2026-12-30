@@ -1,0 +1,1738 @@
+---
+import Icon from './Icon.astro';
+import { promoVideos } from '../../data/videos';
+
+const vBuyer = promoVideos['buyer-edm'];
+const vNine = promoVideos['nine-moves'];
+const vQuote = promoVideos['ai-quote'];
+const vBoss = promoVideos['boss-profit'];
+---
+
+<section class="vs-sec-white" id="command-stage" aria-labelledby="fcs-heading" data-fcs-root>
+  <div class="container vs-rel">
+    <div class="vs-head">
+      <div class="vs-head-copy">
+        <span class="vs-kicker">一笔出口订单走到底 · 全流程实景</span>
+        <h2 class="vs-title" id="fcs-heading">
+          <span class="tw-light-ink">一笔 <span class="tw-num">$48,500</span> 真实出口单，</span><br />
+          <span class="tw-strong-ink">五步看懂全流程省心管控。</span>
+        </h2>
+      </div>
+    </div>
+
+    <!-- Sculpted Stage Switcher with Sliding Pill & Auto-Cruise Thread -->
+    <div class="vs-dock vs-dock--light fcs-dock" role="tablist" aria-label="SailAI 五大核心业务场景" data-fcs-dock>
+      <span class="fcs-dock-slider" data-fcs-slider aria-hidden="true"></span>
+      <button type="button" role="tab" class="vs-dock-tab is-active" aria-selected="true" data-fcs-tab="0">
+        <span class="vs-dock-num">01</span>
+        <span>夜间自动接询盘</span>
+      </button>
+      <button type="button" role="tab" class="vs-dock-tab" aria-selected="false" data-fcs-tab="1">
+        <span class="vs-dock-num">02</span>
+        <span>AI 谈单保利润</span>
+      </button>
+      <button type="button" role="tab" class="vs-dock-tab" aria-selected="false" data-fcs-tab="2">
+        <span class="vs-dock-num">03</span>
+        <span>1 分钟出英文报价</span>
+      </button>
+      <button type="button" role="tab" class="vs-dock-tab" aria-selected="false" data-fcs-tab="3">
+        <span class="vs-dock-num">04</span>
+        <span>工厂底价双向保密</span>
+      </button>
+      <button type="button" role="tab" class="vs-dock-tab" aria-selected="false" data-fcs-tab="4">
+        <span class="vs-dock-num">05</span>
+        <span>算清每单真利润</span>
+      </button>
+    </div>
+
+    <!-- =======================================================================
+         STAGE 01: 02:34 AM Night Radar & Redline Fuse Digital Twin
+         ======================================================================= -->
+    <div class="vs-panel is-active" role="tabpanel" data-fcs-panel="0">
+      <div class="fcs-ed-split">
+        <div class="fcs-ed-copy">
+          <div>
+            <span class="fcs-ed-index">第 1 步 · 半夜来询盘自动秒回</span>
+            <h3>凌晨两点海外来询盘秒回，<br class="fcs-br" />客户一砍价自动停手。</h3>
+            <p>模仿业务员本人说话语气帮问清采购量与规格，遇到砍价留给第二天真人拍板。</p>
+          </div>
+
+          <div class="fcs-ed-foot">
+            <ul class="fcs-ed-specs">
+              <li>绝不乱报底价、绝不泄露工厂信息</li>
+              <li>深挖买家官网核实真实采购负责人</li>
+              <li>白天业务员手机一发话立刻接管</li>
+            </ul>
+            <div class="fcs-ed-links">
+              <a href="/marketing-system/" class="button button-outline">查看获客与自动接单 ↗</a>
+              <button
+                type="button"
+                class="fcs-film-btn"
+                data-open-video={vBuyer.bgmSrc}
+                data-video-vo={vBuyer.voSrc}
+                data-video-vo-label={vBuyer.voLabel}
+                data-video-badge={vBuyer.badge}
+                data-video-title={vBuyer.title}
+                data-video-hint={vBuyer.hint}
+                data-video-poster={vBuyer.poster}
+              >
+                <Icon name="play" size={12} />
+                观看实机短片
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- World 1: Clean Night Interception Stage -->
+        <div class="fcs-stage">
+          <!-- Top Verification Bar -->
+          <div class="fcs-s1-verify vs-num">
+            <div class="fcs-s1-buyer">
+              <span class="fcs-pulse-cyan"></span>
+              <div>
+                <strong>MedPure Dental Inc. · Rachel Meyer (VP Sourcing)</strong>
+                <small>官网 10/10 页实证穿透 · 核实北美 420+ 牙科诊所分销网</small>
+              </div>
+            </div>
+            <span class="sui-pill">EST. $48,500</span>
+          </div>
+
+          <!-- Layered Chat & Redline Fuse Stack -->
+          <div class="fcs-s1-stack">
+            <div class="fcs-s1-inbound">
+              <div class="fcs-s1-meta vs-num">
+                <span>CHICAGO (UTC-5) · 02:34 AM WHATSAPP</span>
+                <em class="fcs-alert-chip">触发议价红线：要求降价 10%</em>
+              </div>
+              <p>“Need 500pcs LED handpieces FOB Shanghai. <mark>Can you cut 10% tonight</mark> or we place elsewhere?”</p>
+            </div>
+
+            <div class="fcs-s1-twin">
+              <div class="fcs-s1-twin-top">
+                <span class="fcs-twin-badge">24 小时接单助手 · 模仿业务员本人语气</span>
+                <span class="sui-pill sui-pill--blue">遇砍价自动停手 · 只确认规格</span>
+              </div>
+              <p>“Hi Rachel! FDA 510(k) spec sheet attached. Confirmed 4-hole LED coupling &amp; 134°C autoclave cycle; volume tier PI follows at 08:00 AM.”</p>
+            </div>
+          </div>
+
+          <!-- Bottom Handoff Telemetry -->
+          <div class="fcs-s1-handoff vs-num">
+            <div class="fcs-handoff-checks">
+              <span>✓ 数量 500 PCS</span>
+              <span>✓ 港口 FOB SHANGHAI</span>
+              <span>✓ 认证 FDA 510(k)</span>
+            </div>
+            <strong class="fcs-handoff-grade">08:00 晨报 · A+ 级高意向</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =======================================================================
+         STAGE 02: Black-Gold War Room & 9-Axis Tactical Radar
+         ======================================================================= -->
+    <div class="vs-panel" role="tabpanel" data-fcs-panel="1">
+      <div class="fcs-ed-split">
+        <div class="fcs-ed-copy">
+          <div>
+            <span class="fcs-ed-index">第 2 步 · 体系化谈单保住利润</span>
+            <h3>拦住业务员盲目降价，<br class="fcs-br" />把销冠谈单经验教给全团队。</h3>
+            <p>写信侧边实时提示“用订货量和付款条件换折扣”，每周一自动复盘团队谈单短板。</p>
+          </div>
+
+          <div class="fcs-ed-foot">
+            <ul class="fcs-ed-specs">
+              <li>内部谈单建议不会误发给国外客户</li>
+              <li>根据真实邮件和聊天记录打分复盘</li>
+              <li>持续跟踪两周确保新人真正学会</li>
+            </ul>
+            <div class="fcs-ed-links">
+              <a href="/marketing-system/#nine-moves" class="button button-outline">查看 AI 谈单教练 ↗</a>
+              <button
+                type="button"
+                class="fcs-film-btn"
+                data-open-video={vNine.bgmSrc}
+                data-video-vo={vNine.voSrc}
+                data-video-vo-label={vNine.voLabel}
+                data-video-badge={vNine.badge}
+                data-video-title={vNine.title}
+                data-video-hint={vNine.hint}
+                data-video-poster={vNine.poster}
+              >
+                <Icon name="play" size={12} />
+                观看实机短片
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- World 2: Clean 9-Axis Coaching Stage -->
+        <div class="fcs-stage">
+          <div class="fcs-s2-grid">
+            <!-- Left: SVG 9-Axis Radar -->
+            <div class="fcs-radar-card vs-num">
+              <div class="fcs-radar-head">
+                <div>
+                  <small>团队谈单能力评分</small>
+                  <div class="fcs-radar-score">
+                    <strong>89.2</strong>
+                    <span>周均分</span>
+                    <em class="fcs-radar-delta">+14.6</em>
+                  </div>
+                </div>
+                <div class="fcs-radar-legend" aria-hidden="true">
+                  <span class="is-now"><i></i>本周</span>
+                  <span class="is-prev"><i></i>启用前</span>
+                </div>
+              </div>
+              <svg class="fcs-nine-svg" viewBox="0 0 316 232" fill="none" role="img" aria-label="团队九维谈单能力雷达图">
+                <defs>
+                  <radialGradient id="fcs-radar-fill" cx="50%" cy="50%" r="55%">
+                    <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.12" />
+                    <stop offset="100%" stop-color="#2563eb" stop-opacity="0.28" />
+                  </radialGradient>
+                </defs>
+
+                <!-- 4 Concentric Nonagon Scale Rings (100% / 75% / 50% / 25%) -->
+                <polygon
+                  points="158.0,50.0 205.6,67.3 230.9,111.2 222.1,161.0 183.3,193.5 132.7,193.5 93.9,161.0 85.1,111.2 110.4,67.3"
+                  fill="rgba(237, 244, 252, 0.65)"
+                  stroke="#c3d4e6"
+                  stroke-width="1.15"
+                  stroke-linejoin="round"
+                />
+                <polygon
+                  points="158.0,68.5 193.7,81.5 212.7,114.4 206.1,151.8 177.0,176.2 139.0,176.2 109.9,151.8 103.3,114.4 122.3,81.5"
+                  fill="#ffffff"
+                  stroke="#d5e2f0"
+                  stroke-width="0.95"
+                  stroke-linejoin="round"
+                />
+                <polygon
+                  points="158.0,87.0 181.8,95.7 194.4,117.6 190.0,142.5 170.7,158.8 145.3,158.8 126.0,142.5 121.6,117.6 134.2,95.7"
+                  fill="rgba(237, 244, 252, 0.5)"
+                  stroke="#c8d8ea"
+                  stroke-width="0.95"
+                  stroke-dasharray="2.5 2.5"
+                  stroke-linejoin="round"
+                />
+                <polygon
+                  points="158.0,105.5 169.9,109.8 176.2,120.8 174.0,133.3 164.3,141.4 151.7,141.4 142.0,133.3 139.8,120.8 146.1,109.8"
+                  fill="#ffffff"
+                  stroke="#dce7f3"
+                  stroke-width="0.9"
+                  stroke-linejoin="round"
+                />
+
+                <!-- All 9 Radial Axis Spokes -->
+                <g stroke="#d3e0ee" stroke-width="0.95">
+                  <line x1="158" y1="124" x2="158.0" y2="50.0" />
+                  <line x1="158" y1="124" x2="205.6" y2="67.3" />
+                  <line x1="158" y1="124" x2="230.9" y2="111.2" />
+                  <line x1="158" y1="124" x2="222.1" y2="161.0" />
+                  <line x1="158" y1="124" x2="183.3" y2="193.5" />
+                  <line x1="158" y1="124" x2="132.7" y2="193.5" />
+                  <line x1="158" y1="124" x2="93.9" y2="161.0" />
+                  <line x1="158" y1="124" x2="85.1" y2="111.2" />
+                  <line x1="158" y1="124" x2="110.4" y2="67.3" />
+                </g>
+                <circle cx="158" cy="124" r="1.8" fill="#94a3b8" />
+
+                <!-- Pre-Coaching Baseline Polygon -->
+                <polygon
+                  points="158.0,73.7 180.8,96.8 190.1,118.3 197.7,146.9 174.7,169.9 139.8,174.1 117.0,147.7 107.0,115.0 123.8,83.2"
+                  fill="rgba(148, 163, 184, 0.1)"
+                  stroke="#94a3b8"
+                  stroke-width="1.2"
+                  stroke-dasharray="3 2.5"
+                  stroke-linejoin="round"
+                />
+
+                <!-- Active Team Capability Polygon -->
+                <polygon
+                  class="fcs-gold-poly"
+                  points="158.0,55.2 200.3,73.5 225.0,112.2 212.5,155.4 180.0,184.5 135.0,187.3 104.2,155.1 93.9,112.7 115.2,73.0"
+                  fill="url(#fcs-radar-fill)"
+                  stroke="#2563eb"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+
+                <!-- 9 Vertex Nodes (Focal Halo on Active Coaching Dimensions) -->
+                <circle cx="158.0" cy="55.2" r="6" fill="rgba(37, 99, 235, 0.16)" />
+                <circle cx="225.0" cy="112.2" r="6" fill="rgba(37, 99, 235, 0.16)" />
+
+                <circle cx="158.0" cy="55.2" r="3.3" fill="#2563eb" stroke="#ffffff" stroke-width="1.5" />
+                <circle cx="200.3" cy="73.5" r="2.7" fill="#ffffff" stroke="#2563eb" stroke-width="1.7" />
+                <circle cx="225.0" cy="112.2" r="3.3" fill="#2563eb" stroke="#ffffff" stroke-width="1.5" />
+                <circle cx="212.5" cy="155.4" r="2.7" fill="#ffffff" stroke="#2563eb" stroke-width="1.7" />
+                <circle cx="180.0" cy="184.5" r="2.7" fill="#ffffff" stroke="#2563eb" stroke-width="1.7" />
+                <circle cx="135.0" cy="187.3" r="2.7" fill="#ffffff" stroke="#2563eb" stroke-width="1.7" />
+                <circle cx="104.2" cy="155.1" r="2.7" fill="#ffffff" stroke="#2563eb" stroke-width="1.7" />
+                <circle cx="93.9" cy="112.7" r="2.7" fill="#ffffff" stroke="#2563eb" stroke-width="1.7" />
+                <circle cx="115.2" cy="73.0" r="2.7" fill="#ffffff" stroke="#2563eb" stroke-width="1.7" />
+
+                <!-- 9 Perimeter Dimension Labels (Clean, Unnumbered, Outside Frame) -->
+                <rect x="129" y="17" width="58" height="19" rx="5" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1" />
+                <text x="158" y="30.5" text-anchor="middle" fill="#1d4ed8" font-size="10.5" font-weight="700">放大优势</text>
+
+                <text x="215" y="66" text-anchor="start" fill="#334155" font-size="10.5" font-weight="600">化解比价</text>
+
+                <rect x="240" y="101" width="58" height="19" rx="5" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1" />
+                <text x="269" y="114.5" text-anchor="middle" fill="#1d4ed8" font-size="10.5" font-weight="700">阶梯换量</text>
+
+                <text x="232" y="166" text-anchor="start" fill="#334155" font-size="10.5" font-weight="600">助客过会</text>
+                <text x="196" y="214" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="600">说清边界</text>
+                <text x="120" y="214" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="600">严守尾款</text>
+                <text x="84" y="166" text-anchor="end" fill="#334155" font-size="10.5" font-weight="600">深挖需求</text>
+                <text x="75" y="114" text-anchor="end" fill="#334155" font-size="10.5" font-weight="600">摸清买家</text>
+                <text x="101" y="66" text-anchor="end" fill="#334155" font-size="10.5" font-weight="600">实证破冰</text>
+              </svg>
+            </div>
+
+            <!-- Right: Tactical Coaching Feed Card -->
+            <div class="fcs-tactic-card">
+              <div class="fcs-tactic-head">
+                <span class="sui-pill sui-pill--blue">谈单建议：强调自家认证 × 阶梯换量</span>
+                <small>已拦住“白降 10%”</small>
+              </div>
+
+              <div class="fcs-tactic-internal">
+                <small>内部博弈底牌（仅业务与主管可见）</small>
+                <p>锁死 FDA 510(k) 与 24 个月电机质保基准；用「手机×500 + 灭菌锅×40 组合且 50% T/T」换 4% 阶梯返利。</p>
+              </div>
+
+              <div class="fcs-tactic-en">
+                <div class="fcs-tactic-en-top">
+                  <span>READY-TO-SEND ENGLISH</span>
+                  <em>一键填入草稿</em>
+                </div>
+                <p>“For apples-to-apples comparison, our quote includes FDA 510(k) &amp; 24-mo warranty. Bundling 500 handpieces + 40 autoclaves on 50% T/T unlocks a 4% volume rebate.”</p>
+              </div>
+
+              <div class="fcs-tactic-win vs-num">
+                <span>✓ 买手接受组合方案并签回正式 PO</span>
+                <strong>$48,500 · 毛利 36.4%</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =======================================================================
+         STAGE 03: Swiss Optical Darkroom & 288 DPI Laser-Scanned Stamped PI
+         ======================================================================= -->
+    <div class="vs-panel" role="tabpanel" data-fcs-panel="2">
+      <div class="fcs-ed-split">
+        <div class="fcs-ed-copy">
+          <div>
+            <span class="fcs-ed-index">第 3 步 · 1 分钟免手敲做报价单</span>
+            <h3>杂乱聊天加公司老报价表，<br class="fcs-br" />1 分钟变带章英文 PI。</h3>
+            <p>直接上传您用了多年的老报价单模板，原样保留抬头与印章，自动抓聊天语音填单。</p>
+          </div>
+
+          <div class="fcs-ed-foot">
+            <ul class="fcs-ed-specs">
+              <li>发给老外的英文单绝不残留中文字</li>
+              <li>内置 1.2 万海关编码自动算箱数退税</li>
+              <li>支持信用证与报关单证自动核对查错</li>
+            </ul>
+            <div class="fcs-ed-links">
+              <a href="/ai/" class="button button-outline">查看 AI 智能提效 ↗</a>
+              <button
+                type="button"
+                class="fcs-film-btn"
+                data-open-video={vQuote.bgmSrc}
+                data-video-vo={vQuote.voSrc}
+                data-video-vo-label={vQuote.voLabel}
+                data-video-badge={vQuote.badge}
+                data-video-title={vQuote.title}
+                data-video-hint={vQuote.hint}
+                data-video-poster={vQuote.poster}
+              >
+                <Icon name="play" size={12} />
+                观看实机短片
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- World 3: Clean Chat-to-PI Document Stage -->
+        <div class="fcs-stage">
+          <div class="fcs-opt-source vs-num">
+            <span class="fcs-opt-kicker">输入资料 → 自动提取填单</span>
+            <div class="fcs-opt-chips">
+              <span><i class="is-blue"></i>38s 语音确认</span>
+              <span><i class="is-emerald"></i>80 条 WhatsApp</span>
+              <span><i class="is-amber"></i>公司老 Excel 报价表</span>
+            </div>
+            <div class="fcs-opt-hs">
+              <b>HS 9018.49.10</b>
+              <em>退税率 13% · 纯英文无中文残留</em>
+            </div>
+          </div>
+
+          <div class="fcs-vf-wrap">
+            <div class="fcs-a4-sheet vs-num">
+              <div class="fcs-a4-head">
+                <div>
+                  <small>NINGBO MEDTECH EXPORT CO., LTD.</small>
+                  <strong>PROFORMA INVOICE</strong>
+                </div>
+                <div class="fcs-a4-no">
+                  <span>NO. PI-202608</span>
+                  <small>1:1 原样还原公司老模板</small>
+                </div>
+              </div>
+
+              <div class="fcs-a4-meta">
+                <span><b>BUYER:</b> MedPure Dental Inc. (Chicago, US)</span>
+                <span><b>TERMS:</b> FOB SHANGHAI · 50% T/T</span>
+              </div>
+
+              <div class="fcs-a4-thead">
+                <span>ITEM &amp; DESCRIPTION</span>
+                <span>QTY × UNIT</span>
+                <span>AMOUNT</span>
+              </div>
+
+              <div class="fcs-a4-rows">
+                <div class="fcs-a4-row">
+                  <span>01 · LED Fiber-Optic Handpiece</span>
+                  <em>500 PCS × $67.20</em>
+                  <b>$33,600.00</b>
+                </div>
+                <div class="fcs-a4-row">
+                  <span>02 · Class-B Tabletop Autoclave 23L</span>
+                  <em>40 SETS × $372.50</em>
+                  <b>$14,900.00</b>
+                </div>
+              </div>
+
+              <div class="fcs-a4-foot">
+                <div>
+                  <small>TOTAL AMOUNT (FOB SHANGHAI · USD)</small>
+                  <strong>$48,500.00</strong>
+                </div>
+                <!-- Realistic Red Company Export Chop + Blue Signature -->
+                <svg class="fcs-seal-svg" viewBox="0 0 156 76" fill="none" aria-label="原厂印章与签字复刻">
+                  <g class="fcs-chop-group">
+                    <ellipse cx="52" cy="38" rx="44" ry="30" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="2 1" opacity="0.86" />
+                    <ellipse cx="52" cy="38" rx="38" ry="24" stroke="#dc2626" stroke-width="1" opacity="0.65" />
+                    <text x="52" y="34" text-anchor="middle" fill="#dc2626" font-size="7.5" font-weight="800" letter-spacing="0.8">NINGBO MEDTECH</text>
+                    <text x="52" y="45" text-anchor="middle" fill="#dc2626" font-size="7" font-weight="800">AUTHORIZED SEAL</text>
+                  </g>
+                  <path
+                    class="fcs-sig-stroke"
+                    pathLength="100"
+                    d="M22 50 C44 22, 64 58, 88 32 C104 16, 118 52, 144 30"
+                    stroke="#1d4ed8"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =======================================================================
+         STAGE 04: V5 Vault Dual-Screen Column-Level Secret Isolation
+         ======================================================================= -->
+    <div class="vs-panel" role="tabpanel" data-fcs-panel="3">
+      <div class="fcs-ed-split">
+        <div class="fcs-ed-copy">
+          <div>
+            <span class="fcs-ed-index">第 4 步 · 防飞单防私联保密锁</span>
+            <h3>销售看不见工厂底价，<br class="fcs-br" />采购看不见海外客户。</h3>
+            <p>工厂名字、出厂底价与海外买家信息双向彻底隐藏，导出表格或问 AI 也查不到。</p>
+          </div>
+
+          <div class="fcs-ed-foot">
+            <ul class="fcs-ed-specs">
+              <li>业务员问 AI 也套不出工厂名字和底价</li>
+              <li>多人拼柜出货自动隐藏同事客户金额</li>
+              <li>员工调岗或离职立刻收回查看权限</li>
+            </ul>
+            <div class="fcs-ed-links">
+              <a href="/product/quotation/" class="button button-outline">查看比价与底价保密 ↗</a>
+              <button
+                type="button"
+                class="fcs-film-btn"
+                data-open-video={vBoss.bgmSrc}
+                data-video-vo={vBoss.voSrc}
+                data-video-vo-label={vBoss.voLabel}
+                data-video-badge={vBoss.badge}
+                data-video-title={vBoss.title}
+                data-video-hint={vBoss.hint}
+                data-video-poster={vBoss.poster}
+              >
+                <Icon name="play" size={12} />
+                观看实机短片
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- World 4: Clean Dual-Perspective Secret Isolation Stage -->
+        <div class="fcs-stage vs-num">
+          <div class="fcs-vault-top">
+            <span class="fcs-vault-order">#SO-202608 · 同一笔订单两边各自保密</span>
+            <span class="sui-pill sui-pill--emerald">导出表格与问 AI 同步保密</span>
+          </div>
+
+          <div class="fcs-vault-screens">
+            <!-- Left Screen: Sales View -->
+            <div class="fcs-vscreen">
+              <div class="fcs-vscreen-tab is-blue">01 · 销售员屏幕（防私联工厂）</div>
+              <div class="fcs-vrow">
+                <span>海外买家</span>
+                <b>MedPure Dental (US)</b>
+              </div>
+              <div class="fcs-vrow">
+                <span>外销签单额</span>
+                <b>USD 48,500.00</b>
+              </div>
+              <div class="fcs-vrow">
+                <span>供货工厂</span>
+                <em class="fcs-masked">已隐藏（仅显示 #F-02）</em>
+              </div>
+              <div class="fcs-vrow">
+                <span>出厂底价</span>
+                <em class="fcs-masked">对销售彻底隐藏</em>
+              </div>
+            </div>
+
+            <!-- Right Screen: Procurement View -->
+            <div class="fcs-vscreen">
+              <div class="fcs-vscreen-tab is-emerald">02 · 采购跟单屏幕（防撬走买家）</div>
+              <div class="fcs-vrow">
+                <span>海外买家</span>
+                <em class="fcs-masked">对采购彻底隐藏</em>
+              </div>
+              <div class="fcs-vrow">
+                <span>外销签单额</span>
+                <em class="fcs-masked">对采购彻底隐藏</em>
+              </div>
+              <div class="fcs-vrow">
+                <span>供货工厂</span>
+                <b class="is-cyan">宁波精锐医械厂</b>
+              </div>
+              <div class="fcs-vrow">
+                <span>出厂底价</span>
+                <b class="is-cyan">¥218,600.00</b>
+              </div>
+            </div>
+          </div>
+
+          <div class="fcs-vault-foot">
+            <span>✓ 导出 Excel 表格同样隐藏底价</span>
+            <span>✓ 多人拼柜隐藏同事客户金额</span>
+            <span>✓ 调岗离职立刻收回查看权限</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =======================================================================
+         STAGE 05: Bloomberg-Grade Executive Waterfall & 90-Day Cashflow Cockpit
+         ======================================================================= -->
+    <div class="vs-panel" role="tabpanel" data-fcs-panel="4">
+      <div class="fcs-ed-split">
+        <div class="fcs-ed-copy">
+          <div>
+            <span class="fcs-ed-index">第 5 步 · 老板一盘明白账</span>
+            <h3>终结月底两本糊涂账，<br class="fcs-br" />10 秒看清每单真利润。</h3>
+            <p>签了多少合同、银行水单真到账多少、加上退税扣掉运费净赚多少，一眼看清。</p>
+          </div>
+
+          <div class="fcs-ed-foot">
+            <ul class="fcs-ed-specs">
+              <li>确认过的水单禁私删，改账全程留痕</li>
+              <li>成本没录齐标“待核算”，绝不虚报利润</li>
+              <li>未来 90 天资金收支预测 + 早上语音早报</li>
+            </ul>
+            <div class="fcs-ed-links">
+              <a href="/product/insights/" class="button button-outline">查看财务与利润核算 ↗</a>
+              <button
+                type="button"
+                class="fcs-film-btn"
+                data-open-video={vBoss.bgmSrc}
+                data-video-vo={vBoss.voSrc}
+                data-video-vo-label={vBoss.voLabel}
+                data-video-badge={vBoss.badge}
+                data-video-title={vBoss.title}
+                data-video-hint={vBoss.hint}
+                data-video-poster={vBoss.poster}
+                data-video-start="43"
+              >
+                <Icon name="play" size={12} />
+                跳至 00:43 看对账
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- World 5: Clean Financial Waterfall & Cashflow Cockpit -->
+        <div class="fcs-stage vs-num">
+          <div class="fcs-fin-hero">
+            <div>
+              <small>本单到手真净利润（已算退税并扣运费）</small>
+              <div class="fcs-fin-num">
+                <strong>+$15,400</strong>
+                <span class="sui-pill sui-pill--emerald">真实净利率 31.8%</span>
+              </div>
+            </div>
+            <div class="fcs-fin-audit">
+              <span>银行水单 #BK-9921 已核对</span>
+              <small>系统精准对账零误差</small>
+            </div>
+          </div>
+
+          <!-- Precision Closed-Loop Financial Waterfall Chart -->
+          <div class="fcs-waterfall" aria-label="从水单实收到落袋真净利五步瀑布图">
+            <svg class="fcs-wf-svg" viewBox="0 0 536 168" fill="none" role="img" aria-label="订单净利核算瀑布图：水单实收 $48.5k + 出口退税 $2.8k - 工厂采购 $30.8k - 港杂汇差 $5.0k = 落袋真利 +$15.4k">
+              <defs>
+                <linearGradient id="fcs-wf-blue" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#3b82f6" />
+                  <stop offset="100%" stop-color="#1d4ed8" />
+                </linearGradient>
+                <linearGradient id="fcs-wf-cyan" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#06b6d4" />
+                  <stop offset="100%" stop-color="#0284c7" />
+                </linearGradient>
+                <linearGradient id="fcs-wf-slate" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#64748b" />
+                  <stop offset="100%" stop-color="#475569" />
+                </linearGradient>
+                <linearGradient id="fcs-wf-amber" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f59e0b" />
+                  <stop offset="100%" stop-color="#d97706" />
+                </linearGradient>
+                <linearGradient id="fcs-wf-emerald" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#10b981" />
+                  <stop offset="100%" stop-color="#059669" />
+                </linearGradient>
+              </defs>
+
+              <!-- Horizontal Scale Gridlines ($50k / $25k / $0 Baseline) -->
+              <text x="8" y="34" fill="#94a3b8" font-size="9.5" font-weight="600">$50k</text>
+              <line x1="38" y1="31" x2="522" y2="31" stroke="#e2ebf5" stroke-width="1" stroke-dasharray="3 3" />
+
+              <text x="8" y="86" fill="#94a3b8" font-size="9.5" font-weight="600">$25k</text>
+              <line x1="38" y1="83" x2="522" y2="83" stroke="#e2ebf5" stroke-width="1" stroke-dasharray="3 3" />
+
+              <text x="14" y="138" fill="#94a3b8" font-size="9.5" font-weight="600">$0</text>
+              <line x1="38" y1="135" x2="522" y2="135" stroke="#cbd5e1" stroke-width="1.2" />
+
+              <!-- Step Bridge Connector Lines -->
+              <g stroke="#94a3b8" stroke-width="1.15" stroke-dasharray="3 2.5">
+                <line x1="107" y1="35" x2="159" y2="35" />
+                <line x1="205" y1="26" x2="257" y2="26" />
+                <line x1="303" y1="90" x2="355" y2="90" />
+                <line x1="401" y1="103" x2="453" y2="103" />
+              </g>
+
+              <!-- 1. 水单实收: 0 -> $48.5k (y: 35..135, h: 100) -->
+              <rect class="fcs-wf-bar" x="61" y="35" width="46" height="100" rx="5" fill="url(#fcs-wf-blue)" />
+              <text x="84" y="26" text-anchor="middle" fill="#195abc" font-size="11.5" font-weight="700">$48.5k</text>
+              <text x="84" y="156" text-anchor="middle" fill="#475569" font-size="11.5" font-weight="600">水单实收</text>
+
+              <!-- 2. 出口退税: +$2.8k -> peak $51.3k (y: 26..35, h: 9) -->
+              <rect class="fcs-wf-bar" x="159" y="26" width="46" height="9" rx="3.5" fill="url(#fcs-wf-cyan)" />
+              <text x="182" y="18" text-anchor="middle" fill="#0284c7" font-size="11.5" font-weight="700">+$2.8k</text>
+              <text x="182" y="156" text-anchor="middle" fill="#475569" font-size="11.5" font-weight="600">出口退税</text>
+
+              <!-- 3. 工厂采购: -$30.8k -> $20.5k (y: 26..90, h: 64) -->
+              <rect class="fcs-wf-bar" x="257" y="26" width="46" height="64" rx="5" fill="url(#fcs-wf-slate)" />
+              <text x="280" y="18" text-anchor="middle" fill="#475569" font-size="11.5" font-weight="700">-$30.8k</text>
+              <text x="280" y="156" text-anchor="middle" fill="#475569" font-size="11.5" font-weight="600">工厂采购</text>
+
+              <!-- 4. 港杂汇差: -$5.0k -> $15.4k (y: 90..103, h: 13) -->
+              <rect class="fcs-wf-bar" x="355" y="90" width="46" height="13" rx="4" fill="url(#fcs-wf-amber)" />
+              <text x="378" y="82" text-anchor="middle" fill="#b45309" font-size="11.5" font-weight="700">-$5.0k</text>
+              <text x="378" y="156" text-anchor="middle" fill="#475569" font-size="11.5" font-weight="600">港杂汇差</text>
+
+              <!-- 5. 落袋真利: $0 -> +$15.4k (y: 103..135, h: 32) -->
+              <rect x="448" y="98" width="56" height="41" rx="7" fill="rgba(16, 185, 129, 0.1)" />
+              <rect class="fcs-wf-bar" x="453" y="103" width="46" height="32" rx="5" fill="url(#fcs-wf-emerald)" />
+              <rect x="446" y="76" width="60" height="19" rx="5" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1" />
+              <text x="476" y="89.5" text-anchor="middle" fill="#047857" font-size="11.5" font-weight="800">+$15.4k</text>
+              <text x="476" y="156" text-anchor="middle" fill="#047857" font-size="11.5" font-weight="700">落袋真利</text>
+            </svg>
+          </div>
+
+          <!-- Bottom 90-Day Cashflow Sparkline Strip -->
+          <div class="fcs-cashflow-strip">
+            <div>
+              <strong>30–90 天净现金流安全垫预测</strong>
+              <small>已自动扣除下月待付 2 笔工厂尾款与退税账期</small>
+            </div>
+            <svg class="fcs-sparkline" viewBox="0 0 180 42" fill="none" aria-hidden="true">
+              <path class="fcs-spark-area" d="M4 34 L36 28 L68 31 L102 18 L138 14 L174 6 L174 40 L4 40 Z" fill="rgba(16,185,129,0.16)" />
+              <path class="fcs-spark-line" pathLength="100" d="M4 34 L36 28 L68 31 L102 18 L138 14 L174 6" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" />
+              <circle class="fcs-spark-dot" cx="174" cy="6" r="3.5" fill="#34d399" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-fcs-root]');
+  if (root) {
+    const dock = root.querySelector<HTMLElement>('[data-fcs-dock]');
+    const slider = root.querySelector<HTMLElement>('[data-fcs-slider]');
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-fcs-tab]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-fcs-panel]'));
+
+    let activeIdx = 0;
+
+    const syncSlider = () => {
+      const tab = tabs[activeIdx];
+      if (!dock || !slider || !tab) return;
+      dock.classList.add('has-slider');
+      slider.style.width = `${tab.offsetWidth}px`;
+      slider.style.height = `${tab.offsetHeight}px`;
+      slider.style.transform = `translate3d(${tab.offsetLeft}px, ${tab.offsetTop}px, 0)`;
+    };
+
+    const activate = (idx: number) => {
+      activeIdx = idx;
+      tabs.forEach((t, i) => {
+        const on = i === idx;
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-selected', String(on));
+      });
+      panels.forEach((p, i) => {
+        p.classList.toggle('is-active', i === idx);
+      });
+      syncSlider();
+    };
+
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => activate(i));
+    });
+
+    document.querySelectorAll<HTMLElement>('[data-goto-fcs-tab]').forEach((link) => {
+      link.addEventListener('click', () => {
+        const targetIdx = Number(link.dataset.gotoFcsTab || 0);
+        if (!Number.isNaN(targetIdx) && targetIdx >= 0 && targetIdx < tabs.length) {
+          activate(targetIdx);
+        }
+      });
+    });
+
+    syncSlider();
+    window.addEventListener('resize', syncSlider, { passive: true });
+    if ('ResizeObserver' in window && dock) {
+      new ResizeObserver(syncSlider).observe(dock);
+    }
+  }
+</script>
+
+<style>
+  /* --- Sculpted Sliding Pill & Auto-Cruise Thread inside Stage Dock --- */
+  .fcs-dock {
+    position: relative;
+  }
+
+  .fcs-dock-slider {
+    position: absolute;
+    left: 0;
+    top: 0;
+    border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid rgba(11, 15, 25, 0.1);
+    box-shadow:
+      0 6px 18px -6px rgba(11, 15, 25, 0.12),
+      0 1px 2px rgba(11, 15, 25, 0.06);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+    transition:
+      transform 0.36s cubic-bezier(0.16, 1, 0.3, 1),
+      width 0.36s cubic-bezier(0.16, 1, 0.3, 1),
+      height 0.36s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.18s ease;
+  }
+
+  .fcs-dock.has-slider .fcs-dock-slider {
+    opacity: 1;
+  }
+
+  .fcs-dock :global(.vs-dock-tab) {
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .fcs-dock.has-slider :global(.vs-dock-tab.is-active) {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  .fcs-ed-split {
+    display: grid;
+    grid-template-columns: minmax(380px, 0.64fr) minmax(0, 1.36fr);
+    gap: clamp(40px, 3.8vw, 68px);
+    align-items: stretch;
+  }
+
+  .fcs-ed-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 28px;
+    padding: 10px 0;
+    max-width: 480px;
+  }
+
+  .fcs-ed-index {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #2563eb;
+    margin-bottom: 14px;
+  }
+
+  .fcs-ed-copy h3 {
+    margin: 0 0 16px;
+    font-size: clamp(23px, 2.15vw, 30px);
+    font-weight: 660;
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+    color: #070b14;
+  }
+
+  .fcs-ed-copy p {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 370;
+    line-height: 1.78;
+    letter-spacing: 0.008em;
+    color: #475569;
+  }
+
+  .fcs-ed-foot {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .fcs-ed-specs {
+    list-style: none;
+    margin: 0;
+    padding: 18px 0 0;
+    border-top: 1px solid rgba(11, 15, 25, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 13.5px;
+    font-weight: 550;
+    color: #1e293b;
+  }
+
+  .fcs-ed-specs li {
+    position: relative;
+    padding-left: 16px;
+  }
+
+  .fcs-ed-specs li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 7px;
+    height: 2px;
+    background: #2563eb;
+  }
+
+  .fcs-ed-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .fcs-film-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #475569;
+    font-size: 13.5px;
+    font-weight: 600;
+    transition: background 0.16s ease, color 0.16s ease;
+  }
+
+  .fcs-film-btn :global(svg) {
+    fill: currentColor;
+  }
+
+  .fcs-film-btn:hover {
+    background: #f1f5f9;
+    color: #070b14;
+  }
+
+  /* ==========================================================================
+     Unified Clean Dark Stage Base (Consistent Across All 5 Steps)
+     ========================================================================== */
+  .fcs-stage {
+    position: relative;
+    border-radius: 14px;
+    padding: 28px 30px;
+    background: #edf4fc;
+    color: #132943;
+    overflow: hidden;
+    border: 1px solid #d6e3f1;
+    box-shadow: 0 20px 48px -24px rgba(30, 72, 123, 0.12);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+  }
+
+  .fcs-s1-verify {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 16px;
+    border-radius: 10px;
+    background: #f4f8fe;
+    border: 1px solid #d6e3f1;
+  }
+
+  .fcs-s1-buyer {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+
+  .fcs-pulse-cyan {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #38bdf8;
+    flex-shrink: 0;
+  }
+
+  .fcs-s1-buyer strong {
+    display: block;
+    font-size: 14px;
+    color: #132943;
+  }
+
+  .fcs-s1-buyer small {
+    display: block;
+    font-size: 11.5px;
+    color: #195abc;
+    margin-top: 2px;
+  }
+
+  .fcs-s1-stack {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .fcs-s1-inbound {
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: #f4f8fe;
+    border: 1px solid #d6e3f1;
+    margin-right: 28px;
+  }
+
+  .fcs-s1-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 11px;
+    color: #526680;
+    margin-bottom: 6px;
+  }
+
+  .fcs-alert-chip {
+    font-style: normal;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: rgba(239, 68, 68, 0.2);
+    color: #ba3547;
+    font-weight: 700;
+  }
+
+  .fcs-s1-inbound p {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.52;
+    color: #405973;
+  }
+
+  .fcs-s1-inbound mark {
+    background: rgba(239, 68, 68, 0.26);
+    color: #ba3547;
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+
+  .fcs-s1-twin {
+    margin-left: 24px;
+    padding: 16px 18px;
+    border-radius: 12px;
+    background: linear-gradient(160deg, #ffffff 0%, #edf4fc 100%);
+    border: 1px solid rgba(96, 165, 250, 0.45);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      0 18px 36px -12px rgba(30, 72, 123, 0.12);
+  }
+
+  .fcs-s1-twin-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .fcs-twin-badge {
+    font-size: 12px;
+    font-weight: 700;
+    color: #195abc;
+  }
+
+  .fcs-s1-twin p {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: #132943;
+  }
+
+  .fcs-s1-handoff {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid #d6e3f1;
+    font-size: 12px;
+  }
+
+  .fcs-handoff-checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    color: #405973;
+  }
+
+  .fcs-handoff-grade {
+    color: #04745c;
+    font-size: 13px;
+  }
+
+  .fcs-s2-grid {
+    display: grid;
+    grid-template-columns: 0.96fr 1.04fr;
+    gap: 18px;
+    align-items: stretch;
+  }
+
+  .fcs-radar-card {
+    padding: 16px 18px 12px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1px solid #d6e3f1;
+    box-shadow: 0 14px 32px -16px rgba(30, 72, 123, 0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .fcs-radar-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #edf3fa;
+  }
+
+  .fcs-radar-head small {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: 0.04em;
+    color: #195abc;
+    margin-bottom: 2px;
+  }
+
+  .fcs-radar-score {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .fcs-radar-score strong {
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.05;
+    color: #132943;
+    white-space: nowrap;
+  }
+
+  .fcs-radar-score span {
+    font-size: 11px;
+    font-weight: 600;
+    color: #526680;
+  }
+
+  .fcs-radar-delta {
+    font-style: normal;
+    padding: 1.5px 6px;
+    border-radius: 4px;
+    background: rgba(16, 185, 129, 0.14);
+    color: #04745c;
+    font-size: 10.5px;
+    font-weight: 700;
+  }
+
+  .fcs-radar-legend {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #526680;
+    padding-top: 2px;
+  }
+
+  .fcs-radar-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .fcs-radar-legend i {
+    display: inline-block;
+    width: 12px;
+    height: 2px;
+    border-radius: 2px;
+  }
+
+  .fcs-radar-legend .is-now {
+    color: #195abc;
+  }
+
+  .fcs-radar-legend .is-now i {
+    background: #2563eb;
+  }
+
+  .fcs-radar-legend .is-prev i {
+    border-top: 1.5px dashed #94a3b8;
+    height: 0;
+  }
+
+  .fcs-nine-svg {
+    width: 100%;
+    max-width: 320px;
+    margin: 2px auto 0;
+    overflow: visible;
+  }
+
+  .fcs-tactic-card {
+    padding: 18px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1px solid #d6e3f1;
+    box-shadow: 0 18px 38px -14px rgba(30, 72, 123, 0.12);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .fcs-tactic-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .fcs-tactic-head small {
+    font-size: 11.5px;
+    color: #ba3547;
+    font-weight: 650;
+  }
+
+  .fcs-tactic-internal small {
+    display: block;
+    font-size: 11px;
+    color: #995009;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .fcs-tactic-internal p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.52;
+    color: #132943;
+  }
+
+  .fcs-tactic-en {
+    padding: 12px 14px;
+    border-radius: 9px;
+    background: #edf4fc;
+    border: 1px solid rgba(96, 165, 250, 0.28);
+  }
+
+  .fcs-tactic-en-top {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: #526680;
+    margin-bottom: 5px;
+  }
+
+  .fcs-tactic-en-top em {
+    font-style: normal;
+    color: #195abc;
+    font-weight: 700;
+  }
+
+  .fcs-tactic-en p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.52;
+    color: #405973;
+  }
+
+  .fcs-tactic-win {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px;
+    border-radius: 8px;
+    background: rgba(16, 185, 129, 0.16);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    font-size: 12px;
+    color: #04745c;
+  }
+
+  .fcs-tactic-win strong {
+    color: #132943;
+    font-size: 13.5px;
+  }
+
+  .fcs-opt-source {
+    padding: 12px 15px;
+    border-radius: 10px;
+    background: #f4f8fe;
+    border: 1px solid #d6e3f1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .fcs-opt-kicker {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: #195abc;
+  }
+
+  .fcs-opt-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .fcs-opt-chips span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: #ffffff;
+    border: 1px solid #cdddf0;
+    box-shadow: 0 1px 2px rgba(19, 41, 67, 0.04);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #1e3a5f;
+  }
+
+  .fcs-opt-chips span i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .fcs-opt-chips span i.is-blue { background: #3b82f6; }
+  .fcs-opt-chips span i.is-emerald { background: #10b981; }
+  .fcs-opt-chips span i.is-amber { background: #f59e0b; }
+
+  .fcs-opt-hs {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 8px;
+    border-top: 1px solid #d6e3f1;
+    font-size: 11.5px;
+  }
+
+  .fcs-opt-hs b {
+    color: #195abc;
+    font-family: var(--font-mono);
+  }
+
+  .fcs-opt-hs em {
+    font-style: normal;
+    color: #04745c;
+  }
+
+  .fcs-vf-wrap {
+    position: relative;
+  }
+
+  .fcs-a4-sheet {
+    position: relative;
+    z-index: 1;
+    padding: 20px 22px;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #070b14;
+    border-top: 4px solid #1d4ed8;
+    box-shadow: 0 24px 48px -14px rgba(30, 72, 123, 0.12);
+  }
+
+  .fcs-a4-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(11, 15, 25, 0.12);
+  }
+
+  .fcs-a4-head small {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: #64748b;
+  }
+
+  .fcs-a4-head strong {
+    font-size: 17px;
+    font-weight: 800;
+    color: #070b14;
+  }
+
+  .fcs-a4-no {
+    text-align: right;
+  }
+
+  .fcs-a4-no span {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #1d4ed8;
+  }
+
+  .fcs-a4-no small {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    color: #0891b2;
+    font-weight: 700;
+  }
+
+  .fcs-a4-meta {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 9px 0;
+    font-size: 11px;
+    color: #334155;
+    border-bottom: 1px solid rgba(11, 15, 25, 0.08);
+  }
+
+  .fcs-a4-thead {
+    display: grid;
+    grid-template-columns: 1fr auto minmax(78px, auto);
+    gap: 12px;
+    padding: 7px 0 6px;
+    border-bottom: 1px solid rgba(11, 15, 25, 0.12);
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #64748b;
+  }
+
+  .fcs-a4-thead span:last-child {
+    text-align: right;
+  }
+
+  .fcs-a4-rows {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .fcs-a4-row {
+    display: grid;
+    grid-template-columns: 1fr auto minmax(78px, auto);
+    align-items: center;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid rgba(11, 15, 25, 0.08);
+    font-size: 12px;
+    font-weight: 650;
+    color: #0f172a;
+  }
+
+  .fcs-a4-row em {
+    font-style: normal;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #475569;
+    white-space: nowrap;
+  }
+
+  .fcs-a4-row b {
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .fcs-a4-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 10px;
+  }
+
+  .fcs-a4-foot small {
+    display: block;
+    font-size: 10px;
+    color: #64748b;
+  }
+
+  .fcs-a4-foot strong {
+    font-size: 24px;
+    font-weight: 800;
+    color: #070b14;
+  }
+
+  .fcs-seal-svg {
+    width: 116px;
+    height: 56px;
+    transform: rotate(-4deg);
+  }
+
+  /* --- Stage 4: V5 Obsidian Vault Dual-Perspective Stage --- */
+  .fcs-stage--vault {
+    background:
+      radial-gradient(55% 55% at 50% 0%, rgba(16, 185, 129, 0.16) 0%, transparent 70%),
+      linear-gradient(160deg, #edf4fc 0%, #edf4fc 100%);
+  }
+
+  .fcs-vault-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #d6e3f1;
+  }
+
+  .fcs-vault-order {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: #405973;
+  }
+
+  .fcs-vault-screens {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .fcs-vscreen {
+    padding: 16px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1px solid #d6e3f1;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .fcs-vscreen-tab {
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 750;
+    text-align: center;
+  }
+
+  .fcs-vscreen-tab.is-blue {
+    background: rgba(37, 99, 235, 0.09);
+    border: 1px solid rgba(96, 165, 250, 0.4);
+    color: #195abc;
+  }
+
+  .fcs-vscreen-tab.is-emerald {
+    background: rgba(16, 185, 129, 0.22);
+    border: 1px solid rgba(52, 211, 153, 0.45);
+    color: #04745c;
+  }
+
+  .fcs-vrow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 10px;
+    border-radius: 7px;
+    background: #edf4fc;
+    border: 1px solid #d6e3f1;
+    font-size: 12px;
+  }
+
+  .fcs-vrow span {
+    color: #526680;
+    white-space: nowrap;
+  }
+
+  .fcs-vrow b {
+    color: #132943;
+    white-space: nowrap;
+  }
+
+  .fcs-vrow b.is-cyan {
+    color: #195abc;
+  }
+
+  .fcs-masked {
+    font-style: normal;
+    padding: 2.5px 8px;
+    border-radius: 4px;
+    background: #f4f8fe;
+    border: 1px solid #d6e3f1;
+    color: #526680;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .fcs-vault-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid #d6e3f1;
+    font-size: 11.5px;
+    color: #526680;
+  }
+
+  .fcs-fin-hero {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #d6e3f1;
+  }
+
+  .fcs-fin-hero small {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    color: #526680;
+    margin-bottom: 4px;
+  }
+
+  .fcs-fin-num {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .fcs-fin-num strong {
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    color: #132943;
+    line-height: 1;
+  }
+
+  .fcs-fin-audit {
+    text-align: right;
+  }
+
+  .fcs-fin-audit span {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #195abc;
+  }
+
+  .fcs-waterfall {
+    padding: 12px 14px 8px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1px solid #d6e3f1;
+    box-shadow: 0 12px 28px -18px rgba(30, 72, 123, 0.1);
+  }
+
+  .fcs-wf-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+  }
+
+  .fcs-wf-bar {
+    transform-box: fill-box;
+    transform-origin: bottom center;
+  }
+
+  .fcs-cashflow-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 15px;
+    border-radius: 10px;
+    background: rgba(16, 185, 129, 0.09);
+    border: 1px solid rgba(52, 211, 153, 0.25);
+  }
+
+  .fcs-cashflow-strip strong {
+    display: block;
+    font-size: 13px;
+    color: #132943;
+  }
+
+  .fcs-cashflow-strip small {
+    font-size: 11.5px;
+    color: #526680;
+  }
+
+  .fcs-sparkline {
+    width: 186px;
+    height: 38px;
+    flex-shrink: 0;
+    overflow: visible;
+  }
+
+  /* ==========================================================================
+     Calm Tab Reveal Transitions
+     ========================================================================== */
+  :global(.vs-panel.is-active) .fcs-s1-inbound,
+  :global(.vs-panel.is-active) .fcs-s1-twin,
+  :global(.vs-panel.is-active) .fcs-tactic-win {
+    animation: fcsCardSlideUp 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  :global(.vs-panel.is-active) .fcs-wf-bar {
+    animation: fcsBarGrow 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes fcsCardSlideUp {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 6px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes fcsBarGrow {
+    from {
+      opacity: 0.4;
+      transform: scaleY(0.2);
+    }
+    to {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+  }
+
+  @media (max-width: 1020px) {
+    .fcs-ed-copy {
+      max-width: none;
+    }
+    .fcs-ed-split,
+    .fcs-s2-grid,
+    .fcs-vault-screens {
+      grid-template-columns: 1fr;
+    }
+    .fcs-s1-inbound { margin-right: 0; }
+    .fcs-s1-twin { margin-left: 0; }
+  }
+
+  @media (max-width: 600px) {
+    .fcs-stage {
+      padding: 18px;
+    }
+    .fcs-br {
+      display: none;
+    }
+    .fcs-a4-thead {
+      display: none;
+    }
+    .fcs-a4-row {
+      grid-template-columns: 1fr auto;
+      row-gap: 2px;
+    }
+    .fcs-a4-row em {
+      grid-column: 1;
+      grid-row: 2;
+      font-size: 11px;
+    }
+    .fcs-a4-row b {
+      grid-column: 2;
+      grid-row: 1 / 3;
+    }
+  }
+</style>

@@ -1,0 +1,228 @@
+<!doctype html>
+<html
+  lang="zh-CN"
+  data-composition-variables='[
+    {"id":"color-darkroom","type":"color","label":"光学暗房底色","default":"#090910"},
+    {"id":"color-desk","type":"color","label":"工程制图纸底色","default":"#F8FAFC"},
+    {"id":"color-violet","type":"color","label":"光电紫主色","default":"#7C3AED"},
+    {"id":"color-cyan","type":"color","label":"光学激光青","default":"#22D3EE"},
+    {"id":"color-emerald","type":"color","label":"原子落账绿","default":"#059669"},
+    {"id":"brand-name","type":"string","label":"品牌名称","default":"SailAI"},
+    {"id":"cta-label","type":"string","label":"片尾行动按钮","default":"带老报价样单现场实测 →"},
+    {"id":"site-url","type":"string","label":"官网网址","default":"sailcrm.cn"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>SailAI V4 · AI 极速制单与智能审单光学引擎</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Noto Sans SC";
+        src: url("assets/fonts/NotoSansSC-VF.ttf") format("truetype");
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "DingTalk JinBuTi";
+        src: url("assets/fonts/DingTalk-JinBuTi.ttf") format("truetype");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #090910;
+        font-family: "Outfit", "Noto Sans SC", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="65.70"
+      data-width="1920"
+      data-height="1080"
+      data-fps="30"
+    >
+      <!-- Frame 0 Dedicated High-CTR Cover Poster (0.000 - 0.033s, 1st frame @ 30fps) -->
+      <img
+        id="poster-cover-frame"
+        class="clip"
+        src="assets/images/cover.jpg"
+        alt=""
+        data-start="0"
+        data-duration="0.033"
+        data-track-index="9"
+        data-track-kind="graphics"
+        data-layout-ignore
+        style="position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; z-index: 999; pointer-events: none"
+      />
+
+      <!-- Scene 1: Optical Darkroom Pain Fragment Capture & Viewfinder Laser Lock (0.00 - 14.16s) -->
+      <div
+        id="s1-optical-capture"
+        class="clip"
+        data-composition-id="s1-optical-capture"
+        data-composition-src="compositions/s1-optical-capture.html"
+        data-start="0"
+        data-duration="14.16"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Scene 2: SailPrint 288-DPI 1:1 Legacy Template Reverse Restore + Red Seal (14.16 - 25.14s) -->
+      <div
+        id="s2-sailprint-restore"
+        class="clip"
+        data-composition-id="s2-sailprint-restore"
+        data-composition-src="compositions/s2-sailprint-restore.html"
+        data-start="14.16"
+        data-duration="10.98"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Scene 3: Engineering Paper Desk — Multimodal Prefill + 2026 Customs DB + Dark Immutable Action Card (25.14 - 41.00s) -->
+      <div
+        id="s3-multimodal-quote"
+        class="clip"
+        data-composition-id="s3-multimodal-quote"
+        data-composition-src="compositions/s3-multimodal-quote.html"
+        data-start="25.14"
+        data-duration="15.86"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Scene 4: Engineering Paper Desk — Zero-Truncation 6-Doc L/C Traffic-Light Cross-Audit + Twin 0-Token Guards (41.00 - 56.10s) -->
+      <div
+        id="s4-lc-audit-shield"
+        class="clip"
+        data-composition-id="s4-lc-audit-shield"
+        data-composition-src="compositions/s4-lc-audit-shield.html"
+        data-start="41.00"
+        data-duration="15.10"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Scene 5: Optical Darkroom Closing — Mechanical Split-Flap 40:00 -> 00:58 Reversal + Sail✦CRM + CTA (56.10 - 65.70s) -->
+      <div
+        id="s5-closing"
+        class="clip"
+        data-composition-id="s5-closing"
+        data-composition-src="compositions/s5-closing.html"
+        data-start="56.10"
+        data-duration="9.60"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Track 2: Doubao Seed-TTS 3.0 Phrase-Level Narrated Master Clock (8 Clips, Strictly Non-Overlapping) -->
+      <audio id="vo-s1a" class="clip" src="assets/vo/male/vo-s1a.mp3" data-timeline-role="voiceover" data-start="0.22" data-duration="5.816" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo-s1b" class="clip" src="assets/vo/male/vo-s1b.mp3" data-timeline-role="voiceover" data-start="6.52" data-duration="6.64" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo-s2" class="clip" src="assets/vo/male/vo-s2.mp3" data-timeline-role="voiceover" data-start="14.40" data-duration="8.923" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo-s3a" class="clip" src="assets/vo/male/vo-s3a.mp3" data-timeline-role="voiceover" data-start="25.38" data-duration="7.238" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo-s3b" class="clip" src="assets/vo/male/vo-s3b.mp3" data-timeline-role="voiceover" data-start="33.68" data-duration="6.377" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo-s4a" class="clip" src="assets/vo/male/vo-s4a.mp3" data-timeline-role="voiceover" data-start="41.24" data-duration="7.437" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo-s4b" class="clip" src="assets/vo/male/vo-s4b.mp3" data-timeline-role="voiceover" data-start="49.94" data-duration="4.926" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo-s5" class="clip" src="assets/vo/male/vo-s5.mp3" data-timeline-role="voiceover" data-start="56.36" data-duration="7.753" data-track-index="2" data-volume="1"></audio>
+
+      <!-- Track 3: 101.1 BPM Crisp Funk Guitar & Brass Groove (Funkorama) with 75 Hz HP + 2.6 kHz Vocal Clarity Pocket & Ducking Automation -->
+      <audio
+        id="bgm-funkorama"
+        class="clip"
+        src="assets/bgm/funkorama.mp3"
+        data-timeline-role="music"
+        data-start="0"
+        data-duration="65.70"
+        data-track-index="3"
+        data-volume="1"
+        data-fade-in="0.12"
+        data-fx-chain="{&quot;version&quot;:1,&quot;nodes&quot;:[{&quot;type&quot;:&quot;highpass&quot;,&quot;id&quot;:&quot;hp75&quot;,&quot;label&quot;:&quot;Sub rumble cut&quot;,&quot;params&quot;:{&quot;frequency&quot;:75}},{&quot;type&quot;:&quot;peaking&quot;,&quot;id&quot;:&quot;vo_pocket&quot;,&quot;label&quot;:&quot;Vocal clarity pocket&quot;,&quot;params&quot;:{&quot;frequency&quot;:2600,&quot;gain&quot;:-3.8,&quot;q&quot;:1}}]}"
+        data-automation="{&quot;version&quot;:1,&quot;lanes&quot;:[{&quot;target&quot;:&quot;volume&quot;,&quot;points&quot;:[{&quot;t&quot;:0,&quot;v&quot;:0.24},{&quot;t&quot;:0.08,&quot;v&quot;:0.24},{&quot;t&quot;:0.2,&quot;v&quot;:0.14},{&quot;t&quot;:13.2,&quot;v&quot;:0.14},{&quot;t&quot;:13.78,&quot;v&quot;:0.2},{&quot;t&quot;:14.26,&quot;v&quot;:0.14},{&quot;t&quot;:24.08,&quot;v&quot;:0.14},{&quot;t&quot;:24.7,&quot;v&quot;:0.2},{&quot;t&quot;:25.24,&quot;v&quot;:0.14},{&quot;t&quot;:40.1,&quot;v&quot;:0.14},{&quot;t&quot;:40.66,&quot;v&quot;:0.2},{&quot;t&quot;:41.1,&quot;v&quot;:0.14},{&quot;t&quot;:55.2,&quot;v&quot;:0.14},{&quot;t&quot;:55.76,&quot;v&quot;:0.2},{&quot;t&quot;:56.22,&quot;v&quot;:0.14},{&quot;t&quot;:64.18,&quot;v&quot;:0.14},{&quot;t&quot;:64.48,&quot;v&quot;:0.28},{&quot;t&quot;:64.92,&quot;v&quot;:0.28},{&quot;t&quot;:65.7,&quot;v&quot;:0}]}]}"
+      ></audio>
+
+      <!-- Track 4 & 5: Non-Overlapping Causal Optical & Mechanical UI SFX (+0.033s after visual beat, subtle 0.26-0.42 level) -->
+      <!-- Scene 1 SFX (0.00 - 14.16s) -->
+      <audio id="sfx-s1-open" class="clip" src="assets/sfx/pop.mp3" data-start="0.04" data-duration="0.50" data-track-index="4" data-volume="0.30"></audio>
+      <audio id="sfx-s1-alarm" class="clip" src="assets/sfx/error.mp3" data-start="3.93" data-duration="0.68" data-track-index="4" data-volume="0.28"></audio>
+      <audio id="sfx-s1-lock" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="6.25" data-duration="1.25" data-track-index="5" data-volume="0.40"></audio>
+      <audio id="sfx-s1-hud" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="6.28" data-duration="0.48" data-track-index="4" data-volume="0.36"></audio>
+      <audio id="sfx-s1-laser" class="clip" src="assets/sfx/sparkle.mp3" data-start="6.88" data-duration="1.30" data-track-index="4" data-volume="0.28"></audio>
+      <audio id="sfx-s1-snap" class="clip" src="assets/sfx/ping.mp3" data-start="7.98" data-duration="0.80" data-track-index="5" data-volume="0.32"></audio>
+      <audio id="sfx-s1-zoom" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="13.71" data-duration="0.45" data-track-index="4" data-volume="0.38"></audio>
+
+      <!-- Scene 2 SFX (14.16 - 25.14s) -->
+      <audio id="sfx-s2-enter" class="clip" src="assets/sfx/pop.mp3" data-start="14.29" data-duration="0.50" data-track-index="5" data-volume="0.32"></audio>
+      <audio id="sfx-s2-strike" class="clip" src="assets/sfx/click.mp3" data-start="15.29" data-duration="0.32" data-track-index="4" data-volume="0.28"></audio>
+      <audio id="sfx-s2-laser" class="clip" src="assets/sfx/sparkle.mp3" data-start="16.24" data-duration="1.35" data-track-index="4" data-volume="0.28"></audio>
+      <audio id="sfx-s2-cn" class="clip" src="assets/sfx/ping.mp3" data-start="18.81" data-duration="0.80" data-track-index="4" data-volume="0.28"></audio>
+      <audio id="sfx-s2-seal" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="21.04" data-duration="1.10" data-track-index="5" data-volume="0.38"></audio>
+      <audio id="sfx-s2-chime" class="clip" src="assets/sfx/chime.mp3" data-start="21.21" data-duration="1.25" data-track-index="4" data-volume="0.30"></audio>
+      <audio id="sfx-s2-expand" class="clip" src="assets/sfx/whoosh.mp3" data-start="24.61" data-duration="0.50" data-track-index="4" data-volume="0.38"></audio>
+
+      <!-- Scene 3 SFX (25.14 - 41.00s) -->
+      <audio id="sfx-s3-desk" class="clip" src="assets/sfx/pop.mp3" data-start="25.23" data-duration="0.50" data-track-index="5" data-volume="0.30"></audio>
+      <audio id="sfx-s3-m1" class="clip" src="assets/sfx/ping.mp3" data-start="27.52" data-duration="0.80" data-track-index="4" data-volume="0.28"></audio>
+      <audio id="sfx-s3-m2" class="clip" src="assets/sfx/ping.mp3" data-start="30.02" data-duration="0.80" data-track-index="4" data-volume="0.28"></audio>
+      <audio id="sfx-s3-m3" class="clip" src="assets/sfx/notification.mp3" data-start="31.62" data-duration="0.85" data-track-index="5" data-volume="0.26"></audio>
+      <audio id="sfx-s3-modal" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="33.37" data-duration="0.48" data-track-index="4" data-volume="0.36"></audio>
+      <audio id="sfx-s3-click" class="clip" src="assets/sfx/click.mp3" data-start="37.87" data-duration="0.32" data-track-index="4" data-volume="0.40"></audio>
+      <audio id="sfx-s3-done" class="clip" src="assets/sfx/chime.mp3" data-start="37.95" data-duration="1.30" data-track-index="5" data-volume="0.32"></audio>
+      <audio id="sfx-s3-slide" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="40.59" data-duration="0.40" data-track-index="4" data-volume="0.38"></audio>
+
+      <!-- Scene 4 SFX (41.00 - 56.10s) -->
+      <audio id="sfx-s4-open" class="clip" src="assets/sfx/pop.mp3" data-start="41.09" data-duration="0.50" data-track-index="5" data-volume="0.30"></audio>
+      <audio id="sfx-s4-green" class="clip" src="assets/sfx/ping.mp3" data-start="42.38" data-duration="0.80" data-track-index="4" data-volume="0.28"></audio>
+      <audio id="sfx-s4-amber" class="clip" src="assets/sfx/notification.mp3" data-start="43.68" data-duration="0.85" data-track-index="4" data-volume="0.26"></audio>
+      <audio id="sfx-s4-red" class="clip" src="assets/sfx/error.mp3" data-start="45.08" data-duration="0.68" data-track-index="5" data-volume="0.30"></audio>
+      <audio id="sfx-s4-red-impact" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="45.67" data-duration="1.10" data-track-index="4" data-volume="0.36"></audio>
+      <audio id="sfx-s4-g1" class="clip" src="assets/sfx/pop.mp3" data-start="49.65" data-duration="0.50" data-track-index="4" data-volume="0.32"></audio>
+      <audio id="sfx-s4-g2" class="clip" src="assets/sfx/pop.mp3" data-start="49.91" data-duration="0.50" data-track-index="5" data-volume="0.32"></audio>
+      <audio id="sfx-s4-shutter" class="clip" src="assets/sfx/whoosh.mp3" data-start="55.71" data-duration="0.38" data-track-index="4" data-volume="0.38"></audio>
+
+      <!-- Scene 5 SFX (56.10 - 65.70s) -->
+      <audio id="sfx-s5-brand" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="56.21" data-duration="1.10" data-track-index="5" data-volume="0.36"></audio>
+      <audio id="sfx-s5-flip" class="clip" src="assets/sfx/click.mp3" data-start="58.51" data-duration="0.32" data-track-index="4" data-volume="0.36"></audio>
+      <audio id="sfx-s5-sparkle" class="clip" src="assets/sfx/sparkle.mp3" data-start="58.57" data-duration="1.25" data-track-index="5" data-volume="0.28"></audio>
+      <audio id="sfx-s5-click" class="clip" src="assets/sfx/click.mp3" data-start="64.25" data-duration="0.32" data-track-index="4" data-volume="0.42"></audio>
+      <audio id="sfx-s5-chime" class="clip" src="assets/sfx/chime.mp3" data-start="64.31" data-duration="1.30" data-track-index="5" data-volume="0.36"></audio>
+    </div>
+
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,332 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/NotoSansSC-VF.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/Montserrat-Medium.ttf") format("truetype");
+      font-weight: 500 600;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/Montserrat-ExtraBold.ttf") format("truetype");
+      font-weight: 700 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #f6f9ff;
+      font-family: "Noto Sans SC", "Montserrat", sans-serif;
+      color: #0f172a;
+    }
+    #s6c-pearl {
+      position: absolute;
+      inset: -32px;
+      width: 1984px;
+      height: 1144px;
+      object-fit: cover;
+      opacity: 0.84;
+      pointer-events: none;
+      z-index: 0;
+    }
+    #s6c-vid-wrap {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+    #s6c-hq-vid {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+    }
+    .s6c-daylight-matte {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(
+          90deg,
+          #f6f9ff 0%,
+          rgba(246, 249, 255, 0.99) 46%,
+          rgba(246, 249, 255, 0.94) 56%,
+          rgba(246, 249, 255, 0.24) 68%,
+          rgba(246, 249, 255, 0) 78%
+        ),
+        linear-gradient(
+          180deg,
+          rgba(246, 249, 255, 0.34) 0%,
+          transparent 20%,
+          transparent 82%,
+          rgba(246, 249, 255, 0.42) 100%
+        );
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    #s6c-stage {
+      position: absolute;
+      left: 96px;
+      top: 0;
+      bottom: 0;
+      width: 1020px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 26px;
+      z-index: 10;
+    }
+
+    .s6c-kicker {
+      padding: 9px 26px;
+      border-radius: 999px;
+      background: #edf4ff;
+      border: 1.5px solid #93c5fd;
+      color: #1e40af;
+      font-size: 29px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .s6c-headline {
+      font-size: 62px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.24;
+      text-align: left;
+      color: #0f172a;
+      white-space: nowrap;
+      margin-bottom: 6px;
+    }
+    .s6c-hl-wrap {
+      position: relative;
+      display: inline-block;
+      color: #1d4ed8;
+    }
+    .s6c-underline-svg {
+      position: absolute;
+      left: -6px;
+      right: -6px;
+      bottom: -16px;
+      width: calc(100% + 12px);
+      height: 18px;
+      pointer-events: none;
+    }
+
+    .s6c-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .s6c-mark {
+      width: 108px;
+      height: 108px;
+      border-radius: 28px;
+      background: linear-gradient(155deg, #ffffff 0%, #eff6ff 100%);
+      border: 2px solid #cedbec;
+      box-shadow:
+        0 26px 56px -16px rgba(36, 109, 228, 0.32),
+        0 0 0 10px rgba(36, 109, 228, 0.06);
+      display: grid;
+      place-items: center;
+    }
+    .s6c-wordmark {
+      font-family: "Montserrat", sans-serif;
+      font-size: 90px;
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      color: #0f172a;
+      line-height: 1;
+    }
+    .s6c-wordmark span {
+      color: #246de4;
+    }
+
+    .s6c-proof-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .s6c-ppill {
+      padding: 8px 20px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1.5px solid #bfd1e8;
+      color: #0f172a;
+      font-size: 29px;
+      font-weight: 700;
+      box-shadow: 0 10px 24px -10px rgba(15, 23, 42, 0.12);
+      white-space: nowrap;
+    }
+
+    .s6c-cta-wrap {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 18px;
+      margin-top: 6px;
+    }
+    #s6c-cta-btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+      padding: 22px 46px;
+      border-radius: 999px;
+      background: linear-gradient(110deg, #1d4ed8 0%, #3b6fd8 52%, #575cd1 100%);
+      color: #ffffff;
+      font-size: 35px;
+      font-weight: 800;
+      box-shadow:
+        0 26px 56px -12px rgba(36, 109, 228, 0.56),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.36);
+      white-space: nowrap;
+    }
+    #s6c-sheen {
+      position: absolute;
+      top: -20px;
+      bottom: -20px;
+      width: 100px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.44), transparent);
+      pointer-events: none;
+    }
+    .s6c-url {
+      padding: 20px 28px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1.5px solid #bfd1e8;
+      box-shadow: 0 14px 30px -12px rgba(15, 23, 42, 0.14);
+      font-family: "Montserrat", sans-serif;
+      font-size: 31px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    #s6c-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 58px;
+      height: 58px;
+      z-index: 25;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 14px rgba(15, 23, 42, 0.3));
+    }
+  </style>
+
+  <div id="root" data-composition-id="s6-closing" data-width="1920" data-height="1080">
+    <img id="s6c-pearl" src="assets/images/bg_light_silk_pearl.jpg" alt="" data-layout-ignore />
+    <div id="s6c-vid-wrap" data-layout-allow-overflow>
+      <video
+        id="s6c-hq-vid"
+        class="clip"
+        src="assets/videos/s5-sunlit-trade-hq.mp4"
+        muted
+        playsinline
+        data-start="0"
+        data-duration="6.4"
+        data-playback-rate="0.92"
+        data-hf-media-start-basis="local"
+        data-track-index="1"
+      ></video>
+    </div>
+    <div class="s6c-daylight-matte" data-layout-ignore></div>
+
+    <div id="s6c-stage" data-hold>
+      <span id="s6c-kicker" class="s6c-kicker">成熟外贸底座 · 业务变化迅速响应 · 100% 独立私有库</span>
+
+      <div id="s6c-lockup" class="s6c-lockup">
+        <div id="s6c-mark" class="s6c-mark">
+          <svg viewBox="218 158 598 542" fill="none" width="72" height="72">
+            <path id="s6c-sail-1" d="M319.90 401.91C369.05 427.55 399.15 481.83 389.51 537.78C376.06 615.82 297.40 635.70 229.92 623.10C282.02 560.38 331.29 487.91 319.90 401.91Z" fill="#9582F6" />
+            <path id="s6c-sail-2" d="M363.40 295.05C457.95 320.91 541.56 409.84 521.66 513.45C504.15 604.68 411.26 651.16 326.55 660.10C442.08 569.61 424.54 411.95 363.40 295.05Z" fill="#575CD1" />
+            <path id="s6c-sail-3" d="M425.40 170.75C519.21 198.03 609.43 245.01 679.09 314.11C741.17 375.68 824.82 468.46 801.30 557.00C767.60 683.86 530.52 675.96 416.00 686.70C510.03 634.03 555.80 545.46 537.35 437.00C521.09 341.42 485.82 247.08 425.40 170.75Z" fill="#276AED" />
+          </svg>
+        </div>
+        <div id="s6c-wordmark" class="s6c-wordmark">Sail<span>CRM</span></div>
+      </div>
+
+      <div id="s6c-headline" class="s6c-headline">
+        不用漫长等外包，<br />让系统<span class="s6c-hl-wrap">迅速响应每一次业务变化<svg class="s6c-underline-svg" viewBox="0 0 580 20" fill="none" data-layout-ignore><path id="s6c-brush" d="M 8 14 Q 290 3, 572 12" stroke="#246DE4" stroke-width="6" stroke-linecap="round" opacity="0.78" /></svg></span>
+      </div>
+
+      <div id="s6c-proof-pills" class="s6c-proof-pills">
+        <span class="s6c-ppill">顾问 15 分钟内响应</span>
+        <span class="s6c-ppill">改表单 / 老样单当天生效</span>
+        <span class="s6c-ppill">1–2 周独立私有库上线</span>
+      </div>
+
+      <div class="s6c-cta-wrap">
+        <div id="s6c-cta-btn">
+          <div id="s6c-sheen" data-layout-ignore></div>
+          <span data-var-text="cta-label">申请 7 天独立私有体验环境</span>
+          <span>→</span>
+        </div>
+        <div id="s6c-url" class="s6c-url" data-var-text="site-url">sailcrm.cn</div>
+      </div>
+    </div>
+
+    <svg id="s6c-cursor" viewBox="0 0 48 48" fill="none" data-layout-ignore>
+      <path d="M9 5L38 22.5L23.5 26.2L17.2 41L9 5Z" fill="#0F172A" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" />
+    </svg>
+  </div>
+
+  <script>
+    const brushEl = document.getElementById("s6c-brush");
+    const brushLen = brushEl ? brushEl.getTotalLength() : 570;
+    gsap.set("#s6c-vid-wrap", { scale: 1.06 });
+    gsap.set("#s6c-brush", { strokeDasharray: brushLen, strokeDashoffset: brushLen, autoAlpha: 0 });
+    gsap.set("#s6c-lockup", { autoAlpha: 0, y: 20 });
+    gsap.set("#s6c-headline", { autoAlpha: 0, y: 22 });
+    gsap.set("#s6c-proof-pills", { autoAlpha: 0, y: 16 });
+    gsap.set("#s6c-cta-btn", { autoAlpha: 0, y: 18, scale: 0.94 });
+    gsap.set("#s6c-url", { autoAlpha: 0, y: 18 });
+    gsap.set("#s6c-cursor", { autoAlpha: 0, x: 860, y: 950 });
+    gsap.set("#s6c-sheen", { x: -180, skewX: -24 });
+
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s6c-pearl", { scale: 1.04 }, { scale: 1.0, duration: 6.4, ease: "none" }, 0);
+    tl.fromTo("#s6c-vid-wrap", { scale: 1.06 }, { scale: 1.0, duration: 6.4, ease: "power1.out" }, 0);
+
+    tl.fromTo("#s6c-kicker", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.32, ease: "power4.out" }, 0.05);
+    tl.fromTo("#s6c-lockup", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.38, ease: "expo.out", immediateRender: false }, 0.16);
+    tl.fromTo(["#s6c-sail-1", "#s6c-sail-2", "#s6c-sail-3"], { opacity: 0, x: -18 }, { opacity: 1, x: 0, duration: 0.28, stagger: 0.06, ease: "power4.out", immediateRender: false }, 0.20);
+
+    tl.fromTo("#s6c-headline", { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.40, ease: "power4.out", immediateRender: false }, 0.44);
+    tl.fromTo("#s6c-brush", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.04, immediateRender: false }, 0.78);
+    tl.fromTo("#s6c-brush", { strokeDashoffset: brushLen }, { strokeDashoffset: 0, duration: 0.44, ease: "power3.out", immediateRender: false }, 0.80);
+
+    tl.fromTo("#s6c-proof-pills", { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.36, ease: "power4.out", immediateRender: false }, 1.18);
+    tl.fromTo("#s6c-cta-btn", { autoAlpha: 0, y: 18, scale: 0.94 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.38, ease: "back.out(1.5)", immediateRender: false }, 1.50);
+    tl.fromTo("#s6c-url", { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.32, ease: "power3.out", immediateRender: false }, 1.66);
+
+    // 2.90s local: Hero cursor clicks CTA button -> >3.4s clean hold!
+    tl.fromTo("#s6c-cursor", { autoAlpha: 0, x: 860, y: 950 }, { autoAlpha: 1, x: 632, y: 782, duration: 0.52, ease: "power2.inOut", immediateRender: false }, 2.32);
+    tl.to("#s6c-cursor", { scale: 0.84, duration: 0.08, ease: "power2.in" }, 2.90);
+    tl.to("#s6c-cta-btn", { scale: 0.96, duration: 0.08, ease: "power2.in" }, 2.90);
+    tl.to("#s6c-cursor", { scale: 1, duration: 0.14, ease: "back.out(1.8)" }, 2.98);
+    tl.to("#s6c-cta-btn", { scale: 1, duration: 0.16, ease: "back.out(1.8)" }, 2.98);
+    tl.fromTo("#s6c-sheen", { x: -180 }, { x: 820, duration: 0.68, ease: "power2.inOut", immediateRender: false }, 2.94);
+    tl.to("#s6c-cursor", { autoAlpha: 0, x: 682, y: 836, duration: 0.32, ease: "power2.in" }, 3.34);
+
+    window.__timelines["s6-closing"] = tl;
+  </script>
+</template>

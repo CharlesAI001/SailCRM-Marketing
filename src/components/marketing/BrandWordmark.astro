@@ -1,0 +1,37 @@
+---
+interface Props {
+  height?: number;
+  class?: string;
+  tone?: 'auto' | 'light' | 'dark';
+  idPrefix?: string;
+}
+const { height = 38, class: className = '', tone = 'auto' } = Astro.props;
+const lightWidth = Math.round((height * 852) / 212);
+const darkWidth = Math.round((height * 922) / 240);
+---
+
+<span class={`sail-wordmark ${className}`.trim()} style={`--bw-h:${height}px;`} data-tone={tone}>
+  {tone !== 'dark' && (
+    <img
+      class="bw-img bw-img--light"
+      src="/images/brand/sailai-suffix-horizontal.svg?v=2"
+      alt="SailAI"
+      width={lightWidth}
+      height={height}
+      draggable="false"
+      decoding="async"
+    />
+  )}
+  {tone !== 'light' && (
+    <img
+      class="bw-img bw-img--dark"
+      src="/images/brand/sailai-navigation.svg"
+      alt={tone === 'dark' ? 'SailAI' : ''}
+      aria-hidden={tone === 'dark' ? undefined : 'true'}
+      width={darkWidth}
+      height={height}
+      draggable="false"
+      decoding="async"
+    />
+  )}
+</span>

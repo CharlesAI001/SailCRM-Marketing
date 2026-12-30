@@ -1,0 +1,33 @@
+node_modules/
+dist/
+.astro/
+/artifacts/
+/data/
+.env
+.env.*
+!.env.example
+*.sqlite*
+
+# macOS & temporary files
+.DS_Store
+*.bak
+*.log
+
+# Large audio/video & archive binaries (stored separately outside Git)
+*.mp4
+*.mov
+*.webm
+*.mp3
+*.wav
+*.m4a
+*.aac
+*.flac
+*.ogg
+*.zip
+
+# HyperFrames render caches & offline video asset binaries
+.hyperframes/
+videos/**/renders/
+videos/**/assets/
+videos/reference-assets/
+videos/_toolkit/fonts/

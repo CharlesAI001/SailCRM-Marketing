@@ -1,0 +1,630 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/NotoSansSC-VF.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "DouyinSans";
+      src: url("assets/fonts/DouyinSansBold.otf") format("opentype");
+      font-weight: 700 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "MontserratCustom";
+      src: url("assets/fonts/Montserrat-ExtraBold.ttf") format("truetype");
+      font-weight: 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    /* PEARL BLUEPRINT DAYLIGHT STUDIO (Clean Engineering Daylight for High-Craft Export Document!) */
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #edf3fc;
+      font-family: "Noto Sans SC", sans-serif;
+      color: #0b1528;
+    }
+    .s4-grid-light {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(960px 560px at 50% 54%, rgba(191, 219, 254, 0.55) 0%, transparent 70%),
+        linear-gradient(rgba(37, 99, 235, 0.075) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(37, 99, 235, 0.075) 1px, transparent 1px);
+      background-size: 100% 100%, 56px 56px, 56px 56px;
+      pointer-events: none;
+    }
+
+    .s4-topbar {
+      position: absolute;
+      left: 112px;
+      right: 112px;
+      top: 118px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 20;
+    }
+    .s4-subpill {
+      padding: 8px 24px;
+      border-radius: 999px;
+      background: #dbeafe;
+      border: 1.5px solid #93c5fd;
+      color: #1e3a8a;
+      font-size: 29px;
+      font-weight: 800;
+    }
+    .s4-mask-h {
+      overflow: hidden;
+      padding-bottom: 6px;
+    }
+    #s4-title {
+      font-family: "DouyinSans", "Noto Sans SC", sans-serif;
+      font-size: 46px;
+      font-weight: 900;
+      color: #0b1528;
+    }
+    #s4-title span {
+      color: #1d4ed8;
+    }
+
+    /* Left Multimodal Input Chips + Solid Docked Photon Conduits (Zero Broken Mid-Air Lines!) */
+    #s4-sources {
+      position: absolute;
+      left: 112px;
+      top: 342px;
+      width: 456px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      z-index: 16;
+    }
+    .s4-src-pill {
+      padding: 26px 28px;
+      border-radius: 26px;
+      background: #0b1a36;
+      border: 2px solid #3b82f6;
+      box-shadow: 0 28px 56px -16px rgba(15, 23, 42, 0.35);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .s4-src-ico {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: rgba(56, 189, 248, 0.18);
+      border: 1.5px solid #38bdf8;
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+    .s4-src-lbl {
+      font-size: 33px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .s4-photon-svg {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    /* 2.5D Optical Stage for High-Craft Export PROFORMA INVOICE */
+    .s4-3d-rig {
+      position: absolute;
+      inset: 0;
+      perspective: 1400px;
+      z-index: 14;
+    }
+    #s4-pi-stage {
+      position: absolute;
+      left: 500px;
+      top: 196px;
+      width: 920px;
+      height: 826px;
+      transform-style: preserve-3d;
+    }
+    .s4-vf {
+      position: absolute;
+      width: 54px;
+      height: 54px;
+      border-color: #2563eb;
+      border-style: solid;
+      pointer-events: none;
+      z-index: 18;
+    }
+    .s4-tl { top: -14px; left: -14px; border-width: 5px 0 0 5px; border-radius: 14px 0 0 0; }
+    .s4-tr { top: -14px; right: -14px; border-width: 5px 5px 0 0; border-radius: 0 14px 0 0; }
+    .s4-bl { bottom: -14px; left: -14px; border-width: 0 0 5px 5px; border-radius: 0 0 0 14px; }
+    .s4-br { bottom: -14px; right: -14px; border-width: 0 5px 5px 0; border-radius: 0 0 14px 0; }
+
+    #s4-paper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 28px;
+      border: 2px solid #bfdbfe;
+      border-top: 12px solid #1d4ed8;
+      background: #ffffff;
+      color: #0f172a;
+      padding: 30px 42px 32px;
+      box-shadow: 0 44px 96px -22px rgba(15, 23, 42, 0.24);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    #s4-laser {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 82px;
+      pointer-events: none;
+      z-index: 22;
+    }
+    .s4-laser-wash {
+      position: absolute;
+      inset: 0 0 8px 0;
+      background: linear-gradient(180deg, rgba(37, 99, 235, 0) 0%, rgba(37, 99, 235, 0.24) 100%);
+    }
+    .s4-laser-beam {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 7px;
+      background: linear-gradient(90deg, transparent 0%, #2563eb 16%, #06b6d4 50%, #2563eb 84%, transparent 100%);
+      box-shadow: 0 0 28px 8px rgba(37, 99, 235, 0.55);
+    }
+
+    /* Authentic Export Letterhead + Meta Terms Strip */
+    .s4-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      border-bottom: 2px solid #cbd5e1;
+    }
+    .s4-co-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "MontserratCustom", sans-serif;
+      font-size: 31px;
+      font-weight: 800;
+      color: #1d4ed8;
+      margin-bottom: 4px;
+    }
+    .s4-pi-h1 {
+      font-family: "MontserratCustom", sans-serif;
+      font-size: 38px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+    }
+    .s4-head-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+    .s4-pdf-tag {
+      padding: 6px 18px;
+      border-radius: 10px;
+      background: #dbeafe;
+      border: 1.5px solid #60a5fa;
+      font-family: "MontserratCustom", "Noto Sans SC", sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+    .s4-pi-no {
+      font-family: "MontserratCustom", sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      color: #334155;
+    }
+
+    .s4-meta-strip {
+      padding: 14px 22px;
+      border-radius: 16px;
+      background: #f1f5f9;
+      border: 1.5px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .s4-meta-buyer {
+      font-family: "MontserratCustom", sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+    .s4-meta-terms {
+      font-family: "MontserratCustom", sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      color: #1d4ed8;
+      white-space: nowrap;
+    }
+
+    .s4-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .s4-line {
+      padding: 20px 24px;
+      border-radius: 18px;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s4-ln-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .s4-ln-name {
+      font-family: "MontserratCustom", sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .s4-ln-spec {
+      font-family: "MontserratCustom", sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      color: #475569;
+    }
+    .s4-ln-val {
+      font-family: "MontserratCustom", sans-serif;
+      font-size: 34px;
+      font-weight: 800;
+      color: #0f172a;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .s4-foot {
+      padding-top: 18px;
+      border-top: 2px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+    }
+    .s4-tot-k {
+      font-family: "MontserratCustom", sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      color: #475569;
+    }
+    #s4-tot-v {
+      font-family: "MontserratCustom", sans-serif;
+      font-size: 52px;
+      font-weight: 800;
+      color: #0f172a;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Authentic Export Company Authorized Rectangular Chop + Cursive Signature */
+    #s4-seal {
+      position: absolute;
+      right: 212px;
+      bottom: 4px;
+      width: 196px;
+      height: 88px;
+      pointer-events: none;
+    }
+    #s4-zero-cn {
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: #ecfdf5;
+      border: 2px solid #10b981;
+      color: #065f46;
+      font-size: 29px;
+      font-weight: 800;
+    }
+
+    /* High-Contrast Flanking Kinetic Numbers on Daylight Stage */
+    #s4-flank-l {
+      position: absolute;
+      left: 64px;
+      top: 452px;
+      width: 396px;
+      text-align: right;
+      z-index: 17;
+    }
+    .s4-old-big {
+      position: relative;
+      display: inline-block;
+      font-family: "DouyinSans", "Noto Sans SC", sans-serif;
+      font-size: 76px;
+      font-weight: 900;
+      color: #475569;
+      line-height: 1.05;
+    }
+    #s4-slash {
+      position: absolute;
+      left: -8px;
+      right: -8px;
+      top: 52%;
+      height: 8px;
+      background: #dc2626;
+      border-radius: 4px;
+      transform-origin: left center;
+    }
+    .s4-fl-sub {
+      font-size: 31px;
+      font-weight: 800;
+      color: #334155;
+      margin-top: 10px;
+    }
+
+    #s4-flank-r {
+      position: absolute;
+      right: 64px;
+      top: 446px;
+      width: 396px;
+      text-align: left;
+      z-index: 17;
+    }
+    .s4-new-big {
+      font-family: "DouyinSans", "Noto Sans SC", sans-serif;
+      font-size: 82px;
+      font-weight: 900;
+      color: #1d4ed8;
+      line-height: 1.05;
+    }
+    .s4-fr-sub {
+      font-size: 32px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-top: 10px;
+    }
+
+    /* Executive Vault Dark Iris Into Chapter 04 */
+    #s4-vault-wipe {
+      position: absolute;
+      inset: 0;
+      background: #050c1c;
+      z-index: 28;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s4-optical-pi" data-start="0" data-duration="7.15" data-width="1920" data-height="1080">
+    <div class="s4-grid-light" data-layout-ignore></div>
+
+    <div class="s4-topbar">
+      <div class="s4-mask-h" data-layout-allow-overflow>
+        <div id="s4-title">聊天加老表 · <span>1 分钟直出</span>英文 PI</div>
+      </div>
+      <span class="s4-subpill">免手工录单</span>
+    </div>
+
+    <!-- Solid Docked Photon Conduits Connecting Left Inputs Directly Into Right A4 Edge (x=568 -> x=730) -->
+    <svg class="s4-photon-svg" viewBox="0 0 1920 1080" fill="none" data-layout-ignore>
+      <path id="s4-beam-1" d="M 568 400 C 635 400, 655 440, 736 440" stroke="#2563EB" stroke-width="6" stroke-linecap="round" />
+      <path id="s4-beam-2" d="M 568 542 C 635 542, 655 520, 736 520" stroke="#0891B2" stroke-width="6" stroke-linecap="round" />
+    </svg>
+
+    <div id="s4-sources">
+      <div id="s4-s1" class="s4-src-pill">
+        <div class="s4-src-ico" data-layout-ignore>
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.4">
+            <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.7 8.7 0 0 1-4-.9L3 20.5l1.6-4.7A8.3 8.3 0 0 1 3.5 11.5a8.5 8.5 0 0 1 17.5 0Z" />
+          </svg>
+        </div>
+        <span class="s4-src-lbl">聊天与语音记录</span>
+      </div>
+
+      <div id="s4-s2" class="s4-src-pill">
+        <div class="s4-src-ico" data-layout-ignore>
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.4">
+            <rect x="3" y="3" width="18" height="18" rx="3" />
+            <path d="M3 9h18M9 21V9" />
+          </svg>
+        </div>
+        <span class="s4-src-lbl">公司老报价样单</span>
+      </div>
+    </div>
+
+    <div class="s4-3d-rig">
+      <div id="s4-pi-stage">
+        <div class="s4-vf s4-tl" data-layout-ignore></div>
+        <div class="s4-vf s4-tr" data-layout-ignore></div>
+        <div class="s4-vf s4-bl" data-layout-ignore></div>
+        <div class="s4-vf s4-br" data-layout-ignore></div>
+
+        <div id="s4-paper">
+          <div id="s4-laser" data-layout-ignore>
+            <div class="s4-laser-wash"></div>
+            <div class="s4-laser-beam"></div>
+          </div>
+
+          <div class="s4-head">
+            <div>
+              <div class="s4-co-brand">
+                <svg width="26" height="24" viewBox="0 0 282 260" fill="none" data-layout-ignore>
+                  <path d="M52 118C74 129 88 154 83 179C77 214 42 223 12 217C35 189 57 156 52 118Z" fill="#7C3AED" />
+                  <path d="M72 70C114 81 152 121 143 168C135 209 93 230 55 234C107 193 99 122 72 70Z" fill="#4F46E5" />
+                  <path d="M100 14C142 26 182 47 214 78C242 106 279 148 269 187C254 245 147 241 95 246C138 222 158 182 150 133C143 90 127 48 100 14Z" fill="#2563EB" />
+                </svg>
+                <span>NINGBO MEDTECH EXPORT</span>
+              </div>
+              <div class="s4-pi-h1">PROFORMA INVOICE</div>
+            </div>
+            <div class="s4-head-right">
+              <span class="s4-pdf-tag">PDF · 1:1 样单</span>
+              <span class="s4-pi-no">NO. PI-202608</span>
+            </div>
+          </div>
+
+          <div class="s4-meta-strip">
+            <span class="s4-meta-buyer">TO: MedPure Dental</span>
+            <span class="s4-meta-terms">FOB SHANGHAI · 30% T/T</span>
+          </div>
+
+          <div class="s4-lines">
+            <div id="s4-l1" class="s4-line">
+              <div class="s4-ln-left">
+                <span class="s4-ln-name">01 · LED High-Speed Handpiece</span>
+                <span class="s4-ln-spec">500 PCS × $67.20 (FDA 510k)</span>
+              </div>
+              <span class="s4-ln-val">$33,600.00</span>
+            </div>
+            <div id="s4-l2" class="s4-line">
+              <div class="s4-ln-left">
+                <span class="s4-ln-name">02 · Class-B Autoclave 23L</span>
+                <span class="s4-ln-spec">40 SETS × $372.50 (CE Cert)</span>
+              </div>
+              <span class="s4-ln-val">$14,900.00</span>
+            </div>
+          </div>
+
+          <div class="s4-foot">
+            <div>
+              <div class="s4-tot-k">TOTAL FOB (USD)</div>
+              <div id="s4-tot-v">$0.00</div>
+            </div>
+
+            <!-- Authentic Export Company Rectangular Authorized Chop & Cursive Signature (Pure Vector Paths) -->
+            <svg id="s4-seal" viewBox="0 0 240 110" fill="none" data-layout-ignore>
+              <rect x="6" y="8" width="228" height="94" rx="14" stroke="#DC2626" stroke-width="4" opacity="0.86" />
+              <rect x="14" y="16" width="212" height="78" rx="9" stroke="#DC2626" stroke-width="2" stroke-dasharray="7 4" opacity="0.72" />
+              <line x1="32" y1="32" x2="208" y2="32" stroke="#DC2626" stroke-width="3.5" stroke-linecap="round" opacity="0.78" />
+              <path d="M44 66 C68 38, 86 78, 108 50 C124 32, 136 74, 158 54 C174 42, 184 64, 202 48" stroke="#1D4ED8" stroke-width="4" stroke-linecap="round" opacity="0.88" />
+              <line x1="48" y1="82" x2="192" y2="82" stroke="#DC2626" stroke-width="3" stroke-dasharray="14 6" stroke-linecap="round" opacity="0.76" />
+            </svg>
+
+            <span id="s4-zero-cn">✓ 0 残留汉字</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="s4-flank-l">
+      <div class="s4-old-big">40 分钟<div id="s4-slash" data-layout-ignore></div></div>
+      <div class="s4-fl-sub">传统手抄核单</div>
+    </div>
+
+    <div id="s4-flank-r">
+      <div class="s4-new-big">1 分钟</div>
+      <div class="s4-fr-sub">1:1 还原老表头</div>
+    </div>
+
+    <div id="s4-vault-wipe" data-layout-ignore></div>
+  </div>
+
+  <script>
+    const b1 = document.getElementById("s4-beam-1");
+    const b2 = document.getElementById("s4-beam-2");
+    const b1Len = b1 ? b1.getTotalLength() : 220;
+    const b2Len = b2 ? b2.getTotalLength() : 210;
+
+    gsap.set("#s4-title", { yPercent: 110 });
+    gsap.set("#s4-beam-1", { strokeDasharray: b1Len, strokeDashoffset: b1Len, autoAlpha: 0 });
+    gsap.set("#s4-beam-2", { strokeDasharray: b2Len, strokeDashoffset: b2Len, autoAlpha: 0 });
+    // Solid opaque A4 docked cleanly on the right (x=236) so photon conduits connect solid-to-solid!
+    gsap.set("#s4-pi-stage", { x: 236, scale: 0.97, autoAlpha: 1, rotationX: 0, rotationY: -2.5 });
+    gsap.set(["#s4-l1", "#s4-l2"], { autoAlpha: 0.32 });
+    gsap.set("#s4-laser", { autoAlpha: 0, y: -50 });
+    gsap.set("#s4-seal", { autoAlpha: 0, scale: 1.55, rotation: -18 });
+    gsap.set("#s4-zero-cn", { autoAlpha: 0, scale: 0.85 });
+    gsap.set(["#s4-flank-l", "#s4-flank-r"], { autoAlpha: 0, y: 22 });
+    gsap.set("#s4-slash", { scaleX: 0 });
+    gsap.set("#s4-vault-wipe", { autoAlpha: 0, clipPath: "circle(0% at 1439px 56px)" });
+
+    const totState = { v: 0 };
+    const totEl = document.getElementById("s4-tot-v");
+
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s4-title", { yPercent: 110 }, { yPercent: 0, duration: 0.34, ease: "expo.out" }, 0.04);
+    tl.fromTo(["#s4-s1", "#s4-s2"], { opacity: 0, x: -36 }, { opacity: 1, x: 0, duration: 0.34, stagger: 0.1, ease: "back.out(1.5)" }, 0.06);
+    tl.fromTo("#s4-pi-stage", { x: 320, autoAlpha: 0 }, { x: 236, autoAlpha: 1, duration: 0.36, ease: "expo.out" }, 0.04);
+
+    // Docked photon conduits fire directly into solid A4 border (0.68s - 1.54s)
+    tl.fromTo(["#s4-beam-1", "#s4-beam-2"], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.04, immediateRender: false }, 0.66);
+    tl.fromTo("#s4-beam-1", { strokeDashoffset: b1Len }, { strokeDashoffset: 0, duration: 0.44, ease: "power3.out", immediateRender: false }, 0.68);
+    tl.fromTo("#s4-beam-2", { strokeDashoffset: b2Len }, { strokeDashoffset: 0, duration: 0.44, ease: "power3.out", immediateRender: false }, 0.8);
+
+    // 1.56s: Inputs merge cleanly behind centered A4 + 2.5D Optical Scan Tilt!
+    tl.fromTo(["#s4-beam-1", "#s4-beam-2"], { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.14, immediateRender: false }, 1.54);
+    tl.fromTo(
+      "#s4-sources",
+      { x: 0, scale: 1, autoAlpha: 1, filter: "blur(0px)" },
+      { x: 320, scale: 0.78, autoAlpha: 0, filter: "blur(10px)", duration: 0.34, ease: "power3.in", immediateRender: false },
+      1.56,
+    );
+    tl.fromTo(
+      "#s4-pi-stage",
+      { x: 236, scale: 0.97, rotationY: -2.5, rotationX: 0 },
+      { x: 0, scale: 1.025, rotationY: 0, rotationX: 2.4, duration: 0.44, ease: "expo.out", immediateRender: false },
+      1.6,
+    );
+
+    tl.fromTo("#s4-laser", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.14, immediateRender: false }, 1.92);
+    tl.fromTo("#s4-laser", { y: -50 }, { y: 795, duration: 1.28, ease: "power2.inOut", immediateRender: false }, 1.92);
+    tl.fromTo("#s4-laser", { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.18, immediateRender: false }, 3.22);
+
+    tl.fromTo("#s4-l1", { autoAlpha: 0.32 }, { autoAlpha: 1, duration: 0.22, immediateRender: false }, 2.3);
+    tl.fromTo("#s4-l2", { autoAlpha: 0.32 }, { autoAlpha: 1, duration: 0.22, immediateRender: false }, 2.58);
+
+    tl.to(
+      totState,
+      {
+        v: 48500,
+        duration: 0.95,
+        ease: "power3.out",
+        onUpdate: () => {
+          if (totEl) totEl.textContent = "$" + Math.round(totState.v).toLocaleString("en-US") + ".00";
+        },
+      },
+      2.48,
+    );
+
+    // 3.28s: Authorized Chop Slams Down -> A4 Settles Flat (rotationX: 0, scale: 1)!
+    tl.fromTo("#s4-seal", { autoAlpha: 0, scale: 1.55, rotation: -18 }, { autoAlpha: 1, scale: 1, rotation: -6, duration: 0.28, ease: "back.out(1.8)", immediateRender: false }, 3.28);
+    tl.fromTo(
+      "#s4-pi-stage",
+      { scale: 1.025, rotationX: 2.4 },
+      { scale: 1, rotationX: 0, duration: 0.28, ease: "back.out(1.6)", immediateRender: false },
+      3.32,
+    );
+    tl.fromTo("#s4-zero-cn", { autoAlpha: 0, scale: 0.85 }, { autoAlpha: 1, scale: 1, duration: 0.28, ease: "back.out(1.6)", immediateRender: false }, 3.4);
+
+    // 3.60s: Flanking 40 min vs 1 min kinetic numbers slam on beat
+    tl.fromTo("#s4-flank-l", { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.32, ease: "expo.out", immediateRender: false }, 3.6);
+    tl.fromTo("#s4-slash", { scaleX: 0 }, { scaleX: 1, duration: 0.24, ease: "power3.out", immediateRender: false }, 3.86);
+    tl.fromTo("#s4-flank-r", { autoAlpha: 0, y: 22, scale: 0.92 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.34, ease: "back.out(1.6)", immediateRender: false }, 3.96);
+
+    // 6.89s (right on Tab 04 click!): Polarity Iris Flip From Daylight Into Executive Vault Dark Chapter 04!
+    tl.fromTo("#s4-vault-wipe", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.02, immediateRender: false }, 6.89);
+    tl.fromTo(
+      "#s4-vault-wipe",
+      { clipPath: "circle(0% at 1439px 56px)" },
+      { clipPath: "circle(150% at 1439px 56px)", duration: 0.25, ease: "power3.in", immediateRender: false },
+      6.89,
+    );
+
+    window.__timelines["s4-optical-pi"] = tl;
+  </script>
+</template>

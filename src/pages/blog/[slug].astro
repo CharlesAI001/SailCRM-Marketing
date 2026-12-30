@@ -1,0 +1,1571 @@
+---
+import Site from '../../layouts/Site.astro';
+import Icon from '../../components/marketing/Icon.astro';
+import ColumnIllustration from '../../components/marketing/ColumnIllustration.astro';
+import { directory } from '../../data/blog-directory';
+import SubpageDarkFinale from '../../components/marketing/SubpageDarkFinale.astro';
+import { blogArticles, type BlogArticle } from '../../data/blog';
+import { promoVideos } from '../../data/videos';
+import { site } from '../../data/site';
+import '../../styles/subpages-precision.css';
+
+export function getStaticPaths() {
+  return blogArticles.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+interface Props {
+  article: BlogArticle;
+}
+
+const { article } = Astro.props;
+const relatedVideo = promoVideos[article.relatedVideoId];
+const otherArticles = blogArticles
+  .filter((a) => a.slug !== article.slug)
+  .sort(
+    (a, b) =>
+      Number(b.categoryGroup === article.categoryGroup) -
+      Number(a.categoryGroup === article.categoryGroup),
+  )
+  .slice(0, 3);
+const headings: Record<string, [string, string, string, string]> = {
+  'foreign-trade-crm-vs-erp-selection-guide-2026': [
+    '2026 外贸系统选型指南',
+    'SaaS、ERP',
+    ' 和私有库怎么选？',
+    '给 5–150 人的外贸团队。拿一笔订单，对照数据归属、底价权限、单据调整和利润核算等六项指标。',
+  ],
+  'migrate-from-legacy-crm-and-excel-to-sailcrm': [
+    '从老 CRM 和 Excel 迁移',
+    '历史记录',
+    '和报价单怎么保留？',
+    '换系统时，历史跟进要查得到，旧订单也不能混进当期账。先分清哪些资料要迁入，再用一张老报价单校验格式。',
+  ],
+  'prevent-order-leakage-and-isolate-factory-cost': [
+    '工贸企业怎么防飞单？',
+    '工厂底价',
+    '在四个入口都要管',
+    '页面隐藏底价只是第一步。再用销售账号检查导出文件、单据讨论组和 AI 问答，确认权限在每个入口都生效。',
+  ],
+  'systematic-b2b-marketing-and-nine-moves-coaching': [
+    '从主动找买家到应对砍价',
+    '外贸团队',
+    '怎么守住订单利润？',
+    '从买家官网找采购负责人，用独立通道发开发信。客户开始砍价时，新人怎样用订单条件换折扣？',
+  ],
+  'ai-native-architecture-31-model-routes-zero-truncation': [
+    '从聊天记录到英文 PI',
+    'AI 做单和审证',
+    '能帮到哪一步？',
+    '沿用公司原来的报价表，把聊天记录填进英文 PI，再核对信用证、发票和提单里的金额与装船日期。',
+  ],
+  'autonomous-ai-runtime-rules-center-and-guardrails': [
+    '业务规则变了怎么办？',
+    '自己改表格',
+    '，先试跑再启用',
+    '给验货单加一列，再用 50 家老客户试跑分级规则。先看哪些客户会受影响，再决定是否启用。',
+  ],
+  'multi-currency-net-profit-accounting': [
+    '多币种收款、退税和运费',
+    '每笔订单',
+    '到底赚了多少？',
+    '签单额、银行实收和净利润是三个不同的数字。沿着一张水单，把汇差、退税和成本逐项算清。',
+  ],
+  'factory-cost-rbac-isolation': [
+    '同一张多厂比价单',
+    '销售和采购',
+    '分别能看什么？',
+    '销售需要指导卖价，采购需要规格和交期。把同一张单据切换到不同岗位，看看哪些信息应该隐藏。',
+  ],
+  'private-database-and-enterprise-knowledge-brain': [
+    '外贸客户与底价怎么存？',
+    '独立数据库',
+    '需要专人维护吗？',
+    '从客户资料、工厂底价到产品画册，拆解独立数据库的存储方式、部署条件和日常维护。',
+  ],
+};
+const heading = headings[article.slug];
+const cover =
+  article.slug === 'multi-currency-net-profit-accounting'
+    ? '/images/hero-dawn-voyage.webp'
+    : article.coverImage;
+const toc = [
+  { id: 'overview', name: '核心要点' },
+  ...article.sections.map((sec, i) => ({
+    id: 'sec-' + (i + 1),
+    name: sec.shortTitle || sec.heading,
+  })),
+  ...(article.faqs?.length ? [{ id: 'questions', name: '常见问题' }] : []),
+];
+const videoAttributes = {
+  'data-open-video': relatedVideo.bgmSrc,
+  'data-video-vo': relatedVideo.voSrc,
+  'data-video-title': relatedVideo.title,
+  'data-video-badge': relatedVideo.badge,
+  'data-video-hint': relatedVideo.hint,
+  'data-video-poster': relatedVideo.poster,
+  'data-video-vo-label': relatedVideo.voLabel,
+  'data-video-bgm-label': relatedVideo.bgmLabel,
+};
+const articleUrl = new URL(`/blog/${article.slug}/`, Astro.site).href;
+const coverUrl = new URL(article.coverImage, Astro.site).href;
+const siteOrigin = new URL('/', Astro.site).href;
+const logoUrl = new URL('/images/brand/sailcrm-128.png', Astro.site).href;
+
+const parseTimeToSec = (mmss: string) => {
+  const [m, s] = mmss.split(':').map(Number);
+  return (m || 0) * 60 + (s || 0);
+};
+
+const splitBullet = (text: string) => {
+  const idx = text.indexOf('：');
+  if (idx > 0 && idx <= 20) {
+    return { lead: text.slice(0, idx), body: text.slice(idx + 1) };
+  }
+  return { lead: '', body: text };
+};
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: article.title,
+  description: article.subtitle,
+  abstract: article.tldr,
+  image: coverUrl,
+  datePublished: article.publishedAt,
+  dateModified: article.publishedAt,
+  inLanguage: 'zh-CN',
+  url: articleUrl,
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': articleUrl,
+  },
+  author: {
+    '@type': 'Organization',
+    name: 'SailAI 外贸数字化研究院',
+    url: siteOrigin,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'SailAI',
+    legalName: site.companyNameZh,
+    url: siteOrigin,
+    logo: {
+      '@type': 'ImageObject',
+      url: logoUrl,
+      width: 128,
+      height: 128,
+    },
+  },
+};
+
+const structuredData = article.faqs?.length
+  ? [
+      articleSchema,
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: article.faqs.map((item) => ({
+          '@type': 'Question',
+          name: item.q,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.a,
+          },
+        })),
+      },
+    ]
+  : articleSchema;
+---
+
+<Site
+  title={`${article.title}｜SailAI (SailCRM)`}
+  description={article.subtitle}
+  structuredData={structuredData}
+  headerTone="light"
+  ogType="article"
+  ogImage={article.coverImage}
+>
+  <article class="reading">
+    <header class="mast">
+      <div class="container lead">
+        <div class="intro">
+          <div class="crumb">
+            <a href="/blog/">
+              <Icon name="book" size={15} />
+              实战专栏
+            </a>
+            <span>/</span>
+            {article.category}
+          </div>
+          <!-- prettier-ignore -->
+          <h1>{heading?<>{heading[0]}<b><em>{heading[1]}</em>{heading[2]}</b></>:article.title}</h1>
+          <p>{heading?.[3] ?? article.oneLiner}</p>
+          <div class="byline">
+            <span>SailAI 外贸数字化研究院</span>
+            <time datetime={article.publishedAt}>{article.publishedAt}</time>
+            <span>{article.readMinutes} 分钟阅读</span>
+          </div>
+        </div>
+        <button
+          class="film"
+          type="button"
+          aria-label={`播放${relatedVideo.shortTitle}`}
+          {...videoAttributes}
+        >
+          <img src={cover} width="800" height="450" alt="" fetchpriority="high" />
+          <span class="play">
+            <Icon name="play" size={23} />
+          </span>
+          <span class="film-meta">
+            <b>{relatedVideo.shortTitle}</b>
+            <span>{relatedVideo.voDuration}</span>
+          </span>
+        </button>
+      </div>
+    </header>
+    <div class="container spread">
+      <aside class="rail">
+        <nav aria-label="本文目录">
+          <div class="meter">
+            <strong>本文目录</strong>
+            <span data-percent>0%</span>
+          </div>
+          <div class="track">
+            <i></i>
+          </div>
+          <div class="toc">
+            {toc.map((item, j) => (
+              <a href={'#' + item.id} aria-current={j === 0 ? 'location' : undefined}>
+                {item.name}
+              </a>
+            ))}
+          </div>
+          <label class="jump">
+            <span>本文目录</span>
+            <select aria-label="跳转到章节">
+              {toc.map((item) => (
+                <option value={item.id}>{item.name}</option>
+              ))}
+            </select>
+          </label>
+        </nav>
+        <div class="moments">
+          <strong>视频章节</strong>
+          {relatedVideo.moments.map(([time, label]) => (
+            <button type="button" {...videoAttributes} data-video-start={parseTimeToSec(time)}>
+              <b>{time}</b>
+              {label}
+            </button>
+          ))}
+        </div>
+        <a class="module" href={`/product/${article.relatedProductSlug}/`}>
+          {article.relatedProductName}
+          <Icon name="arrow" size={15} />
+        </a>
+      </aside>
+      <div class="prose">
+        <section id="overview" tabindex="-1">
+          <div class="overview-title">
+            <h2>核心要点</h2>
+            <button
+              type="button"
+              class="summary-toggle"
+              aria-expanded="false"
+              aria-controls="summary"
+            >
+              完整摘要
+            </button>
+          </div>
+          <p id="summary" hidden>
+            {article.tldr}
+          </p>
+          <div class="highlights">
+            {article.keyTakeaways.map((item) => (
+              <div>
+                <strong>{item.metric}</strong>
+                <p>{item.label}</p>
+              </div>
+            ))}
+          </div>
+          <details class="mobile-video">
+            <summary>按章节观看演示</summary>
+            <div class="moments">
+              {relatedVideo.moments.map(([time, label]) => (
+                <button type="button" {...videoAttributes} data-video-start={parseTimeToSec(time)}>
+                  <b>{time}</b>
+                  {label}
+                </button>
+              ))}
+            </div>
+          </details>
+        </section>
+        {article.sections.map((sec, sIdx) => {
+          const hasTable = Boolean(sec.table && sec.table.rows.length > 0);
+          const tableId = `art-matrix-${sIdx}`;
+          return (
+            <section id={`sec-${sIdx + 1}`} class="chapter" tabindex="-1">
+              <div class="art-card-sec-head">
+                <h2>
+                  <small>0{sIdx + 1}</small>
+                  {sec.shortTitle || sec.heading}
+                </h2>
+                {sec.shortTitle && sec.shortTitle !== sec.heading && (
+                  <p class="art-sec-question">{sec.heading}</p>
+                )}
+              </div>
+
+              <!-- Concise 1-paragraph visual lead -->
+              {sec.paragraphs.length > 0 && <p class="art-sec-lead">{sec.paragraphs[0]}</p>}
+
+              <!-- Visual 1: Numbered Step Flow Timeline -->
+              {sec.flow && (
+                <div
+                  class="art-step-timeline"
+                  style={`--steps: ${sec.flow.length}`}
+                  aria-label="落地流转步骤"
+                >
+                  {sec.flow.map((node, i) => (
+                    <div class="art-step-node" style={`--delay:${i * 100}ms`}>
+                      <span class="art-step-num vs-num">0{i + 1}</span>
+                      <strong>{node}</strong>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <!-- Visual 2: Side-by-Side Before vs. SailAI Contrast Cards -->
+              {sec.contrasts && (
+                <div class="art-contrast-deck">
+                  {sec.contrasts.map(([bad, good]) => (
+                    <div class="art-contrast-pair">
+                      <div class="art-cp-old">
+                        <span class="art-cp-badge">常见问题</span>
+                        <p>{bad}</p>
+                      </div>
+                      <div class="art-cp-new">
+                        <span class="art-cp-badge">SailAI 做法</span>
+                        <p>{good}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <!-- Visual 3: Interactive Dimension Comparison Inspector (with Full Matrix Toggle) -->
+              {hasTable && sec.table && (
+                <div class="art-matrix-widget" data-matrix-widget={tableId}>
+                  <div class="art-matrix-toolbar">
+                    <div class="art-matrix-tabs" role="group" aria-label={sec.table.caption}>
+                      {sec.table.rows.map((row, rIdx) => (
+                        <button
+                          type="button"
+                          aria-controls={tableId + '-' + rIdx}
+                          class:list={['art-dim-tab', rIdx === 0 && 'is-active']}
+                          aria-pressed={rIdx === 0 ? 'true' : 'false'}
+                          data-dim-btn={rIdx}
+                        >
+                          {row[0]}
+                        </button>
+                      ))}
+                    </div>
+                    <button
+                      type="button"
+                      class="art-matrix-toggle"
+                      data-matrix-mode-toggle
+                      aria-expanded="false"
+                    >
+                      展开全景表
+                    </button>
+                  </div>
+
+                  <!-- Interactive Card Panels (1 clean dimension at a time!) -->
+                  <div class="art-dim-panels" data-dim-panels aria-live="polite">
+                    {sec.table.rows.map((row, rIdx) => (
+                      <div
+                        class:list={['art-dim-panel', rIdx === 0 && 'is-active']}
+                        id={tableId + '-' + rIdx}
+                        hidden={rIdx !== 0}
+                        data-dim-panel={rIdx}
+                      >
+                        <div
+                          class="art-dim-cards"
+                          style={`--cols: ${Math.min(sec.table!.headers.length - 1, 3)}`}
+                        >
+                          {sec.table!.headers.slice(1).map((header, hIdx) => {
+                            const isHighlight = hIdx === sec.table!.headers.length - 2;
+                            return (
+                              <div class:list={['art-dim-card', isHighlight && 'is-highlight']}>
+                                <small>{header}</small>
+                                <p>{row[hIdx + 1]}</p>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <!-- Full Table View (hidden by default for calm reading, toggleable in 1 click) -->
+                  <div
+                    class="art-table-wrap"
+                    data-full-table
+                    hidden
+                    tabindex="0"
+                    role="region"
+                    aria-label={sec.table.caption}
+                  >
+                    <table class="art-table">
+                      <caption class="ap-sr-only">{sec.table.caption}</caption>
+                      <thead>
+                        <tr>
+                          {sec.table.headers.map((h) => (
+                            <th scope="col">{h}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {sec.table.rows.map((r) => (
+                          <tr>
+                            {r.map((cell, cIdx) =>
+                              cIdx === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>,
+                            )}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+
+              <!-- Visual 4: Structured Check Cards (instead of plain bullet wall) -->
+              {sec.bullets && (
+                <div class="art-check-grid">
+                  {sec.bullets.map((b) => {
+                    const parsed = splitBullet(b);
+                    return (
+                      <div class="art-check-card">
+                        <span class="art-check-icon" aria-hidden="true">
+                          <Icon name="check" size={14} />
+                        </span>
+                        <div>
+                          {parsed.lead && <strong>{parsed.lead}</strong>}
+                          <p>{parsed.body}</p>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+
+              <!-- Additional explanatory paragraphs folded cleanly if > 1 -->
+              {sec.paragraphs.length > 1 && (
+                <details class="art-more-note">
+                  <summary>展开补充说明</summary>
+                  {sec.paragraphs.slice(1).map((p) => (
+                    <p>{p}</p>
+                  ))}
+                </details>
+              )}
+            </section>
+          );
+        })}
+
+        {article.faqs?.length && (
+          <section id="questions" tabindex="-1">
+            <h2>常见问题</h2>
+            {article.faqs.map((faq) => (
+              <details>
+                <summary>{faq.q}</summary>
+                <p>{faq.a}</p>
+              </details>
+            ))}
+          </section>
+        )}
+      </div>
+    </div>
+  </article>
+  <div class="container extras">
+    <div class="resources">
+      <a href={`/product/${article.relatedProductSlug}/`}>查看{article.relatedProductName} →</a>
+      <a href="/ai/">AI 智能提效</a>
+      <a href="/videos/">实机演示中心</a>
+      <a href="/contact/?source=direct">预约演示</a>
+      <button type="button" data-open-consult={`专栏文章微信：${article.category}`}>
+        微信咨询
+      </button>
+    </div>
+    <div class="more">
+      <h2>延伸阅读</h2>
+      <a href="/blog/">全部专栏 →</a>
+    </div>
+    <div class="related">
+      {otherArticles.map((next, index) => {
+        const [icon, title] = directory[next.slug] ?? ['doc', next.title];
+        return (
+          <a href={`/blog/${next.slug}/`}>
+            <span>
+              <ColumnIllustration name={icon} index={index} />
+            </span>
+            <div>
+              <small>
+                {next.category} · {next.readMinutes} 分钟
+              </small>
+              <strong>{title}</strong>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  </div>
+  <SubpageDarkFinale
+    title="想看看这套方法在您公司业务里怎么落地？免费开通 7 天独立试用。"
+    subtitle="每家企业独立专属数据库，顾问 15 分钟内响应并提供量身配置报价。"
+    demoSource={`专栏文章底部预约：${article.category}`}
+    nextEyebrow="获取专属方案与报价"
+    nextTitle="按团队人数获取最划算的功能清单与报价"
+    nextDesc="告知团队几个人与目前最头疼的管理卡点，5 分钟帮您配好方案。"
+    nextHref="/contact/?source=config"
+  />
+</Site>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-matrix-widget]').forEach((widget) => {
+    const dimBtns = Array.from(widget.querySelectorAll<HTMLButtonElement>('[data-dim-btn]'));
+    const panels = Array.from(widget.querySelectorAll<HTMLElement>('[data-dim-panel]'));
+    const panelsWrap = widget.querySelector<HTMLElement>('[data-dim-panels]');
+    const fullTable = widget.querySelector<HTMLElement>('[data-full-table]');
+    const modeToggle = widget.querySelector<HTMLButtonElement>('[data-matrix-mode-toggle]');
+    const tabBar = widget.querySelector<HTMLElement>('.art-matrix-tabs');
+
+    dimBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = btn.dataset.dimBtn;
+        dimBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        panels.forEach((p) => {
+          const active = p.dataset.dimPanel === idx;
+          p.classList.toggle('is-active', active);
+          p.hidden = !active;
+        });
+      });
+    });
+
+    if (modeToggle && panelsWrap && fullTable) {
+      let showFull = false;
+      modeToggle.addEventListener('click', () => {
+        showFull = !showFull;
+        panelsWrap.hidden = showFull;
+        if (tabBar) tabBar.hidden = showFull;
+        fullTable.hidden = !showFull;
+        modeToggle.setAttribute('aria-expanded', String(showFull));
+        modeToggle.textContent = showFull ? '逐项对比' : '展开全景表';
+      });
+    }
+  });
+  const reading = document.querySelector<HTMLElement>('.reading')!;
+  const links = Array.from(reading.querySelectorAll<HTMLAnchorElement>('.toc a'));
+  const sections = links.map((link) => document.getElementById(link.hash.slice(1))!);
+  const select = reading.querySelector<HTMLSelectElement>('.jump select')!;
+  const meter = reading.querySelector<HTMLElement>('[data-percent]')!;
+  const bar = reading.querySelector<HTMLElement>('.track i')!;
+  const prose = reading.querySelector<HTMLElement>('.prose')!;
+  const toggle = reading.querySelector<HTMLButtonElement>('.summary-toggle')!;
+  const summary = document.getElementById('summary')!;
+  toggle.addEventListener('click', () => {
+    summary.hidden = !summary.hidden;
+    toggle.setAttribute('aria-expanded', String(!summary.hidden));
+    toggle.textContent = summary.hidden ? '完整摘要' : '收起摘要';
+  });
+  function jump(i: number) {
+    const target = sections[i];
+    if (location.hash !== links[i].hash) history.pushState(null, '', links[i].hash);
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({
+      block: 'start',
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    });
+  }
+  links.forEach((link, i) =>
+    link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      jump(i);
+    }),
+  );
+  select.addEventListener('change', () => jump(select.selectedIndex));
+  let current = -1;
+  let queued = false;
+  function refresh() {
+    queued = false;
+    const rect = prose.getBoundingClientRect();
+    const viewport = window.innerHeight;
+    const lastTop = sections[sections.length - 1].getBoundingClientRect().top;
+    const distance = Math.max(1, scrollY + rect.bottom - viewport + 75, scrollY + lastTop - 160);
+    const progress = Math.max(0, Math.min(1, scrollY / distance));
+    let index = 0;
+    sections.forEach((section, j) => {
+      if (section.getBoundingClientRect().top <= Math.min(235, Math.max(160, viewport * 0.24)))
+        index = j;
+    });
+
+    if (index !== current) {
+      links.forEach((link, j) =>
+        j === index
+          ? link.setAttribute('aria-current', 'location')
+          : link.removeAttribute('aria-current'),
+      );
+      select.selectedIndex = index;
+      current = index;
+    }
+    const value = Math.round(progress * 100) + '%';
+    if (meter.textContent !== value) {
+      meter.textContent = value;
+      bar.style.transform = 'scaleX(' + progress + ')';
+    }
+  }
+  function schedule() {
+    if (!queued) {
+      queued = true;
+      requestAnimationFrame(refresh);
+    }
+  }
+  addEventListener('scroll', schedule, { passive: true });
+  addEventListener('resize', schedule);
+  new ResizeObserver(schedule).observe(reading);
+  refresh();
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) =>
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('seen');
+          observer.unobserve(entry.target);
+        }
+      }),
+    );
+    reading
+      .querySelectorAll('.art-step-timeline,.art-contrast-deck,.highlights')
+      .forEach((el) => observer.observe(el));
+  }
+</script>
+<style>
+  .reading,
+  .extras {
+    --blue: #165bec;
+    --line: #dce6f3;
+    --muted: #52647c;
+    font-family: var(--font-sans);
+    color: #101f36;
+    overflow-wrap: anywhere;
+  }
+  .reading button,
+  .extras button {
+    font: inherit;
+    cursor: pointer;
+    padding: 0;
+    background: none;
+    border: none;
+    color: inherit;
+  }
+  .reading a,
+  .extras a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .reading a:hover,
+  .extras :is(a, button):hover,
+  .reading button:hover,
+  .reading summary:hover {
+    color: var(--blue);
+  }
+  .reading :is(button, select, summary) {
+    scroll-margin-block: 115px;
+  }
+  .reading [hidden] {
+    display: none !important;
+  }
+  .mast {
+    padding: calc(var(--ps-header-h) + clamp(26px, 3vw, 48px)) 0 clamp(30px, 3vw, 48px);
+    background: linear-gradient(115deg, #f7fbff, #eaf3ff);
+    border-bottom: 1px solid var(--line);
+  }
+  .lead,
+  .spread,
+  .extras {
+    max-width: 1240px;
+  }
+  .lead {
+    display: grid;
+    grid-template-columns: 56% 39%;
+    gap: 5%;
+    align-items: center;
+  }
+  .crumb,
+  .crumb a,
+  .byline,
+  .film-meta,
+  .module,
+  .meter,
+  .overview-title,
+  .more,
+  .resources,
+  .related a,
+  .art-matrix-toolbar,
+  .art-matrix-tabs {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .crumb {
+    font-size: 14px;
+    color: var(--blue);
+    font-weight: 600;
+  }
+  .crumb a {
+    gap: 7px;
+  }
+  .crumb span {
+    color: #9eb5da;
+  }
+  .intro h1 {
+    font: 410 clamp(31px, 3.05vw, 45px)/1.32 var(--font-display);
+    letter-spacing: -0.035em;
+    margin: 16px 0;
+  }
+  .intro b {
+    display: block;
+    font-weight: 750;
+  }
+  .intro em {
+    color: var(--blue);
+    font-style: normal;
+  }
+  .intro p {
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 605px;
+    color: #405572;
+    margin: 0;
+  }
+  .byline {
+    margin-top: 20px;
+    font-size: 13px;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    color: var(--muted);
+  }
+  .reading .film {
+    width: 100%;
+    aspect-ratio: 1.82;
+    border-radius: 18px;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    box-shadow: 0 12px 32px #26487120;
+  }
+  .film img,
+  .film:before {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .film:before {
+    content: '';
+    background: linear-gradient(transparent 36%, #05152bc9);
+    z-index: 1;
+  }
+  .play {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 55px;
+    height: 55px;
+    background: #fffffff5;
+    color: var(--blue);
+    border-radius: 50%;
+    z-index: 2;
+    box-shadow: 0 4px 23px #0f193644;
+  }
+  .film-meta {
+    position: absolute;
+    inset: auto 20px 16px;
+    justify-content: space-between;
+    color: white;
+    z-index: 2;
+    font-size: 14px;
+  }
+  .spread {
+    display: grid;
+    grid-template-columns: 23% minmax(0, 1fr);
+    gap: 6%;
+    align-items: start;
+    padding-block: 42px 12px;
+  }
+  .rail {
+    position: sticky;
+    top: calc(var(--ps-header-h) + 25px);
+    max-height: calc(100dvh - var(--ps-header-h) - 48px);
+    overflow: auto;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .meter,
+  .overview-title,
+  .more,
+  .art-matrix-toolbar {
+    justify-content: space-between;
+  }
+  .rail strong {
+    color: #101f36;
+    font-size: 15px;
+  }
+  .meter span {
+    color: var(--blue);
+    font-weight: 650;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  .track {
+    background: #e1eaf8;
+    height: 3px;
+    margin: 13px 0 12px;
+  }
+  .track i {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform-origin: left;
+    background: var(--blue);
+    transform: scaleX(0);
+  }
+  .toc a {
+    display: block;
+    line-height: 1.55;
+    border-left: 2px solid transparent;
+    padding: 8px 10px 8px 14px;
+  }
+  .toc [aria-current] {
+    color: var(--blue);
+    background: linear-gradient(90deg, #edf4ff, transparent);
+    border-color: currentColor;
+    font-weight: 650;
+  }
+  .moments,
+  .module {
+    margin-top: 21px;
+    border-top: 1px solid var(--line);
+    padding-top: 18px;
+  }
+  .moments strong {
+    display: block;
+    margin-bottom: 7px;
+  }
+  .moments button {
+    display: flex;
+    align-items: baseline;
+    gap: 11px;
+    text-align: left;
+    line-height: 1.55;
+    font-size: 13px;
+    padding: 7px 0;
+  }
+  .moments b {
+    color: var(--blue);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .rail .module {
+    color: var(--blue);
+    font-weight: 600;
+    justify-content: space-between;
+  }
+  .jump,
+  .mobile-video {
+    display: none;
+  }
+  .prose {
+    font-size: 17px;
+    line-height: 1.9;
+    color: #2c405b;
+  }
+  .prose section {
+    scroll-margin-top: calc(var(--ps-header-h) + 25px);
+    outline: none;
+    padding-bottom: 32px;
+  }
+  .prose section + section {
+    padding-top: 30px;
+    border-top: 1px solid var(--line);
+  }
+  .prose p {
+    margin: 12px 0;
+  }
+  .prose h2,
+  .more h2 {
+    font: 700 clamp(23px, 1.95vw, 29px)/1.45 var(--font-display);
+    letter-spacing: -0.02em;
+    color: #101f36;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .prose h2 small {
+    color: var(--blue);
+    font-size: 0.78em;
+    margin-right: 14px;
+  }
+  .overview-title h2 {
+    font-size: 22px;
+  }
+  .reading .summary-toggle {
+    font-size: 14px;
+    color: var(--blue);
+    font-weight: 550;
+  }
+  .summary-toggle:after {
+    content: ' ＋';
+  }
+  .summary-toggle[aria-expanded='true']:after {
+    content: ' −';
+  }
+  #summary {
+    font-size: 16px;
+  }
+  .highlights {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 18px;
+  }
+  .highlights div {
+    padding-inline: clamp(14px, 1.65vw, 26px);
+    border-left: 1px solid var(--line);
+  }
+  .highlights div:first-child {
+    border: none;
+    padding-left: 0;
+  }
+  .highlights div:last-child {
+    padding-right: 0;
+  }
+  .highlights strong {
+    text-wrap: balance;
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--blue);
+  }
+  .highlights p {
+    font-size: 15px;
+    line-height: 1.75;
+    margin: 6px 0 0;
+    color: var(--muted);
+  }
+  .art-sec-question {
+    font-weight: 600;
+    color: #162944;
+  }
+  .art-sec-lead {
+    max-width: 48em;
+  }
+  .art-step-timeline {
+    display: grid;
+    grid-template-columns: repeat(var(--steps), 1fr);
+    gap: 16px;
+    padding-block: 12px;
+    position: relative;
+  }
+  .art-step-timeline:before {
+    content: '';
+    position: absolute;
+    height: 2px;
+    top: 31px;
+    left: 0;
+    right: 4%;
+    background: linear-gradient(90deg, #bcd6ff, #3577fa);
+    transform-origin: left;
+  }
+  .art-step-node {
+    position: relative;
+  }
+  .art-step-num {
+    display: grid;
+    place-items: center;
+    color: var(--blue);
+    background: #eff5ff;
+    border: 1px solid #c7dcff;
+    box-shadow: 0 0 0 6px white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .art-step-node:last-child .art-step-num {
+    background: var(--blue);
+    color: white;
+  }
+  .art-step-node strong {
+    display: block;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-top: 12px;
+  }
+  .art-contrast-deck,
+  .art-matrix-widget,
+  .art-check-grid {
+    margin-top: 24px;
+  }
+  .art-contrast-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid var(--line);
+  }
+  .art-cp-old,
+  .art-cp-new {
+    padding: 15px 20px;
+  }
+  .art-cp-old {
+    padding-left: 0;
+  }
+  .art-cp-new {
+    background: #f2f7ff;
+  }
+  .art-cp-badge {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 650;
+  }
+  .art-cp-new .art-cp-badge {
+    color: var(--blue);
+  }
+  .art-contrast-pair p,
+  .art-check-card p,
+  .art-dim-card p {
+    margin: 4px 0;
+    font-size: 16px;
+    line-height: 1.8;
+  }
+  .art-matrix-toolbar {
+    align-items: flex-start;
+    gap: 16px;
+    font-size: 14px;
+    flex-wrap: wrap;
+  }
+  .art-matrix-tabs {
+    flex: 1;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .art-matrix-tabs button,
+  .art-matrix-toggle {
+    font-size: 14px;
+    font-weight: 550;
+    padding: 6px 12px;
+    line-height: 1.6;
+    border-radius: 8px;
+    background: #f2f6fb;
+    color: var(--muted);
+  }
+  .art-matrix-tabs .is-active,
+  .art-matrix-tabs button:hover {
+    background: #165bec;
+    color: white;
+  }
+  .reading .art-matrix-toggle {
+    color: var(--blue);
+    padding: 6px 0;
+    margin-left: auto;
+  }
+  .art-dim-cards {
+    display: grid;
+    grid-template-columns: repeat(var(--cols), 1fr);
+    padding: 20px 0;
+    margin-top: 16px;
+    border-block: 1px solid var(--line);
+  }
+  .art-dim-card {
+    padding-inline: 18px;
+    border-left: 1px solid var(--line);
+  }
+  .art-dim-card:first-child {
+    padding-left: 0;
+    border: 0;
+  }
+  .art-dim-card:last-child {
+    padding-right: 0;
+  }
+  .art-dim-card small {
+    display: block;
+    font-size: 15px;
+    font-weight: 650;
+    line-height: 1.65;
+    color: #122a4c;
+  }
+  .art-dim-card.is-highlight small {
+    color: var(--blue);
+  }
+  .art-table-wrap {
+    overflow: auto;
+    max-height: 65vh;
+    scroll-margin-block: 110px;
+  }
+  .art-table {
+    width: 100%;
+    min-width: 680px;
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: left;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .art-table th,
+  .art-table td {
+    background: white;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+    padding: 12px;
+  }
+  .art-table th {
+    position: sticky;
+    left: 0;
+    background: #f5f8fd;
+    width: 125px;
+  }
+  .art-table thead th {
+    top: 0;
+    width: auto;
+    color: #165bec;
+    background: #e8f1ff;
+    z-index: 1;
+  }
+  .art-table thead th:first-child {
+    z-index: 2;
+  }
+  .art-check-card {
+    display: flex;
+    gap: 12px;
+    padding-block: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .art-check-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    background: #edf4ff;
+    color: var(--blue);
+    border-radius: 50%;
+    margin-top: 5px;
+  }
+  .prose summary {
+    cursor: pointer;
+    font-size: 16px;
+    color: #182f4e;
+    font-weight: 600;
+    list-style: none;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0;
+  }
+  .prose summary::-webkit-details-marker {
+    display: none;
+  }
+  .prose summary:after {
+    content: '＋';
+    color: var(--blue);
+  }
+  .prose details[open] summary:after {
+    content: '−';
+  }
+  .prose details p {
+    margin: 0 0 15px;
+    font-size: 16px;
+  }
+  #questions h2 {
+    margin-bottom: 12px;
+  }
+  #questions details + details {
+    border-top: 1px solid var(--line);
+  }
+  .resources {
+    padding: 18px 22px;
+    border-radius: 12px;
+    background: #f1f6ff;
+    justify-content: space-between;
+    font-size: 14px;
+    color: #284875;
+    font-weight: 600;
+    flex-wrap: wrap;
+  }
+  .more {
+    margin: 38px 0 22px;
+  }
+  .more a {
+    color: var(--blue);
+    font-size: 14px;
+  }
+  .related {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3%;
+    padding-bottom: 56px;
+  }
+  .related span {
+    flex: 0 0 78px;
+    background: #edf5ff;
+    padding: 7px;
+    border-radius: 10px;
+  }
+  .related small {
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .related strong {
+    display: block;
+    font-size: 16px;
+    margin-top: 4px;
+    line-height: 1.55;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .film img,
+    .play,
+    .toc a,
+    .art-dim-tab {
+      transition:
+        transform 0.45s,
+        background-color 0.3s,
+        color 0.3s;
+    }
+    .film:hover img {
+      transform: scale(1.045);
+    }
+    .film:hover .play {
+      background: var(--blue);
+      color: white;
+    }
+    .track i {
+      transition: transform 0.12s linear;
+    }
+    .seen.highlights div,
+    .seen .art-step-node,
+    .seen .art-contrast-pair,
+    .art-dim-panel:not([hidden]),
+    #summary:not([hidden]),
+    details[open] p {
+      animation: lift 0.42s ease-out var(--delay, 0s) both;
+    }
+    .seen.highlights div:nth-child(2),
+    .seen .art-contrast-pair:nth-child(2) {
+      --delay: 80ms;
+    }
+    .seen.highlights div:nth-child(3),
+    .seen .art-contrast-pair:nth-child(3) {
+      --delay: 160ms;
+    }
+    .seen.art-step-timeline:before {
+      animation: connect 0.7s ease-out both;
+    }
+    @keyframes lift {
+      from {
+        opacity: 0.25;
+        translate: 0 6px;
+      }
+    }
+    @keyframes connect {
+      from {
+        transform: scaleX(0);
+      }
+    }
+  }
+  @media (max-width: 1000px) {
+    .spread {
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 4%;
+    }
+    .highlights {
+      display: block;
+    }
+    .highlights div,
+    .highlights div:first-child {
+      padding: 8px 0;
+      border: 0;
+      display: grid;
+      grid-template-columns: 145px 1fr;
+      gap: 10px;
+    }
+    .highlights p {
+      margin: 0;
+    }
+    .highlights strong {
+      font-size: 16px;
+    }
+    .related span {
+      flex-basis: 54px;
+    }
+  }
+  @media (max-width: 850px) {
+    .lead {
+      grid-template-columns: 60% 36%;
+      gap: 4%;
+    }
+    .intro h1 {
+      font-size: 28px;
+    }
+    .spread {
+      display: block;
+      padding-top: 0;
+    }
+    .rail {
+      position: sticky;
+      top: var(--ps-header-offset);
+      max-height: none;
+      overflow: visible;
+      z-index: 4;
+      background: white;
+      transition: top 0.26s;
+    }
+    .rail .moments,
+    .toc,
+    .rail .module,
+    .meter strong {
+      display: none;
+    }
+    .rail nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+      height: 51px;
+    }
+    .jump {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+      order: -1;
+    }
+    .jump span {
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .jump select {
+      font: 600 14px var(--font-sans);
+      color: var(--blue);
+      background: white;
+      border: none;
+      min-width: 0;
+      max-width: 100%;
+      text-overflow: ellipsis;
+      flex: 1;
+    }
+    .track {
+      position: absolute;
+      inset: auto 0 0;
+      margin: 0;
+      height: 2px;
+    }
+    .mobile-video {
+      display: block;
+      margin-top: 8px;
+    }
+    .prose section {
+      scroll-margin-top: calc(var(--ps-header-h) + 61px);
+      padding-block: 22px;
+    }
+    .related {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .related a span {
+      flex-basis: 64px;
+    }
+    .art-step-timeline {
+      gap: 12px;
+    }
+  }
+  @media (max-width: 680px) {
+    .mast {
+      padding-block: calc(var(--ps-header-h) + 20px) 20px;
+    }
+    .lead {
+      display: block;
+    }
+    .intro h1 {
+      font-size: clamp(23px, 6vw, 30px);
+      margin: 12px 0;
+    }
+    .intro p {
+      font-size: 15px;
+      line-height: 1.7;
+    }
+    .byline {
+      margin: 12px 0 16px;
+      font-size: 12px;
+      gap: 4px 10px;
+    }
+    .reading .film {
+      height: 86px;
+      aspect-ratio: auto;
+      border-radius: 12px;
+    }
+    .film:before {
+      background: linear-gradient(90deg, #06152b99, #05152b66);
+    }
+    .play {
+      width: 40px;
+      height: 40px;
+      right: auto;
+      left: 14px;
+    }
+    .film-meta {
+      inset: 0 14px 0 66px;
+      font-size: 13px;
+      text-align: left;
+    }
+    .prose {
+      font-size: 16px;
+      line-height: 1.8;
+    }
+    .prose h2 {
+      font-size: 21px;
+    }
+    .highlights div,
+    .highlights div:first-child {
+      grid-template-columns: 33% 1fr;
+      gap: 12px;
+      padding-block: 8px;
+    }
+    .highlights strong,
+    .highlights p {
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    .highlights {
+      margin-top: 8px;
+    }
+    .prose .mobile-video summary {
+      padding: 8px 0;
+      font-size: 14px;
+      color: var(--blue);
+    }
+    .art-dim-cards,
+    .art-contrast-pair {
+      grid-template-columns: 1fr;
+    }
+    .art-dim-card,
+    .art-dim-card:first-child {
+      padding: 10px 0;
+      border: 0;
+    }
+    .art-dim-cards {
+      padding: 5px 0;
+      margin-top: 6px;
+    }
+    .art-dim-card p,
+    .art-contrast-pair p,
+    .art-check-card p {
+      font-size: 15px;
+    }
+    .art-contrast-pair {
+      padding: 8px 0 14px;
+    }
+    .art-cp-new,
+    .art-cp-old {
+      padding: 10px 12px;
+    }
+    .art-matrix-toolbar {
+      display: block;
+    }
+    .art-matrix-tabs button {
+      padding: 7px 9px;
+      font-size: 13px;
+    }
+    .reading .art-matrix-toggle {
+      display: block;
+    }
+    .art-table-wrap:before {
+      content: '左右滑动查看各列';
+      position: sticky;
+      left: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .art-table {
+      font-size: 14px;
+    }
+    .art-table th,
+    .art-table td {
+      padding: 9px;
+    }
+    .art-table th {
+      width: 96px;
+    }
+    .art-step-timeline {
+      display: block;
+      padding: 0;
+    }
+    .art-step-timeline:before {
+      top: 20px;
+      bottom: 20px;
+      left: 16px;
+      width: 2px;
+      height: auto;
+      transform-origin: top;
+    }
+    .seen.art-step-timeline:before {
+      animation-name: connectVertical;
+    }
+    @keyframes connectVertical {
+      from {
+        transform: scaleY(0);
+      }
+    }
+    .art-step-node {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 9px 0;
+    }
+    .art-step-num {
+      width: 33px;
+      height: 33px;
+      box-shadow: 0 0 0 4px white;
+      flex: none;
+      font-size: 13px;
+    }
+    .art-step-node strong {
+      margin: 0;
+    }
+    .resources {
+      gap: 14px 20px;
+      padding: 15px;
+    }
+    .related {
+      padding-bottom: 32px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rail {
+      transition: none;
+    }
+  }
+  @media (max-width: 360px) {
+    .highlights div,
+    .highlights div:first-child {
+      grid-template-columns: 1fr;
+      gap: 3px;
+    }
+  }
+</style>

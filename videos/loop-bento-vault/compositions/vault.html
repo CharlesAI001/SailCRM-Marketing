@@ -1,0 +1,252 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/NotoSansSC-VF.ttf") format("truetype");
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: "MontserratCustom";
+      src: url("assets/fonts/Montserrat-ExtraBold.ttf") format("truetype");
+      font-weight: 800;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #071122;
+      color: #f8fafc;
+      font-family: "Noto Sans SC", sans-serif;
+    }
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(840px 500px at 72% 48%, rgba(16, 185, 129, 0.22) 0%, transparent 70%),
+        radial-gradient(720px 460px at 24% 52%, rgba(56, 189, 248, 0.18) 0%, transparent 70%),
+        linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 52px 52px, 52px 52px;
+    }
+    .stage {
+      position: absolute;
+      inset: 76px 96px;
+      border-radius: 32px;
+      padding: 44px 52px;
+      background: linear-gradient(160deg, rgba(11, 26, 48, 0.95) 0%, rgba(6, 15, 29, 0.98) 100%);
+      border: 2px solid rgba(52, 211, 153, 0.36);
+      box-shadow: 0 36px 84px -22px rgba(2, 6, 23, 0.9);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .vault-title {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 33px;
+      font-weight: 800;
+    }
+    .vault-badge {
+      padding: 10px 24px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1.5px solid #34d399;
+      color: #d1fae5;
+      font-size: 25px;
+      font-weight: 800;
+    }
+    .bridge-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 0.44fr 1.15fr;
+      align-items: center;
+      gap: 24px;
+    }
+    .ed-card {
+      padding: 34px 36px;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 2px solid rgba(148, 163, 184, 0.24);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    #pro-card {
+      background: linear-gradient(155deg, rgba(6, 78, 59, 0.38) 0%, rgba(8, 25, 44, 0.92) 100%);
+      border-color: #34d399;
+    }
+    .ed-kicker {
+      font-family: "MontserratCustom", "Noto Sans SC", sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: #7dd3fc;
+    }
+    .ed-big {
+      font-size: 36px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .ed-chips {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .m-chip {
+      padding: 16px 18px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1.5px solid rgba(52, 211, 153, 0.36);
+      font-size: 28px;
+      font-weight: 800;
+      color: #ecfdf5;
+    }
+
+    /* Center Optical Zero-Migration Conduit */
+    .conduit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+    .c-lbl {
+      font-size: 28px;
+      font-weight: 800;
+      color: #6ee7b7;
+    }
+    .c-pipe {
+      width: 100%;
+      height: 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      position: relative;
+    }
+    #c-beam {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8 0%, #34d399 100%);
+      transform-origin: left center;
+    }
+    .c-sub {
+      font-size: 28px;
+      font-weight: 700;
+      color: #94a3b8;
+    }
+
+    .foot-bar {
+      padding: 22px 30px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1.5px solid rgba(148, 163, 184, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 28px;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+    #cap-counter {
+      font-family: "MontserratCustom", "Noto Sans SC", sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      color: #34d399;
+    }
+  </style>
+
+  <div id="root" data-composition-id="vault" data-width="1920" data-height="1080">
+    <div class="grid-bg" data-layout-ignore></div>
+
+    <div class="stage">
+      <div class="top-row">
+        <div class="vault-title">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.3" data-layout-ignore>
+            <ellipse cx="12" cy="5" rx="8" ry="3" />
+            <path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5" />
+            <path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3" />
+          </svg>
+          <span>独享 PostgreSQL 私有数据库 · 绝不混库</span>
+        </div>
+        <span class="vault-badge">100% 数据主权归企业自己</span>
+      </div>
+
+      <div class="bridge-grid">
+        <div class="ed-card">
+          <span class="ed-kicker">STAGE 01 · 起步期</span>
+          <strong class="ed-big">基础版 · 39 项核心</strong>
+          <div style="font-size:28px;color:#94a3b8;font-weight:700;line-height:1.5;">
+            4 核 8G 独立部署<br />1–2 周跑通闭环
+          </div>
+        </div>
+
+        <div class="conduit">
+          <span class="c-lbl">同库原地解锁 →</span>
+          <div class="c-pipe">
+            <div id="c-beam"></div>
+          </div>
+          <span class="c-sub">0 停机 · 0 数据迁移</span>
+        </div>
+
+        <div id="pro-card" class="ed-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="ed-kicker" style="color:#6ee7b7;">STAGE 02 · 工贸旗舰</span>
+            <span id="cap-counter">39 项已启用</span>
+          </div>
+          <strong class="ed-big">标准版 · 全栈 77 项</strong>
+          <div class="ed-chips">
+            <div id="mc-1" class="m-chip">✓ 九招 AI 教练</div>
+            <div id="mc-2" class="m-chip">✓ 24h 数字分身</div>
+            <div id="mc-3" class="m-chip">✓ 多厂比价 + BOM</div>
+            <div id="mc-4" class="m-chip">✓ 水单三口径真账</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="foot-bar">
+        <span>历史邮件、客户、单据版本与知识库 100% 原地无损延续</span>
+        <span style="color:#7dd3fc;font-weight:800;">支持小满 / 睿贝无损迁入</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    gsap.set("#c-beam", { scaleX: 0 });
+    gsap.set("#pro-card", { scale: 0.97, autoAlpha: 0.72 });
+    gsap.set(["#mc-1", "#mc-2", "#mc-3", "#mc-4"], { autoAlpha: 0.25, y: 8 });
+
+    const kState = { v: 39 };
+    const kEl = document.getElementById("cap-counter");
+
+    const tl = gsap.timeline({ paused: true });
+
+    // 0.6s - 2.2s: Optical Zero-Migration Bridge fires & unlocks Pro 77 capabilities
+    tl.to("#c-beam", { scaleX: 1, duration: 0.95, ease: "power3.inOut" }, 0.6);
+    tl.to("#pro-card", { scale: 1, autoAlpha: 1, duration: 0.5, ease: "back.out(1.5)" }, 1.35);
+    tl.to(
+      kState,
+      {
+        v: 77,
+        duration: 1.1,
+        ease: "power3.out",
+        onUpdate: () => {
+          if (kEl) kEl.textContent = Math.round(kState.v) + " 项全解锁 ✓";
+        },
+      },
+      1.4,
+    );
+    tl.to(["#mc-1", "#mc-2", "#mc-3", "#mc-4"], { autoAlpha: 1, y: 0, duration: 0.34, stagger: 0.12, ease: "expo.out" }, 1.55);
+
+    // Hold crisp unlocked state (2.6s - 7.35s), then reset smoothly for seamless 8s loop
+    tl.to("#c-beam", { scaleX: 0, duration: 0.38, ease: "power2.in" }, 7.4);
+    tl.to(["#mc-1", "#mc-2", "#mc-3", "#mc-4"], { autoAlpha: 0.25, y: 8, duration: 0.35 }, 7.42);
+    tl.to("#pro-card", { scale: 0.97, autoAlpha: 0.72, duration: 0.35 }, 7.42);
+
+    window.__timelines["vault"] = tl;
+  </script>
+</template>

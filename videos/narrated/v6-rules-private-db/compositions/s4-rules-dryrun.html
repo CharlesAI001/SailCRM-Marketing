@@ -1,0 +1,455 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/NotoSansSC-VF.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/Montserrat-Medium.ttf") format("truetype");
+      font-weight: 500 600;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/Montserrat-ExtraBold.ttf") format("truetype");
+      font-weight: 700 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #09172e;
+      font-family: "Noto Sans SC", "Montserrat", sans-serif;
+      color: #f8fafc;
+    }
+    #s4r-bg {
+      position: absolute;
+      inset: -36px;
+      width: 1992px;
+      height: 1152px;
+      object-fit: cover;
+      opacity: 0.46;
+      pointer-events: none;
+    }
+    .s4r-halo {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(880px 540px at 74% 56%, rgba(16, 185, 129, 0.16) 0%, transparent 66%),
+        radial-gradient(920px 560px at 26% 52%, rgba(36, 109, 228, 0.2) 0%, rgba(9, 23, 46, 0.85) 100%);
+      pointer-events: none;
+    }
+
+    #s4r-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+    }
+
+    .s4r-top {
+      position: absolute;
+      left: 88px;
+      right: 88px;
+      top: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s4r-badge {
+      padding: 8px 24px;
+      border-radius: 999px;
+      background: rgba(36, 109, 228, 0.26);
+      border: 1.5px solid rgba(147, 197, 253, 0.5);
+      color: #dbeafe;
+      font-size: 29px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .s4r-title {
+      font-size: 43px;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .s4r-title span {
+      color: #60a5fa;
+    }
+
+    .s4r-grid {
+      position: absolute;
+      left: 88px;
+      right: 88px;
+      top: 140px;
+      bottom: 56px;
+      display: grid;
+      grid-template-columns: 0.98fr 1.02fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    /* Left Panel: Plain-Language Word Policy Import */
+    #s4r-doc-panel {
+      border-radius: 24px;
+      background: #ffffff;
+      color: #0f172a;
+      border: 2px solid #cbd5e1;
+      box-shadow: 0 36px 80px -22px rgba(2, 6, 23, 0.72);
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s4r-doc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      border-bottom: 1.5px solid #e2e8f0;
+    }
+    .s4r-doc-head strong {
+      font-size: 32px;
+      font-weight: 900;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+    .s4r-docx-chip {
+      padding: 6px 16px;
+      border-radius: 10px;
+      background: #edf4ff;
+      border: 1.5px solid #93c5fd;
+      color: #1e40af;
+      font-size: 29px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .s4r-rule-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .s4r-rtab {
+      padding: 6px 16px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 29px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .s4r-rtab-on {
+      background: #1e40af;
+      color: #ffffff;
+    }
+
+    .s4r-diff-box {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .s4r-diff-row {
+      padding: 16px 20px;
+      border-radius: 14px;
+      font-size: 29px;
+      font-weight: 700;
+      line-height: 1.34;
+    }
+    .s4r-diff-del {
+      background: #fef2f2;
+      border-left: 6px solid #ef4444;
+      color: #991b1b;
+      text-decoration: line-through;
+    }
+    .s4r-diff-add {
+      background: #ecfdf5;
+      border-left: 6px solid #10b981;
+      color: #065f46;
+    }
+
+    .s4r-doc-foot {
+      padding: 15px 20px;
+      border-radius: 14px;
+      background: #f1f5fb;
+      border: 1.5px solid #cedbec;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #1e3a8a;
+      font-size: 29px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* Right Panel: Real-Customer Dry-Run Sandbox */
+    #s4r-sandbox-panel {
+      border-radius: 24px;
+      background: linear-gradient(160deg, rgba(16, 36, 72, 0.96) 0%, rgba(10, 23, 46, 0.98) 100%);
+      border: 2px solid rgba(147, 197, 253, 0.38);
+      box-shadow: 0 38px 86px -20px rgba(2, 6, 23, 0.88);
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s4r-sb-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      border-bottom: 1.5px solid rgba(148, 163, 184, 0.22);
+    }
+    .s4r-sb-head strong {
+      font-size: 32px;
+      font-weight: 900;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .s4r-safe-pill {
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1.5px solid rgba(52, 211, 153, 0.5);
+      color: #6ee7b7;
+      font-size: 29px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .s4r-sb-meta {
+      padding: 13px 20px;
+      border-radius: 12px;
+      background: rgba(36, 109, 228, 0.18);
+      border: 1.5px solid rgba(147, 197, 253, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 29px;
+      font-weight: 700;
+      color: #dbeafe;
+      white-space: nowrap;
+    }
+
+    .s4r-samples {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .s4r-sample-item {
+      padding: 20px 24px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px solid rgba(148, 163, 184, 0.26);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .s4r-smp-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .s4r-smp-cust {
+      font-family: "Montserrat", "Noto Sans SC", sans-serif;
+      font-size: 31px;
+      font-weight: 800;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .s4r-hit-tag {
+      padding: 5px 18px;
+      border-radius: 999px;
+      background: rgba(36, 109, 228, 0.34);
+      border: 1.5px solid #60a5fa;
+      color: #eff6ff;
+      font-size: 29px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .s4r-hit-tag-em {
+      background: rgba(16, 185, 129, 0.28);
+      border-color: #34d399;
+      color: #a7f3d0;
+    }
+    .s4r-smp-ev {
+      font-size: 29px;
+      font-weight: 600;
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+
+    .s4r-action-slot {
+      position: relative;
+      height: 80px;
+    }
+    #s4r-dryrun-btn {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      background: linear-gradient(110deg, #246de4 0%, #3b82f6 100%);
+      color: #ffffff;
+      font-size: 32px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 16px 36px -10px rgba(36, 109, 228, 0.65);
+      white-space: nowrap;
+    }
+    #s4r-verified-bar {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.34) 0%, rgba(5, 150, 105, 0.5) 100%);
+      border: 2px solid #34d399;
+      color: #ffffff;
+      font-size: 29px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+    }
+
+    #s4r-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 56px;
+      height: 56px;
+      z-index: 26;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.68));
+    }
+  </style>
+
+  <div id="root" data-composition-id="s4-rules-dryrun" data-start="0" data-duration="8.88" data-width="1920" data-height="1080">
+    <img id="s4r-bg" src="assets/images/bg_3d_glass_ocean.jpg" alt="" data-layout-ignore />
+    <div class="s4r-halo" data-layout-ignore></div>
+
+    <div id="s4r-stage" data-hold>
+      <div class="s4r-top">
+        <span class="s4r-badge">迅速响应 ② · 业务规则随改随用</span>
+        <div class="s4r-title">公司改了管理规矩？不用等外包改代码，<span>导入制度当天上线</span></div>
+      </div>
+
+      <div class="s4r-grid">
+        <div id="s4r-doc-panel">
+          <div class="s4r-doc-head">
+            <strong>把公司新制度直接导入系统</strong>
+            <span class="s4r-docx-chip">Word 导入 / 大白话改</span>
+          </div>
+
+          <div class="s4r-rule-tabs">
+            <span class="s4r-rtab s4r-rtab-on">客户分级</span>
+            <span class="s4r-rtab">跟单优先级</span>
+            <span class="s4r-rtab">九招教练</span>
+            <span class="s4r-rtab s4r-rtab-on">自动打标</span>
+          </div>
+
+          <div class="s4r-diff-box">
+            <div id="s4r-diff-0" class="s4r-diff-row s4r-diff-del">
+              - 旧规：询盘超 $30,000 直接标为重点大客户
+            </div>
+            <div id="s4r-diff-1" class="s4r-diff-row s4r-diff-add">
+              + 新规：复购 ≥ 2 单或年采 ≥ $80,000 评【战略 VIP】
+            </div>
+            <div id="s4r-diff-2" class="s4r-diff-row s4r-diff-add">
+              + 新规：邮件或聊天发来 3D 图纸，自动标【OEM 急单】
+            </div>
+          </div>
+
+          <div class="s4r-doc-foot">
+            <span>✓ 老板看得懂、自己改得动</span>
+            <span>✓ 无需找外包改后端代码</span>
+          </div>
+        </div>
+
+        <div id="s4r-sandbox-panel">
+          <div class="s4r-sb-head">
+            <strong>上线前拿真实客户沙盒试跑</strong>
+            <span class="s4r-safe-pill">不改线上真实数据</span>
+          </div>
+
+          <div class="s4r-sb-meta">
+            <span>抽样验证：50 家真实活跃客户</span>
+            <span>零风险预览结果</span>
+          </div>
+
+          <div class="s4r-samples">
+            <div id="s4r-smp-1" class="s4r-sample-item">
+              <div class="s4r-smp-top">
+                <span class="s4r-smp-cust">MedPure Dental (US)</span>
+                <span class="s4r-hit-tag">命中：战略 VIP</span>
+              </div>
+              <div class="s4r-smp-ev">依据：历史成交 3 单（$142,000）· 满足复购门槛</div>
+            </div>
+
+            <div id="s4r-smp-2" class="s4r-sample-item">
+              <div class="s4r-smp-top">
+                <span class="s4r-smp-cust">Keller Precision GmbH (DE)</span>
+                <span class="s4r-hit-tag s4r-hit-tag-em">打标：OEM 急单</span>
+              </div>
+              <div class="s4r-smp-ev">依据：近 7 天邮件识别 3D 工业图纸 · 自动触发</div>
+            </div>
+          </div>
+
+          <div class="s4r-action-slot">
+            <div id="s4r-dryrun-btn">一键抽样试跑验证 →</div>
+            <div id="s4r-verified-bar">✓ 10 秒试跑零误伤通过 · 新规矩当天正式启用！</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <svg id="s4r-cursor" viewBox="0 0 48 48" fill="none" data-layout-ignore>
+      <path d="M9 5L38 22.5L23.5 26.2L17.2 41L9 5Z" fill="#FFFFFF" stroke="#071328" stroke-width="3.2" stroke-linejoin="round" />
+    </svg>
+  </div>
+
+  <script>
+    gsap.set(["#s4r-diff-1", "#s4r-diff-2"], { autoAlpha: 0, x: -24 });
+    gsap.set(["#s4r-smp-1", "#s4r-smp-2"], { autoAlpha: 0.24, y: 14 });
+    gsap.set("#s4r-verified-bar", { autoAlpha: 0, scale: 0.96 });
+    gsap.set("#s4r-cursor", { autoAlpha: 0, x: 1680, y: 980 });
+
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo(".s4r-top", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.34, ease: "power4.out" }, 0.04);
+    tl.fromTo("#s4r-doc-panel", { opacity: 0, x: -34 }, { opacity: 1, x: 0, duration: 0.42, ease: "expo.out" }, 0.08);
+    tl.fromTo("#s4r-sandbox-panel", { opacity: 0, x: 34 }, { opacity: 1, x: 0, duration: 0.42, ease: "expo.out" }, 0.12);
+
+    // 0.82s & 1.48s local: Updated company policy rules land cleanly
+    tl.fromTo("#s4r-diff-1", { autoAlpha: 0, x: -24 }, { autoAlpha: 1, x: 0, duration: 0.36, ease: "power4.out", immediateRender: false }, 0.82);
+    tl.fromTo("#s4r-diff-2", { autoAlpha: 0, x: -24 }, { autoAlpha: 1, x: 0, duration: 0.36, ease: "power4.out", immediateRender: false }, 1.48);
+
+    // 2.90s local: Cursor clicks "一键抽样试跑验证 →" on vo-s4 "拿五十家真实客户十秒试跑"
+    tl.fromTo("#s4r-cursor", { autoAlpha: 0, x: 1700, y: 990 }, { autoAlpha: 1, x: 1520, y: 924, duration: 0.50, ease: "power2.inOut", immediateRender: false }, 2.34);
+    tl.to("#s4r-cursor", { scale: 0.84, duration: 0.08, ease: "power2.in" }, 2.90);
+    tl.to("#s4r-dryrun-btn", { scale: 0.96, duration: 0.08, ease: "power2.in" }, 2.90);
+    tl.to("#s4r-cursor", { scale: 1, autoAlpha: 0, duration: 0.22 }, 3.02);
+
+    tl.to("#s4r-doc-panel", { scale: 0.988, duration: 0.36, ease: "power2.out" }, 3.00);
+    tl.to("#s4r-sandbox-panel", { scale: 1.016, borderColor: "rgba(52, 211, 153, 0.72)", duration: 0.40, ease: "power3.out" }, 3.00);
+
+    tl.to("#s4r-smp-1", { autoAlpha: 1, y: 0, borderColor: "rgba(96, 165, 250, 0.65)", backgroundColor: "rgba(36, 109, 228, 0.14)", duration: 0.34, ease: "power4.out" }, 3.42);
+    tl.to("#s4r-smp-2", { autoAlpha: 1, y: 0, borderColor: "rgba(52, 211, 153, 0.65)", backgroundColor: "rgba(16, 185, 129, 0.14)", duration: 0.34, ease: "power4.out" }, 3.74);
+
+    // 4.14s local: Verified bar locks in and holds >4.2s until 8.42s!
+    tl.to("#s4r-dryrun-btn", { autoAlpha: 0, duration: 0.14 }, 3.98);
+    tl.fromTo("#s4r-verified-bar", { autoAlpha: 0, scale: 0.96 }, { autoAlpha: 1, scale: 1, duration: 0.34, ease: "back.out(1.4)", immediateRender: false }, 4.14);
+
+    // 8.42s -> 8.88s: Spatial depth dive into Scene 5 Private PostgreSQL Vault
+    tl.to("#s4r-stage", { scale: 0.94, autoAlpha: 0, filter: "blur(8px)", duration: 0.42, ease: "power3.in" }, 8.42);
+
+    window.__timelines["s4-rules-dryrun"] = tl;
+  </script>
+</template>

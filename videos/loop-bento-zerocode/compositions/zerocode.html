@@ -1,0 +1,321 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/NotoSansSC-VF.ttf") format("truetype");
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: "MontserratCustom";
+      src: url("assets/fonts/Montserrat-ExtraBold.ttf") format("truetype");
+      font-weight: 800;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #071122;
+      color: #f8fafc;
+      font-family: "Noto Sans SC", sans-serif;
+    }
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(760px 480px at 26% 42%, rgba(37, 99, 235, 0.24) 0%, transparent 70%),
+        radial-gradient(720px 460px at 78% 58%, rgba(16, 185, 129, 0.18) 0%, transparent 70%),
+        linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 52px 52px, 52px 52px;
+    }
+    .wrap {
+      position: absolute;
+      inset: 76px 96px;
+      display: grid;
+      grid-template-columns: 1.04fr 0.96fr;
+      gap: 36px;
+    }
+    .panel {
+      border-radius: 30px;
+      padding: 36px 40px;
+      background: linear-gradient(160deg, rgba(15, 29, 58, 0.94) 0%, rgba(8, 18, 38, 0.96) 100%);
+      border: 2px solid rgba(148, 163, 184, 0.24);
+      box-shadow: 0 32px 72px -20px rgba(2, 6, 23, 0.85);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .p-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 20px;
+      border-bottom: 1.5px solid rgba(148, 163, 184, 0.18);
+    }
+    .p-title {
+      font-size: 30px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .tag-blue {
+      padding: 8px 20px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.25);
+      border: 1.5px solid #60a5fa;
+      color: #dbeafe;
+      font-size: 28px;
+      font-weight: 800;
+    }
+    .tag-green {
+      padding: 8px 20px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.22);
+      border: 1.5px solid #34d399;
+      color: #d1fae5;
+      font-size: 28px;
+      font-weight: 800;
+    }
+    .field-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: relative;
+    }
+    .f-row {
+      padding: 22px 26px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1.5px solid rgba(148, 163, 184, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 27px;
+      font-weight: 700;
+    }
+    .f-slot {
+      position: relative;
+      height: 92px;
+      border-radius: 22px;
+      border: 2.5px dashed rgba(96, 165, 250, 0.48);
+      background: rgba(37, 99, 235, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .f-slot-hint {
+      font-size: 28px;
+      font-weight: 700;
+      color: #7dd3fc;
+    }
+    #drag-chip {
+      position: absolute;
+      inset: -2px;
+      padding: 0 26px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #1d4ed8 0%, #0f295c 100%);
+      border: 2px solid #60a5fa;
+      box-shadow: 0 22px 48px -12px rgba(37, 99, 235, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 28px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .ban-bar {
+      padding: 18px 24px;
+      border-radius: 18px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1.5px solid rgba(248, 113, 113, 0.36);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 28px;
+      font-weight: 800;
+    }
+    .old-price {
+      position: relative;
+      font-family: "MontserratCustom", "Noto Sans SC", sans-serif;
+      color: #fca5a5;
+    }
+    #slash-line {
+      position: absolute;
+      left: -4px;
+      right: -4px;
+      top: 52%;
+      height: 4px;
+      background: #ef4444;
+      transform-origin: left center;
+    }
+
+    /* Right Panel: 50-Customer Rule Sandbox */
+    .rule-box {
+      padding: 22px 26px;
+      border-radius: 20px;
+      background: rgba(5, 12, 26, 0.72);
+      border: 1.5px solid rgba(125, 211, 252, 0.28);
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: #bae6fd;
+    }
+    .prog-wrap {
+      padding: 20px 24px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1.5px solid rgba(148, 163, 184, 0.2);
+    }
+    .prog-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    #prog-count {
+      font-family: "MontserratCustom", "Noto Sans SC", sans-serif;
+      color: #34d399;
+    }
+    .prog-track {
+      height: 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+    #prog-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2563eb 0%, #10b981 100%);
+      transform-origin: left center;
+    }
+    .hits {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .hit-row {
+      padding: 18px 22px;
+      border-radius: 18px;
+      background: rgba(16, 185, 129, 0.13);
+      border: 1.5px solid rgba(52, 211, 153, 0.38);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 28px;
+      font-weight: 800;
+    }
+  </style>
+
+  <div id="root" data-composition-id="zerocode" data-width="1920" data-height="1080">
+    <div class="grid-bg" data-layout-ignore></div>
+
+    <div class="wrap">
+      <!-- Left: 54 Zero-Code Forms -->
+      <div class="panel">
+        <div class="p-head">
+          <span class="p-title">54 张业务表单 · 拖拽即改</span>
+          <span id="live-pill" class="tag-blue">零代码配置</span>
+        </div>
+
+        <div class="field-list">
+          <div class="f-row">
+            <span>01 · 贸易条款 (FOB/CIF)</span>
+            <span style="color:#93c5fd;font-size:28px;">带入 PI</span>
+          </div>
+          <div class="f-row">
+            <span>02 · 合规认证 (FDA/CE)</span>
+            <span style="color:#93c5fd;font-size:28px;">必填项</span>
+          </div>
+          <div class="f-slot" data-layout-allow-overlap>
+            <span id="slot-hint" class="f-slot-hint">+ 拖入新业务字段…</span>
+            <div id="drag-chip">
+              <span>+ 03 · 验货高清实拍图</span>
+              <span style="color:#6ee7b7;font-size:28px;">✓ 生效</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ban-bar">
+          <span style="color:#fecaca;">告别漫长外包二开</span>
+          <span class="old-price">¥180,000 · 60 天排期<i id="slash-line" data-layout-ignore></i></span>
+        </div>
+      </div>
+
+      <!-- Right: 50-Customer Rule Sandbox -->
+      <div class="panel">
+        <div class="p-head">
+          <span class="p-title">AI 规则中心 · 真实沙盒试跑</span>
+          <span class="tag-green">0 线上数据改动</span>
+        </div>
+
+        <div class="rule-box">
+          + 导入新制度：复购 ≥ 2 单或连发 3D 图纸 → 自动评为 [战略 VIP]
+        </div>
+
+        <div class="prog-wrap">
+          <div class="prog-top">
+            <span>抽样真实客户沙盒验证</span>
+            <span id="prog-count">0 / 50 户</span>
+          </div>
+          <div class="prog-track">
+            <div id="prog-fill"></div>
+          </div>
+        </div>
+
+        <div class="hits">
+          <div id="hit-1" class="hit-row">
+            <span>MedPure Dental ($142,000)</span>
+            <span style="color:#6ee7b7;">✓ 命中战略 VIP</span>
+          </div>
+          <div id="hit-2" class="hit-row">
+            <span>Keller Precision GmbH (DE)</span>
+            <span style="color:#6ee7b7;">✓ 识别 3D 图纸</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    gsap.set("#drag-chip", { x: -48, y: -56, scale: 1.05, autoAlpha: 0 });
+    gsap.set("#slash-line", { scaleX: 0 });
+    gsap.set("#prog-fill", { scaleX: 0 });
+    gsap.set(["#hit-1", "#hit-2"], { autoAlpha: 0, y: 14 });
+
+    const cState = { n: 0 };
+    const cEl = document.getElementById("prog-count");
+
+    const tl = gsap.timeline({ paused: true });
+
+    // 0.3s - 1.6s: Drag modular field chip cleanly into form slot
+    tl.to("#slot-hint", { autoAlpha: 0, duration: 0.2 }, 0.45);
+    tl.to("#drag-chip", { autoAlpha: 1, duration: 0.25 }, 0.35);
+    tl.to("#drag-chip", { x: 0, y: 0, scale: 1, duration: 0.68, ease: "back.out(1.6)" }, 0.55);
+    tl.to("#slash-line", { scaleX: 1, duration: 0.34, ease: "power3.out" }, 1.35);
+
+    // 1.8s - 3.6s: 50-Customer Sandbox Progress & Verified Hits
+    tl.to("#prog-fill", { scaleX: 1, duration: 1.35, ease: "power2.inOut" }, 1.85);
+    tl.to(
+      cState,
+      {
+        n: 50,
+        duration: 1.35,
+        ease: "power2.inOut",
+        onUpdate: () => {
+          if (cEl) cEl.textContent = Math.round(cState.n) + " / 50 户 ✓";
+        },
+      },
+      1.85,
+    );
+    tl.to("#hit-1", { autoAlpha: 1, y: 0, duration: 0.34, ease: "expo.out" }, 3.15);
+    tl.to("#hit-2", { autoAlpha: 1, y: 0, duration: 0.34, ease: "expo.out" }, 3.38);
+
+    // Hold crisp finished state (3.7s - 7.4s), then reset smoothly for seamless 8s loop
+    tl.to(["#drag-chip", "#hit-1", "#hit-2"], { autoAlpha: 0, duration: 0.38, ease: "power2.in" }, 7.45);
+    tl.to("#slot-hint", { autoAlpha: 1, duration: 0.25 }, 7.55);
+    tl.to(["#prog-fill", "#slash-line"], { scaleX: 0, duration: 0.35, ease: "power2.in" }, 7.48);
+
+    window.__timelines["zerocode"] = tl;
+  </script>
+</template>

@@ -1,0 +1,429 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/NotoSansSC-VF.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/Montserrat-Medium.ttf") format("truetype");
+      font-weight: 500 600;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/Montserrat-ExtraBold.ttf") format("truetype");
+      font-weight: 700 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #071328;
+      font-family: "Noto Sans SC", "Montserrat", sans-serif;
+      color: #f8fafc;
+    }
+    #s5v-bg {
+      position: absolute;
+      inset: -36px;
+      width: 1992px;
+      height: 1152px;
+      object-fit: cover;
+      opacity: 0.68;
+      pointer-events: none;
+      z-index: 0;
+    }
+    #s5v-vid-wrap {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+    #s5v-vault-vid {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+    }
+    .s5v-vignette {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(
+          180deg,
+          rgba(7, 19, 40, 0.94) 0%,
+          rgba(7, 19, 40, 0.8) 10.5%,
+          rgba(7, 19, 40, 0.1) 17%,
+          rgba(7, 19, 40, 0.14) 26%,
+          rgba(7, 19, 40, 0.74) 37%,
+          rgba(7, 19, 40, 0.9) 100%
+        ),
+        radial-gradient(1200px 680px at 42% 24%, transparent 0%, rgba(7, 19, 40, 0.44) 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    #s5v-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+    }
+
+    .s5v-top {
+      position: absolute;
+      left: 88px;
+      right: 88px;
+      top: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s5v-badge {
+      padding: 8px 24px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1.5px solid rgba(52, 211, 153, 0.5);
+      color: #6ee7b7;
+      font-size: 29px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .s5v-title {
+      font-size: 44px;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .s5v-title span {
+      color: #34d399;
+    }
+
+    #s5v-hw-pill {
+      position: absolute;
+      right: 88px;
+      top: 146px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 24px;
+      border-radius: 999px;
+      background: rgba(7, 19, 40, 0.92);
+      border: 1.5px solid rgba(52, 211, 153, 0.52);
+      color: #a7f3d0;
+      font-size: 29px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .s5v-hw-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 12px #34d399;
+    }
+
+    /* Unified Single-Stage Executive Comparison (Ample Reading Time, Zero DevOps Jargon!) */
+    .s5v-main-grid {
+      position: absolute;
+      left: 88px;
+      right: 88px;
+      top: 294px;
+      bottom: 54px;
+      display: grid;
+      grid-template-columns: 0.82fr 1.18fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    #s5v-old-card {
+      border-radius: 24px;
+      background: linear-gradient(160deg, rgba(24, 30, 52, 0.95) 0%, rgba(13, 19, 36, 0.98) 100%);
+      border: 1.5px solid rgba(248, 113, 113, 0.45);
+      padding: 26px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s5v-co-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1.5px solid rgba(248, 113, 113, 0.24);
+    }
+    .s5v-co-head strong {
+      font-size: 33px;
+      font-weight: 900;
+      color: #fecaca;
+      white-space: nowrap;
+    }
+    .s5v-co-tag {
+      padding: 5px 16px;
+      border-radius: 999px;
+      background: rgba(239, 68, 68, 0.24);
+      color: #fecaca;
+      font-size: 29px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .s5v-old-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .s5v-old-item {
+      padding: 20px 22px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.74);
+      border: 1.5px solid rgba(148, 163, 184, 0.18);
+      font-size: 29px;
+      font-weight: 700;
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+    .s5v-old-item b {
+      color: #f87171;
+      margin-right: 8px;
+    }
+    .s5v-old-foot {
+      font-size: 29px;
+      font-weight: 700;
+      color: #fca5a5;
+      white-space: nowrap;
+    }
+
+    #s5v-vault-card {
+      border-radius: 24px;
+      background: linear-gradient(155deg, rgba(14, 38, 76, 0.97) 0%, rgba(8, 22, 46, 0.99) 100%);
+      border: 2px solid rgba(52, 211, 153, 0.65);
+      box-shadow:
+        0 40px 90px -22px rgba(2, 6, 23, 0.92),
+        0 0 54px -14px rgba(16, 185, 129, 0.32);
+      padding: 26px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s5v-cv-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1.5px solid rgba(52, 211, 153, 0.26);
+    }
+    .s5v-cv-head strong {
+      font-size: 34px;
+      font-weight: 900;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .s5v-cv-pill {
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.24);
+      border: 1.5px solid #34d399;
+      color: #6ee7b7;
+      font-size: 29px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .s5v-spec-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .s5v-spec-row {
+      padding: 18px 22px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px solid rgba(125, 211, 252, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 29px;
+      font-weight: 700;
+      color: #f8fafc;
+      white-space: nowrap;
+    }
+    .s5v-spec-row span:last-child {
+      color: #6ee7b7;
+      font-weight: 800;
+    }
+
+    /* Same-Database Zero-Migration Growth Bridge */
+    #s5v-evo-box {
+      padding: 20px 24px;
+      border-radius: 18px;
+      background: linear-gradient(110deg, rgba(36, 109, 228, 0.26) 0%, rgba(16, 185, 129, 0.24) 100%);
+      border: 1.5px solid rgba(52, 211, 153, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .s5v-evo-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .s5v-ed-pill {
+      padding: 8px 18px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.94);
+      color: #0f172a;
+      font-size: 29px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .s5v-ed-pill-pro {
+      background: rgba(6, 95, 70, 0.92);
+      border: 1.5px solid #34d399;
+      color: #ffffff;
+    }
+    .s5v-evo-arrow {
+      font-size: 29px;
+      font-weight: 900;
+      color: #6ee7b7;
+      white-space: nowrap;
+    }
+    .s5v-evo-sub {
+      font-size: 29px;
+      font-weight: 700;
+      color: #eff6ff;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .s5v-iris-wrap {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      z-index: 38;
+      pointer-events: none;
+    }
+    #s5v-daylight-iris {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 0%, #f6f9ff 72%);
+      box-shadow: 0 0 70px rgba(59, 130, 246, 0.65);
+    }
+  </style>
+
+  <div id="root" data-composition-id="s5-private-vault" data-width="1920" data-height="1080">
+    <img id="s5v-bg" src="assets/images/bg_3d_glass_ocean.jpg" alt="" data-layout-ignore />
+    <div id="s5v-vid-wrap" data-layout-allow-overflow>
+      <video
+        id="s5v-vault-vid"
+        class="clip"
+        src="assets/videos/s4-private-server-vault.mp4"
+        muted
+        playsinline
+        data-start="0"
+        data-duration="9.83"
+        data-hf-media-start-basis="local"
+        data-track-index="1"
+      ></video>
+    </div>
+    <div class="s5v-vignette" data-layout-ignore></div>
+
+    <div id="s5v-stage">
+      <div class="s5v-top">
+        <span class="s5v-badge">迅速响应 ③ · 独立私有库极速交付</span>
+        <div class="s5v-title">不用等外包从零开发半年 —— <span>独享私有库 1–2 周快速上线</span></div>
+      </div>
+
+      <div id="s5v-hw-pill">
+        <span class="s5v-hw-dot" data-layout-ignore></span>
+        <span>专属服务器 · 100% 独享 PostgreSQL 私有数据库</span>
+      </div>
+
+      <div class="s5v-main-grid">
+        <div id="s5v-old-card">
+          <div class="s5v-co-head">
+            <strong>外包团队从零造轮子</strong>
+            <span class="s5v-co-tag">周期漫长</span>
+          </div>
+          <div class="s5v-old-list">
+            <div class="s5v-old-item"><b>✕</b> 从零摸索外贸，开发动辄 3–6 个月</div>
+            <div class="s5v-old-item"><b>✕</b> 老系统与杂乱表格迁数据耗时易错</div>
+            <div class="s5v-old-item"><b>✕</b> 交付后人员流失，系统停滞变烂尾</div>
+          </div>
+          <div class="s5v-old-foot">花高价定制，最后买来一套改不动的孤岛</div>
+        </div>
+
+        <div id="s5v-vault-card">
+          <div class="s5v-cv-head">
+            <strong>SailAI 现成底座 + 独立私有库</strong>
+            <span class="s5v-cv-pill">数据 100% 归自己 ✓</span>
+          </div>
+
+          <div class="s5v-spec-rows">
+            <div id="s5v-row-1" class="s5v-spec-row">
+              <span>单台 4 核 8G 服务器即可独立部署（绝不与同行混库）</span>
+              <span>1–2 周快速上线</span>
+            </div>
+            <div id="s5v-row-2" class="s5v-spec-row">
+              <span>内置老 CRM 无损迁移 + 9 类杂乱表格 AI 自动洗表</span>
+              <span>历史数据零丢失</span>
+            </div>
+          </div>
+
+          <div id="s5v-evo-box">
+            <div class="s5v-evo-top">
+              <span class="s5v-ed-pill">基础版 · 39 项外贸闭环</span>
+              <span class="s5v-evo-arrow">→ 同库零迁移秒升 →</span>
+              <span class="s5v-ed-pill s5v-ed-pill-pro">标准版 · 77 项工贸旗舰</span>
+            </div>
+            <div class="s5v-evo-sub">原厂团队持续进化 · 团队从 10 人扩大到 150 人无需重换系统</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="s5v-iris-wrap" data-layout-ignore data-layout-allow-occlusion>
+      <div id="s5v-daylight-iris"></div>
+    </div>
+  </div>
+
+  <script>
+    gsap.set("#s5v-vid-wrap", { scale: 1.05, autoAlpha: 1 });
+    gsap.set(["#s5v-row-1", "#s5v-row-2"], { autoAlpha: 0, x: 24 });
+    gsap.set("#s5v-evo-box", { autoAlpha: 0, y: 20, scale: 0.98 });
+    gsap.set("#s5v-daylight-iris", { scale: 0, autoAlpha: 0, transformOrigin: "50% 50%" });
+
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s5v-stage", { scale: 1.05, filter: "blur(6px)" }, { scale: 1, filter: "blur(0px)", duration: 0.36, ease: "power3.out" }, 0);
+    tl.fromTo("#s5v-bg", { scale: 1.02, x: 10 }, { scale: 1.07, x: -10, duration: 9.83, ease: "none" }, 0);
+    tl.fromTo("#s5v-vid-wrap", { scale: 1.05 }, { scale: 1.0, duration: 9.83, ease: "none" }, 0);
+    tl.to("#s5v-vid-wrap", { autoAlpha: 0, duration: 0.72, ease: "power2.inOut" }, 9.02);
+
+    tl.fromTo(".s5v-top", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.34, ease: "power4.out" }, 0.04);
+    tl.fromTo("#s5v-hw-pill", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.34, ease: "power4.out" }, 0.14);
+    tl.fromTo("#s5v-old-card", { opacity: 0, x: -34 }, { opacity: 1, x: 0, duration: 0.42, ease: "expo.out" }, 0.10);
+    tl.fromTo("#s5v-vault-card", { opacity: 0, x: 34 }, { opacity: 1, x: 0, duration: 0.44, ease: "expo.out" }, 0.16);
+
+    tl.fromTo("#s5v-row-1", { autoAlpha: 0, x: 24 }, { autoAlpha: 1, x: 0, duration: 0.36, ease: "power4.out", immediateRender: false }, 0.44);
+    tl.fromTo("#s5v-row-2", { autoAlpha: 0, x: 24 }, { autoAlpha: 1, x: 0, duration: 0.36, ease: "power4.out", immediateRender: false }, 0.86);
+    tl.fromTo("#s5v-evo-box", { autoAlpha: 0, y: 20, scale: 0.98 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.44, ease: "back.out(1.4)", immediateRender: false }, 1.48);
+
+    // 9.36s -> 9.83s: Center Pearl Daylight Iris opens smoothly into Scene 6 Brand Finale
+    tl.fromTo("#s5v-stage", { scale: 1, opacity: 1, filter: "blur(0px)" }, { scale: 0.94, opacity: 0, filter: "blur(8px)", duration: 0.34, ease: "power3.in", immediateRender: false }, 9.36);
+    tl.fromTo("#s5v-daylight-iris", { scale: 0.06, autoAlpha: 1 }, { scale: 28, autoAlpha: 1, duration: 0.44, ease: "power3.in", immediateRender: false }, 9.38);
+
+    window.__timelines["s5-private-vault"] = tl;
+  </script>
+</template>

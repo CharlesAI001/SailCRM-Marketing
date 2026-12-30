@@ -1,0 +1,711 @@
+---
+import FlowGraphic from '../components/marketing/FlowGraphic.astro';
+import Demos from '../components/showcase/Demos.astro';
+import Site from '../layouts/Site.astro';
+import Icon from '../components/marketing/Icon.astro';
+import SubpageDarkFinale from '../components/marketing/SubpageDarkFinale.astro';
+import { promoVideos, buildVideoJsonLd } from '../data/videos';
+import '../styles/subpages-precision.css';
+
+const siteOrigin = new URL('/', Astro.site).href;
+const vBuyer = promoVideos['buyer-edm'];
+const vNine = promoVideos['nine-moves'];
+
+const mark = '/media/showcase/posters/mark.jpg';
+const leo = '/images/product/avatar-sales.jpg';
+const manager = '/images/product/avatar-boss.jpg';
+const flows = [
+  {
+    id: 'buyer',
+    label: '主动获客与夜间接待',
+    lead: '从买家官网，',
+    verb: '找到',
+    focus: '采购负责人',
+    steps: [
+      {
+        id: 'buyer-radar',
+        name: '官网找人',
+        copy: '核对官网上的联系人和邮箱，用买家关心的采购要求破冰。',
+        meta: '官网团队页 · 核验示例',
+        title: 'Mark Stevens',
+        text: 'VoltPeak 采购副总裁。官网列明了 UL2743 认证要求，第一封信就从 1200W 电源的认证聊起。',
+        status: '已核对 10 页官网资料',
+      },
+      {
+        id: 'isolated-edm',
+        name: '独立发信',
+        copy: '批量开发信用独立子域名发送。发信前过滤退订和无效邮箱，客户回复后转回日常邮箱。',
+        meta: '开发信追踪 · 示例',
+        title: 'Mark 打开了附件',
+        text: '他已读信 4 次，又点开了认证文件。业务员可以直接跟进产品规格。',
+        status: '已通知业务员',
+      },
+      {
+        id: 'night-guard',
+        name: '夜间接待',
+        copy: '24 小时接询盘，AI 沿用业务员的语气问清规格和交期。遇到砍价、索赔或收款问题，立即交给真人。',
+        meta: '02:38 · 买家来信示例',
+        title: '“500 台能便宜吗？”',
+        text: 'AI 已问清数量和目的港，遇到砍价就转给 Leo。重点老客户可设为仅由真人接待。',
+        status: '已转交 Leo，未自动报价',
+      },
+    ],
+  },
+  {
+    id: 'nine-moves',
+    label: 'AI 销售教练 · 9 步赢单法',
+    lead: '客户要降价 10%，',
+    verb: '先谈',
+    focus: '订单条件',
+    steps: [
+      {
+        id: 'compare-offers',
+        name: '核对报价',
+        copy: '客户拿同行低价来比，先核对认证、质保和交期，再判断这 10% 的差价从哪里来。',
+        meta: '第 6 步 · 化解同行低价',
+        title: '先问清质保',
+        text: '“我们的报价包含两年质保。对方也提供相同的售后服务吗？”',
+        status: 'Leo · 回信思路',
+        avatar: leo,
+      },
+      {
+        id: 'trade-volume',
+        name: '换取条件',
+        copy: '把 500 台订单和 50% 预付作为条件，再给出 4% 返利。新人回信时就能用上销冠的谈判经验。',
+        meta: '第 7 步 · 阶梯换量示例',
+        title: '少让利 6 个百分点',
+        text: '“如果这批能订到 500 台，预付一半，我们可以返 4%。”',
+        status: 'Leo · 谈判方案',
+        avatar: leo,
+      },
+      {
+        id: 'draft-reply',
+        name: '写入回复',
+        copy: '把数量、预付比例和返利写进同一封英文邮件，方便买家直接确认条件。',
+        meta: '第 7 步 · 英文回信示例',
+        title: '确认订单条件',
+        text: '“We can offer a 4% rebate on 500 units with a 50% deposit. Would that work for you?”',
+        status: 'Leo · 待确认',
+        avatar: leo,
+      },
+    ],
+  },
+  {
+    id: 'team-coaching',
+    label: '团队复盘与新人带教',
+    lead: '周一例会，',
+    verb: '从',
+    focus: '失分的那句',
+    tail: '练起',
+    steps: [
+      {
+        id: 'team-score',
+        name: '定位短板',
+        copy: '从团队周报里找到薄弱项，回到原邮件，看看新人在哪一句答应了降价。',
+        meta: '本周复盘 · 抗砍价示例',
+        title: '团队均分 62',
+        text: '“可以直接打九折。” 这句回复没有换来任何采购承诺。',
+        status: '陈经理 · 点评',
+        avatar: manager,
+      },
+      {
+        id: 'team-review',
+        name: '还原对话',
+        copy: '主管在失分的原句旁写下点评，让新人带着客户的真实问题再回一次。',
+        meta: '原邮件 · 主管批注示例',
+        title: '先问采购量',
+        text: '“如果客户只订 300 台，你还会给同样的折扣吗？”',
+        status: '陈经理 · 点评',
+        avatar: manager,
+      },
+      {
+        id: 'team-practice',
+        name: '模拟对练',
+        copy: '把销冠的赢单对话存进案例库，让 AI 扮演买家。新人先在模拟环境练习，再跟进真实客户。',
+        meta: '模拟买家 · 新人对练',
+        title: '换你来谈',
+        text: '“我们首批只要 300 台。如果下个月追加订单，还能拿到 4% 返利吗？”',
+        status: 'Mark · AI 扮演',
+        avatar: mark,
+      },
+    ],
+  },
+];
+
+const nineMoves = [
+  { num: '第 1 步', name: '建立信任', tag: '先聊客户业务破冰' },
+  { num: '第 2 步', name: '摸清买家', tag: '看准谁是拍板人' },
+  { num: '第 3 步', name: '问出真需求', tag: '摸清采购量与交期' },
+  { num: '第 4 步', name: '帮买手过会', tag: '给足内部汇报材料' },
+  { num: '第 5 步', name: '放大自家优势', tag: '拿认证工艺立标准' },
+  { num: '第 6 步', name: '化解同行低价', tag: '同品质同口径对比' },
+  { num: '第 7 步', name: '阶梯条件换量', tag: '加量或预付才给折扣' },
+  { num: '第 8 步', name: '前置说清边界', tag: '船期与样品规则先讲明' },
+  { num: '第 9 步', name: '安全收回尾款', tag: '严守收齐款再放单底线' },
+];
+
+const playbooks = [
+  {
+    id: 'bargain',
+    tab: '01 · 客户张口砍价 10%',
+    move: 'AI 谈单建议：强调自家认证 + 用订货量换折扣',
+    buyerMsg: '“你们价格比别的工厂贵 10%，不降 10% 我们就下给别人了。”',
+    badHabit: '以前常见做法：慌忙找老板申请降底价，辛苦利润白白让掉。',
+    action: '先摆明报价已含 FDA 认证与 2 年质保，再用「订满 500 台 + 50% 预付」换 4% 阶梯返利',
+    english:
+      '“Our quote includes FDA 510(k) & 24-mo warranty. On 500+ pcs with 50% T/T, we unlock a 4% rebate—does 300 or 500 pcs fit Q2?”',
+  },
+  {
+    id: 'icebreak',
+    tab: '02 · 第一封开发信破冰',
+    move: 'AI 谈单建议：先提买家真实业务，结尾只问一个好答的问题',
+    buyerMsg: '国外采购总监每天收到几十封自夸群发信，看一眼直接删掉。',
+    badHabit: '以前常见做法：套模板群发“我们是最好最便宜的工厂”，几乎没人回。',
+    action: '直接点出客户官网合作的 420 多家诊所规模，顺势问对方本季度主推哪款产品',
+    english:
+      '“Saw MedPure supplies 420+ Midwest clinics. Are you expanding chairside or private-label OEM handpieces this quarter?”',
+  },
+  {
+    id: 'probe',
+    tab: '03 · 客户一上来要全套底价表',
+    move: 'AI 谈单建议：借产品标准差异帮客户避坑，顺便摸清采购量',
+    buyerMsg: '“把你们全套产品最低价目表马上发我，100 台起订。”',
+    badHabit: '以前常见做法：规格都没问清就甩出底价表，后面完全没法谈价。',
+    action: '提醒欧美接口标准不同帮客户防买错，顺理成章问出真实销往市场与首单数量',
+    english:
+      '“Preparing your PI today. Since US & EU chairs differ, is this batch for 4-hole standard or LED fiber-optic clinics?”',
+  },
+  {
+    id: 'followup',
+    tab: '04 · 报完价客户已读不回',
+    move: 'AI 谈单建议：别干巴巴催进度，递一份帮他向老板汇报的实证材料',
+    buyerMsg: '发完报价单 7 天没动静，客户正在内部比价犹豫。',
+    badHabit: '以前常见做法：每周追问一句“有消息了吗朋友？”，客户越看越烦。',
+    action: '发一份同地区老客户的超低故障率实测报告，并提醒本周还有 20 台试单排产空位',
+    english:
+      '“Sharing the 0.3% defect report our Chicago partner used for approval. Friday’s 20-unit trial slot is open—shall I hold it?”',
+  },
+];
+
+const marketingFaqs = [
+  {
+    q: 'SailAI 如何保护企业主域名不被开发信群发封禁？',
+    a: 'SailAI 采用独立营销子域名配合 0–100 分反垃圾预检（SPF/DKIM/DMARC 核验与退订抑制）投递 EDM，同时将 Reply-To 自动指向业务员个人工作邮箱，确保企业主域名信誉零风险。',
+  },
+  {
+    q: '什么是 SailAI 的「九招制胜」AI 销售教练？',
+    a: '围绕外贸大客户赢单九招（建立信任、摸清买家、激发需求、帮买手过会、放大优势、化解低价、阶梯换量、说清边界、收回尾款），在回复邮件与聊天时实时提供抗砍价策略，并在每周一基于真实往来证据自动输出团队短板复盘。',
+  },
+  {
+    q: '半夜海外客户发来询盘，SailAI 自动接待时胡乱报价怎么办？',
+    a: '系统内置零底价物理隔离与 7 大商业红线熔断：夜间仅模仿业务员语气问清采购量、目的港与规格；一旦客户大幅砍价、索要银行账号或提出客诉，立即自动停手并通知人工接管。',
+  },
+];
+
+const structuredData = [
+  buildVideoJsonLd(vBuyer, siteOrigin),
+  buildVideoJsonLd(vNine, siteOrigin),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: marketingFaqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a,
+      },
+    })),
+  },
+];
+---
+
+<Site
+  title="营销获客体系 - 海外主动获客与 AI 谈单教练｜SailAI (SailCRM)"
+  description="打通海外买家官网深挖、群发开发信不伤主邮箱、24 小时夜间自动接询盘与体系化 AI 谈单教练，帮外贸团队把销冠经验全员复制。"
+  structuredData={structuredData}
+  headerTone="light"
+>
+  <Demos slug="marketing" />
+
+  {flows.map((flow, index) => {
+    const coach = flow.id === 'nine-moves';
+    const active = coach ? 1 : 0;
+    const video = coach ? vNine : vBuyer;
+    return (
+      <section
+        class:list={['sales-flow', 'ms-bento-sec', { coach }]}
+        id={flow.id}
+        data-seascape={coach ? 'dawn' : 'routes'}
+        aria-labelledby={flow.id + '-title'}
+      >
+        <div class="container flow-layout">
+          <div class="intro">
+            <div class="eyebrow">
+              0{index + 1}　/　{flow.label}
+            </div>
+            <!-- prettier-ignore -->
+            <h2 id={flow.id + '-title'}>{flow.lead}<b>{flow.verb}<em>{flow.focus}</em>{flow.tail}。</b></h2>
+            <div class="summaries">
+              {flow.steps.map((step, j) => (
+                <p aria-hidden={j !== active}>{step.copy}</p>
+              ))}
+            </div>
+            <div class="choices" role="group" aria-label={flow.label}>
+              {flow.steps.map((step, j) => (
+                <button
+                  type="button"
+                  id={step.id}
+                  aria-pressed={j === active}
+                  aria-controls={step.id + '-result'}
+                >
+                  {step.name}
+                </button>
+              ))}
+            </div>
+          </div>
+          <figure>
+            <FlowGraphic kind={flow.id} initial={active} />
+            <figcaption aria-live="polite">
+              {flow.steps.map((step, j) => (
+                <div class="outcome" id={step.id + '-result'} aria-hidden={j !== active}>
+                  <small>{step.meta}</small>
+                  <strong>{step.title}</strong>
+                  <p>{step.text}</p>
+                  <span>
+                    {'avatar' in step ? (
+                      <img loading="lazy" src={step.avatar} alt="" width="30" height="30" />
+                    ) : (
+                      <Icon name="check" size={15} />
+                    )}
+                    {step.status}
+                  </span>
+                </div>
+              ))}
+            </figcaption>
+          </figure>
+          {index < 2 && (
+            <div class="more">
+              <button
+                type="button"
+                data-open-video={video.bgmSrc}
+                data-video-vo={video.voSrc}
+                data-video-vo-label={video.voLabel}
+                data-video-badge={video.badge}
+                data-video-title={video.title}
+                data-video-hint={video.hint}
+                data-video-poster={video.poster}
+              >
+                <Icon name="play" size={13} />
+                观看{coach ? '谈单' : '获客'}演示
+              </button>
+              {coach && (
+                <button class="expand" type="button" aria-expanded="false" aria-controls="playbook">
+                  9 步法与案例
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+        {coach && (
+          <div class="container guide" id="playbook" hidden>
+            <h3>从破冰到回款的 9 步赢单法</h3>
+            <ol>
+              {nineMoves.map((move) => (
+                <li>
+                  <small>{move.num}</small>
+                  <b>{move.name}</b>
+                  {move.tag}
+                </li>
+              ))}
+            </ol>
+            <h3>四个谈单场景</h3>
+            {playbooks.map((pb) => (
+              <details>
+                <summary>{pb.tab}</summary>
+                <p>{pb.buyerMsg}</p>
+                <p>{pb.badHabit}</p>
+                <b>{pb.move}</b>
+                <p>{pb.action}</p>
+                <blockquote lang="en">{pb.english}</blockquote>
+              </details>
+            ))}
+          </div>
+        )}
+      </section>
+    );
+  })}
+  <!-- Seamless Full-Bleed Dark Architectural Finale -->
+  <SubpageDarkFinale
+    title="拿正在跟进的海外客户，现场试跑买家官网深挖与谈单辅助。"
+    subtitle="15 分钟 1 对 1 实机演示，免费为您开通 7 天独立试用账号。"
+    demoSource="营销页底部暗夜舱预约"
+    nextEyebrow="下一核心方案 · AI 智能提效"
+    nextTitle="AI 免手敲做单、信用证自动查错与自由改表格"
+    nextDesc="聊天记录加老报价表 1 分钟生成带印章英文 PI，不懂技术也能随时修改业务表格。"
+    nextHref="/ai/"
+  />
+</Site>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.sales-flow').forEach((section) => {
+    const buttons = section.querySelectorAll<HTMLButtonElement>('.choices button');
+    const plot = section.querySelector<HTMLElement>('.plot')!;
+    const summaries = section.querySelectorAll('.summaries p');
+    const outcomes = section.querySelectorAll('.outcome');
+    function select(index: number) {
+      plot.dataset.step = String(index);
+      buttons.forEach((button, j) => {
+        button.setAttribute('aria-pressed', String(j === index));
+        summaries[j].setAttribute('aria-hidden', String(j !== index));
+        outcomes[j].setAttribute('aria-hidden', String(j !== index));
+      });
+    }
+    buttons.forEach((button, index) => button.addEventListener('click', () => select(index)));
+    const syncHash = () =>
+      buttons.forEach((button, index) => {
+        if (location.hash === '#' + button.id) select(index);
+      });
+    syncHash();
+    window.addEventListener('hashchange', syncHash);
+  });
+  const expand = document.querySelector<HTMLButtonElement>('.sales-flow .expand')!;
+  const guide = document.getElementById('playbook')!;
+  expand.addEventListener('click', () => {
+    guide.hidden = !guide.hidden;
+    expand.setAttribute('aria-expanded', String(!guide.hidden));
+  });
+</script>
+<style>
+  .sales-flow {
+    color: #101f36;
+    background: white;
+    font-family: var(--font-sans);
+    --blue: #165bec;
+    --muted: #52647c;
+  }
+  .coach {
+    background: linear-gradient(115deg, #f5f9ff, #eaf3ff);
+  }
+  .flow-layout {
+    display: grid;
+    grid-template-columns: 37% 59%;
+    column-gap: 4%;
+    grid-template-rows: auto auto;
+    align-content: center;
+    padding-block: clamp(36px, 3.1vw, 52px);
+  }
+  .coach .flow-layout {
+    grid-template-columns: 59% 37%;
+  }
+  .intro {
+    align-self: end;
+  }
+  #team-coaching .intro {
+    grid-row: 1/3;
+    align-self: center;
+  }
+  .eyebrow {
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: 0.08em;
+  }
+  .sales-flow h2 {
+    font: 410 clamp(30px, 2.68vw, 42px)/1.3 var(--font-display);
+    letter-spacing: -0.035em;
+    margin: 12px 0;
+  }
+  h2 b {
+    display: block;
+    font-weight: 750;
+  }
+  h2 em {
+    font-style: normal;
+    color: var(--blue);
+  }
+  .summaries,
+  figcaption {
+    display: grid;
+    align-items: center;
+  }
+  .summaries p,
+  .outcome {
+    grid-area: 1/1;
+  }
+  .sales-flow [aria-hidden='true']:is(p, .outcome) {
+    visibility: hidden;
+  }
+  .sales-flow p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--muted);
+    margin: 0;
+  }
+  .summaries p {
+    max-width: 440px;
+    align-self: start;
+  }
+  .choices,
+  .more,
+  .more button,
+  .outcome span {
+    display: flex;
+    align-items: center;
+  }
+  .choices {
+    gap: clamp(14px, 2vw, 35px);
+    margin-top: 10px;
+  }
+  .sales-flow button {
+    font: 600 15px var(--font-sans);
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    padding: 10px 0;
+  }
+  .choices button {
+    position: relative;
+    white-space: nowrap;
+  }
+  .choices button:after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: #dbe6f6;
+  }
+  .choices button[aria-pressed='true'],
+  .sales-flow button:hover {
+    color: var(--blue);
+  }
+  .choices button[aria-pressed='true']:after {
+    background: var(--blue);
+  }
+  .more {
+    align-self: start;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+  .more button {
+    font-size: 13px;
+    gap: 6px;
+    color: #315b9e;
+  }
+  .expand:after {
+    content: '＋';
+  }
+  .expand[aria-expanded='true']:after {
+    content: '−';
+  }
+  figure {
+    margin: 0;
+    display: grid;
+    grid-template-columns: 55% 43%;
+    gap: 2%;
+    align-items: center;
+    grid-area: 1/2/3/3;
+    align-self: center;
+  }
+  .coach figure {
+    grid-column: 1;
+  }
+  figcaption {
+    border-left: 1px solid #c7d9f0;
+    padding-left: clamp(16px, 2vw, 34px);
+  }
+  .outcome small,
+  .guide small {
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .outcome strong {
+    display: block;
+    font-size: clamp(20px, 1.7vw, 26px);
+    line-height: 1.35;
+    margin: 10px 0 6px;
+  }
+  .outcome span {
+    margin-top: 16px;
+    gap: 8px;
+    font-size: 14px;
+    color: #116755;
+    font-weight: 550;
+  }
+  .outcome img {
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .guide {
+    padding: 0 0 48px;
+  }
+  .guide h3 {
+    margin: 0 0 16px;
+  }
+  .guide ol {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    list-style: none;
+    margin: 0 0 30px;
+    padding: 0;
+    gap: 0 28px;
+  }
+  .guide li,
+  .guide details {
+    border-top: 1px solid #d1e1f5;
+    padding: 14px 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .guide b,
+  .guide summary {
+    color: #102748;
+    font-weight: 650;
+  }
+  .guide li b {
+    margin: 0 12px;
+  }
+  .guide summary {
+    cursor: pointer;
+    font-size: 16px;
+  }
+  .guide p,
+  .guide blockquote {
+    margin: 12px 0;
+  }
+  .guide blockquote {
+    border-left: 3px solid var(--blue);
+    padding-left: 14px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .is-inview .outcome[aria-hidden='false'] > * {
+      animation: appear 0.42s ease-out both;
+    }
+    .is-inview .outcome[aria-hidden='false'] strong {
+      animation-delay: 0.08s;
+    }
+    .is-inview .outcome[aria-hidden='false'] p {
+      animation-delay: 0.15s;
+    }
+    .is-inview .outcome[aria-hidden='false'] span {
+      animation-delay: 0.24s;
+    }
+    .choices button[aria-pressed='true']:after {
+      animation: underline 0.32s ease-out;
+      transform-origin: left;
+    }
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(7px);
+      }
+    }
+    @keyframes underline {
+      from {
+        transform: scaleX(0);
+      }
+    }
+  }
+  @media (max-width: 1100px) {
+    figure {
+      grid-template-columns: 52% 48%;
+      gap: 0;
+    }
+    .choices {
+      gap: 14px;
+    }
+    .choices button {
+      font-size: 14px;
+    }
+    .guide ol {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 850px) {
+    .flow-layout,
+    .coach .flow-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-block: 32px;
+      max-width: 640px;
+    }
+    .intro,
+    #team-coaching .intro,
+    figure {
+      align-self: stretch;
+    }
+    h2 b {
+      display: inline-block;
+    }
+    .summaries p {
+      max-width: none;
+    }
+    .more {
+      margin: 0;
+    }
+    .guide ol {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 560px) {
+    .flow-layout,
+    .coach .flow-layout {
+      gap: 10px;
+      padding-block: 24px;
+    }
+    .sales-flow h2 {
+      font-size: clamp(21px, 6vw, 28px);
+      margin: 8px 0;
+    }
+    .summaries {
+      display: none;
+    }
+    .choices {
+      justify-content: space-between;
+      margin: 0;
+    }
+    figure {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    figcaption {
+      border: 0;
+      border-top: 1px solid #dbe6f6;
+      padding: 10px 0 0;
+    }
+    .outcome {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      column-gap: 6px;
+    }
+    .outcome strong {
+      font-size: 17px;
+      grid-area: 2/1;
+      margin: 0;
+    }
+    .outcome p {
+      grid-column: 1/-1;
+      font-size: 14px;
+      margin-top: 6px;
+    }
+    .outcome span {
+      grid-area: 1/2/3/3;
+      justify-self: end;
+      margin: 0;
+      font-size: 12px;
+      gap: 4px;
+    }
+    .outcome img {
+      width: 25px;
+      height: 25px;
+    }
+    .outcome small {
+      font-size: 12px;
+    }
+  }
+</style>

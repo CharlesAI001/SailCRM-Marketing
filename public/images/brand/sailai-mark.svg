@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="218 158 598 542" fill="none" role="img" aria-label="SailAI">
+  <defs>
+    <style>
+      .mark-sheen {
+        opacity: 0;
+        animation: sailai-mark-sheen 4.8s linear infinite;
+      }
+      .mark-sparkle {
+        opacity: 0;
+        animation: sailai-mark-sparkle 4.8s ease-in-out infinite;
+      }
+
+      @keyframes sailai-mark-sheen {
+        0% {
+          transform: translateX(-160px);
+          opacity: 0;
+        }
+        3% {
+          transform: translateX(-80px);
+          opacity: 1;
+        }
+        38% {
+          transform: translateX(920px);
+          opacity: 1;
+        }
+        42%, 100% {
+          transform: translateX(960px);
+          opacity: 0;
+        }
+      }
+
+      @keyframes sailai-mark-sparkle {
+        0%, 11% {
+          opacity: 0;
+          transform: scale(0.2) rotate(-18deg);
+        }
+        19.5% {
+          opacity: 1;
+          transform: scale(1.08) rotate(6deg);
+        }
+        28.5% {
+          opacity: 0;
+          transform: scale(0.24) rotate(24deg);
+        }
+        62% {
+          opacity: 0;
+          transform: scale(0.22) rotate(-12deg);
+        }
+        69.5% {
+          opacity: 0.78;
+          transform: scale(0.88) rotate(6deg);
+        }
+        77%, 100% {
+          opacity: 0;
+          transform: scale(0.2) rotate(18deg);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .mark-sheen,
+        .mark-sparkle {
+          animation: none !important;
+          opacity: 0 !important;
+        }
+      }
+    </style>
+
+    <linearGradient id="mark-flow-sheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#60A5FA" stop-opacity="0" />
+      <stop offset="22%" stop-color="#93C5FD" stop-opacity="0.14" />
+      <stop offset="48%" stop-color="#FFFFFF" stop-opacity="0.36" />
+      <stop offset="68%" stop-color="#DDD6FE" stop-opacity="0.20" />
+      <stop offset="100%" stop-color="#60A5FA" stop-opacity="0" />
+    </linearGradient>
+
+    <radialGradient id="mark-sparkle-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96" />
+      <stop offset="30%" stop-color="#BFDBFE" stop-opacity="0.72" />
+      <stop offset="64%" stop-color="#3B82F6" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#276AED" stop-opacity="0" />
+    </radialGradient>
+
+    <path id="mark-sail-left" d="M319.90 401.91C369.05 427.55 399.15 481.83 389.51 537.78C376.06 615.82 297.40 635.70 229.92 623.10C282.02 560.38 331.29 487.91 319.90 401.91Z" />
+    <path id="mark-sail-mid" d="M363.40 295.05C457.95 320.91 541.56 409.84 521.66 513.45C504.15 604.68 411.26 651.16 326.55 660.10C442.08 569.61 424.54 411.95 363.40 295.05Z" />
+    <path id="mark-sail-right" d="M425.40 170.75C519.21 198.03 609.43 245.01 679.09 314.11C741.17 375.68 824.82 468.46 801.30 557.00C767.60 683.86 530.52 675.96 416.00 686.70C510.03 634.03 555.80 545.46 537.35 437.00C521.09 341.42 485.82 247.08 425.40 170.75Z" />
+
+    <mask id="mark-mask" maskUnits="userSpaceOnUse" x="218" y="158" width="598" height="542">
+      <g fill="#FFFFFF">
+        <use xlink:href="#mark-sail-left" />
+        <use xlink:href="#mark-sail-mid" />
+        <use xlink:href="#mark-sail-right" />
+      </g>
+    </mask>
+  </defs>
+
+  <use xlink:href="#mark-sail-left" fill="#9582F6" />
+  <use xlink:href="#mark-sail-mid" fill="#575CD1" />
+  <use xlink:href="#mark-sail-right" fill="#276AED" />
+
+  <g mask="url(#mark-mask)" pointer-events="none">
+    <g class="mark-sheen">
+      <rect x="0" y="120" width="280" height="640" fill="url(#mark-flow-sheen)" transform="skewX(-24)" />
+    </g>
+  </g>
+
+  <g transform="translate(612 258)" pointer-events="none">
+    <g class="mark-sparkle">
+      <circle r="72" fill="url(#mark-sparkle-halo)" />
+      <path d="M0 -68 C5.8 -16 16 -5.8 68 0 C16 5.8 5.8 16 0 68 C-5.8 16 -16 5.8 -68 0 C-16 -5.8 -5.8 -16 0 -68 Z" fill="#FFFFFF" />
+      <path d="M0 -28 C2.8 -6.8 6.8 -2.8 28 0 C6.8 2.8 2.8 6.8 0 28 C-2.8 6.8 -6.8 2.8 -28 0 C-6.8 -2.8 -2.8 -6.8 0 -28 Z" fill="#FFFFFF" opacity="0.72" transform="rotate(45)" />
+    </g>
+  </g>
+</svg>

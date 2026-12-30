@@ -1,0 +1,198 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SailCRM · 外贸管理与 AI 智能办公</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:74px;scroll-behavior:smooth}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#101f36;--blue:#165bec;--gray:#56677f;--line:#dfe6ef}h1,h2,h3,p{margin:0}button,input,select,a{font:inherit;color:inherit}button,a,select{cursor:pointer}button,a{border:0;background:none;padding:0;text-decoration:none;transition:.24s}button:hover,a:hover{color:var(--blue)}.wrap{width:min(1230px,88%);margin:auto}.row,nav,.logo,.buttons,.rail,.eyebrow,.between{display:flex;align-items:center;gap:14px}.between,nav{justify-content:space-between}.logo{font-weight:800;font-size:23px;letter-spacing:-1px;gap:7px}.logo img{width:36px}header{position:sticky;top:0;background:#ffffffef;backdrop-filter:blur(20px);z-index:10;border-bottom:1px solid #203e5f10}nav{height:74px;font-size:14px}.rail{gap:34px}.rail a[aria-current=true]{color:var(--blue);font-weight:650}.compare{border:1px solid #ccd7e6;border-radius:50px;padding:8px 17px;font-size:14px}.compare:hover{border-color:var(--blue)}
+#hero{position:relative;isolation:isolate;overflow:hidden;background:#f2f7fb}.sea{position:absolute;inset:0 0 0 auto;width:88%;height:100%;object-fit:cover;object-position:55% 64%;z-index:-2;background:url(../../public/images/hero-dawn-voyage.webp) center/cover}#hero:before{content:'';position:absolute;inset:0;background:linear-gradient(99deg,#f5f9fc 16%,#eff6fcfa 31%,#e8f2fcdd 40%,#e4f1fc80 50%,transparent 65%);z-index:-1}
+#hero .wrap{min-height:clamp(530px,44vw,680px);position:relative;display:flex;align-items:center;padding:65px 0}.intro{width:54%}.eyebrow{color:#1b59cf;font-weight:650;font-size:14px;letter-spacing:1px;gap:10px}.eyebrow:before{content:'';height:2px;width:24px;background:currentColor}h1{font-size:clamp(40px,4.65vw,72px);line-height:1.21;letter-spacing:-.045em;margin:22px 0}h1 b{color:var(--blue)}.intro p{max-width:26em;color:#344963;font-size:clamp(16px,1.28vw,19px);line-height:1.9}.buttons{margin-top:33px;gap:24px}.primary{background:var(--blue);color:white;border-radius:11px;padding:13px 23px;font-weight:600;box-shadow:0 8px 18px #1d60e628}.primary:hover{background:#114bc9;color:white;transform:translateY(-2px)}.play{font-weight:600;display:flex;align-items:center;gap:8px}.play:before{content:'▶';font-size:11px;border:1px solid;border-radius:100%;width:24px;line-height:24px;text-align:center}
+.track{position:absolute;bottom:7%;right:0;background:#fffffff2;backdrop-filter:blur(15px);padding:18px 22px;border:1px solid #ffffffbf;border-radius:18px;box-shadow:0 16px 45px #0d263737;width:354px;font-size:14px}.track small{color:#627187;letter-spacing:.5px}.green{color:#107859}.route{flex:auto;position:relative;height:2px;background:#c8dfeb}.route:before,.route:after{content:'';position:absolute;top:-3px;border-radius:50%;width:8px;height:8px;background:#1665ee}.route:after{right:0}.boat{position:absolute;top:-11px;left:45%;width:23px;padding-bottom:2px;background:#f5f9fb;color:#1665ee;animation:sail 9s ease-in-out infinite}.track .row{margin-top:12px}.pause{position:absolute;bottom:7%;right:374px;background:#0620406e;width:34px;height:34px;border:1px solid #ffffff80;color:white;border-radius:50%;font-size:12px}.pause:hover{background:white}
+@keyframes sail{0%{left:0;opacity:0}15%,85%{opacity:1}100%{left:86%;opacity:0}}.paused .boat{animation-play-state:paused}
+section:not(#hero){padding:86px 0 94px}h2{font-size:clamp(30px,3.1vw,47px);letter-spacing:-.04em;line-height:1.27;margin:13px 0}.lead{color:var(--gray);font-size:17px}.demo{margin-top:34px;display:grid;grid-template-columns:38% 8% 54%;align-items:center;background:radial-gradient(ellipse at 74% 60%,#c5e0ff,transparent 56%),linear-gradient(120deg,#f3f8fc,#e8f3ff);padding:48px 6%;border-radius:25px;overflow:hidden}.sender{display:flex;gap:12px;align-items:center;font-size:14px}.sender img{width:42px;height:42px;object-fit:cover;border-radius:50%}.sender small{color:var(--gray);display:block}.chat,.file{background:white;box-shadow:0 8px 24px #31547709;border-radius:3px 17px 17px 17px;padding:14px 19px;max-width:365px;margin-top:14px}.file{display:flex;align-items:center;gap:11px;font-size:14px;max-width:260px;border-radius:14px}.file b{color:#ba382b;background:#fff1ec;padding:7px;font-size:12px;border-radius:6px}.chat em{font-style:normal;font-weight:650;color:var(--blue);background:#e7f0ff;padding:1px 3px}.magic{position:relative;z-index:1;background:var(--blue);color:white;border-radius:15px;width:48px;line-height:48px;text-align:center;font-size:26px;box-shadow:0 0 0 7px #ffffff7a,0 8px 27px #205ccc3d}.paper{background:white;box-shadow:0 20px 56px #28486d1a;border-radius:12px;padding:28px 32px;font-size:14px}.paper h3{font-size:20px;letter-spacing:.06em}.paper small{color:#6a7e96}.stamp{font-weight:600;font-size:12px;padding:4px 10px;border-radius:6px;background:#fff0d6;color:#985400}.stamp.ready{background:#e3f7ee;color:#117555}.product{display:flex;align-items:center;gap:14px;margin:18px 0;padding:16px 0;border-block:1px solid var(--line)}.product img{width:58px;border-radius:8px}.product b,.product small{display:block}.product div:last-child{margin-left:auto;text-align:right}.total{font-size:26px;color:var(--blue);letter-spacing:-.02em}.paper select{padding:7px;border-radius:8px;border:1px solid var(--line);background:#fff;max-width:70%}.paper .between{gap:6px}.paper p{color:var(--gray);margin-top:13px;font-size:13px}.run .chat,.run .file,.run .magic,.run .product,.run .total{animation:arrive .46s ease both}.run .file{animation-delay:.35s}.run .magic{animation-delay:.8s}.run .product{animation-delay:1.18s}.run .total{animation-delay:1.6s}@keyframes arrive{from{opacity:0;transform:translateY(12px)}}.link{color:var(--blue);font-weight:550}.link:hover{text-decoration:underline}.under{color:var(--gray);font-size:14px;margin-top:18px}
+#features{background:#f6f8fb}.filters{display:flex;align-items:center;gap:3px;background:#e8edf4;border-radius:12px;padding:4px;font-size:14px;white-space:nowrap}.filters button{padding:8px 16px;border-radius:9px;color:#53647a}.filters button[aria-pressed=true]{background:white;box-shadow:0 2px 6px #132e5115;color:#1359df;font-weight:650}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin:32px 0 20px}.tile{background:white;position:relative;padding:24px;border-radius:19px;text-align:left;box-shadow:0 4px 16px #294a7510;display:flex;flex-direction:column;gap:8px;transition:.28s}.tile:hover{transform:translateY(-4px);box-shadow:0 12px 26px #23447917}.tile .between{width:100%;color:var(--c);font-size:14px;font-weight:600}.tile strong{font-size:21px;letter-spacing:-.025em}.tile .arrow{font-size:18px;transition:.25s}.tile:hover .arrow{transform:translate(2px,-2px)}.mini{background:linear-gradient(115deg,color-mix(in srgb,var(--c) 4%,white),color-mix(in srgb,var(--c) 13%,white));border-radius:11px;display:flex;justify-content:center;align-items:center;gap:12px;width:100%;height:103px;margin-top:auto;color:var(--c);font-size:14px}.mini i{font-style:normal;background:white;box-shadow:0 6px 16px #12315410;padding:8px 11px;border-radius:9px}.mini b{font-size:21px}.mini img{width:48px;height:48px;object-fit:cover;border-radius:50%}.mini svg{width:42%}.mini path{stroke:currentColor;stroke-width:3;fill:none;stroke-dasharray:1}.tile:hover .mini path{animation:draw 1s}.tile:hover i{animation:arrive .4s both}.tile:hover i:last-child{animation-delay:.13s}@keyframes draw{from{stroke-dashoffset:1}}
+dialog{border:0;color:inherit;border-radius:18px;padding:22px;width:min(94vw,560px);max-height:90dvh}dialog::backdrop{background:#07193299;backdrop-filter:blur(5px)}dialog.wide{width:min(94vw,1150px)}dialog .between{position:sticky;top:-22px;padding:10px 0;background:white;z-index:1}dialog img,dialog video{width:100%;display:block;border-radius:10px}dialog li{list-style:none;border-bottom:1px solid var(--line);padding:13px 0;font-size:15px}dialog ul{padding:0}dialog small{color:var(--gray);float:right}dialog button{font-size:22px}
+@media(max-width:1100px){.wrap{width:92%}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.demo{padding:35px 3%;grid-template-columns:35% 10% 55%}.magic{margin:auto}.paper{padding:22px}.intro p{max-width:90%}.pause{bottom:3%;right:362px}.track{bottom:3%}.rail{gap:20px}#features .between:first-child{flex-wrap:wrap}.mini{gap:8px}}
+@media(max-width:800px){nav{height:62px}.wrap{width:90%}.rail{position:absolute;top:62px;left:0;right:0;height:42px;background:#fffffff5;justify-content:center;font-size:13px;gap:9vw;border-block:1px solid #1322390d}header{padding-bottom:42px}.logo{font-size:20px}.logo img{width:31px}html{scroll-padding-top:104px}#hero .wrap{display:block;padding:42px 0 0;min-height:0;height:calc(335px + 54vw)}.intro{width:100%}.intro p{max-width:480px;font-size:15px}.sea{width:100%;height:59%;top:auto;bottom:0;object-position:55% 55%}#hero:before{background:linear-gradient(#f4f9fd 42%,#f4f9fdd9 51%,transparent 71%)}h1{font-size:clamp(34px,8vw,48px);margin:12px 0}.buttons{margin-top:18px;gap:16px;font-size:14px}.primary{padding:11px 16px}.track{padding:10px 14px;width:255px;font-size:12px;bottom:18px;left:0}.track .row{margin-top:6px}.pause{bottom:18px;right:0}.eyebrow{font-size:12px}section:not(#hero){padding:50px 0}.lead{font-size:15px}.demo{grid-template-columns:100%;padding:20px;gap:12px;margin-top:20px}.magic{line-height:34px;width:34px;font-size:20px;border-radius:10px}.demo .file,.demo .chat{margin-top:9px;padding:10px 12px;font-size:14px}.paper{padding:15px;font-size:13px}.paper h3{font-size:16px}.paper select{font-size:12px}.product{gap:9px}.product img{width:40px}.total{font-size:21px}.under{flex-wrap:wrap;font-size:13px}.under .row{flex-wrap:wrap}.grid{grid-template-columns:100%;margin-top:20px;gap:12px}.tile{padding:18px;gap:5px}.tile strong{font-size:19px}.mini{height:76px;margin-top:5px}.filters{width:100%}.filters button{flex:auto;padding:8px 4px;font-size:13px}.compare{font-size:13px}.row{gap:9px}dialog{padding:15px}dialog li{font-size:13px}}
+@media(max-width:410px){#hero .wrap{height:calc(365px + 56vw)}.sea{height:50%}#hero:before{background:linear-gradient(#f4f9fd 51%,transparent 72%)}.demo{padding:14px}.product img{display:none}.paper{padding:12px}.track{width:238px}.buttons{font-size:13px}.primary{padding:11px}.mini{font-size:12px}.mini i{padding:7px}.tile strong{font-size:18px}}
+@media(max-width:480px){h2{font-size:clamp(24px,6.9vw,30px)}.intro p br{display:none}.intro p{max-width:100%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+#films{background:linear-gradient(180deg,#fff,#f3f7fd);padding-bottom:64px}
+.screening{display:grid;grid-template-columns:27% minmax(0,1fr);gap:3%;margin-top:34px}
+.choices{display:flex;flex-direction:column;gap:7px}
+.choices button{position:relative;display:flex;flex-direction:column;justify-content:center;flex:1;text-align:left;padding:14px 16px;border-bottom:1px solid #dfe6ed}
+.choices button[aria-pressed=true]{background:#e8f1ff;border-radius:13px;border-color:transparent;color:#134fc0}
+.choices b{font-size:17px}.choices small{color:#536682;font-size:14px;margin-top:3px}.choices i{font-style:normal;font:600 12px/1.4 ui-monospace,monospace;letter-spacing:1px;color:#526889;margin-right:11px}.choices button[aria-pressed=true] i{color:#165bec}
+.player{position:relative;border-radius:17px;overflow:hidden;box-shadow:0 16px 40px #30528016;border:1px solid #dbe5f0;background:#f7fbff}
+#feature{display:block;width:100%;aspect-ratio:16/9;object-fit:contain}
+#watch{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:68px;width:68px;backdrop-filter:blur(9px);padding-left:4px;background:#135bead9;border:2px solid #ffffffc2;box-shadow:0 4px 30px #1a4e9045;border-radius:100%;font-size:25px;color:#fff}
+#watch:hover{background:#215ef9;transform:translate(-50%,-50%) scale(1.07)}
+.cuts{display:flex;gap:4px;margin-top:21px}.cuts button{flex:1;color:#4c6381;border-top:3px solid #dde6f3;padding-top:10px;text-align:left;font-size:14px}.cuts button.on,.cuts button:hover{border-color:#246af3;color:#165bec}.cuts small{display:block;font-size:12px;font-variant-numeric:tabular-nums}
+.movie-meta{font-size:13px;color:#617388;margin-top:17px}.movie-meta a{color:#165bec}
+#faq .wrap{max-width:1020px}details{border-bottom:1px solid #dfe6ef;padding:21px 0}summary{cursor:pointer;list-style:none;font-weight:600;font-size:18px}summary:before{content:'＋';float:right;color:#215ef9}details[open] summary:before{content:'−'}details p{color:#50617b;margin-top:15px;line-height:1.9}
+footer{background:linear-gradient(90deg,#eef5fc 10%,#eef5fced 40%,transparent 90%),url(../../public/images/editorial/port-horizon-monograph.jpg) center 56%/cover;padding:80px 0}footer .primary{display:inline-block;margin-top:20px}
+@media(max-width:1000px){.screening{display:flex;flex-direction:column;gap:20px}.choices{display:grid;grid-template-columns:repeat(3,1fr)}.choices button{padding:12px 7px;text-align:center;align-items:center}.choices i,.choices small{display:none}.choices b{font-size:14px}.rail{gap:17px}}
+@media(max-width:800px){.rail{font-size:13px;justify-content:space-evenly;gap:0}#films{padding-bottom:44px}.screening{margin-top:19px}.cuts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.cuts button{padding-top:5px;font-size:13px}.cuts small{display:inline;margin-right:4px;font-size:10px}#watch{width:46px;height:46px;font-size:16px}.movie-meta{font-size:12px}.movie-meta a{flex-shrink:0}.choices b{font-size:13px}footer{padding:42px 0}summary{font-size:16px}footer h2{max-width:9em}.choices button{padding-inline:0}}
+.player{isolation:isolate}
+#watch{display:flex;align-items:center;justify-content:center;gap:.6em;left:6%;top:auto;bottom:15%;font-weight:600;font-size:clamp(12px,1vw,17px);width:auto;height:auto;padding:.72em 1.55em;border:0;border-radius:10px;transform:none;box-shadow:0 9px 22px #185de634;background:#165bec}
+#watch[hidden],#intro[hidden]{display:none}
+#watch:hover{transform:translateY(-2px)}
+#intro{position:absolute;inset:0;overflow:hidden;container-type:inline-size;background:radial-gradient(ellipse at 83% 42%,var(--tint),transparent 62%),linear-gradient(135deg,#f7fbff,#eaf3ff);cursor:pointer}
+#intro .photo{position:absolute;width:64%;height:100%;right:0;object-fit:cover;object-position:68% center;mask-image:linear-gradient(90deg,transparent,#000 52%)}
+#intro .shot{position:absolute;top:21%;left:49%;width:70%;border-radius:2cqw;box-shadow:0 2cqw 5cqw #17345d2b;transform:perspective(110cqw) rotateY(-15deg) rotateZ(-4deg)}
+#intro .copy{position:absolute;left:6%;top:20%;font-size:2cqw;font-weight:650;color:#1659cf;letter-spacing:.08em}
+#intro strong{display:block;font-size:4.7cqw;line-height:1.32;color:#0c203b;letter-spacing:-.035em;margin-top:2.4cqw}
+#intro strong b{color:#195fdf}#intro img{transition:scale .65s ease}#intro:hover img{scale:1.035}
+@media(max-width:650px){#watch{padding:.5em 1em;font-size:11px;border-radius:7px;bottom:12%}#intro .copy{font-size:2.8cqw;top:17%}#intro strong{font-size:5.2cqw}}
+.navmenu{border:0;padding:0;position:relative}.navmenu summary{font:inherit;list-style:none;cursor:pointer}.navmenu summary:before{display:none}.navmenu div{position:absolute;top:35px;left:-24px;padding:12px;background:#fff;box-shadow:0 10px 40px #18396b26;border-radius:14px;width:195px}.navmenu a{display:block;padding:10px 13px;border-radius:7px}.navmenu a:hover{background:#eff5ff}.navmenu[open] summary{color:#165bec}.hub{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;padding:22px 0;border-bottom:1px solid #e5ebf5}.hub a{font-size:14px;font-weight:600;color:#3c5471}.hub a:hover{color:#165bec}
+.hero2{background:radial-gradient(ellipse at 77% 77%,color-mix(in srgb,var(--accent,#165bec) 14%,white),transparent 56%),linear-gradient(118deg,#fff 12%,#f5f9ff);overflow:hidden}
+.hero2>.wrap{display:grid;grid-template-columns:47% 49%;gap:4%;align-items:center;min-height:570px;padding:68px 0}
+.pitch h1{font-size:clamp(35px,3.7vw,58px)}.pitch p{max-width:29em;color:#495f79;line-height:1.92;font-size:17px}.pitch .primary{display:inline-block}
+.pitch .eyebrow,.pitch h1 b,.widget output,.widget small,.sub #cases .eyebrow{color:var(--accent,#165bec)}
+.art{position:relative;isolation:isolate;padding:6px 0;text-align:center}.art:before,.art:after{content:"";width:83%;height:80%;position:absolute;top:7%;left:9%;border-radius:26px;border:1px solid white;transform:rotate(8deg);background:#ffffff5c;z-index:-1}.art:after{transform:rotate(-7deg)}
+.widget{background:white;border:1px solid #ffffffc2;padding:32px;border-radius:23px;box-shadow:0 22px 54px #19426b17,0 3px 10px #28467708;width:min(94%,486px);margin:auto;text-align:left}.art>small{display:block;color:#61738a;margin-top:20px;font-size:12px}.widget h3{font-size:21px}.widget p{color:#50617c;font-size:15px;margin:12px 0}.widget .face{width:44px;height:44px;border-radius:50%;object-fit:cover}.widget .row small{margin-left:auto}.widget .bubble{padding:13px 17px;font-size:15px;max-width:92%;background:#f1f5fa;border-radius:2px 15px 15px;margin:16px 0;animation:in .5s ease both}.widget .me{background:color-mix(in srgb,var(--accent) 11%,white);margin-left:auto;border-radius:15px 2px 15px 15px;animation-delay:.12s}.widget .act{color:var(--accent);font-size:14px;font-weight:650;padding:12px 0 2px}.widget .line{padding:13px 0;border-top:1px solid #e9edf5;margin-top:8px;font-size:15px}.goods{padding:23px 0}.productpic{width:105px;border-radius:13px}.widget output{font-size:25px;font-weight:750}.widget select,.widget input,#find{max-width:55%;padding:8px 12px;border:1px solid #dae3ee;background:#fff;border-radius:9px;width:135px}.sources,.tags{display:flex;flex-wrap:wrap;gap:5px;margin:20px 0}.sources button,.tags button{padding:6px 9px;font-size:13px;border-radius:8px;background:#f2f5fb}.sources [aria-pressed=true],.tags [aria-pressed=true]{background:var(--accent,#165bec);color:#fff}
+.barline{height:9px;background:linear-gradient(90deg,#a6ceff,#2665e6);border-radius:5px;transform-origin:left;animation:grow .7s both}.widget .hub{display:grid;grid-template-columns:1fr 1fr;margin-bottom:20px}.contact .primary{margin-top:24px}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}@keyframes grow{from{transform:scaleX(.01)}}
+#cases .choices{justify-content:center}#cases .choices button{max-height:125px}#cases .screening{grid-template-columns:30% minmax(0,1fr)}#intro{--tint:color-mix(in srgb,var(--accent) 22%,white)}#intro strong b,#intro .copy{color:var(--accent)}#intro strong{font-size:4.3cqw}#intro .shot{left:53%;width:67%}#watch{background:var(--accent,#165bec)}
+.assist{background:#f7f9fc}.assist .wrap{max-width:1010px}.directory{padding:65px 0}.directory h1{font-size:clamp(29px,4vw,50px)}.directory h2{font-size:26px;margin-top:40px}.library{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 21px}.filmcard div{position:relative;overflow:hidden;border-radius:14px;margin-bottom:10px}.filmcard img{width:100%;display:block;transition:.35s}.filmcard:hover img{transform:scale(1.035)}.filmcard span{position:absolute;bottom:9px;right:9px;color:white;background:#0e1d36c9;padding:3px 9px;border-radius:7px;font-size:12px}.filmcard b{display:block;font-size:17px}.filmcard small{color:#3262a2}.tags{margin:32px 0;gap:10px}.tags button{padding:8px 14px;font-size:14px}#find{width:350px;max-width:100%;margin:0 15px 14px 0}.table{overflow:auto}table{border-collapse:collapse;min-width:660px;font-size:14px}th,td{text-align:left;padding:15px;border-bottom:1px solid #dfe6ef;vertical-align:top}thead{background:#edf4ff}th{min-width:126px}.question summary{padding-right:8px}.question p{overflow-wrap:anywhere}
+@media(max-width:1000px){.hero2>.wrap{grid-template-columns:44% 53%;gap:3%}.widget{padding:22px;width:100%}.library{grid-template-columns:repeat(2,minmax(0,1fr))}.hub{justify-content:center}.sub .choices{grid-template-columns:repeat(2,minmax(0,1fr))}.sub .choices button{width:100%}.screening .stage{min-width:0}}
+@media(max-width:800px){.hero2>.wrap{display:block;padding:40px 0}.pitch h1{font-size:clamp(27px,7.6vw,41px)}.pitch p{font-size:15px}.art,.contact .widget{margin-top:32px}.widget{padding:20px}.widget .line{font-size:13px}.widget output{font-size:21px}.widget h3{font-size:18px}.widget .bubble{font-size:14px}.sub .cuts{grid-template-columns:repeat(2,1fr)}.sub .choices i{display:inline;margin-right:5px}.sub .choices b{font-size:13px}.hub{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hub a{font-size:13px;text-align:center}.directory{padding:36px 0}.navmenu div{left:-60px}.question summary{font-size:15px}.tags{gap:6px}.tags button{padding:7px 10px;font-size:13px}.hero2 .buttons{gap:13px}.hero2 .link{font-size:13px}.pitch h1 b{white-space:normal}.art .row{flex-wrap:wrap}.sub .movie-meta{font-size:11px}.sub #intro strong{font-size:4.6cqw}}
+@media(max-width:570px){.library{grid-template-columns:1fr}.sources button{font-size:12px}.sub .choices i{font-size:10px}.productpic{width:75px}}
+.workflow{border-top:1px solid #e0e7f1;padding:54px 0 80px}.workflow h2{font-size:clamp(24px,2.5vw,36px)}.workflow>div{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:30px}.workflow article{border-left:2px solid color-mix(in srgb,var(--accent) 24%,white);padding-left:23px}.workflow small{font-weight:650;color:var(--accent)}.workflow h3{margin:6px 0}.workflow p{font-size:15px;color:#56677f}.filmcard img{aspect-ratio:16/9;object-fit:cover}.sub #cases{padding-bottom:63px}.navmenu summary::-webkit-details-marker{display:none}
+@media(max-width:760px){.workflow>div{grid-template-columns:1fr;gap:20px}.workflow{padding:32px 0 46px}.workflow h3{display:inline;margin-left:12px}.workflow p{margin-top:7px}.rail{font-size:13px}} 
+</style>
+<header><nav class="wrap"><a class="logo" href="index.html"><img src="../../public/images/brand/sailcrm-128.png" alt="">SailCRM</a><div class="rail"><a href="index.html">首页</a><details class="navmenu"><summary>产品功能 ﹀</summary><div><a href="ai.html">AI 智能办公</a><a href="customers.html">客户与跟进</a><a href="marketing.html">获客与谈单</a><a href="quotation.html">报价与订单</a><a href="delivery.html">生产与交付</a><a href="insights.html">财务与经营</a><a href="collaboration.html">协作与定制</a></div></details><a href="videos.html">演示中心</a><a href="faq.html">常见问题</a></div><a class="compare" href="contact.html">预约演示 ↗</a></nav></header>
+<section id="hero"><video class="sea" muted playsinline loop poster="../../public/images/hero-dawn-voyage.webp" src="../../public/media/hero-dawn-voyage.mp4"></video>
+<div class="wrap"><div class="intro"><div class="eyebrow">为外贸团队与工贸工厂打造</div><h1>把繁琐交给系统，<br><b>让外贸全力远航。</b></h1><p>从海外询盘、报价接单，到验货出运、回款核算，<br>一笔订单，团队从头跟到尾。</p><div class="buttons"><a class="primary" href="#ai">试试 AI 报价　↓</a><button class="play" id="film">看全流程演示</button></div></div>
+<div class="track"><div class="between"><small>订单 SO-026 · 示例</small><b class="green">●　已出运</b></div><div class="row"><b>宁波</b><div class="route"><svg class="boat" viewBox="0 0 24 24" fill="currentColor"><path d="M1 13h22l-4 6H6zM5 7h4v5H5zM10 8h4v4h-4zM15 8h4v4h-4zM5 4h3v2H5z"/></svg></div><b>长滩</b></div></div><button class="pause" aria-label="暂停航行动画">Ⅱ</button></div></section>
+<div class="hub wrap"><a href="ai.html">AI 智能办公</a><a href="customers.html">客户与跟进</a><a href="marketing.html">获客与谈单</a><a href="quotation.html">报价与订单</a><a href="delivery.html">生产与交付</a><a href="insights.html">财务与经营</a><a href="collaboration.html">协作与定制</a></div><section id="films"><div class="wrap">
+<div class="eyebrow">产品演示</div><h2>一笔外贸订单，六个实战场景</h2>
+<p class="lead">从六部全景演示开始，或进入<a class="link" href="videos.html">演示中心看 10 个功能短片 →</a></p><div class="screening">
+<div class="choices"></div>
+<div class="stage">
+<div class="player"><video id="feature" preload="none" playsinline></video><div id="intro"></div><button id="watch" aria-label="播放当前演示">▶　播放讲解</button></div>
+<div class="cuts"></div>
+<div class="movie-meta between"><span id="desc"></span><a id="download" download>下载视频 ↓</a></div>
+</div></div></div></section>
+<section id="ai"><div class="wrap"><div class="eyebrow">AI 智能报价</div><h2>从一条询盘到一张报价单</h2><p class="lead">从消息和附件里提取型号、数量。缺少目的港时，先提醒你向客户确认。</p>
+<div class="demo"><div><div class="sender"><img src="../../public/images/product/avatar-buyer.jpg" alt=""><div><b>Mark Wilson</b><small>Atlas Imports　·　WhatsApp</small></div></div><div class="chat">Could you quote <em>2,000 pcs</em> of the <em>500 mL</em> tumbler with our logo?</div><div class="file"><b>PDF</b> BT-01 · 产品规格书</div></div><div class="magic">✦</div>
+<div class="paper"><div class="between"><div><h3>QUOTATION</h3><small>QT-026　 /　Atlas Imports</small></div><span class="stamp">待补充</span></div><div class="product"><img src="../../public/images/product/tumbler.jpg" alt="保温杯"><div><b>BT-01 · 500 mL</b><small>激光刻标　× 2,000</small></div><div><small>示例单价 $4.80</small><b class="total">$9,600.00</b></div></div><div class="between"><label for="port">目的港</label><select id="port"><option value="">请选择客户确认的港口</option><option>美国 · 长滩港</option><option>德国 · 汉堡港</option><option>荷兰 · 鹿特丹港</option></select></div><p aria-live="polite" id="tip">建议追问　Which port should we quote for?</p></div></div>
+<div class="between under"><span>模拟演示 · 金额为货值，未计运费</span><div class="row"><button id="replay">↻　重新演示</button><button class="link" id="quote">▶　看询盘转报价 · 71 秒</button></div></div></div></section>
+<section id="features"><div class="wrap"><div class="between"><div><div class="eyebrow">功能与版本</div><h2>你的团队需要哪些功能？</h2><p class="lead">基础版含 39 项，标准版增加 38 项。按业务查看代表功能。</p></div><div class="filters"><button>全部场景</button><button>基础版</button><button>标准版新增</button></div></div><div class="grid"></div><div class="between under"><span>选择卡片查看功能明细</span><a class="link" href="faq.html#edition-comparison">查看版本对照表 ↗</a></div></div></section>
+<section id="faq"><div class="wrap"><div class="eyebrow">常见问题</div><h2>开始试用前，你可能想了解</h2><details><summary>SailCRM 是什么系统？适合什么规模和类型的外贸企业（哪些场景不适用）？</summary><p>SailCRM 是由武汉远帆数创科技有限公司研发的 AI 原生外贸与工贸一体化业务管理系统，专为 5–150 人规模的中国 B2B 一般贸易出口公司与工贸一体制造工厂打造。系统在一套独立私有数据库中打通海外买家深挖、跨时区自动接询盘、多厂比价锁底价、1 分钟老报价表转英文 PI、车间排产与驻厂 AQL 验货，以及按银行水单和出口退税核算每单真实净利润。客观边界上，若企业主营亚马逊（Amazon）、Shopee、Temu 等纯 B2C 跨境零售平台海量小包日发万单打单，应选择专用跨境电商 ERP；若属于 B2B 询盘谈单、定制打样与大货出运模式，则高度契合 SailCRM。</p></details><details><summary>工贸与多厂比价公司如何防止销售员看到供货工厂实名与底价、同时防止采购员撬走海外客户？</summary><p>SailCRM 在数据库与权限底层内置了「五项商业机密列级物理隔离（secret.*）」，分别独立锁控供货工厂实名、采购含税底价、订单真实毛利、海外客户完整联系方式与外销美金成交价。销售提交寻源需求后，屏幕上仅显示脱敏的「合格供应商 #1 / #2」与公司核定指导售价，且无法下载工厂原始报价附件；采购员与驻厂验货员则只见产品规格、箱规唛头与质检标准，完全看不见海外买家公司名、邮箱与外销卖价；多业务员拼箱合柜出运时系统亦自动隐去同事的客户与货值。</p></details><details><summary>正在使用小满（OKKI）、睿贝或攒了多年的杂乱 Excel 客户表，迁移到 SailCRM 会不会丢失历史跟进动态？</summary><p>不会丢失。SailCRM 内置了针对小满 CRM（客户档案与历史跟进动态）和睿贝 CRM（客户、销售订单与联系记录）的版本化无损迁移预设，以及覆盖 9 类业务数据的非标 Excel AI 洗表导入引擎（说大白话即可自动完成多工作表清洗与表头映射）。旧表中无法对应到标准字段的个性化历史列，系统会自动完整封存为只读「迁移原始资料」挂在客户名下备查；且导入历史已完结订单时绝不会错误触发重复的财务应收或库存扣减。</p></details><details><summary>为什么很多外贸公司业务报表显示赚钱、年底财务算账却没钱？SailCRM 如何按银行水单算清每单真实净利润？</summary><p>因为传统软件用“签单合同额 × 固定计划汇率 − 预估采购价”算毛利，漏掉了结汇汇差、中间行扣费、海运港杂与业务差旅寄样报销。SailCRM 建立全公司唯一权威账本，支持在同一驾驶舱一键切换「签单合同额」、「银行水单真实结汇到账」与「落袋真净利（实收净额 + 核准出口退税 − 采购/生产批次成本 − 货代港杂分摊 − OA 订单报销 − 客诉赔付）」三套口径；已确认资金流水严禁物理删除或私改（调账一律走规范红冲留痕），财务收到不明外汇水单可挂入「未认领水单池」由业务员协同勾选核销，并自动推演未来 30/60/90 天净现金流。</p></details></div></section><footer><div class="wrap"><div class="eyebrow">SailCRM</div><h2>带上你的报价单，现场试一笔</h2><a class="primary" href="contact.html">预约演示　→</a></div></footer><dialog aria-labelledby="caption"><div class="between"><b id="caption"></b><button aria-label="关闭">×</button></div><div id="content"></div></dialog>
+<script>
+const data=[{"code":"01 · 智能办公提效","title":"AI 免手敲做单与辅助管理","href":"/ai/","chips":[{"name":"打字问经营自动出图表","tier":"core"},{"name":"老报价表 1 分钟变英文 PI","tier":"core"},{"name":"信用证与报关单证自动查错","tier":"core"},{"name":"划词算装柜汇率等 8 项小工具","tier":"core"},{"name":"杂乱老 Excel 自动整理导入","tier":"core"},{"name":"产品换欧美场景图免切 PS","tier":"core"},{"name":"AI 花费账单与每日额度控制","tier":"core"},{"name":"半夜 24 小时自动接待询盘","tier":"pro"},{"name":"销冠谈单教练与每周团队复盘","tier":"pro"},{"name":"微信/WA 聊天一键转报价与订单","tier":"pro"},{"name":"公司管理规矩自动执行与试跑","tier":"pro"}]},{"code":"02 · 找客户与管跟进","title":"主动开发客户与全渠道留底","href":"/product/customers/","chips":[{"name":"深挖海外买家官网找采购负责人","tier":"core"},{"name":"展会杂乱名片独立筛选池","tier":"core"},{"name":"客户全记录汇总与防撞单","tier":"core"},{"name":"长期不跟进自动收回公海","tier":"core"},{"name":"在谈商机看板与成单预测","tier":"core"},{"name":"外贸企业邮箱 (定时发信/看信提醒)","tier":"core"},{"name":"手机 WhatsApp 扫码同步聊天","tier":"core"},{"name":"阿里国际站与 WA 防封号同步助手","tier":"core"},{"name":"独立通道群发开发信不伤主邮箱","tier":"pro"}]},{"code":"03 · 算成本与做订单","title":"产品库、多厂比价与出口/内销","href":"/product/quotation/","chips":[{"name":"内置 1.2 万条海关编码与退税率","tier":"core"},{"name":"内外箱包装自动算总箱数与装柜","tier":"core"},{"name":"按目标毛利反推对外美金报价","tier":"core"},{"name":"已发英文报价单自动存档防篡改","tier":"core"},{"name":"正式销售订单与分批拆单","tier":"core"},{"name":"寄样品单独立跟踪转大货","tier":"core"},{"name":"多家工厂比价并对销售锁死底价","tier":"pro"},{"name":"配件原料库与车间自产算料成本","tier":"pro"},{"name":"国内人民币含税批发内销管理","tier":"pro"}]},{"code":"04 · 管生产与盯出货","title":"采购跟单、车间仓储、验货与单证","href":"/product/delivery/","chips":[{"name":"合作工厂档案与国内采购合同","tier":"core"},{"name":"卡壳与延期订单异常提醒看板","tier":"core"},{"name":"多业务员拼柜出货自动隐藏货值","tier":"core"},{"name":"全套 8 类外贸报关单证管理","tier":"core"},{"name":"现货 / 外采 / 自家车间三路排产","tier":"pro"},{"name":"精准分批管库存与不停工盘点","tier":"pro"},{"name":"驻厂抽检验货 (不合格拦住不准发)","tier":"pro"},{"name":"货代快递档案与美金/人民币运费同记","tier":"pro"},{"name":"售后客诉跟进与海外买家打分链接","tier":"pro"}]},{"code":"05 · 算真账与管绩效","title":"外汇水单对账、退税提成与考核","href":"/product/insights/","chips":[{"name":"按银行水单当天真实结汇算收入","tier":"core"},{"name":"不明外汇水单挂出由业务员认领","tier":"core"},{"name":"工厂货款合并请款与预付款抵扣","tier":"core"},{"name":"已确认收付款严禁私删防做假账","tier":"core"},{"name":"老板经营总览与年度业绩目标","tier":"core"},{"name":"工厂进项专票与出口退税全跟踪","tier":"pro"},{"name":"27 种外贸常用业务提成自动核算","tier":"pro"},{"name":"每笔订单到手真净利润精准核算","tier":"pro"},{"name":"未来 90 天资金预测 & 8 张团队考核表","tier":"pro"}]},{"code":"06 · 防泄密与灵活改","title":"自定义表格、报销交接与独立数据库","href":"/product/collaboration/","chips":[{"name":"不懂技术自己鼠标拖拽改 54 张表格","tier":"core"},{"name":"订单中途改数量直接在原单留底修改","tier":"core"},{"name":"各岗位防飞单防泄密精细权限模板","tier":"core"},{"name":"小满与睿贝老客户数据一键迁入","tier":"core"},{"name":"公司资料库 (换新版画册不用换旧链接)","tier":"core"},{"name":"员工周报与月报自动汇总生成","tier":"core"},{"name":"配套安卓手机 App 外出随时办公","tier":"core"},{"name":"每家企业独立专属数据库免 IT 维护","tier":"core"},{"name":"差旅寄样报销批完直接算进订单成本","tier":"pro"},{"name":"订单内部沟通群自动对无权限人隐价","tier":"pro"}]}],$=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],sections=all('section'),modal=$('dialog'),sea=$('.sea')
+let active=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches
+function update(){
+active=sections.reduce((a,s,i)=>s.getBoundingClientRect().top<innerHeight*.38?i:a,0)
+if(innerHeight+scrollY>=document.body.scrollHeight-3)active=4
+
+}
+onscroll=update;onresize=update;update()
+function motion(){
+const stop=paused||$('#hero').getBoundingClientRect().bottom<0||modal.open
+if(stop)sea.pause();else sea.play().catch(()=>{})
+$('#hero').classList.toggle('paused',stop)
+$('.pause').textContent=paused?'▶':'Ⅱ'
+$('.pause').setAttribute('aria-label',paused?'播放航行动画':'暂停航行动画')
+}
+$('.pause').onclick=()=>{paused=!paused;motion()}
+new IntersectionObserver(motion).observe($('#hero'));motion()
+function openView(title,content,wide=true){player.pause();
+$('#caption').textContent=title;$('#content').innerHTML=content;modal.classList.toggle('wide',wide);modal.showModal();modal.scrollTop=0;motion()
+}
+$('dialog button').onclick=()=>modal.close()
+modal.onclose=()=>{$('#content').replaceChildren();motion()}
+
+
+
+
+const demo=$('.demo'),port=$('#port')
+port.onchange=()=>{$('.stamp').textContent=port.value?'待核对':'待补充';$('.stamp').classList.toggle('ready',!!port.value);$('#tip').textContent=port.value?'已补充目的港。请核对单价和运输条款后再发送。':'建议追问　Which port should we quote for?'}
+$('#replay').onclick=()=>{port.value='';port.onchange();demo.classList.remove('run');void demo.offsetWidth;demo.classList.add('run')}
+new IntersectionObserver(([e],obs)=>{if(e.isIntersecting){demo.classList.add('run');obs.disconnect()}},{threshold:.23}).observe(demo)
+const names=['AI 智能办公','客户跟进','报价与订单','生产与交付','财务分析','团队与权限']
+const base=['老报价表，转成英文 PI','客户聊过什么，一处查清','按目标毛利反推报价','哪笔订单延期，及时发现','追踪年度销售目标','不同岗位，看到不同信息']
+const extra=['从聊天记录生成报价单','用独立通道发开发信','多厂比价，保护采购底价','验货合格，再放行','算清每笔订单的净利润','群里聊订单，自动隐藏底价']
+const colors=['#1d60d9','#7648bd','#087357','#b35617','#215bc8','#526580']
+const chart='<svg viewBox="0 0 120 46"><path pathLength="1" d="M2 40L19 32L29 35L46 21L61 26L85 12L92 18L118 4"/></svg>'
+function render(t){
+all('.filters button').forEach((b,j)=>b.setAttribute('aria-pressed',j===t))
+$('.grid').replaceChildren()
+data.forEach((d,i)=>{
+const pro=t===2||(!t&&[0,3,4].includes(i))
+const visual=[pro?'<i>WhatsApp</i> ✦ <i>报价单</i>':'<i>Excel</i> ✦ <i>PI</i>',pro?'<i>开发信</i> → <i>独立通道</i>':'<img src="../../public/images/product/avatar-buyer.jpg" alt=""><i>Mark · 2 条消息</i>',pro?'<i>A　$3.60</i><i>B　$3.85</i>':'<i>毛利 25%</i> → <b>$4.80</b>',pro?'<i>验货 ✓</i> → <i>待出运</i>':'<i>SO-026</i><i>延期 2 天</i>',chart+(pro?'<b>$1,800</b>':'<b>80%</b>'),pro?'<i>订单群</i>　底价 ••••':'<i>销售视角</i>　成本 ••••'][i]
+const b=document.createElement('button')
+b.className='tile';b.style.setProperty('--c',colors[i]);b.innerHTML='<span class="between">'+names[i]+'<span class="arrow">↗</span></span><strong>'+(pro?extra:base)[i]+'</strong><span class="mini" aria-hidden="true">'+visual+'</span>'
+b.onclick=()=>openView(names[i]+' · '+['全部场景','基础版','标准版新增'][t],'<ul>'+d.chips.filter(c=>!t||c.tier===['','core','pro'][t]).map(c=>'<li><small>'+(c.tier==='core'?'基础版':'标准版新增')+'</small>'+c.name+'</li>').join('')+'</ul><a class="link" href="'+["ai","customers","quotation","delivery","insights","collaboration"][i]+'.html">进入功能页 →</a>',false)
+$('.grid').append(b)
+})
+}
+all('.filters button').forEach((b,i)=>b.onclick=()=>render(i));render(0)
+const movies=[["flagship", "外贸全流程", "一笔出口订单，团队怎么接力？", 21, [[0, "业务全景"], [14, "接待询盘"], [27, "谈单策略"], [39, "英文 PI"], [47, "订单利润"], [55, "经营分析"]], 70.6], ["buyer-edm", "海外获客", "从买家官网找到采购负责人", 39, [[0, "开发困境"], [7, "筛选买家"], [18, "验证邮箱"], [29, "独立发信"], [44, "自动接待"]], 65], ["nine-moves", "销售教练", "客户要求降价，下一句怎么接？", 15, [[0, "砍价对比"], [17, "九招拆解"], [26, "实时建议"], [36, "阶梯报价"], [44, "模拟陪练"], [52, "团队复盘"]], 71.8], ["ai-quote", "AI 制单审单", "从零散资料到一张英文报价单", 21, [[0, "整理资料"], [7, "识别单据"], [14, "还原模板"], [25, "聊天制单"], [41, "单证查错"]], 65.7], ["boss-profit", "利润核算", "同一笔订单，最后赚了多少？", 46, [[0, "经营难题"], [13, "保密机制"], [22, "权限隔离"], [43, "真实利润"], [59, "资金预测"]], 75.1], ["rules-private-db", "规则与数据", "业务规则变了，系统怎么跟上？", 33, [[0, "管理难题"], [7, "改表困境"], [19, "自主配置"], [28, "表格定制"], [43, "制度试跑"], [52, "独立数据库"]], 71.67]], player=$('#feature')
+let selected=0
+const clock=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0')
+function choose(i){
+ selected=i
+ const [slug,title,question,cover,chapters,duration]=movies[i]
+ player.pause()
+ player.controls=false
+ $('#watch').hidden=false
+ const [first,last,tint]=[
+ ['从第一条询盘','到最后一笔回款','#bed9f6'],
+ ['找到海外买家','联系采购负责人','#b3ecde'],
+ ['客户要求降价','怎么保住利润？','#ccdcff'],
+ ['沿用老模板','快速生成报价单','#dcd3fb'],
+ ['一笔订单','到底赚了多少？','#b2e7d8'],
+ ['改表格、调权限','团队自己来','#c9ddfa']][i]
+ const intro=$('#intro')
+ intro.hidden=false
+ intro.style.setProperty('--tint',tint)
+ intro.innerHTML=(i?'<img alt="" class="shot" src="../home-light/'+slug+'.jpg">':'<img alt="" class="photo" src="../../public/images/editorial/trade-manufacturing-chain.jpg">')+'<div class="copy">'+title+'　/　'+clock(Math.round(duration))+'<strong>'+first+'<br><b>'+last+'</b></strong></div>'
+ intro.onclick=playSelected
+ player.poster='../home-light/'+slug+'.jpg'
+ player.src='../home-light/V'+(i+1)+'-'+slug+'-light.mp4'
+ player.setAttribute('aria-label',title)
+ $('#download').href=player.src
+ $('#desc').textContent='V'+(i+1)+'　·　'+title+'　/　'+clock(Math.round(duration))+'　有声版'
+ $('.cuts').replaceChildren()
+ chapters.forEach(([time,label])=>{
+ const btn=document.createElement('button')
+ btn.innerHTML='<small>'+clock(time)+'</small>'+label
+ btn.onclick=()=>{player.currentTime=time;playSelected()}
+ $('.cuts').append(btn)
+ })
+ all('.choices button').forEach((el,j)=>el.setAttribute('aria-pressed',j===i))
+ sync()
+}
+function sync(){
+ let active=0
+ movies[selected][4].forEach(([s],j)=>{if(player.currentTime>=s)active=j})
+ all('.cuts button').forEach((btn,j)=>btn.classList.toggle('on',j===active))
+}
+movies.forEach(([,name,q],i)=>{
+ const btn=document.createElement('button')
+ btn.innerHTML='<b><i>0'+(i+1)+'</i>'+name+'</b><small>'+q+'</small>'
+ btn.onclick=()=>choose(i)
+ $('.choices').append(btn)
+})
+function playSelected(){
+ $('#intro').hidden=true;$('#watch').hidden=true
+ player.controls=true
+ player.play().catch(()=>{$('#watch').hidden=false})
+}
+$('#watch').onclick=playSelected
+player.ontimeupdate=sync
+player.onended=()=>choose(selected)
+choose(0)
+function showFilm(i){
+ choose(i)
+ $('#films').scrollIntoView()
+ playSelected()
+}
+$('#film').onclick=()=>showFilm(0)
+$('#quote').onclick=()=>location.href='quotation.html#v007'
+modal.addEventListener('toggle',()=>{if(modal.open)player.pause()})
+;(()=>{
+ const menu=document.querySelector('.navmenu')
+ document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false})
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')menu.open=false})
+ document.querySelectorAll('nav a').forEach(a=>{if(a.href===location.href.split('#')[0])a.setAttribute('aria-current','true')})
+})()
+</script></html>

@@ -1,0 +1,242 @@
+---
+interface Props {
+  name: string;
+  index: number;
+}
+const { name, index } = Astro.props;
+const prefix = 'column-' + index + '-';
+const paint = (id: string) => 'url(#' + prefix + id + ')';
+const blue = paint('blue'),
+  ice = paint('ice'),
+  edge = paint('edge'),
+  paper = paint('paper'),
+  shadow = paint('shadow');
+const gradients = {
+  blue: ['#64bcff', '#367aff', '#1845e5'],
+  ice: ['#fff', '#dcedff', '#91bdff'],
+  edge: ['#4c94ff', '#153acb'],
+  paper: ['#fff', '#f4faff', '#dbeaff'],
+};
+const tile =
+  'M21 29 55 12Q60 9.5 65 12L99 29Q104 31.5 99 34L65 51Q60 53.5 55 51L21 34Q16 31.5 21 29Z';
+const shield =
+  'M56 10Q60 8 64 10L89 20Q94 22 94 27V41Q94 69 64 85Q60 87.5 56 85Q26 69 26 41V27Q26 22 31 20Z';
+---
+
+<svg
+  aria-hidden="true"
+  viewBox="0 0 120 96"
+  fill="none"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <defs>
+    {Object.entries(gradients).map(([id, colors]) => (
+      <linearGradient id={prefix + id} x2=".55" y2="1">
+        {colors.map((color, n) => (
+          <stop offset={n / (colors.length - 1)} stop-color={color} />
+        ))}
+      </linearGradient>
+    ))}
+    <filter id={prefix + 'shadow'} x="-60%" y="-60%" width="220%" height="240%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#164ccf" flood-opacity=".28" />
+    </filter>
+  </defs>
+  {name === 'layers' &&
+    [29, 14, -1].map((y, n) => (
+      <g class:list={[n === 2 && 'lift']} filter={shadow}>
+        <g transform={`translate(0 ${y})`}>
+          <path
+            d="M18.5 31.5V36Q18.5 37.5 21 39L55 56Q60 58.5 65 56L99 39Q101.5 37.5 101.5 36V31.5Z"
+            fill={['#78aaff', '#9bbfff', edge][n]}
+          />
+          <path d={tile} fill={[ice, paper, blue][n]} stroke="#ffffffaa" />
+        </g>
+        {n === 2 && (
+          <>
+            <path d="M24 30L56 14Q60 12 64 14L80 22" stroke="#ffffff66" stroke-width="1.2" />
+            <path d="M47 31L56 37 74 25" stroke="#174fdb" stroke-width="5" />
+            <path d="M47 30L56 36 74 24" stroke="white" stroke-width="4.5" />
+          </>
+        )}
+      </g>
+    ))}
+  {name === 'shield' && (
+    <>
+      <path d={shield} transform="translate(0 2)" fill={edge} filter={shadow} />
+      <path d={shield} fill={ice} stroke="#8abdff" />
+      <path
+        d={shield}
+        transform="translate(6.6 5.28) scale(.89)"
+        fill={blue}
+        stroke="white"
+        stroke-width="1.8"
+      />
+      <path d="M60 15L89 27V41Q89 65 60 81Z" fill="#123ec32b" />
+      <g class="lift" filter={shadow}>
+        <path d="M49 44V36a11 11 0 0 1 22 0v8" stroke="white" stroke-width="4" />
+        <rect x="42" y="41" width="36" height="26" rx="6" fill={paper} />
+        <circle cx="60" cy="52" r="3.6" fill="#245dea" />
+        <path d="M60 53V59" stroke="#245dea" stroke-width="3.6" />
+      </g>
+    </>
+  )}
+  {name === 'move' && (
+    <>
+      <g filter={shadow}>
+        <rect x="19" y="13" width="54" height="64" rx="9" fill={edge} />
+        <rect x="19" y="11" width="54" height="63" rx="9" fill={blue} stroke="white" />
+        <path d="M20 29H72M20 44H72M20 59H72M36 29V73" stroke="#cceaff" stroke-width="2" />
+        <path d="M28 20h13" stroke="white" stroke-width="3" />
+      </g>
+      <g class="lift" filter={shadow}>
+        <rect x="51" y="26" width="49" height="58" rx="8" fill="#82acff" />
+        <rect x="51" y="24" width="49" height="57" rx="8" fill={paper} stroke="white" />
+        <path d="M62 37H88M62 45H78" stroke="#83aeff" stroke-width="3.5" />
+        <path d="M63 62H88M79 53L88 62 79 71" stroke={edge} stroke-width="5" />
+      </g>
+    </>
+  )}
+  {name === 'target' && (
+    <>
+      <g filter={shadow}>
+        <circle cx="53" cy="53" r="36" fill={edge} />
+        {[36, 28, 20, 12, 5].map((r, n) => (
+          <circle cx="53" cy="50" r={r} fill={n % 2 ? paper : blue} stroke="#ffffffce" />
+        ))}
+      </g>
+      <g class="lift" filter={shadow}>
+        <path d="M53 50L90 17" stroke="white" stroke-width="6" />
+        <path d="M53 50L90 17" stroke="#1d51df" stroke-width="3.5" />
+        <path d="M78 28L80 16 96 7 94 17 105 19 90 30Z" fill={blue} stroke="#e7f6ff" />
+        <path d="M78 28L94 17 105 19 90 30Z" fill={edge} />
+      </g>
+    </>
+  )}
+  {name === 'doc' && (
+    <>
+      <g filter={shadow}>
+        <rect x="25" y="15" width="55" height="69" rx="9" fill={blue} />
+        <path
+          d="M39 10H70L88 28V72Q88 80 80 80H39Q31 80 31 72V18Q31 10 39 10Z"
+          fill={paper}
+          stroke="white"
+        />
+        <path d="M70 10V22Q70 28 76 28H88Z" fill={ice} stroke="white" />
+        <path d="M43 28h13" stroke="#2664f2" stroke-width="5" />
+        <path d="M43 40H73M43 50H65M43 60H56" stroke="#81adff" stroke-width="3.5" />
+      </g>
+      <g class="lift" filter={shadow}>
+        <path
+          d="M82 40Q86 59 103 62Q86 66 82 84Q78 66 60 62Q78 59 82 40Z"
+          fill={blue}
+          stroke="white"
+          stroke-width="1.6"
+        />
+        <path d="M99 33Q100 40 107 41Q100 42 99 49Q98 42 91 41Q98 40 99 33Z" fill={blue} />
+      </g>
+    </>
+  )}
+  {name === 'chart' && (
+    <>
+      <g filter={shadow}>
+        <rect x="15" y="76" width="90" height="6" rx="3" fill={ice} stroke="white" />
+        {[26, 43, 62, 49].map((height, n) => (
+          <g transform={`translate(${21 + n * 20} ${77 - height})`}>
+            <g class="bar" style={`--wait:${n * 50}ms`}>
+              <rect width="16" height={height} rx="4" fill={n === 2 ? edge : '#81aeff'} />
+              <rect
+                width="14"
+                height={height - 2}
+                rx="4"
+                fill={n === 2 ? blue : ice}
+                stroke="#ffffffad"
+              />
+              <path d="M4 4h6" stroke="white" stroke-opacity=".75" stroke-width="2" />
+            </g>
+          </g>
+        ))}
+      </g>
+    </>
+  )}
+  {name === 'sliders' &&
+    [22, 48, 74].map((y, n) => (
+      <g transform={`translate(0 ${y})`}>
+        <rect x="18" y="-4" width="84" height="9" rx="4.5" fill={ice} stroke="white" />
+        <rect x="18" y="-4" width={[21, 60, 34][n]} height="8" rx="4" fill={blue} />
+        <g transform={`translate(${[39, 78, 52][n]} 0)`}>
+          <g class="shift" filter={shadow}>
+            <circle cy="1" r="12" fill={n === 1 ? edge : '#76a5ff'} />
+            <circle cy="-1" r="11.5" fill={n === 1 ? blue : paper} stroke="white" />
+            <path d="M-2 -4v6M2 -4v6" stroke={n === 1 ? 'white' : '#5d94ff'} stroke-width="2" />
+          </g>
+        </g>
+      </g>
+    ))}
+  {name === 'split' && (
+    <>
+      <path d="M60 10V86" stroke="#78a2fa" stroke-width="2" stroke-dasharray="4 5" />
+      {[13, 66].map((x, n) => (
+        <g transform={`translate(${x} 19)`} filter={shadow}>
+          <rect y="3" width="41" height="53" rx="8" fill={n ? edge : '#83adff'} />
+          <rect width="41" height="53" rx="8" fill={n ? blue : paper} stroke="white" />
+          <path d="M10 13H21" stroke={n ? 'white' : '#2863f4'} stroke-width="4.5" />
+          <path d="M10 25H31M10 34H25" stroke={n ? '#bcddff' : '#8ab4ff'} stroke-width="3" />
+        </g>
+      ))}
+      <g class="lift" filter={shadow}>
+        <circle cx="60" cy="64" r="16" fill={edge} stroke="white" stroke-width="2" />
+        <path d="M54 64H66" stroke="white" stroke-width="4" />
+      </g>
+    </>
+  )}
+  {name === 'db' && (
+    <>
+      <g filter={shadow}>
+        {[59, 41, 23].map((y, n) => (
+          <g transform={`translate(54 ${y})`}>
+            <path
+              d="M-32 0a32 11 0 0 0 64 0V13a32 11 0 0 1-64 0Z"
+              fill={n === 2 ? blue : ice}
+              stroke="white"
+            />
+            <circle cx="-22" cy="14" r="2" fill={n === 2 ? 'white' : '#417ffe'} />
+            <path d="M-15 16l6 1" stroke={n === 2 ? '#bde6ff' : '#7aaaff'} stroke-width="2.5" />
+          </g>
+        ))}
+        <ellipse cx="54" cy="23" rx="32" ry="11" fill={blue} stroke="white" stroke-width="1.5" />
+        <ellipse cx="54" cy="23" rx="24" ry="6" stroke="#ffffff75" />
+      </g>
+      <g class="lift" filter={shadow}>
+        <circle cx="82" cy="67" r="17" fill={blue} stroke="white" stroke-width="2" />
+        <path d="M74 67l6 6 10-12" stroke="white" stroke-width="4" />
+      </g>
+    </>
+  )}
+</svg>
+<style>
+  svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .lift,
+    .shift,
+    .bar {
+      transition: transform 0.42s cubic-bezier(0.2, 0.85, 0.3, 1);
+      transform-box: fill-box;
+      transform-origin: bottom;
+    }
+    :global(.column-entry:is(:hover, :focus-visible)) .lift {
+      transform: translateY(-5px);
+    }
+    :global(.column-entry:is(:hover, :focus-visible)) .shift {
+      transform: translateX(10px);
+    }
+    :global(.column-entry:is(:hover, :focus-visible)) .bar {
+      transform: scaleY(1.15);
+      transition-delay: var(--wait);
+    }
+  }
+</style>

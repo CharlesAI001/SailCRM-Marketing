@@ -1,0 +1,287 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/NotoSansSC-VF.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/Montserrat-Medium.ttf") format("truetype");
+      font-weight: 500 600;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/Montserrat-ExtraBold.ttf") format("truetype");
+      font-weight: 700 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #f4f7fc;
+      font-family: "Noto Sans SC", "Montserrat", sans-serif;
+      color: #0f172a;
+    }
+    #s2r-pearl {
+      position: absolute;
+      inset: -32px;
+      width: 1984px;
+      height: 1144px;
+      object-fit: cover;
+      opacity: 0.82;
+      pointer-events: none;
+    }
+    .s2r-halo {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(960px 540px at 50% 24%, rgba(36, 109, 228, 0.11) 0%, transparent 68%),
+        radial-gradient(900px 460px at 50% 82%, rgba(16, 185, 129, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    #s2r-stage {
+      position: absolute;
+      left: 88px;
+      right: 88px;
+      top: 52px;
+      bottom: 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 10;
+    }
+
+    .s2r-brand-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 22px;
+    }
+    .s2r-brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 26px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      box-shadow: 0 14px 30px -14px rgba(15, 23, 42, 0.12);
+    }
+    .s2r-wordmark {
+      font-family: "Montserrat", sans-serif;
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: #0f172a;
+    }
+    .s2r-wordmark span {
+      color: #246de4;
+    }
+    .s2r-adv-badge {
+      padding: 11px 28px;
+      border-radius: 999px;
+      background: #ecfdf5;
+      border: 2px solid #34d399;
+      color: #065f46;
+      font-size: 30px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .s2r-hero-head {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .s2r-h1 {
+      font-size: 62px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+    .s2r-h1 span {
+      color: #1d4ed8;
+    }
+
+    /* Speed Contrast Strip */
+    #s2r-vs-bar {
+      width: 100%;
+      padding: 20px 32px;
+      border-radius: 22px;
+      background: #ffffff;
+      border: 2px solid #bfd4f2;
+      box-shadow: 0 22px 48px -18px rgba(36, 109, 228, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .s2r-vs-old {
+      font-size: 29px;
+      font-weight: 700;
+      color: #475569;
+      text-decoration: line-through;
+      white-space: nowrap;
+    }
+    .s2r-vs-new {
+      padding: 10px 26px;
+      border-radius: 999px;
+      background: #1d4ed8;
+      color: #ffffff;
+      font-size: 30px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* 3 Rapid-Response Pillars */
+    .s2r-pillars {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .s2r-pcard {
+      padding: 28px 30px;
+      border-radius: 24px;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      box-shadow: 0 24px 54px -20px rgba(15, 23, 42, 0.12);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .s2r-pcard-lead {
+      border: 2.5px solid #246de4;
+      background: linear-gradient(165deg, #ffffff 0%, #eff6ff 100%);
+      box-shadow: 0 28px 64px -18px rgba(36, 109, 228, 0.24);
+    }
+    .s2r-speed-chip {
+      align-self: flex-start;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: #e8f0fe;
+      border: 1.5px solid #93c5fd;
+      color: #1e40af;
+      font-size: 29px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .s2r-speed-chip-em {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+      color: #065f46;
+    }
+    .s2r-p-title {
+      font-size: 35px;
+      font-weight: 900;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+    .s2r-p-desc {
+      font-size: 29px;
+      font-weight: 700;
+      color: #334155;
+      line-height: 1.42;
+    }
+
+    #s2r-zoom-portal {
+      position: absolute;
+      left: 280px;
+      bottom: 180px;
+      width: 240px;
+      height: 140px;
+      border-radius: 28px;
+      background: #f4f7fc;
+      z-index: 35;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s2-rapid-reveal" data-start="0" data-duration="8.38" data-width="1920" data-height="1080">
+    <img id="s2r-pearl" src="assets/images/bg_light_silk_pearl.jpg" alt="" data-layout-ignore />
+    <div class="s2r-halo" data-layout-ignore></div>
+
+    <div id="s2r-stage" data-hold>
+      <div id="s2r-brand-row" class="s2r-brand-row">
+        <div class="s2r-brand-pill">
+          <svg viewBox="218 158 598 542" fill="none" width="44" height="44">
+            <path d="M319.90 401.91C369.05 427.55 399.15 481.83 389.51 537.78C376.06 615.82 297.40 635.70 229.92 623.10C282.02 560.38 331.29 487.91 319.90 401.91Z" fill="#9582F6" />
+            <path d="M363.40 295.05C457.95 320.91 541.56 409.84 521.66 513.45C504.15 604.68 411.26 651.16 326.55 660.10C442.08 569.61 424.54 411.95 363.40 295.05Z" fill="#575CD1" />
+            <path d="M425.40 170.75C519.21 198.03 609.43 245.01 679.09 314.11C741.17 375.68 824.82 468.46 801.30 557.00C767.60 683.86 530.52 675.96 416.00 686.70C510.03 634.03 555.80 545.46 537.35 437.00C521.09 341.42 485.82 247.08 425.40 170.75Z" fill="#276AED" />
+          </svg>
+          <span class="s2r-wordmark">Sail<span>CRM</span></span>
+        </div>
+        <span class="s2r-adv-badge">核心优势 · 迅速响应每一次业务变化</span>
+      </div>
+
+      <div id="s2r-hero-head" class="s2r-hero-head">
+        <div class="s2r-h1">既有定制软件的贴合与独立私有库</div>
+        <div class="s2r-h1">更不用漫长等外包 —— <span>业务变化当天迅速响应</span></div>
+      </div>
+
+      <div id="s2r-vs-bar">
+        <span class="s2r-vs-old">告别外包：从零造轮子等半年 · 改几个字段排期等几周</span>
+        <span class="s2r-vs-new">✓ 现成 77 项外贸底座 + 零代码即改即用</span>
+      </div>
+
+      <div class="s2r-pillars">
+        <div id="s2r-pil-1" class="s2r-pcard s2r-pcard-lead">
+          <span class="s2r-speed-chip">响应速度：分钟级生效</span>
+          <div class="s2r-p-title">01 · 改表单与老样单</div>
+          <div class="s2r-p-desc">加字段即改即用，老样单原样复刻</div>
+        </div>
+
+        <div id="s2r-pil-2" class="s2r-pcard">
+          <span class="s2r-speed-chip">响应速度：当天上线</span>
+          <div class="s2r-p-title">02 · 改公司业务规矩</div>
+          <div class="s2r-p-desc">导入制度沙盒试跑，无需改后端代码</div>
+        </div>
+
+        <div id="s2r-pil-3" class="s2r-pcard">
+          <span class="s2r-speed-chip s2r-speed-chip-em">响应速度：顾问快速响应</span>
+          <div class="s2r-p-title">03 · 私有库极速上线</div>
+          <div class="s2r-p-desc">独享专属数据库，原厂持续迭代演进</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="s2r-zoom-portal" data-layout-ignore data-layout-allow-occlusion></div>
+  </div>
+
+  <script>
+    gsap.set("#s2r-zoom-portal", { scale: 0.2, autoAlpha: 0, transformOrigin: "50% 50%" });
+
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s2r-pearl", { scale: 1.05 }, { scale: 1.0, duration: 8.38, ease: "none" }, 0);
+    tl.fromTo("#s2r-brand-row", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.32, ease: "power4.out" }, 0.04);
+    tl.fromTo("#s2r-hero-head", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.34, ease: "power4.out" }, 0.14);
+    tl.fromTo("#s2r-vs-bar", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.36, ease: "expo.out" }, 0.28);
+    tl.fromTo(
+      ["#s2r-pil-1", "#s2r-pil-2", "#s2r-pil-3"],
+      { opacity: 0, y: 24, scale: 0.98 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.42, stagger: 0.12, ease: "expo.out" },
+      0.42,
+    );
+
+    // 7.92s -> 8.38s: Camera zooms cleanly through Pillar 01 into Scene 3 Form & SailPrint Workbench
+    tl.to("#s2r-pil-1", { scale: 1.05, duration: 0.38, ease: "power3.in" }, 7.92);
+    tl.to("#s2r-stage", { scale: 1.08, opacity: 0, filter: "blur(8px)", duration: 0.40, ease: "power3.in" }, 7.94);
+    tl.fromTo("#s2r-zoom-portal", { scale: 0.6, autoAlpha: 1 }, { scale: 20, autoAlpha: 1, duration: 0.44, ease: "power3.in", immediateRender: false }, 7.94);
+
+    window.__timelines["s2-rapid-reveal"] = tl;
+  </script>
+</template>

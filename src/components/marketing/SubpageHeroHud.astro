@@ -1,0 +1,607 @@
+---
+interface Props {
+  variant: 'ai' | 'customers' | 'quotation' | 'delivery' | 'insights' | 'collaboration';
+}
+
+const { variant } = Astro.props;
+---
+
+<div class="shh-stage" aria-hidden="true">
+  {variant === 'ai' && (
+    <div class="shh-card shh-card--ai vs-num">
+      <div class="shh-top">
+        <span class="shh-live"><i></i> AI 自动填单引擎</span>
+        <em class="shh-pill is-blue">40 分钟 → 1 分钟</em>
+      </div>
+
+      <div class="shh-ai-flow">
+        <div class="shh-ai-in">
+          <small>输入资料</small>
+          <span>客户聊天语音 + 公司老报价表.xlsx</span>
+        </div>
+        <div class="shh-ai-out">
+          <div>
+            <strong>PROFORMA INVOICE #PI-1108</strong>
+            <small>2,000 PCS · FOB SHANGHAI · 纯英文无残留</small>
+          </div>
+          <div class="shh-ai-right">
+            <b data-countup>$13,950</b>
+            <span class="shh-seal">原厂印章 ✓</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="shh-foot">
+        <span>✓ 海关编码自动配齐</span>
+        <span>✓ 信用证 6 单自动查错</span>
+      </div>
+    </div>
+  )}
+
+  {variant === 'customers' && (
+    <div class="shh-card vs-num">
+      <div class="shh-top">
+        <span class="shh-live"><i></i> 全渠道客户雷达 · 实时同步</span>
+        <em class="shh-pill is-emerald">0 封号风险</em>
+      </div>
+
+      <div class="shh-feed">
+        <div class="shh-feed-item is-highlight">
+          <span class="shh-dot is-emerald"></span>
+          <div>
+            <b>美国买家 Mark 1 小时内第 4 次打开报价邮件</b>
+            <small>刚刚查看认证附件 · 桌面已提醒跟进</small>
+          </div>
+        </div>
+        <div class="shh-feed-item">
+          <span class="shh-dot is-blue"></span>
+          <div>
+            <b>手机 WhatsApp 扫码 · 样品确认语音已自动归档</b>
+            <small>员工离职带不走记录</small>
+          </div>
+        </div>
+        <div class="shh-feed-item is-amber">
+          <span class="shh-dot is-amber"></span>
+          <div>
+            <b>防撞单拦截：<code>@medpure.com</code> 已在【林晓】名下</b>
+            <small>自动隐藏号码防同事抢客</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  )}
+
+  {variant === 'quotation' && (
+    <div class="shh-card vs-num">
+      <div class="shh-top">
+        <span class="shh-live"><i></i> 采销双向保密锁 · 实时核价</span>
+        <em class="shh-pill is-emerald">防私联工厂</em>
+      </div>
+
+      <div class="shh-split-lock">
+        <div class="shh-lock-col">
+          <small>采购核定底价</small>
+          <b>¥244.00 / 台</b>
+          <span class="shh-mask">对销售彻底隐藏</span>
+        </div>
+        <div class="shh-lock-col is-active">
+          <small>对外美金报价</small>
+          <b class="is-emerald-txt" data-countup>$58.00 / 台</b>
+          <span class="shh-mask is-blue">对采购隐藏买家</span>
+        </div>
+      </div>
+
+      <div class="shh-meter-box">
+        <div class="shh-meter-top">
+          <span>算上 13% 出口退税后真实毛利率</span>
+          <b data-countup>34.2%</b>
+        </div>
+        <i class="shh-meter"><span style="width:82%"></span></i>
+      </div>
+    </div>
+  )}
+
+  {variant === 'delivery' && (
+    <div class="shh-card vs-num">
+      <div class="shh-top">
+        <span class="shh-live"><i></i> 订单真实进度把关 · #SO-202608</span>
+        <em class="shh-pill is-blue">禁手工假打钩</em>
+      </div>
+
+      <div class="shh-steps">
+        <div class="shh-step is-done"><span>01 定金到账排产</span><b>已齐料 ✓</b></div>
+        <div class="shh-step is-done"><span>02 驻厂抽检验货</span><b>合格放行 ✓</b></div>
+        <div class="shh-step is-active"><span>03 报关与信用证核对</span><b>0 差错通过</b></div>
+      </div>
+
+      <div class="shh-foot is-warn">
+        <span>验货不过关或尾款未齐，系统自动锁死不准放单</span>
+      </div>
+    </div>
+  )}
+
+  {variant === 'insights' && (
+    <div class="shh-card shh-card--emerald vs-num">
+      <div class="shh-top">
+        <span class="shh-live is-emerald"><i></i> 老板真实利润看板 · 水单已核对</span>
+        <em class="shh-pill is-emerald">净利率 28.5%</em>
+      </div>
+
+      <div class="shh-profit-main">
+        <div>
+          <small>本月已算清到手真净利润</small>
+          <strong data-countup>+¥506,564</strong>
+        </div>
+        <div class="shh-mini-bars">
+          <i style="height:88%" title="水单结汇"></i>
+          <i class="is-cyan" style="height:42%" title="出口退税"></i>
+          <i class="is-slate" style="height:62%" title="采购成本"></i>
+          <i class="is-emerald" style="height:54%" title="到手真利"></i>
+        </div>
+      </div>
+
+      <div class="shh-foot">
+        <span>✓ 成本没录齐自动标“待核算”不虚报</span>
+        <span>✓ 点数字直翻原始水单</span>
+      </div>
+    </div>
+  )}
+
+  {variant === 'collaboration' && (
+    <div class="shh-card vs-num">
+      <div class="shh-top">
+        <span class="shh-live"><i></i> 自定义表格与权限 · 0 元定制费</span>
+        <em class="shh-pill is-emerald">独立专属数据库</em>
+      </div>
+
+      <div class="shh-drag-demo">
+        <div class="shh-drag-field">
+          <span>⠿ 鼠标拖入新字段：<b>驻厂验货实拍图</b></span>
+          <em>全员已生效 ✓</em>
+        </div>
+        <div class="shh-drag-field is-sub">
+          <span>安卓手机 App 同步 · 离职 3 分钟一键交接客户</span>
+        </div>
+      </div>
+
+      <div class="shh-foot">
+        <span>✓ 1 台普通云服务器免 IT 维护</span>
+        <span>✓ 客户底价绝不与同行混放</span>
+      </div>
+    </div>
+  )}
+</div>
+
+<style>
+  .shh-stage {
+    position: relative;
+    padding: 6px 0 6px 12px;
+  }
+
+  .shh-card {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    padding: 20px 22px;
+    border-radius: 14px;
+    background: #edf4fc;
+    border: 1px solid #d6e3f1;
+    box-shadow: 0 24px 56px -20px rgba(30, 72, 123, 0.12);
+    color: #132943;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .shh-card--emerald {
+    border-color: rgba(52, 211, 153, 0.26);
+  }
+
+  .shh-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 11px;
+    border-bottom: 1px solid #d6e3f1;
+  }
+
+  .shh-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 650;
+    color: #405973;
+  }
+
+  .shh-live i {
+    width: 6.5px;
+    height: 6.5px;
+    border-radius: 50%;
+    background: #38bdf8;
+  }
+
+  .shh-live.is-emerald i {
+    background: #10b981;
+  }
+
+  .shh-pill {
+    font-style: normal;
+    padding: 3px 9px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 750;
+    white-space: nowrap;
+  }
+
+  .shh-pill.is-blue {
+    background: rgba(37, 99, 235, 0.09);
+    border: 1px solid rgba(96, 165, 250, 0.42);
+    color: #195abc;
+  }
+
+  .shh-pill.is-emerald {
+    background: rgba(16, 185, 129, 0.2);
+    border: 1px solid rgba(52, 211, 153, 0.42);
+    color: #04745c;
+  }
+
+  /* AI Variant */
+  .shh-ai-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .shh-ai-in {
+    padding: 9px 12px;
+    border-radius: 9px;
+    background: #f4f8fe;
+    border: 1px solid #d6e3f1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 11.5px;
+  }
+
+  .shh-ai-in small {
+    color: #195abc;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .shh-ai-in span {
+    color: #405973;
+  }
+
+  .shh-ai-out {
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.96);
+    color: #070b14;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .shh-ai-out strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .shh-ai-out small {
+    display: block;
+    font-size: 10.5px;
+    color: #475569;
+    margin-top: 2px;
+  }
+
+  .shh-ai-right {
+    text-align: right;
+  }
+
+  .shh-ai-right b {
+    display: block;
+    font-size: 17px;
+    font-weight: 800;
+    color: #1d4ed8;
+  }
+
+  .shh-seal {
+    display: inline-block;
+    margin-top: 2px;
+    padding: 1.5px 6px;
+    border-radius: 4px;
+    border: 1.5px solid #dc2626;
+    color: #dc2626;
+    font-size: 10px;
+    font-weight: 800;
+    transform: rotate(-2deg);
+  }
+
+  /* Customers Variant */
+  .shh-feed {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .shh-feed-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 11px;
+    border-radius: 9px;
+    background: #f4f8fe;
+    border: 1px solid #d6e3f1;
+  }
+
+  .shh-feed-item.is-highlight {
+    background: rgba(16, 185, 129, 0.11);
+    border-color: rgba(52, 211, 153, 0.3);
+  }
+
+  .shh-feed-item.is-amber {
+    background: rgba(245, 158, 11, 0.11);
+    border-color: rgba(251, 191, 36, 0.28);
+  }
+
+  .shh-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .shh-dot.is-emerald { background: #10b981; box-shadow: 0 0 8px #34d399; }
+  .shh-dot.is-blue { background: #3b82f6; }
+  .shh-dot.is-amber { background: #f59e0b; }
+
+  .shh-feed-item b {
+    display: block;
+    font-size: 12px;
+    color: #132943;
+    line-height: 1.35;
+  }
+
+  .shh-feed-item code {
+    color: #995009;
+    font-family: var(--font-mono);
+  }
+
+  .shh-feed-item small {
+    display: block;
+    font-size: 10.5px;
+    color: #526680;
+    margin-top: 1px;
+  }
+
+  /* Quotation Variant */
+  .shh-split-lock {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .shh-lock-col {
+    padding: 11px 12px;
+    border-radius: 10px;
+    background: #f4f8fe;
+    border: 1px solid #d6e3f1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .shh-lock-col.is-active {
+    background: rgba(16, 185, 129, 0.11);
+    border-color: rgba(52, 211, 153, 0.36);
+  }
+
+  .shh-lock-col small {
+    font-size: 11px;
+    color: #526680;
+  }
+
+  .shh-lock-col b {
+    font-size: 18px;
+    color: #132943;
+  }
+
+  .is-emerald-txt {
+    color: #04745c !important;
+  }
+
+  .shh-mask {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: rgba(245, 158, 11, 0.18);
+    color: #995009;
+    font-size: 10.5px;
+    font-weight: 700;
+  }
+
+  .shh-mask.is-blue {
+    background: rgba(37, 99, 235, 0.09);
+    color: #195abc;
+  }
+
+  .shh-meter-box {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .shh-meter-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: #405973;
+  }
+
+  .shh-meter-top b {
+    color: #04745c;
+  }
+
+  .shh-meter {
+    display: block;
+    height: 6px;
+    border-radius: 99px;
+    background: #d6e4f3;
+    overflow: hidden;
+  }
+
+  .shh-meter span {
+    display: block;
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #3b82f6, #10b981);
+    transform-origin: left center;
+    animation: shhBarFill 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+  }
+
+  /* Delivery Variant */
+  .shh-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .shh-step {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px;
+    border-radius: 8px;
+    background: #f4f8fe;
+    border: 1px solid #d6e3f1;
+    font-size: 12px;
+  }
+
+  .shh-step.is-done b { color: #04745c; }
+  .shh-step.is-active {
+    background: rgba(37, 99, 235, 0.09);
+    border-color: rgba(96, 165, 250, 0.48);
+  }
+  .shh-step.is-active b { color: #195abc; }
+
+  /* Insights Variant */
+  .shh-profit-main {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 14px;
+    border-radius: 11px;
+    background: #f4f8fe;
+    border: 1px solid #d6e3f1;
+  }
+
+  .shh-profit-main small {
+    display: block;
+    font-size: 11px;
+    color: #526680;
+    margin-bottom: 4px;
+  }
+
+  .shh-profit-main strong {
+    font-size: 30px;
+    font-weight: 800;
+    color: #132943;
+    line-height: 1;
+  }
+
+  .shh-mini-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 7px;
+    height: 54px;
+  }
+
+  .shh-mini-bars i {
+    width: 12px;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #60a5fa, #2563eb);
+    transform-origin: bottom center;
+    animation: shhColGrow 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+  }
+
+  .shh-mini-bars i.is-cyan { background: linear-gradient(180deg, #67e8f9, #0891b2); animation-delay: 0.3s; }
+  .shh-mini-bars i.is-slate { background: linear-gradient(180deg, #94a3b8, #475569); animation-delay: 0.4s; }
+  .shh-mini-bars i.is-emerald { background: linear-gradient(180deg, #34d399, #059669); animation-delay: 0.5s; }
+
+  /* Collaboration Variant */
+  .shh-drag-demo {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .shh-drag-field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 13px;
+    border-radius: 9px;
+    background: rgba(37, 99, 235, 0.09);
+    border: 1px dashed rgba(147, 197, 253, 0.45);
+    font-size: 12px;
+  }
+
+  .shh-drag-field em {
+    font-style: normal;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: rgba(16, 185, 129, 0.2);
+    color: #04745c;
+    font-size: 10.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .shh-drag-field.is-sub {
+    background: #f4f8fe;
+    border-style: solid;
+    border-color: #d6e3f1;
+    color: #405973;
+  }
+
+  .shh-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid #d6e3f1;
+    font-size: 11.5px;
+    color: #526680;
+  }
+
+  .shh-foot.is-warn {
+    color: #995009;
+  }
+
+  @keyframes shhBarFill {
+    from { transform: scaleX(0.15); }
+    to { transform: scaleX(1); }
+  }
+
+  @keyframes shhColGrow {
+    from { transform: scaleY(0.1); opacity: 0.3; }
+    to { transform: scaleY(1); opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .shh-meter span,
+    .shh-mini-bars i {
+      animation: none !important;
+    }
+  }
+</style>

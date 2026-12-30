@@ -1,0 +1,395 @@
+<template>
+  <style>
+    @font-face { font-family: "Noto Sans SC"; src: url("assets/fonts/NotoSansSC-VF.ttf") format("truetype"); font-weight: 100 900; font-style: normal; font-display: swap; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #f2f9f9; font-family: "Outfit", "Noto Sans SC", sans-serif; color: #0b1922; }
+    .s1-canvas-bg { position: absolute; inset: 0; background: radial-gradient(980px 540px at 50% 12%, rgba(8, 145, 178, 0.09) 0%, rgba(242, 249, 249, 0) 70%), #f2f9f9; pointer-events: none; }
+    .s1-grid-pattern { position: absolute; inset: 0; background-image: linear-gradient(to right, rgba(14, 116, 144, 0.055) 1px, transparent 1px), linear-gradient(to bottom, rgba(14, 116, 144, 0.055) 1px, transparent 1px); background-size: 48px 48px; pointer-events: none; }
+    #s1-stage-wrap, #s1-beat1, #s1-b1-cam, #s1-beat2, #s1-b2-cam, #s1-beat3 { position: absolute; inset: 0; }
+    #s1-beat1 { z-index: 10; }
+    #s1-beat2 { z-index: 14; }
+    #s1-beat3 { z-index: 24; }
+
+    /* BEAT 1 (0.00 - 4.55s) */
+    .s1-top-head { position: absolute; left: 84px; right: 84px; top: 42px; display: flex; flex-direction: column; align-items: center; gap: 12px; z-index: 18; }
+    .s1-warn-kicker { display: inline-flex; align-items: center; gap: 10px; padding: 8px 26px; border-radius: 999px; background: #fff7ed; border: 1.5px solid #fdba74; color: #9a3412; font-size: 29px; font-weight: 800; white-space: nowrap; }
+    .s1-h1 { font-size: 62px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.18; color: #0b1922; white-space: nowrap; }
+    .s1-hl-coral { position: relative; display: inline-block; color: #c2410c; isolation: isolate; }
+    .s1-hl-txt { position: relative; z-index: 1; }
+    .s1-hl-bar { position: absolute; left: -6px; right: -6px; bottom: 2px; height: 20px; background: rgba(249, 115, 22, 0.25); border-bottom: 5px solid #ea580c; border-radius: 4px; z-index: -1; transform-origin: left center; }
+
+    #s1-buyer-card { position: absolute; left: 84px; top: 222px; width: 492px; height: 778px; background: #ffffff; border: 1.5px solid #cbe4e8; border-radius: 24px; padding: 20px; box-shadow: 0 22px 50px -18px rgba(11, 25, 34, 0.13); display: flex; flex-direction: column; justify-content: space-between; }
+    .s1-photo-frame { position: relative; width: 452px; height: 339px; border-radius: 18px; overflow: hidden; border: 1.5px solid #cbe4e8; background: url("assets/images/buyer_mark_annoyed.jpg") center / cover no-repeat #132430; }
+    .s1-buyer-vid-wrap, #s1-buyer-vid { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; }
+    .s1-buyer-meta { display: flex; flex-direction: column; gap: 10px; }
+    .s1-buyer-name-row { display: flex; align-items: center; justify-content: space-between; }
+    .s1-buyer-name { font-size: 33px; font-weight: 900; color: #0b1922; white-space: nowrap; }
+    .s1-us-tag { padding: 4px 14px; border-radius: 999px; background: #ecfeff; border: 1.5px solid #67e8f9; color: #0e7490; font-size: 28px; font-weight: 800; white-space: nowrap; }
+    .s1-buyer-role { font-size: 29px; font-weight: 800; color: #0e7490; white-space: nowrap; }
+    .s1-buyer-co { font-size: 28px; font-weight: 700; color: #334e5e; white-space: nowrap; }
+    .s1-buyer-fatigue { padding: 12px 16px; border-radius: 14px; background: #fef2f2; border: 1.5px solid #fca5a5; color: #b91c1c; font-size: 28px; font-weight: 800; text-align: center; white-space: nowrap; }
+
+    #s1-inbox-shell { position: absolute; left: 602px; top: 222px; width: 1234px; height: 580px; background: #ffffff; border: 1.5px solid #cbe4e8; border-radius: 24px; box-shadow: 0 22px 52px -18px rgba(11, 25, 34, 0.12); display: flex; flex-direction: column; overflow: hidden; }
+    .s1-mail-toolbar { padding: 18px 30px; background: #f5fbfb; border-bottom: 1.5px solid #cbe4e8; display: flex; align-items: center; justify-content: space-between; z-index: 15; }
+    .s1-inbox-title-wrap { display: flex; align-items: center; gap: 14px; }
+    .s1-inbox-title { font-size: 29px; font-weight: 800; color: #334e5e; white-space: nowrap; }
+    #s1-unread-pill { padding: 5px 16px; border-radius: 999px; background: #b91c1c; color: #ffffff; font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    #s1-trash-btn { display: inline-flex; align-items: center; gap: 12px; height: 64px; padding: 0 32px; border-radius: 16px; background: #b91c1c; color: #ffffff; font-size: 29px; font-weight: 800; white-space: nowrap; box-shadow: 0 12px 26px -10px rgba(185, 28, 28, 0.55); }
+
+    .s1-stack-viewport { position: relative; flex: 1; padding: 20px 30px; overflow: hidden; background: #f9fdfd; }
+    .s1-spam-sheet { position: absolute; left: 34px; right: 34px; background: #ffffff; border: 1.5px solid #cbe4e8; border-left: 7px solid #fb923c; border-radius: 18px; padding: 18px 26px; box-shadow: 0 14px 32px -16px rgba(11, 25, 34, 0.14); display: flex; flex-direction: column; gap: 10px; }
+    #s1-mail-back2 { top: 16px; background: #f4f9fa; }
+    #s1-mail-back1 { top: 46px; background: #f8fcfd; }
+    #s1-mail-front { top: 78px; min-height: 252px; justify-content: space-between; border: 2px solid #9bd3dd; border-left: 8px solid #ea580c; box-shadow: 0 22px 46px -18px rgba(11, 25, 34, 0.18); }
+    .s1-mail-from { font-family: "JetBrains Mono", monospace; font-size: 28px; font-weight: 700; color: #334e5e; white-space: nowrap; }
+    .s1-mail-subj { font-size: 33px; font-weight: 900; color: #0b1922; white-space: nowrap; }
+    .s1-mail-snippet { padding: 16px 22px; border-radius: 14px; background: #fff7ed; border: 1.5px dashed #fb923c; font-size: 28px; font-weight: 700; color: #7c2d12; line-height: 1.4; }
+
+    #s1-spam-verdict { position: absolute; left: 44px; right: 44px; top: 106px; padding: 28px 34px; border-radius: 22px; background: #fef2f2; border: 3px solid #dc2626; box-shadow: 0 28px 60px -18px rgba(185, 28, 28, 0.34); display: flex; align-items: center; justify-content: space-between; z-index: 20; }
+    .s1-verdict-left { display: flex; flex-direction: column; gap: 8px; }
+    .s1-spam-count-main { font-size: 36px; font-weight: 900; color: #991b1b; white-space: nowrap; }
+    .s1-spam-count-note { font-size: 29px; font-weight: 700; color: #b91c1c; white-space: nowrap; }
+    .s1-spam-count-sub { padding: 12px 24px; border-radius: 999px; background: #b91c1c; color: #ffffff; font-size: 29px; font-weight: 900; white-space: nowrap; }
+
+    #s1-chips-row { position: absolute; left: 602px; top: 826px; width: 1234px; height: 174px; background: #ffffff; border: 1.5px solid #cbe4e8; border-radius: 22px; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .s1-chips-label { font-size: 29px; font-weight: 800; color: #334e5e; white-space: nowrap; }
+    .s1-dup-chips-wrap { display: flex; align-items: center; gap: 22px; }
+    .s1-dup-chip { padding: 15px 24px; border-radius: 16px; background: #fff7ed; border: 2px solid #fb923c; color: #9a3412; font-size: 29px; font-weight: 800; white-space: nowrap; box-shadow: 0 10px 22px -10px rgba(234, 88, 12, 0.22); }
+
+    /* BEAT 2 (4.60 - 7.18s) */
+    .s1-b2-head { position: absolute; left: 84px; right: 84px; top: 46px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .s1-b2-badge { padding: 8px 26px; border-radius: 999px; background: #fef2f2; border: 1.5px solid #fca5a5; color: #b91c1c; font-size: 30px; font-weight: 800; white-space: nowrap; }
+    .s1-b2-title { font-size: 56px; font-weight: 900; letter-spacing: -0.02em; color: #0b1922; white-space: nowrap; }
+    .s1-b2-title span { color: #b91c1c; }
+    .s1-b2-grid { position: absolute; left: 84px; right: 84px; top: 236px; height: 756px; display: flex; gap: 36px; }
+    .s1-b2-card { flex: 1; background: #ffffff; border: 2px solid #fca5a5; border-radius: 26px; padding: 30px 34px; box-shadow: 0 24px 54px -20px rgba(185, 28, 28, 0.16); display: flex; flex-direction: column; justify-content: space-between; }
+    .s1-b2-card-top { display: flex; align-items: center; justify-content: space-between; }
+    .s1-b2-card-h { font-size: 32px; font-weight: 800; color: #0b1922; white-space: nowrap; }
+    .s1-domain-pill { padding: 8px 20px; border-radius: 12px; background: #f2f9f9; border: 1.5px solid #cbe4e8; font-family: "JetBrains Mono", monospace; font-size: 29px; font-weight: 800; color: #0b1922; white-space: nowrap; }
+    .s1-rep-box { background: #fef2f2; border: 2px solid #f87171; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 20px; }
+    .s1-rep-score-row { display: flex; align-items: center; justify-content: space-between; }
+    #s1-rep-score { font-size: 76px; font-weight: 900; line-height: 1; color: #b91c1c; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    #s1-rep-stamp { padding: 12px 24px; border-radius: 14px; background: #b91c1c; color: #ffffff; font-size: 29px; font-weight: 900; letter-spacing: 0.03em; white-space: nowrap; }
+    .s1-rep-bar-track { width: 100%; height: 22px; border-radius: 999px; background: #fee2e2; overflow: hidden; }
+    #s1-rep-bar-fill { width: 100%; height: 100%; border-radius: 999px; background: #dc2626; transform-origin: left center; }
+    .s1-b2-list { display: flex; flex-direction: column; gap: 14px; }
+    .s1-b2-li { padding: 16px 22px; border-radius: 14px; background: #f8fcfc; border: 1.5px solid #cbe4e8; font-size: 29px; font-weight: 800; color: #334e5e; white-space: nowrap; }
+    .s1-bounce-tag { padding: 8px 20px; border-radius: 999px; background: #fef2f2; border: 1.5px solid #fca5a5; color: #b91c1c; font-size: 28px; font-weight: 800; white-space: nowrap; }
+    #s1-pi-box { background: #f8fcfc; border: 2px solid #9bd3dd; border-radius: 22px; padding: 26px 28px; display: flex; flex-direction: column; gap: 16px; }
+    .s1-pi-to { font-size: 29px; font-weight: 700; color: #334e5e; white-space: nowrap; }
+    .s1-pi-subj { font-size: 35px; font-weight: 900; color: #0b1922; white-space: nowrap; }
+    .s1-pi-attach { display: inline-flex; align-items: center; align-self: flex-start; gap: 10px; padding: 10px 20px; border-radius: 12px; background: #ecfeff; border: 1.5px solid #67e8f9; color: #0e7490; font-family: "JetBrains Mono", "Noto Sans SC", monospace; font-size: 28px; font-weight: 700; white-space: nowrap; }
+    #s1-bounce-banner { padding: 22px 28px; border-radius: 20px; background: #b91c1c; color: #ffffff; display: flex; align-items: center; justify-content: space-between; }
+    .s1-bounce-main { font-size: 33px; font-weight: 900; white-space: nowrap; }
+    .s1-bounce-sub { padding: 8px 18px; border-radius: 10px; background: #7f1d1d; color: #ffffff; font-size: 29px; font-weight: 800; white-space: nowrap; }
+
+    /* BEAT 3 (7.18 - 10.29s) */
+    #s1-clean-backdrop { position: absolute; inset: 0; background: radial-gradient(960px 560px at 50% 36%, rgba(8, 145, 178, 0.14) 0%, rgba(242, 249, 249, 0) 72%), #f2f9f9; z-index: 20; }
+    .s1-clean-grid { position: absolute; inset: 0; background-image: linear-gradient(to right, rgba(14, 116, 144, 0.065) 1px, transparent 1px), linear-gradient(to bottom, rgba(14, 116, 144, 0.065) 1px, transparent 1px); background-size: 48px 48px; }
+    .s1-radar-rings-svg { position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; }
+    #s1-radar-beam { position: absolute; left: 0; right: 0; top: 0; height: 110px; background: linear-gradient(180deg, rgba(6, 182, 212, 0) 0%, rgba(6, 182, 212, 0.28) 84%, #0891b2 96%, #22d3ee 100%); box-shadow: 0 14px 40px rgba(8, 145, 178, 0.45); z-index: 26; pointer-events: none; }
+    #s1-cmd-bar { position: absolute; left: 136px; top: 164px; width: 1648px; background: #ffffff; border: 2.5px solid #0891b2; border-radius: 28px; box-shadow: 0 34px 76px -22px rgba(8, 145, 178, 0.28), 0 8px 24px -8px rgba(11, 25, 34, 0.08); overflow: hidden; }
+    .s1-cmd-header { padding: 24px 38px; background: #f2fafa; border-bottom: 1.5px solid #cbe4e8; display: flex; align-items: center; justify-content: space-between; }
+    .s1-cmd-brand-left { display: flex; align-items: center; gap: 22px; }
+    .s1-wordmark-svg { height: 48px; width: auto; display: block; }
+    .s1-cmd-divider { width: 2px; height: 34px; background: #cbe4e8; }
+    .s1-cmd-title { font-size: 32px; font-weight: 900; color: #0b1922; white-space: nowrap; }
+    .s1-cmd-tag { padding: 10px 24px; border-radius: 999px; background: #ecfeff; border: 1.5px solid #67e8f9; color: #0e7490; font-size: 29px; font-weight: 800; white-space: nowrap; }
+    .s1-cmd-search-row { padding: 34px 38px; display: flex; align-items: center; gap: 24px; }
+    .s1-cmd-input { flex: 1; height: 94px; border-radius: 20px; background: #f7fcfc; border: 2px solid #38bdf8; padding: 0 30px; display: flex; align-items: center; gap: 18px; }
+    #s1-typed-text { font-family: "Outfit", "Noto Sans SC", sans-serif; font-size: 34px; font-weight: 800; color: #0b1922; white-space: nowrap; }
+    #s1-caret { width: 4px; height: 38px; background: #0891b2; border-radius: 2px; }
+    #s1-radar-btn { height: 94px; padding: 0 42px; border-radius: 20px; background: #0e7490; color: #ffffff; font-size: 32px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; box-shadow: 0 18px 38px -12px rgba(14, 116, 144, 0.55); }
+    .s1-cmd-pillars { padding: 0 38px 32px; display: flex; gap: 22px; }
+    .s1-pillar-chip { flex: 1; padding: 16px 22px; border-radius: 16px; background: #f2f9f9; border: 1.5px solid #cbe4e8; font-size: 29px; font-weight: 800; color: #0b1922; text-align: center; white-space: nowrap; }
+    .s1-pillar-chip span { color: #047857; margin-right: 6px; }
+    #s1-radar-subbar { position: absolute; left: 520px; right: 520px; top: 668px; padding: 18px 34px; border-radius: 999px; background: #ffffff; border: 1.5px solid #cbe4e8; box-shadow: 0 16px 34px -16px rgba(11, 25, 34, 0.12); display: flex; align-items: center; justify-content: center; gap: 16px; font-size: 29px; font-weight: 800; color: #0e7490; white-space: nowrap; }
+    .s1-live-dot { width: 14px; height: 14px; border-radius: 50%; background: #059669; }
+    #s1-morph-shell { position: absolute; left: 136px; top: 164px; width: 1648px; height: 432px; border-radius: 28px; background: #f2f9f9; border: 2.5px solid #0891b2; z-index: 32; pointer-events: none; }
+    #s1-b1-cursor, #s1-b3-cursor { position: absolute; left: 0; top: 0; width: 58px; height: 58px; z-index: 40; pointer-events: none; }
+  </style>
+
+  <div id="root" data-composition-id="s1-hook" data-start="0" data-duration="14.32" data-width="1920" data-height="1080">
+    <div class="s1-canvas-bg" data-layout-ignore></div>
+    <div class="s1-grid-pattern" data-layout-ignore></div>
+
+    <div id="s1-stage-wrap" data-layout-allow-overflow>
+      <div id="s1-beat1">
+        <div class="s1-top-head">
+          <div class="s1-warn-kicker">⚠️ 外贸盲目群发实录 · 买家收件箱视角</div>
+          <h1 class="s1-h1">
+            群发 1000 封开发信，换来
+            <span class="s1-hl-coral"><span id="s1-hl-bar" class="s1-hl-bar" data-layout-ignore></span><span class="s1-hl-txt">999 次秒删？</span></span>
+          </h1>
+        </div>
+
+        <div id="s1-b1-cam">
+          <div id="s1-buyer-card">
+            <div class="s1-photo-frame">
+              <div id="s1-buyer-vid-wrap" class="s1-buyer-vid-wrap"><video id="s1-buyer-vid" class="clip" src="assets/videos/s1-mark-annoyed.mp4" muted playsinline data-start="0" data-hf-media-start-basis="local" data-duration="4.75" data-track-index="1"></video></div>
+            </div>
+            <div class="s1-buyer-meta">
+              <div class="s1-buyer-name-row"><span class="s1-buyer-name">Mark Sullivan</span><span class="s1-us-tag">Denver, US</span></div>
+              <div class="s1-buyer-role">美国户外电源采购总监</div>
+              <div class="s1-buyer-co">VoltPeak Outdoor · 终端连锁</div>
+            </div>
+            <div class="s1-buyer-fatigue">每日被 200+ 封同质群发信淹没</div>
+          </div>
+
+          <div id="s1-inbox-shell">
+            <div class="s1-mail-toolbar">
+              <div class="s1-inbox-title-wrap">
+                <span class="s1-inbox-title">📥 收件箱 Inbox · 陌生工厂群发信</span>
+                <span id="s1-unread-pill">999+ 未读</span>
+              </div>
+              <div id="s1-trash-btn">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" data-layout-ignore><path d="M3 6h18" /><path d="M8 6V4h8v2" /><path d="M19 6l-1 14H6L5 6" /></svg>
+                <span>Trash 秒删</span>
+              </div>
+            </div>
+
+            <div class="s1-stack-viewport">
+              <div id="s1-mail-back2" class="s1-spam-sheet" data-layout-ignore>
+                <div class="s1-mail-from">From: export12@factory-mail.cn · Mass Blast #997</div>
+                <div class="s1-mail-subj">"Hello Friend, Cheap Power Station Supplier, Check Price!!"</div>
+              </div>
+              <div id="s1-mail-back1" class="s1-spam-sheet" data-layout-ignore>
+                <div class="s1-mail-from">From: sales03@oem-battery.com · Mass Blast #998</div>
+                <div class="s1-mail-subj">"Dear Madam/Sir, Good Quality OEM Factory, Best Quote!!"</div>
+              </div>
+              <div id="s1-mail-front" class="s1-spam-sheet">
+                <div>
+                  <div class="s1-mail-from">From: sales08@volt-export.com · Mass Blast #999</div>
+                  <div class="s1-mail-subj" style="margin-top: 10px">"Dear Sir, Leading Power Station Factory, Best Price!!"</div>
+                </div>
+                <div class="s1-mail-snippet">"No.1 OEM factory, cheapest price, check file!"</div>
+              </div>
+
+              <div id="s1-spam-verdict">
+                <div class="s1-verdict-left">
+                  <span class="s1-spam-count-main">✕ 999 封直接进垃圾箱</span>
+                  <span class="s1-spam-count-note">0.3 秒批量清空</span>
+                </div>
+                <span class="s1-spam-count-sub">0 回复</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="s1-chips-row" data-layout-allow-caption-zone>
+            <span class="s1-chips-label">同质群发词：</span>
+            <div class="s1-dup-chips-wrap">
+              <div id="s1-chip-1" class="s1-dup-chip">Dear Sir/Madam</div>
+              <div id="s1-chip-2" class="s1-dup-chip">Best Price!!</div>
+              <div id="s1-chip-3" class="s1-dup-chip">Check Attachment</div>
+            </div>
+          </div>
+
+          <div id="s1-b1-cursor" data-layout-ignore>
+            <svg viewBox="0 0 48 48" fill="none"><path d="M10 6L39 22.5L24.5 26.5L19 41L10 6Z" fill="#0B1922" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" /></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- BEAT 2 -->
+      <div id="s1-beat2">
+        <div class="s1-b2-head">
+          <span class="s1-b2-badge">🚨 更惨：连累公司主域名进黑名单</span>
+          <h2 class="s1-b2-title"><span>老客户报价全被拒收</span></h2>
+        </div>
+        <div id="s1-b2-cam">
+          <div class="s1-b2-grid">
+            <div class="s1-b2-card">
+              <div class="s1-b2-card-top"><span class="s1-b2-card-h">公司主域名信誉</span><span class="s1-domain-pill">@volt-export.com</span></div>
+              <div class="s1-rep-box">
+                <div class="s1-rep-score-row"><span id="s1-rep-score">38 / 100</span><span id="s1-rep-stamp">BLACKLISTED</span></div>
+                <div class="s1-rep-bar-track"><div id="s1-rep-bar-fill"></div></div>
+              </div>
+              <div class="s1-b2-list">
+                <div class="s1-b2-li">✕ 触发反垃圾黑名单封禁</div>
+                <div class="s1-b2-li">✕ 全公司正式邮箱被连累</div>
+              </div>
+            </div>
+
+            <div class="s1-b2-card">
+              <div class="s1-b2-card-top"><span class="s1-b2-card-h">老客户正式报价</span><span class="s1-bounce-tag">SMTP 550 退信</span></div>
+              <div id="s1-pi-box">
+                <div class="s1-pi-to">To: buyer@alpine-outdoor.us（老客户）</div>
+                <div class="s1-pi-subj">📄 PI-2026 报价单邮件 · $68,400</div>
+                <div class="s1-pi-attach">📎 PI-2026-VoltExport.pdf</div>
+              </div>
+              <div id="s1-bounce-banner">
+                <span class="s1-bounce-main">🚫 SPAM 拒收退信</span>
+                <span class="s1-bounce-sub">投递失败</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BEAT 3 -->
+      <div id="s1-clean-backdrop" data-layout-ignore data-layout-allow-occlusion>
+        <div class="s1-clean-grid"></div>
+        <svg class="s1-radar-rings-svg" viewBox="0 0 1920 1080" fill="none">
+          <circle id="s1-ring-1" cx="960" cy="400" r="280" stroke="rgba(8, 145, 178, 0.16)" stroke-width="2" />
+          <circle id="s1-ring-2" cx="960" cy="400" r="480" stroke="rgba(8, 145, 178, 0.11)" stroke-width="2" stroke-dasharray="10 10" />
+          <circle id="s1-ring-3" cx="960" cy="400" r="700" stroke="rgba(8, 145, 178, 0.07)" stroke-width="2" />
+        </svg>
+      </div>
+      <div id="s1-radar-beam" data-layout-ignore></div>
+
+      <div id="s1-beat3">
+        <div id="s1-cmd-bar">
+          <div class="s1-cmd-header">
+            <div class="s1-cmd-brand-left">
+              <svg class="s1-wordmark-svg" xmlns="http://www.w3.org/2000/svg" viewBox="38 18 876 222" fill="none" role="img" aria-label="SailAI">
+                <defs>
+                  <linearGradient id="s1-bw-crm" gradientUnits="userSpaceOnUse" x1="714" y1="196" x2="860" y2="76"><stop offset="0" stop-color="#2563EB" /><stop offset="1" stop-color="#0891B2" /></linearGradient>
+                  <radialGradient id="s1-bw-star" cx="38%" cy="32%" r="73%"><stop offset="0" stop-color="#E0F2FE" /><stop offset="0.45" stop-color="#38BDF8" /><stop offset="1" stop-color="#2563EB" /></radialGradient>
+                </defs>
+                <g transform="translate(36 16) scale(.88)">
+                  <path d="M52.04 117.66C74.16 129.20 87.70 153.63 83.37 178.80C77.31 213.92 41.92 222.87 11.55 217.20C34.99 188.97 57.17 156.36 52.04 117.66Z" fill="#9582F6" />
+                  <path d="M71.62 69.58C114.16 81.21 151.79 121.23 142.83 167.86C134.95 208.91 93.15 229.82 55.03 233.85C107.02 193.13 99.13 122.18 71.62 69.58Z" fill="#575CD1" />
+                  <path d="M99.52 13.64C141.73 25.92 182.33 47.06 213.68 78.15C241.61 105.86 279.26 147.61 268.67 187.45C253.51 244.54 146.82 240.98 95.29 245.82C137.60 222.12 158.20 182.26 149.89 133.45C142.58 90.44 126.70 47.99 99.52 13.64Z" fill="#276AED" />
+                </g>
+                <g transform="translate(50 14)">
+                  <g fill="#0B1922">
+                    <path d="M360.91 207.43Q343.98 207.43 331.50 202.51Q319.03 197.59 311.96 188.28Q304.88 178.97 304.09 165.89L304.00 164.13H334.55L334.74 165.28Q335.65 170.20 339.27 173.79Q342.90 177.40 348.62 179.39Q354.35 181.38 361.52 181.38Q368.93 181.38 374.26 179.39Q379.59 177.40 382.51 173.80Q385.44 170.20 385.44 165.46V165.37Q385.44 158.93 380.17 155.31Q374.91 151.68 362.41 149.04L348.07 146.10Q334.49 143.31 325.27 137.94Q316.05 132.58 311.38 124.59Q306.72 116.61 306.72 106.04V105.93Q306.75 92.83 313.70 83.12Q320.64 73.41 332.83 68.03Q345.02 62.65 360.67 62.65Q377.47 62.65 389.40 67.76Q401.34 72.88 407.91 82.19Q414.48 91.50 415.11 103.96L415.20 105.95H384.65L384.52 104.73Q383.92 99.70 380.80 96.15Q377.69 92.59 372.58 90.65Q367.47 88.70 360.82 88.70Q354.05 88.70 349.22 90.65Q344.38 92.59 341.83 96.00Q339.28 99.41 339.28 103.84V103.95Q339.28 107.97 341.61 110.91Q343.92 113.87 348.78 115.99Q353.65 118.10 361.27 119.70L375.62 122.64Q390.23 125.64 399.59 130.82Q408.96 135.99 413.47 143.83Q417.99 151.65 417.99 162.67V162.77Q417.99 176.44 411.18 186.48Q404.38 196.52 391.59 201.98Q378.82 207.43 360.91 207.43Z" />
+                    <path d="M457.15 206.57Q446.78 206.57 438.90 202.50Q431.04 198.43 426.62 191.28Q422.21 184.15 422.21 174.97V174.83Q422.21 165.10 427.03 158.22Q431.85 151.33 441.10 147.34Q450.34 143.34 463.66 142.46L504.39 139.84V158.73L468.59 161.16Q461.01 161.62 457.16 164.71Q453.31 167.79 453.31 172.90V173.03Q453.31 178.31 457.30 181.23Q461.30 184.17 467.95 184.17Q473.69 184.17 478.14 181.99Q482.60 179.80 485.17 175.98Q487.75 172.15 487.75 167.36V135.02Q487.75 128.79 483.85 125.19Q479.94 121.61 472.42 121.61Q465.19 121.61 460.98 124.59Q456.76 127.57 455.85 132.17L455.66 133.15H427.02L427.12 131.88Q427.93 121.85 433.63 114.22Q439.35 106.59 449.55 102.28Q459.75 97.97 473.91 97.97Q487.71 97.97 497.89 102.37Q508.08 106.78 513.71 114.72Q519.34 122.66 519.34 133.27V205.00H487.75V189.97H487.11Q484.20 195.13 479.77 198.87Q475.33 202.62 469.63 204.59Q463.93 206.57 457.15 206.57Z" transform="translate(15)" />
+                    <path d="M530.54 104.96L562.13 98.48V205.00H530.54Z" transform="translate(25)" />
+                    <path d="M574.00 63.42L605.59 56.95V205.00H574.00Z" transform="translate(39)" />
+                  </g>
+                  <path d="M546.33 37.93C547.34 53.06 557.20 63.41 571.60 64.47C557.20 65.53 547.34 75.88 546.33 91.01C545.33 75.88 535.47 65.53 521.06 64.47C535.47 63.41 545.33 53.06 546.33 37.93Z" fill="url(#s1-bw-star)" transform="translate(25)" />
+                  <g fill="url(#s1-bw-crm)">
+                    <path transform="translate(48)" d="M617.80 205.00 664.91 65.08H694.59V94.19H684.34L652.12 205.00ZM644.50 173.09 651.93 149.12H717.38L724.81 173.09ZM717.15 205.00 684.97 94.19V65.08H704.40L751.48 205.00ZM766.99 65.08H799.66V205.00H766.99Z" fill-rule="nonzero" />
+                  </g>
+                </g>
+              </svg>
+              <span class="s1-cmd-divider"></span>
+              <span class="s1-cmd-title">SailAI · AI 全球潜客挖掘雷达</span>
+            </div>
+            <span class="s1-cmd-tag">实时公网 · 10页背调 · 独立子域</span>
+          </div>
+          <div class="s1-cmd-search-row">
+            <div class="s1-cmd-input">
+              <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#0E7490" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-layout-ignore><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="4" /><path d="M12 3v3M21 12h-3M12 21v-3M3 12h3" /></svg>
+              <span id="s1-typed-text">1200W Portable Power Station · US Distributor</span>
+              <span id="s1-caret" data-layout-ignore></span>
+            </div>
+            <div id="s1-radar-btn">雷达实时深挖 →</div>
+          </div>
+          <div class="s1-cmd-pillars">
+            <div id="s1-pil-1" class="s1-pillar-chip"><span>✓</span>剔除 B2B 黄页同行</div>
+            <div id="s1-pil-2" class="s1-pillar-chip"><span>✓</span>官网 10 页零幻觉</div>
+            <div id="s1-pil-3" class="s1-pillar-chip"><span>✓</span>独立子域护主域</div>
+          </div>
+        </div>
+        <div id="s1-radar-subbar"><span class="s1-live-dot"></span><span>锁定北美户外电源真买家</span></div>
+        <div id="s1-b3-cursor" data-layout-ignore><svg viewBox="0 0 48 48" fill="none"><path d="M10 6L39 22.5L24.5 26.5L19 41L10 6Z" fill="#0B1922" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" /></svg></div>
+      </div>
+
+      <div id="s1-morph-shell" data-layout-ignore></div>
+    </div>
+  </div>
+
+  <script>
+    const fullQuery = "1200W Portable Power Station · US Distributor";
+    const queryEl = document.getElementById("s1-typed-text");
+    const unreadEl = document.getElementById("s1-unread-pill");
+    const repScoreEl = document.getElementById("s1-rep-score");
+
+    gsap.set("#s1-b1-cam", { transformOrigin: "960px 540px", scale: 1, x: 0, y: 0 });
+    gsap.set("#s1-buyer-vid-wrap", { transformOrigin: "50% 46%", scale: 1.02 });
+    gsap.set("#s1-mail-back2", { y: -12, scale: 0.96, rotation: -0.9 });
+    gsap.set("#s1-mail-back1", { y: -6, scale: 0.98, rotation: 0.8 });
+    gsap.set("#s1-mail-front", { y: 0, scale: 1, rotation: 0 });
+    gsap.set("#s1-spam-verdict", { autoAlpha: 0, scale: 1.12, y: 18 });
+    gsap.set("#s1-b1-cursor", { autoAlpha: 0, x: 1420, y: 520 });
+
+    gsap.set("#s1-beat2", { autoAlpha: 0, x: 1940 });
+    gsap.set("#s1-b2-cam", { transformOrigin: "960px 540px", scale: 1, x: 0, y: 0 });
+    gsap.set("#s1-rep-stamp", { autoAlpha: 0, scale: 1.35, rotation: -8 });
+    gsap.set("#s1-bounce-banner", { autoAlpha: 0, scale: 0.94, y: 14 });
+
+    gsap.set("#s1-clean-backdrop", { autoAlpha: 0, clipPath: "inset(0% 0% 100% 0%)" });
+    gsap.set(["#s1-ring-1", "#s1-ring-2", "#s1-ring-3"], { transformOrigin: "960px 400px", scale: 0.88 });
+    gsap.set("#s1-radar-beam", { autoAlpha: 0, y: -120 });
+    gsap.set("#s1-beat3", { autoAlpha: 0, transformOrigin: "960px 380px", scale: 1 });
+    gsap.set("#s1-b3-cursor", { autoAlpha: 0, x: 1320, y: 580 });
+    gsap.set("#s1-morph-shell", { autoAlpha: 0 });
+
+    const tl = gsap.timeline({ paused: true });
+
+    /* Beat 1 (0.00 - 4.42s): 1000 Mass Emails Deleted in 0.3s */
+    tl.fromTo("#s1-hl-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power3.out" }, 0.10);
+    tl.fromTo("#s1-buyer-vid-wrap", { scale: 1.02 }, { scale: 1, duration: 4.45, ease: "sine.inOut" }, 0);
+    tl.fromTo("#s1-mail-back2", { y: -38, autoAlpha: 0 }, { y: -10, autoAlpha: 0.72, duration: 0.28, ease: "power3.out" }, 0.04);
+    tl.fromTo("#s1-mail-back1", { y: -34, autoAlpha: 0 }, { y: -5, autoAlpha: 0.86, duration: 0.30, ease: "power3.out" }, 0.12);
+    tl.fromTo("#s1-mail-front", { y: 18, scale: 0.98 }, { y: 0, scale: 1, duration: 0.32, ease: "back.out(1.4)" }, 0.06);
+
+    tl.fromTo("#s1-chip-1", { y: 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.30, ease: "back.out(1.5)" }, 0.26);
+    tl.fromTo("#s1-chip-2", { y: 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.30, ease: "back.out(1.5)" }, 0.38);
+    tl.fromTo("#s1-chip-3", { y: 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.30, ease: "back.out(1.5)" }, 0.50);
+
+    tl.fromTo("#s1-b1-cam", { scale: 1, x: 0, y: 0 }, { scale: 1.015, x: -8, y: 2, duration: 0.72, ease: "power2.inOut", immediateRender: false }, 1.24);
+    tl.to(".s1-grid-pattern", { x: -26, y: -8, scale: 1.04, transformOrigin: "960px 540px", duration: 0.76, ease: "power2.inOut" }, 1.24);
+    tl.to("#s1-buyer-card", { scale: 0.975, x: 6, transformOrigin: "left center", duration: 0.68, ease: "power2.inOut" }, 1.24);
+    tl.to("#s1-inbox-shell", { scale: 1.026, x: -10, transformOrigin: "right center", duration: 0.68, ease: "power2.inOut" }, 1.24);
+    tl.fromTo("#s1-b1-cursor", { autoAlpha: 0, x: 1410, y: 520, scale: 1 }, { autoAlpha: 1, x: 1756, y: 282, duration: 0.68, ease: "power3.out", immediateRender: false }, 1.38);
+    tl.to("#s1-b1-cursor", { scale: 0.85, duration: 0.08, ease: "power2.in" }, 2.16);
+    tl.to("#s1-b1-cursor", { scale: 1, duration: 0.16, ease: "back.out(2)" }, 2.24);
+    tl.to("#s1-trash-btn", { scale: 0.93, duration: 0.08, ease: "power2.in" }, 2.18);
+    tl.to("#s1-trash-btn", { scale: 1, backgroundColor: "#991B1B", duration: 0.18, ease: "back.out(2)" }, 2.26);
+
+    tl.to("#s1-mail-front", { y: 290, x: 24, rotation: 5, scale: 0.86, autoAlpha: 0, duration: 0.22, ease: "power3.in" }, 2.22);
+    tl.to("#s1-mail-back1", { y: 300, x: -20, rotation: -4, scale: 0.84, autoAlpha: 0, duration: 0.24, ease: "power3.in" }, 2.25);
+    tl.to("#s1-mail-back2", { y: 310, x: 14, rotation: 3, scale: 0.82, autoAlpha: 0, duration: 0.24, ease: "power3.in" }, 2.28);
+
+    const unreadProxy = { count: 999 };
+    tl.fromTo(unreadProxy, { count: 999 }, { count: 0, duration: 0.28, ease: "power2.in", immediateRender: false, onUpdate: () => { const v = Math.round(unreadProxy.count); unreadEl.textContent = v > 0 ? `${v} 封删除中` : "已清空 0 回复"; } }, 2.24);
+
+    tl.fromTo("#s1-spam-verdict", { autoAlpha: 0, scale: 1.12, y: 16 }, { autoAlpha: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(1.7)", immediateRender: false }, 2.44);
+    tl.to(["#s1-chip-1", "#s1-chip-2", "#s1-chip-3"], { y: 6, stagger: 0.05, duration: 0.30, ease: "power2.out" }, 2.38);
+    tl.to("#s1-b1-cursor", { autoAlpha: 0, x: 1830, y: 350, duration: 0.28, ease: "power2.in" }, 2.96);
+    tl.to(["#s1-b1-cam", "#s1-buyer-card", "#s1-inbox-shell"], { scale: 1, x: 0, y: 0, duration: 1.15, ease: "sine.inOut" }, 3.12);
+
+    /* Beat 2 (4.42 - 7.64s): Main Domain Blacklisted & Old Client PI Bounced */
+    tl.to("#s1-beat1", { x: -1940, autoAlpha: 0, duration: 0.26, ease: "power3.in" }, 4.42);
+    tl.fromTo("#s1-beat2", { x: 1940, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.32, ease: "power3.out", immediateRender: false }, 4.52);
+
+    const repProxy = { val: 86 };
+    tl.fromTo(repProxy, { val: 86 }, { val: 38, duration: 0.54, ease: "power3.out", immediateRender: false, onUpdate: () => { repScoreEl.textContent = `${Math.round(repProxy.val)} / 100`; } }, 4.64);
+    tl.fromTo("#s1-rep-bar-fill", { scaleX: 0.86 }, { scaleX: 0.38, duration: 0.54, ease: "power3.out", immediateRender: false }, 4.64);
+    tl.fromTo("#s1-rep-stamp", { autoAlpha: 0, scale: 1.38, rotation: -10 }, { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.28, ease: "back.out(1.8)", immediateRender: false }, 4.88);
+
+    tl.fromTo("#s1-pi-box", { x: 0 }, { x: 34, duration: 0.20, ease: "power2.in", immediateRender: false }, 5.10);
+    tl.to("#s1-pi-box", { x: 0, borderColor: "#EF4444", backgroundColor: "#FEF2F2", duration: 0.42, ease: "elastic.out(1, 0.42)" }, 5.30);
+    tl.fromTo("#s1-bounce-banner", { scale: 0.94, y: 14, autoAlpha: 0 }, { scale: 1, y: 0, autoAlpha: 1, duration: 0.30, ease: "back.out(1.6)", immediateRender: false }, 5.28);
+    tl.fromTo("#s1-b2-cam", { scale: 1, x: 0 }, { scale: 1.022, x: -10, duration: 2.10, ease: "sine.inOut", immediateRender: false }, 5.40);
+
+    /* Beat 3 (7.58 - 14.32s): SailAI AI Global Buyer Radar Command Bar */
+    tl.fromTo("#s1-clean-backdrop", { autoAlpha: 1, clipPath: "inset(0% 0% 100% 0%)" }, { autoAlpha: 1, clipPath: "inset(0% 0% 0% 0%)", duration: 0.56, ease: "power2.inOut", immediateRender: false }, 7.58);
+    tl.fromTo(["#s1-ring-1", "#s1-ring-2", "#s1-ring-3"], { scale: 0.86 }, { scale: 1.14, duration: 6.20, stagger: 0.10, ease: "sine.out", immediateRender: false }, 7.64);
+    tl.fromTo("#s1-radar-beam", { autoAlpha: 1, y: -60 }, { autoAlpha: 1, y: 1120, duration: 0.58, ease: "power2.inOut", immediateRender: false }, 7.58);
+    tl.to("#s1-radar-beam", { autoAlpha: 0, duration: 0.14 }, 8.18);
+    tl.to("#s1-beat2", { autoAlpha: 0, duration: 0.18 }, 7.62);
+
+    tl.set("#s1-beat3", { autoAlpha: 1 }, 7.60);
+    tl.fromTo("#s1-cmd-bar", { y: -190, autoAlpha: 0, scale: 0.96 }, { y: 0, autoAlpha: 1, scale: 1, duration: 0.48, ease: "back.out(1.3)", immediateRender: false }, 7.64);
+    tl.fromTo(["#s1-pil-1", "#s1-pil-2", "#s1-pil-3"], { y: 14, autoAlpha: 0 }, { y: 0, autoAlpha: 1, stagger: 0.08, duration: 0.32, ease: "power2.out", immediateRender: false }, 7.82);
+    tl.fromTo("#s1-radar-subbar", { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.34, ease: "power2.out", immediateRender: false }, 7.92);
+
+    const typeState = { chars: 0 };
+    tl.fromTo(typeState, { chars: 0 }, { chars: fullQuery.length, duration: 1.15, ease: "none", onUpdate: () => { queryEl.textContent = fullQuery.slice(0, Math.round(typeState.chars)); } }, 9.35);
+    tl.fromTo("#s1-caret", { opacity: 1 }, { opacity: 0.25, duration: 0.30, yoyo: true, repeat: 11, ease: "sine.inOut" }, 9.35);
+
+    tl.fromTo("#s1-b3-cursor", { autoAlpha: 0, x: 1320, y: 580, scale: 1 }, { autoAlpha: 1, x: 1708, y: 356, duration: 0.62, ease: "power3.out", immediateRender: false }, 12.68);
+    tl.to("#s1-b3-cursor", { scale: 0.86, duration: 0.08, ease: "power2.in" }, 13.38);
+    tl.to("#s1-b3-cursor", { scale: 1, duration: 0.16, ease: "back.out(2)" }, 13.46);
+    tl.to("#s1-radar-btn", { scale: 0.96, duration: 0.08, ease: "power2.in" }, 13.40);
+    tl.to("#s1-radar-btn", { scale: 1, backgroundColor: "#047857", duration: 0.18, ease: "back.out(2)" }, 13.48);
+    tl.to("#s1-b3-cursor", { autoAlpha: 0, duration: 0.14 }, 13.72);
+    tl.fromTo("#s1-beat3", { scale: 1 }, { scale: 1.24, autoAlpha: 0, duration: 0.42, ease: "power3.in", immediateRender: false }, 13.88);
+    tl.fromTo("#s1-morph-shell", { autoAlpha: 0, x: 0, y: 0, scaleX: 1, scaleY: 1 }, { autoAlpha: 1, x: -136, y: -164, scaleX: 1.168, scaleY: 2.52, transformOrigin: "left top", duration: 0.42, ease: "power3.inOut", immediateRender: false }, 13.88);
+
+    window.__timelines["s1-hook"] = tl;
+  </script>
+</template>

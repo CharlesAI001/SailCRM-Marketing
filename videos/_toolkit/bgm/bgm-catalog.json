@@ -1,0 +1,834 @@
+[
+  {
+    "url": "https://media.reellabs.ai/bgms/Urban_Groove_Drive.mp3",
+    "name": "Urban Groove Drive",
+    "duration": 114,
+    "genre": "Indie Rock",
+    "tags": [
+      "Energetic",
+      "Bass Guitar",
+      "Driving",
+      "Instrumental"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/High_End_Flow.mp3",
+    "name": "High End Flow",
+    "duration": 181,
+    "genre": "Deep House",
+    "tags": [
+      "Repetitive",
+      "No Vocals",
+      "Luxurious",
+      "Synthesizer"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Business_Strategy_Pop.mp3",
+    "name": "Business Strategy Pop",
+    "duration": 199,
+    "genre": "Pop Rock",
+    "tags": [
+      "Electric Guitar",
+      "Steady",
+      "Instrumental",
+      "Confident"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Sunny_Street_Ukulele.mp3",
+    "name": "Sunny Street Ukulele",
+    "duration": 192,
+    "genre": "Indie Folk",
+    "tags": [
+      "Bright",
+      "Ukulele",
+      "Upbeat",
+      "Instrumental"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Quiet_Moments_Folk.mp3",
+    "name": "Quiet Moments Folk",
+    "duration": 188,
+    "genre": "Indie Acoustic",
+    "tags": [
+      "Warm",
+      "Acoustic Guitar",
+      "Steady Mid Tempo",
+      "Peaceful"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Visionary_Enterprise.mp3",
+    "name": "Visionary Enterprise",
+    "duration": 144,
+    "genre": "Corporate",
+    "tags": [
+      "Inspiring",
+      "Electric Guitar",
+      "Steady",
+      "Instrumental"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Cozy_Family_Pop.mp3",
+    "name": "Cozy Family Pop",
+    "duration": 187,
+    "genre": "Pop",
+    "tags": [
+      "Acoustic Guitar",
+      "Mid Tempo",
+      "Instrumental",
+      "Uplifting"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Metropolis_Bass_Beat.mp3",
+    "name": "Metropolis Bass Beat",
+    "duration": 114,
+    "genre": "Indie Rock",
+    "tags": [
+      "Energetic",
+      "Bass Guitar",
+      "Driving",
+      "Instrumental"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Corporate_Success_Path.mp3",
+    "name": "Corporate Success Path",
+    "duration": 182,
+    "genre": "Corporate",
+    "tags": [
+      "Electric Guitar",
+      "Driving",
+      "Instrumental",
+      "Motivating"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/New_Property_Energy.mp3",
+    "name": "New Property Energy",
+    "duration": 111,
+    "genre": "Rock",
+    "tags": [
+      "Chants",
+      "Energetic",
+      "Bass Guitar",
+      "Fast"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Inspiring_Growth_Waves.mp3",
+    "name": "Inspiring Growth Waves",
+    "duration": 144,
+    "genre": "Corporate",
+    "tags": [
+      "Inspiring",
+      "Electric Guitar",
+      "Steady",
+      "Instrumental"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Trend_Forecast_Tracks.mp3",
+    "name": "Trend Forecast Tracks",
+    "duration": 199,
+    "genre": "Pop Rock",
+    "tags": [
+      "Electric Guitar",
+      "Steady",
+      "Instrumental",
+      "Confident"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Rustic_Comfort_Melody.mp3",
+    "name": "Rustic Comfort Melody",
+    "duration": 209,
+    "genre": "Folk",
+    "tags": [
+      "Warm",
+      "Acoustic Guitar",
+      "Mid Tempo",
+      "Soft"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Modern_Asset_Trap.mp3",
+    "name": "Modern Asset Trap",
+    "duration": 213,
+    "genre": "Trap",
+    "tags": [
+      "Clean",
+      "808 Bass",
+      "Fast",
+      "Professional"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Digital_Motion_Echoes.mp3",
+    "name": "Digital Motion Echoes",
+    "duration": 170,
+    "genre": "Electronic",
+    "tags": [
+      "Light",
+      "Marimba",
+      "Mid Tempo",
+      "No Vocals"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Property_Tour_Chill.mp3",
+    "name": "Property Tour Chill",
+    "duration": 169,
+    "genre": "Lo-Fi",
+    "tags": [
+      "Chill",
+      "Bass",
+      "Steady",
+      "Instrumental"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Dawn_Welcome_Pop.mp3",
+    "name": "Dawn Welcome Pop",
+    "duration": 202,
+    "genre": "Acoustic Pop",
+    "tags": [
+      "Welcoming",
+      "Drums",
+      "Steady",
+      "No Vocals"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Premium_Deep_House.mp3",
+    "name": "Premium Deep House",
+    "duration": 194,
+    "genre": "Deep House",
+    "tags": [
+      "Groovy",
+      "Synthesizer",
+      "Constant",
+      "Instrumental"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Melancholic_Cello_Journey.mp3",
+    "name": "Melancholic Cello Journey",
+    "duration": 241,
+    "genre": "Cinematic",
+    "tags": [
+      "Emotional",
+      "Cello",
+      "Slow",
+      "Instrumental"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/High_Energy_Reveal.mp3",
+    "name": "High Energy Reveal",
+    "duration": 111,
+    "genre": "Rock",
+    "tags": [
+      "Chants",
+      "Energetic",
+      "Bass Guitar",
+      "Fast"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Epic_Strings_Awakening.mp3",
+    "name": "Epic Strings Awakening",
+    "duration": 192,
+    "genre": "Cinematic",
+    "tags": [
+      "Strings",
+      "Slow",
+      "No Vocals",
+      "Inspirational"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Starlight_Soul_Guitar.mp3",
+    "name": "Starlight Soul Guitar",
+    "duration": 241,
+    "genre": "Neo Soul",
+    "tags": [
+      "Mid Tempo",
+      "Instrumental",
+      "Smooth",
+      "Electric Guitar"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Funk_Power_Bass.mp3",
+    "name": "Funk Power Bass",
+    "duration": 187,
+    "genre": "Funk",
+    "tags": [
+      "Fast",
+      "Instrumental",
+      "Energetic",
+      "Bass Guitar"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Blueprint_Ambient_Piano.mp3",
+    "name": "Blueprint Ambient Piano",
+    "duration": 191,
+    "genre": "Ambient",
+    "tags": [
+      "Thoughtful",
+      "Piano",
+      "Slow",
+      "Instrumental"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Smart_Tech_Tapping.mp3",
+    "name": "Smart Tech Tapping",
+    "duration": 170,
+    "genre": "Electronic",
+    "tags": [
+      "Light",
+      "Marimba",
+      "Mid Tempo",
+      "No Vocals"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Electric_Rock_Announcement.mp3",
+    "name": "Electric Rock Announcement",
+    "duration": 111,
+    "genre": "Rock",
+    "tags": [
+      "Chants",
+      "Energetic",
+      "Bass Guitar",
+      "Fast"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Cheery_Bouncy_Piano.mp3",
+    "name": "Cheery Bouncy Piano",
+    "duration": 171,
+    "genre": "Pop",
+    "tags": [
+      "Sunny",
+      "Piano",
+      "Bouncy",
+      "Voice"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/LoFi_Living_Rhodes.mp3",
+    "name": "LoFi Living Rhodes",
+    "duration": 198,
+    "genre": "Lo-Fi",
+    "tags": [
+      "Chill",
+      "Rhodes Piano",
+      "Slow",
+      "Instrumental"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Midnight_Reversed_Piano.mp3",
+    "name": "Midnight Reversed Piano",
+    "duration": 183,
+    "genre": "Downtempo",
+    "tags": [
+      "No Vocals",
+      "Atmospheric",
+      "Reversed Piano",
+      "Slow"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Fretwork_Funk_Drive.mp3",
+    "name": "Fretwork Funk Drive",
+    "duration": 232,
+    "genre": "Funk",
+    "tags": [
+      "Upbeat",
+      "Guitar",
+      "Fast",
+      "Instrumental"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Adrenaline_Rock_Hype.mp3",
+    "name": "Adrenaline Rock Hype",
+    "duration": 111,
+    "genre": "Rock",
+    "tags": [
+      "Chants",
+      "Energetic",
+      "Bass Guitar",
+      "Fast"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Confident_Electronic_Kick.mp3",
+    "name": "Confident Electronic Kick",
+    "duration": 214,
+    "genre": "Electronic",
+    "tags": [
+      "Kick Drum",
+      "Fast",
+      "Instrumental",
+      "Confident"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Laid_Back_City_Soul.mp3",
+    "name": "Laid Back City Soul",
+    "duration": 246,
+    "genre": "Neo-Soul",
+    "tags": [
+      "Cool",
+      "Electric Piano",
+      "Laid-Back",
+      "Smooth Male"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Dusk_Atmosphere_Drift.mp3",
+    "name": "Dusk Atmosphere Drift",
+    "duration": 183,
+    "genre": "Downtempo",
+    "tags": [
+      "No Vocals",
+      "Atmospheric",
+      "Reversed Piano",
+      "Slow"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Cello_Heritage_Cinematic.mp3",
+    "name": "Cello Heritage Cinematic",
+    "duration": 241,
+    "genre": "Cinematic",
+    "tags": [
+      "Emotional",
+      "Cello",
+      "Slow",
+      "Instrumental"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Sunset_Soul_Strings.mp3",
+    "name": "Sunset Soul Strings",
+    "duration": 241,
+    "genre": "Neo-Soul",
+    "tags": [
+      "Mid-Tempo",
+      "Instrumental",
+      "Smooth",
+      "Electric Guitar"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Inspirational_Sunrise_Strings.mp3",
+    "name": "Inspirational Sunrise Strings",
+    "duration": 192,
+    "genre": "Cinematic",
+    "tags": [
+      "Strings",
+      "Slow",
+      "No Vocals",
+      "Inspirational"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Cheerful_Dawn_Pop.mp3",
+    "name": "Cheerful Dawn Pop",
+    "duration": 202,
+    "genre": "Acoustic Pop",
+    "tags": [
+      "Welcoming",
+      "Drums",
+      "Steady",
+      "No Vocals"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Trendsetter_Beats.mp3",
+    "name": "Trendsetter Beats",
+    "duration": 214,
+    "genre": "Electronic",
+    "tags": [
+      "Kick Drum",
+      "Fast",
+      "Instrumental",
+      "Confident"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Luxury_Unit_Chill.mp3",
+    "name": "Luxury Unit Chill",
+    "duration": 198,
+    "genre": "Lo-Fi",
+    "tags": [
+      "Chill",
+      "Rhodes Piano",
+      "Slow",
+      "Instrumental"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Deep_House_Luxury.mp3",
+    "name": "Deep House Luxury",
+    "duration": 181,
+    "genre": "Deep House",
+    "tags": [
+      "Repetitive",
+      "No Vocals",
+      "Luxurious",
+      "Synthesizer"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Peaceful_Loft_Piano.mp3",
+    "name": "Peaceful Loft Piano",
+    "duration": 144,
+    "genre": "Lo-Fi",
+    "tags": [
+      "Slow",
+      "Instrumental",
+      "Chill",
+      "Rhodes Piano"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Atmospheric_Drone_Flow.mp3",
+    "name": "Atmospheric Drone Flow",
+    "duration": 173,
+    "genre": "Ambient",
+    "tags": [
+      "Relaxing",
+      "Synthesizer",
+      "Atmospheric",
+      "Drone"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Upbeat_Community_Piano.mp3",
+    "name": "Upbeat Community Piano",
+    "duration": 171,
+    "genre": "Pop",
+    "tags": [
+      "Sunny",
+      "Piano",
+      "Bouncy",
+      "Voice"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Steady_Path_Chill.mp3",
+    "name": "Steady Path Chill",
+    "duration": 169,
+    "genre": "Lo-Fi",
+    "tags": [
+      "Chill",
+      "Bass",
+      "Steady",
+      "Instrumental"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Suburban_Folk_Ukulele.mp3",
+    "name": "Suburban Folk Ukulele",
+    "duration": 192,
+    "genre": "Indie Folk",
+    "tags": [
+      "Bright",
+      "Ukulele",
+      "Upbeat",
+      "Instrumental"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Cheerful_Folk_Street.mp3",
+    "name": "Cheerful Folk Street",
+    "duration": 192,
+    "genre": "Indie Folk",
+    "tags": [
+      "Bright",
+      "Ukulele",
+      "Upbeat",
+      "Instrumental"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Financial_Fast_Trap.mp3",
+    "name": "Financial Fast Trap",
+    "duration": 213,
+    "genre": "Trap",
+    "tags": [
+      "Clean",
+      "808 Bass",
+      "Fast",
+      "Professional"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Digital_Smart_Living.mp3",
+    "name": "Digital Smart Living",
+    "duration": 187,
+    "genre": "Tech House",
+    "tags": [
+      "4/4 Beat",
+      "No Vocals",
+      "Atmospheric",
+      "Synthesizer"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Soft_Acoustic_Welcome.mp3",
+    "name": "Soft Acoustic Welcome",
+    "duration": 209,
+    "genre": "Folk",
+    "tags": [
+      "Warm",
+      "Acoustic Guitar",
+      "Mid-Tempo",
+      "Soft"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Serene_Acoustic_Folk.mp3",
+    "name": "Serene Acoustic Folk",
+    "duration": 188,
+    "genre": "Indie-Acoustic",
+    "tags": [
+      "Folk",
+      "Warm",
+      "Acoustic Guitar",
+      "Steady Mid-Tempo"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Modern_Design_Ambient.mp3",
+    "name": "Modern Design Ambient",
+    "duration": 191,
+    "genre": "Ambient",
+    "tags": [
+      "Thoughtful",
+      "Piano",
+      "Slow",
+      "Instrumental"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Fast_Guitar_Funk.mp3",
+    "name": "Fast Guitar Funk",
+    "duration": 232,
+    "genre": "Funk",
+    "tags": [
+      "Upbeat",
+      "Guitar",
+      "Fast",
+      "Instrumental"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Smooth_City_Vocals.mp3",
+    "name": "Smooth City Vocals",
+    "duration": 246,
+    "genre": "Neo-Soul",
+    "tags": [
+      "Cool",
+      "Electric Piano",
+      "Laid-Back",
+      "Smooth Male"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Soothing_Synth_Flow.mp3",
+    "name": "Soothing Synth Flow",
+    "duration": 173,
+    "genre": "Ambient",
+    "tags": [
+      "Relaxing",
+      "Synthesizer",
+      "Atmospheric",
+      "Drone"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Rhodes_Chill_Vibes.mp3",
+    "name": "Rhodes Chill Vibes",
+    "duration": 144,
+    "genre": "Lo-Fi",
+    "tags": [
+      "Slow",
+      "Instrumental",
+      "Chill",
+      "Rhodes Piano"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Opulent_Deep_House.mp3",
+    "name": "Opulent Deep House",
+    "duration": 194,
+    "genre": "Deep House",
+    "tags": [
+      "Groovy",
+      "Synthesizer",
+      "Constant",
+      "Instrumental"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Smart_Tech_Atmosphere.mp3",
+    "name": "Smart Tech Atmosphere",
+    "duration": 187,
+    "genre": "Tech House",
+    "tags": [
+      "4/4 Beat",
+      "No Vocals",
+      "Atmospheric",
+      "Synthesizer"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Dynamic_Funk_Surge.mp3",
+    "name": "Dynamic Funk Surge",
+    "duration": 187,
+    "genre": "Funk",
+    "tags": [
+      "Fast",
+      "Instrumental",
+      "Energetic",
+      "Bass Guitar"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Classic_Violin_Reveal.mp3",
+    "name": "Classic Violin Reveal",
+    "duration": 140,
+    "genre": "Modern Classical",
+    "tags": [
+      "Serious",
+      "Violin",
+      "Slow",
+      "Instrumental"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Serious_Classical_Prestige.mp3",
+    "name": "Serious Classical Prestige",
+    "duration": 140,
+    "genre": "Modern Classical",
+    "tags": [
+      "Serious",
+      "Violin",
+      "Slow",
+      "Instrumental"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Optimistic_Neighborhood_Folk.mp3",
+    "name": "Optimistic Neighborhood Folk",
+    "duration": 192,
+    "genre": "Indie Folk",
+    "tags": [
+      "Bright",
+      "Ukulele",
+      "Upbeat",
+      "Instrumental"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Ambitious_Guitar_Drive.mp3",
+    "name": "Ambitious Guitar Drive",
+    "duration": 182,
+    "genre": "Corporate",
+    "tags": [
+      "Electric Guitar",
+      "Driving",
+      "Instrumental",
+      "Motivating"
+    ],
+    "is_active": true
+  },
+  {
+    "url": "https://media.reellabs.ai/bgms/Uplifting_Happy_Hearth.mp3",
+    "name": "Uplifting Happy Hearth",
+    "duration": 187,
+    "genre": "Pop",
+    "tags": [
+      "Acoustic Guitar",
+      "Mid-Tempo",
+      "Instrumental",
+      "Uplifting"
+    ],
+    "is_active": true
+  }
+]

@@ -1,0 +1,244 @@
+<!doctype html>
+<html
+  lang="zh-CN"
+  data-composition-variables='[
+    {"id":"color-obsidian","type":"color","label":"黑曜金库主底色","default":"#090C11"},
+    {"id":"color-panel","type":"color","label":"终端面板底色","default":"#121823"},
+    {"id":"color-gold","type":"color","label":"金库琥珀金","default":"#F59E0B"},
+    {"id":"color-emerald","type":"color","label":"净利翡翠绿","default":"#10B981"},
+    {"id":"brand-name","type":"string","label":"品牌名称","default":"SailAI"},
+    {"id":"cta-label","type":"string","label":"片尾行动按钮","default":"预约老板视角实机演示 →"},
+    {"id":"site-url","type":"string","label":"官网网址","default":"sailcrm.cn"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>SailAI V5 · 守住底价与客资，算清每一分真净利</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Noto Sans SC";
+        src: url("assets/fonts/NotoSansSC-VF.ttf") format("truetype");
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Roboto Condensed";
+        src: url("assets/fonts/Roboto_Condensed-Bold.ttf") format("truetype");
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #090c11;
+        font-family: "Outfit", "Noto Sans SC", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #090c11;
+      }
+      .root-backdrop {
+        position: absolute;
+        inset: 0;
+        background: #090c11;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="75.1"
+      data-width="1920"
+      data-height="1080"
+      data-fps="30"
+      data-motion-blur="on"
+    >
+      <div class="root-backdrop" data-layout-ignore></div>
+
+      <!-- Frame 0 Dedicated High-CTR Cover Poster (0.000 - 0.033s, 1st frame @ 30fps) -->
+      <img
+        id="poster-cover-frame"
+        class="clip"
+        src="assets/images/cover.jpg"
+        alt=""
+        data-start="0"
+        data-duration="0.033"
+        data-track-index="9"
+        data-track-kind="graphics"
+        data-layout-ignore
+        style="position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; z-index: 999; pointer-events: none"
+      />
+
+      <!-- Scene 1 (0.00 - 13.16s): Open Cinematic Executive Window + Twin Minimalist Dilemma Cards -->
+      <div
+        id="s1-boss-dilemma"
+        class="clip"
+        data-composition-id="s1-boss-dilemma"
+        data-composition-src="compositions/s1-boss-dilemma.html"
+        data-start="0"
+        data-duration="13.16"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Scene 2 (13.16 - 21.60s): Mechanical 90° Vault Lock & 5 Short Secret Pills -->
+      <div
+        id="s2-vault-answer"
+        class="clip"
+        data-composition-id="s2-vault-answer"
+        data-composition-src="compositions/s2-vault-answer.html"
+        data-start="13.16"
+        data-duration="8.44"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Scene 3 (21.60 - 43.26s): Same-Order 3-Role Secret Isolation & Boss +¥177,520 True Net Profit -->
+      <div
+        id="s3-secret-isolation"
+        class="clip"
+        data-composition-id="s3-secret-isolation"
+        data-composition-src="compositions/s3-secret-isolation.html"
+        data-start="21.6"
+        data-duration="21.66"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Scene 4 (43.26 - 58.60s): 3-Basis Authoritative Ledger & Twin Minimalist Guardrail Stamps -->
+      <div
+        id="s4-authoritative-ledger"
+        class="clip"
+        data-composition-id="s4-authoritative-ledger"
+        data-composition-src="compositions/s4-authoritative-ledger.html"
+        data-start="43.26"
+        data-duration="15.34"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Scene 5 (58.60 - 66.56s): 90-Day Cashflow Curve + Spacious iPhone 90s Morning Briefing -->
+      <div
+        id="s5-cashflow-briefing"
+        class="clip"
+        data-composition-id="s5-cashflow-briefing"
+        data-composition-src="compositions/s5-cashflow-briefing.html"
+        data-start="58.6"
+        data-duration="7.96"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Scene 6 (66.56 - 75.10s): Twin Gold Vault Door Reveal + Night Container Harbor Finale -->
+      <div
+        id="s6-executive-closing"
+        class="clip"
+        data-composition-id="s6-executive-closing"
+        data-composition-src="compositions/s6-executive-closing.html"
+        data-start="66.56"
+        data-duration="8.54"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Track 2: Doubao Seed-TTS 3.0 Executive Voiceover (10 phrase-level clips, strictly non-overlapping) -->
+      <audio id="vo-s1a" class="clip" src="assets/vo/male/vo-s1a.mp3" data-start="0.24" data-duration="4.961" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo-s1b" class="clip" src="assets/vo/male/vo-s1b.mp3" data-start="6" data-duration="5.706" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo-s2" class="clip" src="assets/vo/male/vo-s2.mp3" data-start="13.42" data-duration="6.45" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo-s3a" class="clip" src="assets/vo/male/vo-s3a.mp3" data-start="21.86" data-duration="6.179" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo-s3b" class="clip" src="assets/vo/male/vo-s3b.mp3" data-start="29.1" data-duration="5.344" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo-s3c" class="clip" src="assets/vo/male/vo-s3c.mp3" data-start="35.04" data-duration="6.627" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo-s4a" class="clip" src="assets/vo/male/vo-s4a.mp3" data-start="43.52" data-duration="6.44" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo-s4b" class="clip" src="assets/vo/male/vo-s4b.mp3" data-start="50.5" data-duration="7.141" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo-s5" class="clip" src="assets/vo/male/vo-s5.mp3" data-start="58.86" data-duration="5.818" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo-s6" class="clip" src="assets/vo/male/vo-s6.mp3" data-start="66.84" data-duration="5.993" data-track-index="2" data-volume="1"></audio>
+
+      <!-- Track 3: 120.1 BPM Tech House BGM with 75Hz Highpass + 2.6kHz -3.8dB Vocal Clarity Pocket & Smooth Ducking Automation -->
+      <audio
+        id="bgm-futuristic-smart-home"
+        class="clip"
+        src="assets/bgm/futuristic-smart-home.mp3"
+        data-timeline-role="music"
+        data-start="0"
+        data-duration="75.1"
+        data-track-index="3"
+        data-volume="1"
+        data-fx-chain="{&quot;version&quot;:1,&quot;nodes&quot;:[{&quot;type&quot;:&quot;highpass&quot;,&quot;id&quot;:&quot;bgm-hp&quot;,&quot;label&quot;:&quot;Remove low rumble&quot;,&quot;params&quot;:{&quot;frequency&quot;:75}},{&quot;type&quot;:&quot;peaking&quot;,&quot;id&quot;:&quot;bgm-vocal-pocket&quot;,&quot;label&quot;:&quot;Vocal clarity pocket&quot;,&quot;params&quot;:{&quot;frequency&quot;:2600,&quot;gain&quot;:-3.8,&quot;q&quot;:1}}]}"
+        data-automation="{&quot;version&quot;:1,&quot;lanes&quot;:[{&quot;target&quot;:&quot;volume&quot;,&quot;points&quot;:[{&quot;t&quot;:0,&quot;v&quot;:0.24},{&quot;t&quot;:0.1,&quot;v&quot;:0.14},{&quot;t&quot;:12.3,&quot;v&quot;:0.14},{&quot;t&quot;:12.95,&quot;v&quot;:0.2},{&quot;t&quot;:13.28,&quot;v&quot;:0.14},{&quot;t&quot;:20.8,&quot;v&quot;:0.14},{&quot;t&quot;:21.35,&quot;v&quot;:0.2},{&quot;t&quot;:21.72,&quot;v&quot;:0.14},{&quot;t&quot;:42.45,&quot;v&quot;:0.14},{&quot;t&quot;:43,&quot;v&quot;:0.19},{&quot;t&quot;:43.38,&quot;v&quot;:0.14},{&quot;t&quot;:65.65,&quot;v&quot;:0.14},{&quot;t&quot;:66.4,&quot;v&quot;:0.21},{&quot;t&quot;:66.7,&quot;v&quot;:0.14},{&quot;t&quot;:73.55,&quot;v&quot;:0.14},{&quot;t&quot;:73.85,&quot;v&quot;:0.28},{&quot;t&quot;:74.35,&quot;v&quot;:0.26},{&quot;t&quot;:75.1,&quot;v&quot;:0}]}]}"
+      ></audio>
+
+      <!-- Track 4 & 5: Beat-Locked Causal SFX (+1 frame after visual events, 0.28-0.42 vocal-safe gain, zero same-lane overlaps) -->
+      <audio id="sfx-s1-card1" class="clip" src="assets/sfx/pop.mp3" data-start="0.67" data-duration="0.42" data-media-start="0.08" data-track-index="4" data-volume="0.3"></audio>
+      <audio id="sfx-s1-card2" class="clip" src="assets/sfx/pop.mp3" data-start="5.63" data-duration="0.42" data-media-start="0.08" data-track-index="4" data-volume="0.32"></audio>
+      <audio id="sfx-s1-gap" class="clip" src="assets/sfx/error.mp3" data-start="9.93" data-duration="0.58" data-media-start="0.58" data-track-index="5" data-volume="0.28"></audio>
+      <audio id="sfx-s1-push" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="12.79" data-duration="0.36" data-media-start="0.04" data-track-index="4" data-volume="0.36"></audio>
+
+      <audio id="sfx-s2-enter" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="13.19" data-duration="1.1" data-track-index="5" data-volume="0.36"></audio>
+      <audio id="sfx-s2-lock" class="clip" src="assets/sfx/click.mp3" data-start="13.79" data-duration="0.34" data-track-index="4" data-volume="0.4"></audio>
+      <audio id="sfx-s2-clamp" class="clip" src="assets/sfx/chime.mp3" data-start="14.29" data-duration="1" data-track-index="4" data-volume="0.3"></audio>
+      <audio id="sfx-s2-morph" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="21.33" data-duration="0.36" data-media-start="0.04" data-track-index="4" data-volume="0.36"></audio>
+
+      <audio id="sfx-s3-shield" class="clip" src="assets/sfx/ping.mp3" data-start="25.88" data-duration="0.8" data-track-index="4" data-volume="0.3"></audio>
+      <audio id="sfx-s3-click-proc" class="clip" src="assets/sfx/click.mp3" data-start="28.85" data-duration="0.34" data-track-index="4" data-volume="0.4"></audio>
+      <audio id="sfx-s3-shutter" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="28.89" data-duration="0.4" data-media-start="0.04" data-track-index="5" data-volume="0.34"></audio>
+      <audio id="sfx-s3-click-boss" class="clip" src="assets/sfx/click.mp3" data-start="34.77" data-duration="0.34" data-track-index="4" data-volume="0.4"></audio>
+      <audio id="sfx-s3-boss-modal" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="34.89" data-duration="1.05" data-track-index="5" data-volume="0.36"></audio>
+      <audio id="sfx-s3-boss-chime" class="clip" src="assets/sfx/chime.mp3" data-start="35.15" data-duration="1.05" data-track-index="4" data-volume="0.3"></audio>
+
+      <audio id="sfx-s4-enter" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="43.29" data-duration="0.38" data-media-start="0.04" data-track-index="4" data-volume="0.34"></audio>
+      <audio id="sfx-s4-click-2" class="clip" src="assets/sfx/click.mp3" data-start="44.91" data-duration="0.34" data-track-index="4" data-volume="0.36"></audio>
+      <audio id="sfx-s4-ping-2" class="clip" src="assets/sfx/ping.mp3" data-start="44.95" data-duration="0.76" data-track-index="5" data-volume="0.28"></audio>
+      <audio id="sfx-s4-click-3" class="clip" src="assets/sfx/click.mp3" data-start="46.71" data-duration="0.34" data-track-index="4" data-volume="0.36"></audio>
+      <audio id="sfx-s4-chime-3" class="clip" src="assets/sfx/chime.mp3" data-start="46.75" data-duration="1" data-track-index="5" data-volume="0.3"></audio>
+      <audio id="sfx-s4-moat1" class="clip" src="assets/sfx/pop.mp3" data-start="50.25" data-duration="0.42" data-media-start="0.08" data-track-index="4" data-volume="0.34"></audio>
+      <audio id="sfx-s4-moat2" class="clip" src="assets/sfx/pop.mp3" data-start="53.79" data-duration="0.42" data-media-start="0.08" data-track-index="4" data-volume="0.32"></audio>
+      <audio id="sfx-s4-whip" class="clip" src="assets/sfx/whoosh.mp3" data-start="58.23" data-duration="0.36" data-track-index="4" data-volume="0.36"></audio>
+
+      <audio id="sfx-s5-notify" class="clip" src="assets/sfx/notification.mp3" data-start="58.81" data-duration="0.46" data-track-index="5" data-volume="0.28"></audio>
+      <audio id="sfx-s5-curve" class="clip" src="assets/sfx/pop.mp3" data-start="59.03" data-duration="0.4" data-media-start="0.08" data-track-index="4" data-volume="0.28"></audio>
+      <audio id="sfx-s5-click" class="clip" src="assets/sfx/click.mp3" data-start="63.13" data-duration="0.34" data-track-index="4" data-volume="0.38"></audio>
+      <audio id="sfx-s5-ok" class="clip" src="assets/sfx/chime.mp3" data-start="63.21" data-duration="1" data-track-index="5" data-volume="0.32"></audio>
+      <audio id="sfx-s5-doors" class="clip" src="assets/sfx/whoosh.mp3" data-start="66.17" data-duration="0.38" data-track-index="4" data-volume="0.38"></audio>
+
+      <audio id="sfx-s6-open" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="66.6" data-duration="1.15" data-track-index="5" data-volume="0.38"></audio>
+      <audio id="sfx-s6-sparkle" class="clip" src="assets/sfx/sparkle.mp3" data-start="66.89" data-duration="1.05" data-track-index="4" data-volume="0.3"></audio>
+      <audio id="sfx-s6-cta" class="clip" src="assets/sfx/click.mp3" data-start="73.67" data-duration="0.34" data-track-index="4" data-volume="0.42"></audio>
+      <audio id="sfx-s6-chime" class="clip" src="assets/sfx/chime.mp3" data-start="73.73" data-duration="1.15" data-track-index="5" data-volume="0.38"></audio>
+    </div>
+
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

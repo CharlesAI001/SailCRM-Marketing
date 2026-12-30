@@ -1,0 +1,28 @@
+{
+  "name": "sailcrm-marketing",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev --host 0.0.0.0 --port 4321",
+    "build": "astro build",
+    "build:prod": "node scripts/validate-public-config.mjs && astro build",
+    "geo:ping": "node scripts/ping-indexnow.mjs",
+    "check": "astro check",
+    "preview": "astro preview --host 0.0.0.0 --port 4321",
+    "test": "node --test services/contact/*.test.mjs"
+  },
+  "dependencies": {
+    "nodemailer": "^7.0.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "astro": "^5.16.0",
+    "gsap": "^3.15.1",
+    "prettier": "^3.9.10",
+    "prettier-plugin-astro": "^1.1.2",
+    "smtp-server": "^3.21.3",
+    "typescript": "^5.9.0"
+  },
+  "packageManager": "pnpm@10.33.0"
+}

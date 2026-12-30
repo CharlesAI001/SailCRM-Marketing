@@ -1,0 +1,645 @@
+---
+import Icon from './Icon.astro';
+---
+
+<dialog class="vm-dialog" data-video-dialog data-nosnippet aria-labelledby="vm-dialog-title">
+  <div class="vm-shell">
+    <div class="vm-head">
+      <div class="vm-title-wrap">
+        <h3 id="vm-dialog-title" data-video-title>SailAI 产品演示</h3>
+      </div>
+
+      <div class="vm-head-right">
+        <div class="vm-mode-switch" data-video-mode-switch role="group" aria-label="切换视频版本">
+          <button
+            type="button"
+            class="vm-mode-btn is-active"
+            data-video-mode="vo"
+            aria-pressed="true"
+          >
+            实机精讲版
+          </button>
+          <button
+            type="button"
+            class="vm-mode-btn"
+            data-video-mode="bgm"
+            aria-pressed="false"
+          >
+            高燃快看版
+          </button>
+        </div>
+
+        <button
+          type="button"
+          class="vm-close"
+          data-video-close
+          aria-label="关闭视频窗口"
+        >
+          <Icon name="close" size={18} />
+        </button>
+      </div>
+    </div>
+
+    <div class="vm-stage" data-video-stage>
+      <video
+        class="vm-player"
+        data-video-player
+        autoplay
+        playsinline
+        preload="auto"
+        controlslist="nodownload"
+      ></video>
+    </div>
+
+    <div class="vm-chapters" data-video-chapters hidden aria-label="视频章节直达"></div>
+
+    <div class="vm-foot">
+      <span class="vm-hint" data-video-hint>
+        右上角可随时切换「实机精讲版」与「高燃快看版」
+      </span>
+      <div class="vm-foot-actions">
+        <a href="/videos/" class="vm-page-link" data-video-page-link hidden></a>
+        <button type="button" class="vm-cta" data-video-book-demo>
+          免费开通 7 天体验
+          <Icon name="arrow" size={14} />
+        </button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .vm-dialog {
+    padding: 0;
+    border: 0;
+    border-radius: 22px;
+    max-width: min(1060px, calc(100% - 28px));
+    width: 100%;
+    background: transparent;
+    color: #101f36;
+    box-shadow: 0 32px 84px -20px rgba(10, 24, 50, 0.48);
+    overflow: visible;
+  }
+
+  @media (min-width: 681px) {
+    .vm-dialog {
+      max-width: min(1060px, calc(100% - 32px), calc((100vh - 196px) * 16 / 9 + 46px));
+      max-width: min(1060px, calc(100% - 32px), calc((100dvh - 196px) * 16 / 9 + 46px));
+    }
+  }
+
+  .vm-dialog::backdrop {
+    background: rgba(10, 20, 38, 0.68);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .vm-dialog[open] {
+    animation: vmPopIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes vmPopIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .vm-shell {
+    border-radius: 22px;
+    background: #ffffff;
+    border: 1px solid #d5e2f3;
+    padding: 20px 22px 18px;
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .vm-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .vm-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  .vm-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 4px;
+    background: #f4f8fe;
+    border: 1px solid #d6e3f1;
+    font-family: var(--font-mono);
+    color: #405973;
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .vm-title-wrap h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 660;
+    color: #132943;
+    letter-spacing: 0.008em;
+    line-height: 1.35;
+  }
+
+  .vm-head-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+  }
+
+  .vm-mode-switch {
+    display: inline-flex;
+    padding: 3px;
+    border-radius: 10px;
+    background: #eef3f9;
+    border: 1px solid #dde6f2;
+    gap: 3px;
+  }
+
+  .vm-mode-switch[hidden] {
+    display: none !important;
+  }
+
+  .vm-mode-btn {
+    padding: 5px 12px;
+    border-radius: 7px;
+    border: 0;
+    background: transparent;
+    color: #526680;
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+
+  .vm-mode-btn:hover {
+    color: #101f36;
+  }
+
+  .vm-mode-btn.is-active {
+    background: #ffffff;
+    color: #165bec;
+    box-shadow: 0 2px 6px rgba(16, 31, 54, 0.1);
+  }
+
+  .vm-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    border: 1px solid #dfe7f2;
+    background: #f7f9fc;
+    color: #54657e;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    flex: none;
+    transition:
+      background 0.16s ease,
+      color 0.16s ease,
+      border-color 0.16s ease;
+  }
+
+  .vm-close:hover {
+    background: #edf2f9;
+    border-color: #c8d7eb;
+    color: #101f36;
+  }
+
+  .vm-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #0b1628;
+    border: 1px solid #dce6f2;
+  }
+
+  .vm-player {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    background: #0b1628;
+  }
+
+  .vm-chapters {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .vm-chapters[hidden] {
+    display: none !important;
+  }
+
+  .vm-chapters :global(.vm-chap-btn) {
+    flex: 1 1 110px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 8px 10px 6px;
+    border: 0;
+    border-top: 2.5px solid #dde6f3;
+    border-radius: 0 0 8px 8px;
+    background: #f8fbff;
+    color: #4c6381;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+  }
+
+  .vm-chapters :global(.vm-chap-btn:hover),
+  .vm-chapters :global(.vm-chap-btn.is-on) {
+    border-top-color: #165bec;
+    background: #eef5ff;
+    color: #165bec;
+  }
+
+  .vm-chapters :global(.vm-chap-btn small) {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    opacity: 0.85;
+  }
+
+  .vm-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-top: 2px;
+  }
+
+  .vm-foot-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-left: auto;
+  }
+
+  .vm-page-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #cdddf0;
+    background: #f6faff;
+    color: #165bec;
+    font-size: 13px;
+    font-weight: 650;
+    text-decoration: none;
+    transition: background 0.16s ease, border-color 0.16s ease;
+  }
+
+  .vm-page-link:hover {
+    background: #e8f1ff;
+    border-color: #93baf5;
+  }
+
+  .vm-page-link[hidden] {
+    display: none !important;
+  }
+
+  .vm-hint {
+    font-size: 13px;
+    color: #56677f;
+  }
+
+  .vm-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 18px;
+    border-radius: 10px;
+    border: 0;
+    background: #165bec;
+    color: #ffffff;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 18px -6px rgba(22, 91, 236, 0.42);
+    transition:
+      background 0.16s ease,
+      transform 0.16s ease,
+      box-shadow 0.16s ease;
+  }
+
+  .vm-cta:hover {
+    background: #114bc9;
+    transform: translateY(-1px);
+    box-shadow: 0 12px 22px -8px rgba(22, 91, 236, 0.52);
+  }
+
+  @media (max-width: 680px) {
+    .vm-shell {
+      padding: 14px 12px 12px;
+      border-radius: 16px;
+      gap: 10px;
+    }
+    .vm-title-wrap h3 {
+      font-size: 14.5px;
+    }
+    .vm-head-right {
+      width: 100%;
+      justify-content: space-between;
+    }
+    .vm-stage {
+      border-radius: 10px;
+    }
+    .vm-cta {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>
+
+<script>
+  import {
+    setClarityTag,
+    trackClarityEvent,
+    upgradeClaritySession,
+  } from '../../scripts/shared/clarity';
+  import { mountVideoControls } from '../../scripts/shared/video-controls';
+
+  const videoDialog = document.querySelector<HTMLDialogElement>('[data-video-dialog]');
+  const videoStage = videoDialog?.querySelector<HTMLElement>('[data-video-stage]');
+  const videoPlayer = videoDialog?.querySelector<HTMLVideoElement>('[data-video-player]');
+  const playerControls = videoPlayer
+    ? mountVideoControls(videoPlayer, { container: videoStage || undefined, active: true })
+    : null;
+  const videoTitle = videoDialog?.querySelector<HTMLElement>('[data-video-title]');
+  const videoBadge = videoDialog?.querySelector<HTMLElement>('[data-video-badge]');
+  const videoHint = videoDialog?.querySelector<HTMLElement>('[data-video-hint]');
+  const videoClose = videoDialog?.querySelector<HTMLButtonElement>('[data-video-close]');
+  const videoBookDemo = videoDialog?.querySelector<HTMLButtonElement>('[data-video-book-demo]');
+  const videoChaptersWrap = videoDialog?.querySelector<HTMLElement>('[data-video-chapters]');
+  const videoPageLink = videoDialog?.querySelector<HTMLAnchorElement>('[data-video-page-link]');
+  const modeSwitch = videoDialog?.querySelector<HTMLElement>('[data-video-mode-switch]');
+  const modeBtns = Array.from(
+    videoDialog?.querySelectorAll<HTMLButtonElement>('[data-video-mode]') || [],
+  );
+
+  let currentBgmSrc = '';
+  let currentVoSrc = '';
+  let currentChapters: [number, string][] = [];
+
+  const fmtClock = (sec: number) =>
+    `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;
+
+  const syncActiveChapter = () => {
+    if (!videoPlayer || !videoChaptersWrap || currentChapters.length === 0) return;
+    let activeIdx = 0;
+    currentChapters.forEach(([sec], idx) => {
+      if (videoPlayer.currentTime >= sec) activeIdx = idx;
+    });
+    Array.from(videoChaptersWrap.children).forEach((el, idx) => {
+      el.classList.toggle('is-on', idx === activeIdx);
+    });
+  };
+
+  videoPlayer?.addEventListener('timeupdate', syncActiveChapter);
+
+  const playImmediatelyWithGesture = () => {
+    if (!videoPlayer) return;
+    videoPlayer.muted = false;
+    videoPlayer.volume = 1;
+    const playPromise = videoPlayer.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch((err) => {
+        // Fallback only if browser explicitly blocks unmuted playback via user site settings
+        if (err && err.name === 'NotAllowedError' && videoPlayer) {
+          videoPlayer.muted = true;
+          videoPlayer.play().catch(() => {});
+        }
+      });
+    }
+  };
+
+  const setActiveMode = (mode: 'bgm' | 'vo', shouldPlay = true, startAtSec = 0) => {
+    if (!videoPlayer) return;
+    const resolvedMode: 'bgm' | 'vo' = mode === 'vo' && currentVoSrc ? 'vo' : currentBgmSrc ? 'bgm' : 'vo';
+    const baseSrc = resolvedMode === 'vo' ? currentVoSrc : currentBgmSrc;
+    if (!baseSrc) return;
+    const targetSrc = startAtSec > 0 ? `${baseSrc}#t=${startAtSec}` : baseSrc;
+
+    modeBtns.forEach((btn) => {
+      const active = btn.dataset.videoMode === resolvedMode;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+
+    if (videoPlayer.getAttribute('data-base-src') !== baseSrc) {
+      videoPlayer.setAttribute('data-base-src', baseSrc);
+      videoPlayer.src = targetSrc;
+      if (startAtSec > 0) {
+        videoPlayer.addEventListener(
+          'loadedmetadata',
+          () => {
+            try {
+              if (Math.abs(videoPlayer.currentTime - startAtSec) > 0.6) {
+                videoPlayer.currentTime = startAtSec;
+              }
+            } catch {}
+          },
+          { once: true },
+        );
+      }
+    } else {
+      try {
+        videoPlayer.currentTime = startAtSec > 0 ? startAtSec : 0;
+      } catch {}
+    }
+
+    // Critical: Invoke play() synchronously inside the user's click event tick
+    // so browsers preserve transient user activation and start playing immediately!
+    if (shouldPlay) {
+      playImmediatelyWithGesture();
+    }
+  };
+
+  const stopAndResetVideo = () => {
+    if (!videoPlayer) return;
+    playerControls?.closeMenus();
+    playerControls?.exitPipIfActive();
+    try {
+      videoPlayer.pause();
+      videoPlayer.currentTime = 0;
+      videoPlayer.removeAttribute('src');
+      videoPlayer.removeAttribute('data-base-src');
+      videoPlayer.removeAttribute('poster');
+      videoPlayer.load();
+    } catch {
+      // ignore cleanup error
+    }
+  };
+
+  const closeVideoModal = () => {
+    if (!videoDialog) return;
+    stopAndResetVideo();
+    if (typeof videoDialog.close === 'function' && videoDialog.open) {
+      videoDialog.close();
+    } else {
+      videoDialog.removeAttribute('open');
+    }
+  };
+
+  modeBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mode = btn.dataset.videoMode === 'bgm' ? 'bgm' : 'vo';
+      setClarityTag('video_mode', mode);
+      trackClarityEvent('switch_video_mode');
+      setActiveMode(mode, true);
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    const trigger = (e.target as Element | null)?.closest<HTMLElement>('[data-open-video]');
+    if (!trigger || !videoDialog || !videoPlayer) return;
+    e.preventDefault();
+
+    const src = trigger.dataset.openVideo?.trim();
+    if (!src) return;
+
+    currentBgmSrc = src;
+    currentVoSrc = trigger.dataset.videoVo?.trim() || '';
+
+    const title = trigger.dataset.videoTitle?.trim() || 'SailAI 产品演示';
+    const badge = trigger.dataset.videoBadge?.trim() || '产品短片';
+    const hasDualTracks = Boolean(currentVoSrc && currentBgmSrc && currentVoSrc !== currentBgmSrc);
+    const hint =
+      trigger.dataset.videoHint?.trim() ||
+      (hasDualTracks
+        ? '右上角可随时切换「实机精讲版」与「高燃快看版」'
+        : '点击上方章节可快速跳转对应实机操作环节');
+    const poster = trigger.dataset.videoPoster?.trim() || '';
+    const voLabel = trigger.dataset.videoVoLabel?.trim() || '实机精讲版';
+    const bgmLabel = trigger.dataset.videoBgmLabel?.trim() || '高燃快看版';
+    const initialMode: 'bgm' | 'vo' =
+      trigger.dataset.videoDefaultMode === 'bgm' || !currentVoSrc ? 'bgm' : 'vo';
+    const startSec = Math.max(0, Number(trigger.dataset.videoStart || 0) || 0);
+
+    // Chapters support
+    currentChapters = [];
+    const rawChapters = trigger.dataset.videoChapters?.trim();
+    if (rawChapters && videoChaptersWrap) {
+      try {
+        const parsed = JSON.parse(rawChapters);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          currentChapters = parsed;
+        }
+      } catch {}
+    }
+    if (videoChaptersWrap) {
+      videoChaptersWrap.replaceChildren();
+      if (currentChapters.length > 0) {
+        currentChapters.forEach(([sec, label], idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `vm-chap-btn ${idx === 0 ? 'is-on' : ''}`;
+          btn.innerHTML = `<small>${fmtClock(sec)}</small><span>${label}</span>`;
+          btn.addEventListener('click', () => {
+            if (!videoPlayer) return;
+            videoPlayer.currentTime = sec;
+            playImmediatelyWithGesture();
+            syncActiveChapter();
+          });
+          videoChaptersWrap.append(btn);
+        });
+        videoChaptersWrap.hidden = false;
+      } else {
+        videoChaptersWrap.hidden = true;
+      }
+    }
+
+    // Optional target module page link
+    const pageUrl = trigger.dataset.videoPageUrl?.trim() || '';
+    const pageLabel = trigger.dataset.videoPageLabel?.trim() || '查看对应功能页 →';
+    if (videoPageLink) {
+      if (pageUrl) {
+        videoPageLink.href = pageUrl;
+        videoPageLink.textContent = pageLabel;
+        videoPageLink.hidden = false;
+      } else {
+        videoPageLink.hidden = true;
+      }
+    }
+
+    if (videoTitle) videoTitle.textContent = title;
+    if (videoBadge) videoBadge.textContent = badge;
+    if (videoHint) videoHint.textContent = hint;
+    if (poster) videoPlayer.poster = poster;
+
+    if (modeSwitch) {
+      modeSwitch.hidden = !hasDualTracks;
+      const voBtn = modeBtns.find((b) => b.dataset.videoMode === 'vo');
+      const bgmBtn = modeBtns.find((b) => b.dataset.videoMode === 'bgm');
+      if (voBtn) voBtn.textContent = voLabel.replace(/^🎙️\s*/, '');
+      if (bgmBtn) bgmBtn.textContent = bgmLabel;
+    }
+
+    if (typeof videoDialog.showModal === 'function') {
+      if (!videoDialog.open) videoDialog.showModal();
+    } else {
+      videoDialog.setAttribute('open', '');
+    }
+
+    setClarityTag('video_title', title);
+    setClarityTag('video_mode', initialMode);
+    trackClarityEvent('play_product_video');
+    setActiveMode(initialMode, true, startSec);
+  });
+
+  videoClose?.addEventListener('click', closeVideoModal);
+  videoDialog?.addEventListener('close', stopAndResetVideo);
+  videoDialog?.addEventListener('click', (e) => {
+    if (e.target === videoDialog) closeVideoModal();
+  });
+
+  videoBookDemo?.addEventListener('click', () => {
+    trackClarityEvent('video_cta_book_demo');
+    upgradeClaritySession('video_cta_book_demo');
+    closeVideoModal();
+    const qdDialog = document.querySelector<HTMLDialogElement>('[data-quick-demo-dialog]');
+    if (qdDialog) {
+      if (typeof qdDialog.showModal === 'function') {
+        if (!qdDialog.open) qdDialog.showModal();
+      } else {
+        qdDialog.setAttribute('open', '');
+      }
+    } else {
+      location.assign('/contact/?source=video');
+    }
+  });
+</script>

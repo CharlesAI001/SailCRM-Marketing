@@ -1,0 +1,191 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>SailAI · V010</title>
+<script src="assets/gsap.min.js"></script><script src="assets/motion-kit.js"></script><link rel="stylesheet" href="assets/motion-kit.css">
+<style>
+@font-face{font-family:N;src:url(assets/fonts/NotoSansSC-VF.ttf)}
+@font-face{font-family:D;src:url(assets/fonts/DouyinSansBold.otf)}
+@font-face{font-family:M;src:url(assets/fonts/Montserrat-ExtraBold.ttf)}
+@font-face{font-family:B;src:url(assets/fonts/Roboto_Condensed-Bold.ttf)}
+@font-face{font-family:T;src:url(assets/fonts/Staatliches-Regular.ttf)}
+@font-face{font-family:P;src:url(assets/fonts/PlayfairDisplay-Bold.ttf)}
+@font-face{font-family:R;src:url(assets/fonts/Montserrat-Medium.ttf)}
+*{box-sizing:border-box}body{margin:0;font:640 38px N;background:var(--bg);color:var(--ink)}
+main,section,.full{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden}
+section{opacity:0;background:var(--bg);padding:68px 105px 0}#start{opacity:1}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:110px/1.23 D,N;letter-spacing:-2px}h2{font-size:75px}h3{font-size:50px}
+em{font-style:normal;color:var(--accent)}b{font-family:M,N}small{font:560 29px N}
+.row,.bar,.brand{display:flex;align-items:center;gap:22px}.bar{justify-content:space-between}.brand{font:44px M;letter-spacing:-2px;gap:12px}.brand img{width:59px}
+.top{font:600 29px N;letter-spacing:1px}
+#cursor{width:60px;position:absolute;left:0;top:0;opacity:0;z-index:50;filter:drop-shadow(0 4px 7px #15142155)}
+.sub{position:absolute;bottom:32px;width:100%;text-align:center;opacity:0;z-index:99}
+.sub span{display:inline-block;color:white;background:#101319ed;border-radius:12px;padding:10px 34px 14px;font:630 43px N}
+#cta{font:36px M;gap:39px}#cta b{background:var(--accent);color:white;font:42px D,N;padding:21px 46px;border-radius:17px}
+:root{--bg:#f6f1e4;--ink:#113d30;--accent:#a44828}
+ .line{display:flex;align-items:center;justify-content:space-between;padding:26px 0;border-bottom:2px solid #8794a64a}
+ .pos{position:absolute}.mid{position:absolute;top:47%;left:50%;translate:-50% -50%;text-align:center;width:100%}
+ #end .brand{font-size:76px;justify-content:center}#end img{width:95px}#end h1{margin:50px 0 48px}
+ .tag{font:32px M,N;letter-spacing:2px}.cta{display:inline-block;padding:20px 42px;border-radius:60px;background:var(--ink);color:var(--bg);font:32px M,N}
+ 
+#start{background:#f5eedb}.seal{width:660px;height:660px;top:194px;right:142px;background:#ffba48;border-radius:50%;padding:68px}
+#start h1{margin:143px 0 53px;font-size:118px}.serif{font:58px P,N}
+#find,#mail{background:#103d32;color:#fcf4db}#find em,#mail em{color:#ffcf70}
+#find h2,#mail h2{margin:78px 0 56px}
+.query{display:flex;gap:30px;align-items:center;border-bottom:3px solid #ffcf70;padding-bottom:40px}
+.query span{border:2px solid #82ad93;border-radius:60px;padding:18px 32px;font:36px R,N}
+#find .line{padding:32px 0;font:42px R,N}.line small{font:32px N}
+#web{background:#d6e1cd}.paper{position:relative;background:#fffcf1;margin-top:45px;border-radius:18px;box-shadow:0 30px 50px #18422a18;padding:0 62px;height:698px;overflow:hidden}
+.url{font:30px R,N;border-bottom:2px solid #aec0ae;padding:20px 0}
+.nav{margin:24px 0 35px}.nav p{font:30px M,N}.ad{height:434px;background:#e9b452;padding:60px;font:91px/1.14 P;position:relative;overflow:hidden}
+.ad svg{position:absolute;right:0;bottom:0;width:780px;height:395px}
+#products{display:flex;gap:36px;position:absolute;top:214px;left:62px;width:1586px;background:#fffcf1;height:454px}
+.item{flex:1;text-align:center;background:#f7e2ae;padding:20px;font:35px M}.item svg{height:335px;display:block;margin-bottom:10px}
+#mail .line{font:49px R,N;padding:39px 10px}#mail small{width:410px}#mail p{font-size:32px;margin-top:44px}
+#source .paper{padding:10px 72px}#source h2{font:77px P;margin:55px 0 35px}#source p{font:47px/1.65 R,N}mark{background:#ffdb75;color:#113d30}#saved{margin-top:38px;padding:18px 35px;background:#dcead6;font-size:32px}
+#letter{background:#ffcc69}#letter .paper{padding:24px 85px}#letter h3{margin:46px 0}#letter p{font:52px/1.5 R}
+
+ #end .cta{background:transparent;color:var(--ink);font:38px M,N}
+ #end .cta b{padding:22px 38px;background:var(--accent);color:var(--bg);border-radius:18px;font:42px D,N}
+ .paperCard{background:white;color:#132c4e;box-shadow:0 16px 52px #12375418;border-radius:28px;padding:36px 45px}
+ 
+#target{background:#123e33;color:white}
+#target .person img{height:485px;width:485px;border-radius:50%;object-fit:cover;border:14px solid #f7d886}
+#target .bar.person{margin:128px auto;width:1490px}
+#target h1{font-size:92px;margin:36px 0}#target em{color:#ffcd6a}
+#find{background:linear-gradient(120deg,#e8f3eb,#f8f7ee);color:#113c32}
+#find h2{margin:46px 0 38px}#find h2 em{color:#01745e}
+#find .query{border:none;padding:0 0 28px}
+#find .query span{background:white;border-radius:16px}
+#find .query em,#client b,#mail p,#saved{display:inline-block;background:#106448;color:white;border-radius:16px;padding:19px 36px}
+#find .results{background:white;box-shadow:0 14px 60px #0f4e371a;padding:4px 48px;border-radius:25px}
+#find .line{padding:35px 5px}
+#find .line em{color:#00674e}
+#find .line:last-child{border:0}
+#products .item:first-child svg{height:260px;margin:58px 0 27px}
+#mail p{background:#ffcf70;color:#103d32}
+#client{background:#e7f3e9}#client h2{margin:60px 0 45px}
+#client .paperCard{padding:24px 64px;color:#113d30;font:40px R,N}
+#client .line{padding:23px 0}#client .bar{margin-top:28px}
+#client b{font:35px N}#client small{font:35px N}
+#source #saved{background:#196649;color:white;padding:17px 33px}
+#letter p{font-size:49px}
+
+</style></head><body><main id="film" data-composition-id="film" data-start="0" data-duration="78" data-width="1920" data-height="1080" data-fps="30">
+
+<section data-layout-allow-occlusion id="start"><div class="bar top"><div class="brand"></div><span>海外买家开发　 /　 演示示例　　 V010</span></div><div class="seal pos"><svg viewBox="0 0 400 510" width="100%" height="100%"><path d="M90 200Q-5 -120 310 100L320 200" fill="none" stroke="#173e31" stroke-width="12"/><path d="M92 195H308L326 424H74Z" fill="#ffda74" stroke="#173e31" stroke-width="12"/><path d="M200 236V384" stroke="#fff9db" stroke-width="44" stroke-linecap="round"/><path d="M40 198L146 96H254L360 198Z M65 420H335L348 479H52Z" fill="#173e31"/><path d="M94 195L308 420M306 195L92 420" stroke="#173e31" stroke-width="9"/><circle cx="200" cy="449" r="17" fill="#fac364"/></svg></div><h1>露营灯卖到英国<br><em>先给谁写信？</em></h1><div class="serif">Camping lights　 /　 UK</div></section>
+<section data-layout-allow-occlusion id="target"><div class="bar top"><div class="brand"></div><span>海外买家开发　 /　 演示示例　　 V010</span></div><div class="bar person"><img src="assets/buyer_rachel_tight.jpg"><div><small>目标买家　 /　 英国</small><h1>给户外用品店<br><em>供货的经销商</em></h1><div class="serif">Outdoor wholesaler</div></div></div></section><section data-layout-allow-occlusion id="find"><div class="bar top"><div class="brand"></div><span>海外买家开发　 /　 演示示例　　 V010</span></div><h2>寻找英国的<em>户外用品经销商</em></h2><div class="query"><span>英国　 UK</span><span>camping lights</span><span>wholesale</span><em>搜索买家　→</em></div>
+<div class="results"><div class="line"><b>Fell & Field</b><small>户外用品批发　 /　 英国</small><em>查看官网　↗</em></div><div class="line">North Trail<small>帐篷与装备　 /　 英国</small></div><div class="line">Oak Camp<small>露营用品零售　 /　 英国</small></div></div></section>
+<section data-layout-allow-occlusion id="web"><div class="bar top"><div class="brand"></div><span>海外买家开发　 /　 演示示例　　 V010</span></div><div class="paper"><div class="url">fellfield.example　 /　 Wholesale outdoor equipment</div><div class="nav bar"><div class="serif">Fell & Field</div><p>Products　　 Suppliers　　 Contact</p></div>
+<div data-layout-allow-occlusion data-layout-allow-overflow class="ad"><span data-layout-allow-occlusion>Tents &amp;<br>Backpacks</span><div style="position:absolute;inset:0;overflow:hidden"><svg viewBox="0 0 780 395"><path fill="#cb6e34" d="M0 395L355 0L780 395Z"/><path fill="#174634" d="M0 395L355 0L552 395Z"/><path fill="#ffdf97" d="M149 395L355 0L408 395Z"/><path fill="#0b2d27" d="M217 395L355 0L331 395Z"/></svg></div></div>
+<div id="products"><div class="item"><svg viewBox="0 0 400 510" width="100%" height="100%"><path d="M90 200Q-5 -120 310 100L320 200" fill="none" stroke="#173e31" stroke-width="12"/><path d="M92 195H308L326 424H74Z" fill="#ffda74" stroke="#173e31" stroke-width="12"/><path d="M200 236V384" stroke="#fff9db" stroke-width="44" stroke-linecap="round"/><path d="M40 198L146 96H254L360 198Z M65 420H335L348 479H52Z" fill="#173e31"/><path d="M94 195L308 420M306 195L92 420" stroke="#173e31" stroke-width="9"/><circle cx="200" cy="449" r="17" fill="#fac364"/></svg>Rechargeable Mini</div><div class="item" style="background:#cfddbb"><svg viewBox="0 0 400 510" width="100%" height="100%"><path d="M90 200Q-5 -120 310 100L320 200" fill="none" stroke="#173e31" stroke-width="12"/><path d="M92 195H308L326 424H74Z" fill="#ffda74" stroke="#173e31" stroke-width="12"/><path d="M200 236V384" stroke="#fff9db" stroke-width="44" stroke-linecap="round"/><path d="M40 198L146 96H254L360 198Z M65 420H335L348 479H52Z" fill="#173e31"/><path d="M94 195L308 420M306 195L92 420" stroke="#173e31" stroke-width="9"/><circle cx="200" cy="449" r="17" fill="#fac364"/></svg>Rechargeable Pro</div></div></div></section>
+<section data-layout-allow-occlusion id="mail"><div class="bar top"><div class="brand"></div><span>海外买家开发　 /　 演示示例　　 V010</span></div><h2>官网公开邮箱　<em>正在查找…</em></h2><div class="line">support@fellfield.example<small>Support　 /　 售后服务</small></div><div class="line"><em>buying@fellfield.example</em><small>Suppliers　 /　 供应商合作</small></div><p>打开来源网页　↗</p></section>
+<section data-layout-allow-occlusion id="source"><div class="bar top"><div class="brand"></div><span>海外买家开发　 /　 演示示例　　 V010</span></div><div class="paper"><div class="url">fellfield.example / suppliers</div><h2>Work with our buying team</h2><p>For new product submissions, please email<br><mark>buying@fellfield.example</mark> with your catalogue.</p><div id="saved">添加到客户档案　→</div></div></section>
+<section data-layout-allow-occlusion id="client"><div class="bar top"><div class="brand"></div><span>海外买家开发　 /　 演示示例　　 V010</span></div><h2>新建客户　 /　 <em>Fell & Field</em></h2><div class="paperCard"><div class="line"><small>客户类型</small>英国　·　户外用品批发</div><div class="line"><small>采购邮箱</small>buying@fellfield.example</div><div class="line"><small>来源网页</small>fellfield.example/suppliers</div><div class="bar"><small>跟进产品　 /　 充电露营灯</small><b>保存客户</b></div></div></section><section data-layout-allow-occlusion id="letter"><div class="bar top"><div class="brand"></div><span>海外买家开发　 /　 演示示例　　 V010</span></div><div class="paper"><div class="url">开发信草稿　　 To　 buying@fellfield.example</div><h3>Rechargeable camping lights</h3><p>Hi Fell & Field team,</p><p>I saw your two rechargeable camping lights.<br>Would a comparison sheet for our latest models<br>be useful?</p></div></section>
+<section data-layout-allow-occlusion id="end"><div class="mid"><div class="brand"></div><h1>找对买家，<em>写给采购。</em></h1><div class="cta"><b>预约演示　→</b>　 sailcrm.cn</div></div></section>
+<svg id="cursor" viewBox="0 0 58 65"><path d="M5 4L50 35 31 37 42 56 32 61 21 41 6 55Z" fill="#151820" stroke="white" stroke-width="4" stroke-linejoin="round"/></svg>
+<audio class="clip" id="voice0" data-start="0.320" data-duration="5.423" data-track-index="3" data-volume="1" src="assets/vo/fast0.wav" ></audio>
+<audio class="clip" id="voice1" data-start="6.063" data-duration="5.462" data-track-index="3" data-volume="1" src="assets/vo/fast1.wav" ></audio>
+<audio class="clip" id="voice2" data-start="11.845" data-duration="6.363" data-track-index="3" data-volume="1" src="assets/vo/fast2.wav" ></audio>
+<audio class="clip" id="voice3" data-start="18.529" data-duration="5.324" data-track-index="3" data-volume="1" src="assets/vo/fast3.wav" ></audio>
+<audio class="clip" id="voice4" data-start="24.173" data-duration="5.226" data-track-index="3" data-volume="1" src="assets/vo/fast4.wav" ></audio>
+<audio class="clip" id="voice5" data-start="29.718" data-duration="6.826" data-track-index="3" data-volume="1" src="assets/vo/fast5.wav" ></audio>
+<audio class="clip" id="voice6" data-start="36.864" data-duration="6.324" data-track-index="3" data-volume="1" src="assets/vo/fast6.wav" ></audio>
+<audio class="clip" id="voice7" data-start="43.508" data-duration="5.403" data-track-index="3" data-volume="1" src="assets/vo/fast7.wav" ></audio>
+<audio class="clip" id="voice8" data-start="49.231" data-duration="7.082" data-track-index="3" data-volume="1" src="assets/vo/fast8.wav" ></audio>
+<audio class="clip" id="voice9" data-start="56.633" data-duration="6.225" data-track-index="3" data-volume="1" src="assets/vo/fast9.wav" ></audio>
+<audio class="clip" id="voice10" data-start="63.178" data-duration="7.343" data-track-index="3" data-volume="1" src="assets/vo/fast10.wav" ></audio>
+<audio class="clip" id="voice11" data-start="70.841" data-duration="5.866" data-track-index="3" data-volume="1" src="assets/vo/fast11.wav" ></audio>
+<audio class="clip" id="music" data-start="0.000" data-duration="78.000" data-track-index="2" data-volume="0.106" src="assets/bgm/Luxury_Groove.mp3" data-fade-out="1.6"></audio>
+<audio class="clip" id="fx0" data-start="0.250" data-duration="0.480" data-track-index="4" data-volume="0.126" src="assets/sfx/pop.mp3" ></audio>
+<audio class="clip" id="fx1" data-start="6.100" data-duration="0.490" data-track-index="5" data-volume="0.126" src="assets/sfx/whoosh.mp3" ></audio>
+<audio class="clip" id="fx2" data-start="7.400" data-duration="0.480" data-track-index="6" data-volume="0.126" src="assets/sfx/pop.mp3" ></audio>
+<audio class="clip" id="fx3" data-start="11.840" data-duration="0.490" data-track-index="7" data-volume="0.126" src="assets/sfx/whoosh.mp3" ></audio>
+<audio class="clip" id="fx4" data-start="14.150" data-duration="0.300" data-track-index="8" data-volume="0.126" src="assets/sfx/click.mp3" ></audio>
+<audio class="clip" id="fx5" data-start="15.070" data-duration="0.720" data-track-index="9" data-volume="0.126" src="assets/sfx/typing.mp3" ></audio>
+<audio class="clip" id="fx6" data-start="16.100" data-duration="0.720" data-track-index="10" data-volume="0.126" src="assets/sfx/typing.mp3" ></audio>
+<audio class="clip" id="fx7" data-start="18.200" data-duration="0.300" data-track-index="4" data-volume="0.126" src="assets/sfx/click.mp3" ></audio>
+<audio class="clip" id="fx8" data-start="20.100" data-duration="0.480" data-track-index="5" data-volume="0.126" src="assets/sfx/pop.mp3" ></audio>
+<audio class="clip" id="fx9" data-start="22.480" data-duration="0.300" data-track-index="6" data-volume="0.126" src="assets/sfx/click.mp3" ></audio>
+<audio class="clip" id="fx10" data-start="30.300" data-duration="0.300" data-track-index="7" data-volume="0.126" src="assets/sfx/click.mp3" ></audio>
+<audio class="clip" id="fx11" data-start="32.550" data-duration="0.480" data-track-index="8" data-volume="0.126" src="assets/sfx/pop.mp3" ></audio>
+<audio class="clip" id="fx12" data-start="38.100" data-duration="0.490" data-track-index="9" data-volume="0.126" src="assets/sfx/whoosh.mp3" ></audio>
+<audio class="clip" id="fx13" data-start="43.210" data-duration="0.620" data-track-index="10" data-volume="0.126" src="assets/sfx/ping.mp3" ></audio>
+<audio class="clip" id="fx14" data-start="49.740" data-duration="0.300" data-track-index="4" data-volume="0.126" src="assets/sfx/click.mp3" ></audio>
+<audio class="clip" id="fx15" data-start="53.460" data-duration="0.480" data-track-index="5" data-volume="0.126" src="assets/sfx/pop.mp3" ></audio>
+<audio class="clip" id="fx16" data-start="56.830" data-duration="0.300" data-track-index="6" data-volume="0.126" src="assets/sfx/click.mp3" ></audio>
+<audio class="clip" id="fx17" data-start="59.050" data-duration="0.480" data-track-index="7" data-volume="0.126" src="assets/sfx/pop.mp3" ></audio>
+<audio class="clip" id="fx18" data-start="60.270" data-duration="0.480" data-track-index="8" data-volume="0.126" src="assets/sfx/pop.mp3" ></audio>
+<audio class="clip" id="fx19" data-start="62.040" data-duration="0.300" data-track-index="9" data-volume="0.126" src="assets/sfx/click.mp3" ></audio>
+<audio class="clip" id="fx20" data-start="62.190" data-duration="0.620" data-track-index="10" data-volume="0.126" src="assets/sfx/ping.mp3" ></audio>
+<audio class="clip" id="fx21" data-start="65.100" data-duration="0.720" data-track-index="4" data-volume="0.126" src="assets/sfx/typing.mp3" ></audio>
+<audio class="clip" id="fx22" data-start="70.900" data-duration="1.600" data-track-index="5" data-volume="0.126" src="assets/sfx/chime.mp3" ></audio>
+<div class="sub" data-a="0.320" data-b="3.612"><span>你是做露营灯的，准备开发英国市场</span></div>
+<div class="sub" data-a="3.612" data-b="5.743"><span>第一封开发信，发给谁？</span></div>
+<div class="sub" data-a="6.063" data-b="7.649"><span>咱们先找一类买家</span></div>
+<div class="sub" data-a="7.649" data-b="8.882"><span>自己不生产灯</span></div>
+<div class="sub" data-a="8.882" data-b="11.525"><span>专门给户外用品店供货的经销商</span></div>
+<div class="sub" data-a="11.845" data-b="15.109"><span>在 SailAI 里，把地区选成英国</span></div>
+<div class="sub" data-a="15.109" data-b="18.209"><span>再输入露营灯和批发，这两个英文关键词</span></div>
+<div class="sub" data-a="18.529" data-b="19.814"><span>出来几家公司</span></div>
+<div class="sub" data-a="19.814" data-b="22.568"><span>第一家做户外用品批发，点进去</span></div>
+<div class="sub" data-a="22.568" data-b="23.853"><span>看看它的官网</span></div>
+<div class="sub" data-a="24.173" data-b="27.791"><span>首页上，帐篷、背包，倒是摆了一大排</span></div>
+<div class="sub" data-a="27.791" data-b="29.398"><span>怎么没看见灯呢？</span></div>
+<div class="sub" data-a="29.718" data-b="32.705"><span>点开产品目录，找到营地照明</span></div>
+<div class="sub" data-a="32.705" data-b="36.544"><span>你看，这两款，都是可以充电的露营灯</span></div>
+<div class="sub" data-a="36.864" data-b="38.166"><span>这家值得跟进</span></div>
+<div class="sub" data-a="38.166" data-b="41.700"><span>接下来，让系统从买家官网的公开页面里</span></div>
+<div class="sub" data-a="41.700" data-b="43.188"><span>找一找联系邮箱</span></div>
+<div class="sub" data-a="43.508" data-b="44.588"><span>找到了两个</span></div>
+<div class="sub" data-a="44.588" data-b="47.110"><span>第一个是处理售后的，第二个</span></div>
+<div class="sub" data-a="47.110" data-b="48.911"><span>来自供应商合作页面</span></div>
+<div class="sub" data-a="49.231" data-b="51.654"><span>点开来源网址，核对这句话</span></div>
+<div class="sub" data-a="51.654" data-b="54.449"><span>采购团队写明了，新产品的资料</span></div>
+<div class="sub" data-a="54.449" data-b="56.313"><span>请发到下面这个邮箱</span></div>
+<div class="sub" data-a="56.633" data-b="58.897"><span>把这家公司存进客户档案</span></div>
+<div class="sub" data-a="58.897" data-b="61.538"><span>采购邮箱和刚才核对过的网址</span></div>
+<div class="sub" data-a="61.538" data-b="62.858"><span>也一起记下来</span></div>
+<div class="sub" data-a="63.178" data-b="65.740"><span>现在，第一封信就知道怎么写了</span></div>
+<div class="sub" data-a="65.740" data-b="68.130"><span>看到你们在卖两款充电露营灯</span></div>
+<div class="sub" data-a="68.130" data-b="70.521"><span>需要一份新款的规格对比表吗？</span></div>
+<div class="sub" data-a="70.841" data-b="73.152"><span>SailAI 海外获客</span></div>
+<div class="sub" data-a="73.152" data-b="76.707"><span>从买家的产品目录里，找到第一封信的话题</span></div>
+</main>
+<script>
+const tl=gsap.timeline({paused:true}),$=s=>document.querySelector(s),all=s=>document.querySelectorAll(s),fx=SailMotionKit.transitions,t=[0.32, 6.063, 11.845, 18.529, 24.173, 29.718, 36.864, 43.508, 49.231, 56.633, 63.178, 70.841]
+all('.brand').forEach(e=>e.innerHTML='<img src="assets/sailcrm-128.png">SailAI')
+all('.sub').forEach(e=>tl.set(e,{opacity:1},+e.dataset.a).set(e,{opacity:0},+e.dataset.b))
+function up(s,a,d=.53){tl.from(s,{opacity:0,y:44,duration:d,ease:'power3.out',stagger:.14},a)}
+function pop(s,a){tl.from(s,{scale:.75,opacity:0,duration:.44,ease:'back.out(1.35)'},a)}
+function off(s,a){tl.to(s,{opacity:0,y:-29,duration:.27},a)}
+function pulse(s,a){tl.to(s,{scale:1.065,yoyo:true,repeat:1,duration:.29},a)}
+function txt(s,str,a){tl.set(s,{textContent:str},a)}
+function reveal(s,a,dir='left'){const opts={at:a-.44,duration:.91,direction:dir,ease:'power3.inOut'}
+ if(dir==='iris')fx.radialIris(tl,$(s),{...opts,cx:54,cy:47})
+ else if(dir==='split')fx.verticalSplitReveal(tl,$(s),opts)
+ else if(dir==='fade')tl.to(s,{opacity:1,duration:.64},a-.32)
+ else fx.wipeReveal(tl,$(s),opts)}
+function click(x,y,a){
+tl.fromTo('#cursor',{x:x+99,y:y+87,opacity:0},{x,y,opacity:1,duration:.47,ease:'power2.out',immediateRender:false},a-.49)
+.to('#cursor',{scale:.74,duration:.105,yoyo:true,repeat:1},a-.1)
+.to('#cursor',{opacity:0,duration:.21},a+.15)}
+
+tl.from('.seal',{rotation:-45,scale:.25,duration:.95,ease:'back.out(1.2)'},0).to('.seal svg',{rotation:9,transformOrigin:'50% 5%',duration:1.2,repeat:3,yoyo:true,ease:'sine.inOut'},.4)
+up('#start h1',.2);up('#start .serif',1.6)
+reveal('#target',6.09,'iris');pop('#target .person img',6.45);up('#target small,#target h1',7.18);up('#target .serif',9.36)
+reveal('#find',11.85,'up');up('#find h2',12.18);up('.query span:first-child',13.3);click(306,355,14.15)
+up('.query span:nth-child(2)',15.07);up('.query span:nth-child(3)',16.04);up('.query em',16.91)
+click(1244,361,18.2);up('#find .results',18.45);up('#find .line',18.64)
+tl.to('#find .line:first-child',{backgroundColor:'#d8f5e9',duration:.4},20.05);pulse('#find .line em',21.23);click(1642,505,22.48)
+reveal('#web',22.93,'left');up('#web .paper',23.1);tl.from('.ad svg',{x:400,duration:1,ease:'power3.out'},24.15)
+tl.to('.ad svg',{scale:1.08,duration:4.2},25.3)
+click(1258,312,30.3);txt('#web .url','fellfield.example　 /　 Products　 /　 Camp lighting',30.52)
+tl.from('#products',{yPercent:115,duration:.6,ease:'power3.inOut'},30.6);up('.item',31);tl.from('.item svg',{scale:.8,stagger:.38,duration:.8},32.55)
+reveal('#mail',38.05,'up');up('#mail h2',38.5);txt('#mail h2 em','正在核对来源…',40.6);txt('#mail h2 em','2 个结果',43.15);up('#mail .line',43.22)
+tl.to('#mail .line:nth-of-type(2)',{opacity:.44,duration:.5},45.25);pulse('#mail .line em',47.04);up('#mail p',47.6);click(340,714,49.74)
+reveal('#source',50.06,'right');up('#source h2,#source p',50.4);tl.from('mark',{backgroundColor:'transparent',duration:.57},53.46);up('#saved',55.09);click(469,697,56.83)
+reveal('#client',57.17,'up');up('#client h2,#client .paperCard',57.45);all('#client .line').forEach((e,i)=>up(e,[58.13,59.05,60.27][i]));up('#client .paperCard .bar',61.04);click(1643,758,62.04);txt('#client b','已保存',62.12)
+reveal('#letter',63.25,'up');up('#letter h3',63.76);up('#letter p',65);tl.to('#letter .paper',{scale:1.035,duration:4},66)
+
+reveal('#end',t[11],'iris');up('#end .brand,#end h1',t[11]+.24);pop('.cta',t[11]+2.65);tl.to('#end .mid',{scale:1.035,duration:4},t[11]+.4)
+
+window.__timelines={film:tl}
+</script></body></html>

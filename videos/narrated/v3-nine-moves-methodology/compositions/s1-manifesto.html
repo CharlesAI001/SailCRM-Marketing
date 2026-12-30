@@ -1,0 +1,439 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/NotoSansSC-VF.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "DingTalkJinBuTi";
+      src: url("assets/fonts/DingTalk-JinBuTi.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "MontserratCustom";
+      src: url("assets/fonts/Montserrat-ExtraBold.ttf") format("truetype");
+      font-weight: 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #06132c;
+      font-family: "Noto Sans SC", sans-serif;
+      color: #ffffff;
+    }
+
+    /* High-Voltage Split-Screen Tactical Arena Background (0% Stock Video, 0% V1 Overlap!) */
+    .s1-split-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(640px 540px at 24% 54%, rgba(239, 68, 68, 0.16) 0%, transparent 72%),
+        radial-gradient(680px 540px at 76% 54%, rgba(37, 99, 235, 0.28) 0%, transparent 72%),
+        #06132c;
+      pointer-events: none;
+    }
+    .s1-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+      background-size: 56px 56px;
+      pointer-events: none;
+    }
+
+    /* Top Live Incoming German RFQ Challenge Banner */
+    .s1-header {
+      position: absolute;
+      left: 96px;
+      right: 96px;
+      top: 46px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      z-index: 15;
+    }
+    #s1-rfq-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      padding: 8px 28px;
+      border-radius: 999px;
+      background: rgba(15, 32, 68, 0.95);
+      border: 1.5px solid #38bdf8;
+      font-size: 29px;
+      font-weight: 800;
+      color: #e0f2fe;
+      white-space: nowrap;
+    }
+    #s1-rfq-pill b {
+      color: #f87171;
+    }
+    #s1-main-title {
+      font-size: 54px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    #s1-main-title .red { color: #f87171; }
+    #s1-main-title .cy { color: #38bdf8; }
+
+    /* Left vs Right Split-Screen Negotiation Duel Arena */
+    .s1-duel-grid {
+      position: absolute;
+      left: 96px;
+      right: 96px;
+      top: 194px;
+      height: 676px;
+      display: grid;
+      grid-template-columns: 1fr 78px 1fr;
+      align-items: stretch;
+      z-index: 14;
+    }
+    .s1-vs-col {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .s1-vs-line {
+      position: absolute;
+      top: 24px;
+      bottom: 24px;
+      width: 2px;
+      background: linear-gradient(180deg, transparent, rgba(148, 163, 184, 0.35), transparent);
+    }
+    .s1-vs-badge {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: #0b1e42;
+      border: 2px solid #60a5fa;
+      display: grid;
+      place-items: center;
+      font-family: "DingTalkJinBuTi", sans-serif;
+      font-size: 30px;
+      color: #ffffff;
+      box-shadow: 0 12px 28px rgba(2, 6, 23, 0.8);
+    }
+
+    .s1-pane {
+      border-radius: 28px;
+      padding: 26px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s1-pane-bad {
+      background: linear-gradient(165deg, rgba(36, 14, 26, 0.96) 0%, rgba(15, 12, 24, 0.98) 100%);
+      border: 2px solid rgba(248, 113, 113, 0.55);
+      box-shadow: 0 32px 72px -18px rgba(2, 6, 23, 0.9);
+    }
+    .s1-pane-good {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(165deg, rgba(14, 38, 84, 0.96) 0%, rgba(8, 22, 50, 0.98) 100%);
+      border: 2px solid #38bdf8;
+      box-shadow: 0 32px 72px -18px rgba(37, 99, 235, 0.42);
+    }
+    #s1-good-sheen {
+      position: absolute;
+      top: -20%;
+      bottom: -20%;
+      left: -180px;
+      width: 150px;
+      background: linear-gradient(105deg, transparent 0%, rgba(125, 211, 252, 0.18) 50%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .s1-p-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      border-bottom: 1.5px solid rgba(148, 163, 184, 0.18);
+    }
+    .s1-p-who {
+      font-size: 34px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .s1-pane-bad .s1-p-who { color: #fecaca; }
+    .s1-pane-good .s1-p-who { color: #e0f2fe; }
+
+    .s1-p-pill-bad {
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: rgba(153, 27, 27, 0.9);
+      border: 1.5px solid #f87171;
+      font-size: 29px;
+      font-weight: 800;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .s1-p-pill-good {
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: rgba(6, 78, 59, 0.92);
+      border: 1.5px solid #34d399;
+      font-size: 29px;
+      font-weight: 800;
+      color: #d1fae5;
+      white-space: nowrap;
+    }
+
+    .s1-rounds {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .s1-rbox {
+      padding: 16px 22px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .s1-rbox-bad {
+      background: rgba(24, 15, 28, 0.94);
+      border: 1.5px solid rgba(248, 113, 113, 0.34);
+    }
+    .s1-rbox-good {
+      background: rgba(12, 30, 66, 0.94);
+      border: 1.5px solid rgba(56, 189, 248, 0.36);
+    }
+    .s1-rb-txt {
+      font-size: 30px;
+      font-weight: 800;
+      color: #f8fafc;
+      white-space: nowrap;
+    }
+    .s1-rb-tag-bad {
+      font-size: 29px;
+      font-weight: 800;
+      color: #fca5a5;
+      white-space: nowrap;
+    }
+    .s1-rb-tag-good {
+      font-size: 29px;
+      font-weight: 800;
+      color: #6ee7b7;
+      white-space: nowrap;
+    }
+
+    /* Bottom Live Profit Scorecards inside Each Split Screen */
+    .s1-score-bad {
+      padding: 18px 24px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 100%);
+      border: 2px solid #fca5a5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s1-score-good {
+      padding: 18px 24px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+      border: 2px solid #6ee7b7;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s1-sc-lbl {
+      font-size: 30px;
+      font-weight: 900;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .s1-sc-val {
+      font-family: "DingTalkJinBuTi", "MontserratCustom", sans-serif;
+      font-size: 35px;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    /* Bottom Full-Width Executive Thesis Bar */
+    #s1-thesis-bar {
+      position: absolute;
+      left: 96px;
+      right: 96px;
+      bottom: 42px;
+      height: 104px;
+      border-radius: 24px;
+      padding: 0 38px;
+      background: linear-gradient(90deg, #0d2554 0%, #1d4ed8 100%);
+      border: 2px solid #7dd3fc;
+      box-shadow: 0 26px 60px -14px rgba(2, 6, 23, 0.95);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 20;
+    }
+    .s1-tb-txt {
+      font-size: 37px;
+      font-weight: 900;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .s1-tb-txt span {
+      color: #fde047;
+    }
+    .s1-tb-cta {
+      padding: 10px 24px;
+      border-radius: 999px;
+      background: rgba(6, 19, 44, 0.88);
+      border: 1.5px solid #bae6fd;
+      font-size: 29px;
+      font-weight: 800;
+      color: #e0f2fe;
+      white-space: nowrap;
+    }
+
+    /* Circular Tactical Portal into Act 2 */
+    #s1-portal {
+      position: absolute;
+      inset: 0;
+      background: #06132c;
+      z-index: 40;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s1-manifesto" data-start="0" data-duration="17.24" data-width="1920" data-height="1080">
+    <div class="s1-split-bg" data-layout-ignore></div>
+    <div class="s1-grid" data-layout-ignore></div>
+
+    <div id="s1-stage" data-hold>
+      <div class="s1-header">
+        <div id="s1-rfq-pill">
+          <span>德国 €168,000 询盘发难：</span>
+          <b>“比同行贵 12%，直接降价 10% 才签！”</b>
+        </div>
+        <div id="s1-main-title">
+          同一封砍价询盘 · <span class="red">散养新人</span>与<span class="cy">九招体系</span>天壤之别
+        </div>
+      </div>
+
+      <div class="s1-duel-grid">
+        <!-- Left Screen: Free-Range Rookie -->
+        <div id="s1-pane-bad" class="s1-pane s1-pane-bad">
+          <div class="s1-p-head">
+            <span class="s1-p-who">散养新人 · 凭本能秒回</span>
+            <span class="s1-p-pill-bad">传统记账 CRM</span>
+          </div>
+
+          <div class="s1-rounds">
+            <div id="s1-b1" class="s1-rbox s1-rbox-bad">
+              <span class="s1-rb-txt">3 秒裸甩底价表</span>
+              <span class="s1-rb-tag-bad">✕ 底牌秒漏</span>
+            </div>
+            <div id="s1-b2" class="s1-rbox s1-rbox-bad">
+              <span class="s1-rb-txt">一砍就跪求老板降 10%</span>
+              <span class="s1-rb-tag-bad">✕ 白送 €16,800</span>
+            </div>
+            <div id="s1-b3" class="s1-rbox s1-rbox-bad">
+              <span class="s1-rb-txt">连催 “Any update?”</span>
+              <span class="s1-rb-tag-bad">✕ 已读不回</span>
+            </div>
+          </div>
+
+          <div id="s1-sc-bad" class="s1-score-bad">
+            <span class="s1-sc-lbl">结局：大单聊死</span>
+            <span class="s1-sc-val">毛利 0% · 丢单</span>
+          </div>
+        </div>
+
+        <div class="s1-vs-col" data-layout-ignore>
+          <div class="s1-vs-line"></div>
+          <div id="s1-vs-badge" class="s1-vs-badge">VS</div>
+        </div>
+
+        <!-- Right Screen: SailAI Nine-Moves Coach -->
+        <div id="s1-pane-good" class="s1-pane s1-pane-good">
+          <div id="s1-good-sheen" data-layout-ignore></div>
+          <div class="s1-p-head">
+            <span class="s1-p-who">销冠打法 · 九招实时控盘</span>
+            <span class="s1-p-pill-good">SailAI 教练</span>
+          </div>
+
+          <div class="s1-rounds">
+            <div id="s1-g1" class="s1-rbox s1-rbox-good">
+              <span class="s1-rb-txt">先锁 400V 欧标联锁避坑</span>
+              <span class="s1-rb-tag-good">✓ 套出真预算</span>
+            </div>
+            <div id="s1-g2" class="s1-rbox s1-rbox-good">
+              <span class="s1-rb-txt">±0.02mm 设标 + 预付换返利</span>
+              <span class="s1-rb-tag-good">✓ 0 元裸降</span>
+            </div>
+            <div id="s1-g3" class="s1-rbox s1-rbox-good">
+              <span class="s1-rb-txt">递交 1 页良率 ROI 过会表</span>
+              <span class="s1-rb-tag-good">✓ 当场签 PO</span>
+            </div>
+          </div>
+
+          <div id="s1-sc-good" class="s1-score-good">
+            <span class="s1-sc-lbl">结局：原价成交</span>
+            <span class="s1-sc-val">€168,000 · 34.2% 毛利</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="s1-thesis-bar">
+        <div class="s1-tb-txt">传统 CRM 只存聊天 · <span>SailAI 把销冠九招装进系统！</span></div>
+        <div class="s1-tb-cta">揭秘九招引擎 →</div>
+      </div>
+    </div>
+
+    <div id="s1-portal" data-layout-ignore data-layout-allow-occlusion></div>
+  </div>
+
+  <script>
+    // Frame 0 is already a rich split-screen poster with Round 1 pre-loaded!
+    gsap.set(["#s1-b2", "#s1-g2", "#s1-b3", "#s1-g3"], { autoAlpha: 0, y: 20 });
+    gsap.set(["#s1-sc-bad", "#s1-sc-good"], { autoAlpha: 0, scale: 0.94 });
+    gsap.set("#s1-thesis-bar", { autoAlpha: 0, y: 26 });
+    gsap.set("#s1-good-sheen", { x: 0 });
+    gsap.set("#s1-portal", { autoAlpha: 0, clipPath: "circle(0% at 50% 50%)" });
+
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s1-pane-bad", { x: -24, opacity: 1 }, { x: 0, opacity: 1, duration: 0.28, ease: "expo.out" }, 0);
+    tl.fromTo("#s1-pane-good", { x: 24, opacity: 1 }, { x: 0, opacity: 1, duration: 0.28, ease: "expo.out" }, 0);
+    tl.fromTo(["#s1-b1", "#s1-g1"], { y: 8, opacity: 1 }, { y: 0, opacity: 1, duration: 0.26, ease: "expo.out" }, 0);
+
+    // Rounds 2 & 3 land head-to-head on spoken VO phrases (2.65s, 4.65s)
+    tl.fromTo(["#s1-b2", "#s1-g2"], { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.32, stagger: 0.08, ease: "expo.out", immediateRender: false }, 2.65);
+    tl.fromTo(["#s1-b3", "#s1-g3"], { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.32, stagger: 0.08, ease: "expo.out", immediateRender: false }, 4.65);
+
+    // Scorecards slam at 6.80s right as rookie VO lands "直到丢单"
+    tl.fromTo(["#s1-sc-bad", "#s1-sc-good"], { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.34, stagger: 0.08, ease: "back.out(1.55)", immediateRender: false }, 6.80);
+
+    // Thesis Banner locks dead still at 10.60s -> 16.88s while continuous subtle sheen glides across right winner card
+    tl.fromTo("#s1-thesis-bar", { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 0.36, ease: "expo.out", immediateRender: false }, 10.60);
+    tl.fromTo("#s1-good-sheen", { x: 0 }, { x: 1180, duration: 7.4, ease: "none", immediateRender: false }, 9.20);
+
+    // Clean Circular Tactical Portal opens from VS badge into Act 2 (16.88s -> 17.24s)
+    tl.set("#s1-portal", { autoAlpha: 1 }, 16.88);
+    tl.fromTo(
+      "#s1-portal",
+      { clipPath: "circle(0% at 50% 52%)" },
+      { clipPath: "circle(150% at 50% 52%)", duration: 0.36, ease: "power3.in", immediateRender: false },
+      16.88,
+    );
+
+    window.__timelines["s1-manifesto"] = tl;
+  </script>
+</template>

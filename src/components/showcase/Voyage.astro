@@ -1,0 +1,805 @@
+---
+import GlassBadgeIcon from '../marketing/GlassBadgeIcon.astro';
+interface Stage {
+  num: string;
+  short: string;
+  title: string;
+  tag: string;
+  essence: string;
+  href: string;
+  icon: string;
+}
+
+const stages: Stage[] = [
+  {
+    num: '01',
+    short: '获客与沟通',
+    title: 'AI 买家背调',
+    tag: '买家背调',
+    essence: '找不到采购负责人？AI 帮你挖出关键联系人',
+    href: '/marketing-system/#buyer-radar',
+    icon: 'radar',
+  },
+  {
+    num: '02',
+    short: '客户与谈单',
+    title: 'AI 谈单教练',
+    tag: '谈单指导',
+    essence: '用体系化的营销方案，帮团队培养更多销冠',
+    href: '/marketing-system/#nine-moves',
+    icon: 'coach',
+  },
+  {
+    num: '03',
+    short: '报价与订单',
+    title: 'AI 智能报价',
+    tag: '智能报价',
+    essence: '还在手动做报价单？聊天记录直接生成英文 PI',
+    href: '/product/quotation/',
+    icon: 'pi',
+  },
+  {
+    num: '04',
+    short: '采购与生产',
+    title: 'AI 交期预警',
+    tag: '交期预警',
+    essence: '别等客户催货，才发现工厂要延期',
+    href: '/product/quotation/#bidir-secret',
+    icon: 'schedule',
+  },
+  {
+    num: '05',
+    short: '单证与出运',
+    title: 'AI 智能审单',
+    tag: '单证核验',
+    essence: '一个单证错误就可能影响收款，AI 提前排查',
+    href: '/product/delivery/',
+    icon: 'shield-doc',
+  },
+  {
+    num: '06',
+    short: '财务与分析',
+    title: 'AI 回款核销',
+    tag: '回款核销',
+    essence: '收到货款对不上订单？AI 自动匹配核销',
+    href: '/product/insights/',
+    icon: 'reconcile',
+  },
+];
+
+import { route, position } from './voyage-path';
+const initial = 2;
+const progress = (initial + 0.5) / stages.length;
+const start = position(progress);
+// Sample the route at different depths so the swells follow its slope.
+function swell(depth: number, phase: number) {
+  const points = Array.from({ length: 51 }, (_, i) => {
+    const x = i * 16 - 40;
+    const a = x / 55 + phase;
+    const y =
+      position(x / 720).y +
+      depth +
+      Math.sin(a) * (2 + depth * 0.045) +
+      Math.sin(a * 1.68 + phase) * depth * 0.024;
+    return [x, Number(y.toFixed(2))];
+  });
+  let path = 'M' + points[0];
+  for (let i = 1; i < points.length - 1; i++) {
+    const [x, y] = points[i];
+    path += ` Q${x} ${y} ${x + 8} ${((y + points[i + 1][1]) / 2).toFixed(2)}`;
+  }
+  return path;
+}
+const waves = [9, 17, 28, 43, 59, 80, 105, 133, 164, 201].map((depth, i) => swell(depth, i * 2.4));
+---
+
+<div class="ai-stage" data-voyage role="region" aria-label="外贸业务全流程">
+  <div class="voyage">
+    <div class="heading">
+      <a href="/ai/" aria-label="SailAI 智能提效">
+        <img width="90" src="/images/brand/sailai-suffix-horizontal.svg?v=2" alt="SailAI" />
+      </a>
+      外贸业务全流程
+    </div>
+    <div class="chart">
+      <svg class="ocean" viewBox="0 0 720 300" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="voyage-water" x2="0" y2="1">
+            <stop stop-color="#629fec" stop-opacity=".6" />
+            <stop offset=".48" stop-color="#85caff" stop-opacity=".32" />
+            <stop offset="1" stop-color="#a6dcff" stop-opacity=".04" />
+          </linearGradient>
+          <linearGradient id="swell-light" x2="1" y2=".23">
+            <stop stop-color="#fff" stop-opacity=".05" />
+            <stop offset=".32" stop-color="white" stop-opacity=".8" />
+            <stop offset=".65" stop-color="#eefcff" stop-opacity=".15" />
+            <stop offset=".89" stop-color="white" stop-opacity=".64" />
+            <stop offset="1" stop-color="white" stop-opacity=".12" />
+          </linearGradient>
+          <clipPath id="water-boundary">
+            <path d={route + ' V300 H0Z'} />
+          </clipPath>
+          <linearGradient id="voyage-line">
+            <stop stop-color="#56cfff" />
+            <stop offset=".6" stop-color="#246dff" />
+            <stop offset="1" stop-color="#4847fa" />
+          </linearGradient>
+          <clipPath id="voyage-clip">
+            <rect data-progress width={start.x} height="300" />
+          </clipPath>
+        </defs>
+        <g class="flock" aria-hidden="true">
+          {[
+            [371, 25, 1, -9],
+            [424, 45, 0.67, 7],
+            [468, 16, 0.53, -14],
+          ].map(([x, y, size, angle], i) => (
+            <g
+              transform={`translate(${x} ${y}) scale(${size}) rotate(${angle})`}
+              opacity={0.81 - i * 0.13}
+            >
+              <g
+                class="gull"
+                style={`--flight:${11 + i * 2}s;--beat:${4.8 + i * 0.66}s;--delay:${-2.3 * i}s`}
+              >
+                <path
+                  class="far"
+                  fill="#7294bf"
+                  d="M0 1 Q5 -10 13 -10 L22 -9 Q11 -9 8 -4 Q5 1 0 2Z"
+                />
+                <path fill="#668ab8" d="M-6 2 Q-2 1 0 -1 L5 -1 L8 0 L4 .4 Q1 3 -3 2.5Z" />
+                <path
+                  class="near"
+                  fill="#4d78ad"
+                  d="M2 1 Q-3 -9 -12 -7 L-23 -4 Q-12 -5 -9 -4 Q-4 -3 -2 2Z"
+                />
+              </g>
+            </g>
+          ))}
+        </g>
+        <g clip-path="url(#water-boundary)">
+          <rect width="720" height="300" fill="url(#voyage-water)" />
+          {waves.map((d, i) => (
+            <g class="swell" style={`--period:${7 + i * 0.86}s;--phase:${-i * 3.71}s`}>
+              <path
+                d={d + ' V320 H-40Z'}
+                fill={i % 2 ? '#519ae9' : '#fff'}
+                opacity={i % 2 ? 0.046 : 0.16}
+              />
+              <path d={d} fill="none" stroke="url(#swell-light)" stroke-width={1 + i * 0.08} />
+              <path
+                class="glint"
+                d={d}
+                fill="none"
+                stroke="white"
+                stroke-opacity={0.72 - i * 0.055}
+                stroke-linecap="round"
+                stroke-dasharray="11 76 2 5 5 124 24 58 3 92"
+              />
+            </g>
+          ))}
+        </g>
+        <path d={route} fill="none" stroke="white" stroke-width="5" />
+        <path
+          d={route}
+          fill="none"
+          stroke="#80a9eb"
+          stroke-width="2"
+          stroke-dasharray="3 7"
+          stroke-linecap="round"
+        />
+        <g data-trail clip-path="url(#voyage-clip)" fill="none">
+          <path d={route} stroke="#438aff" stroke-opacity=".16" stroke-width="12" />
+          <path d={route} stroke="url(#voyage-line)" stroke-width="4" />
+          <path
+            class="current"
+            d={route}
+            stroke="#fff"
+            stroke-width="2"
+            stroke-dasharray="14 146"
+            stroke-linecap="round"
+          />
+        </g>
+        {stages.map((_, i) => {
+          const { x, y } = position((i + 0.5) / stages.length);
+          return (
+            <circle
+              cx={x}
+              cy={y}
+              r="6"
+              fill={i <= initial ? '#225fff' : '#92b9f8'}
+              stroke="white"
+              stroke-width="3"
+            />
+          );
+        })}
+      </svg>
+      <div
+        class="sail"
+        aria-hidden="true"
+        style={`left:${start.x / 7.2}%;--height:${start.y / 3}cqw`}
+      >
+        <img src="/images/brand/sailai-mark.svg?v=2" alt="" />
+      </div>
+      <div class="ports">
+        {stages.map((s, i) => {
+          const { x, y } = position((i + 0.5) / stages.length);
+          return (
+            <button
+              type="button"
+              class="port"
+              style={`--x:${x / 7.2}%;--y:${y / 3}%;--lift:${i === initial ? 1 : 0}`}
+              aria-pressed={i === initial}
+              data-title={s.title}
+              data-description={s.essence}
+              data-href={s.href}
+              data-number={s.num}
+            >
+              <GlassBadgeIcon name={s.icon} />
+              <strong>{s.short}</strong>
+              <small>{s.tag}</small>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+    <div class="details">
+      <span class="count">
+        <b>{stages[initial].num}</b> / 06
+      </span>
+      <a href={stages[initial].href}>
+        <strong>
+          <span class="stage-title">{stages[initial].title}</span> <span aria-hidden="true">↗</span>
+        </strong>
+        <span class="description">{stages[initial].essence}</span>
+      </a>
+      {['上一环节', '下一环节'].map((label, i) => (
+        <button class="step" type="button" aria-label={label}>
+          <svg
+            viewBox="0 0 24 24"
+            width="19"
+            height="19"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d={i ? 'M4 12h16m-7-7 7 7-7 7' : 'M20 12H4m7-7-7 7 7 7'} />
+          </svg>
+        </button>
+      ))}
+    </div>
+  </div>
+</div>
+<style>
+  .ai-stage {
+    width: 100%;
+    min-width: 0;
+    max-width: 760px;
+    margin-inline: auto;
+    container-type: inline-size;
+  }
+  .voyage {
+    position: relative;
+    overflow: hidden;
+    color: #102746;
+    border-radius: 30px;
+    border: 1px solid rgb(255 255 255 / 28%);
+    border-top-color: rgb(255 255 255 / 44%);
+    border-left-color: rgb(255 255 255 / 38%);
+    background:
+      linear-gradient(
+        126deg,
+        transparent 23%,
+        #ffffff14 23.3%,
+        transparent 43%,
+        transparent 76%,
+        #ffffff12
+      ),
+      linear-gradient(119deg, #ffffffce, #ffffff88 12%, #f6fcff68 37%, #e3f1ff50 68%, #ffffff82);
+    -webkit-backdrop-filter: blur(16px) saturate(1.25);
+    backdrop-filter: blur(16px) saturate(1.25);
+  }
+  .heading,
+  .details,
+  .details a,
+  .count {
+    display: flex;
+    align-items: center;
+  }
+  .heading {
+    gap: 2cqw;
+    font-weight: 700;
+    font-size: clamp(15px, 2.25cqw, 19px);
+    padding: 2.6cqw 3.5cqw 0;
+  }
+  .heading a {
+    padding-right: 2cqw;
+    border-right: 1px solid #8aabcf8c;
+  }
+  .heading img {
+    display: block;
+    width: 12cqw;
+  }
+  .heading {
+    min-height: calc(2.6cqw + 36px);
+  }
+  .voyage .step {
+    width: 36px;
+    height: 36px;
+    color: #194dad;
+    border-radius: 50%;
+    background: #ffffff70;
+    border: 1px solid #ffffff80;
+    display: grid;
+    place-items: center;
+    flex: none;
+  }
+  .voyage .step:hover {
+    color: white;
+    background: #2364fa;
+  }
+  .voyage :focus-visible {
+    outline: 2px solid #1254fc;
+    outline-offset: 2px;
+  }
+  .chart {
+    position: relative;
+    aspect-ratio: 720/300;
+  }
+  .ocean,
+  .ports {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .ocean {
+    -webkit-mask-image: linear-gradient(black 78%, transparent);
+    mask-image: linear-gradient(black 78%, transparent);
+  }
+  .ocean circle {
+    transition: fill 0.35s;
+  }
+  .gull {
+    animation: glide var(--flight) ease-in-out var(--delay) infinite alternate;
+  }
+  .near,
+  .far {
+    animation: wing var(--beat) ease-in-out var(--delay) infinite;
+  }
+  .far {
+    animation-name: far-wing;
+  }
+  @keyframes glide {
+    from {
+      transform: translate(-13px, 3px) rotate(-5deg);
+    }
+    55% {
+      transform: translate(7px, -5px) rotate(3deg);
+    }
+    to {
+      transform: translate(25px, 2px) rotate(-3deg);
+    }
+  }
+  @keyframes wing {
+    0%,
+    43%,
+    86%,
+    100% {
+      transform: rotate(0);
+    }
+    51%,
+    71% {
+      transform: rotate(14deg);
+    }
+    61%,
+    80% {
+      transform: rotate(-21deg);
+    }
+  }
+  @keyframes far-wing {
+    0%,
+    43%,
+    86%,
+    100% {
+      transform: rotate(0);
+    }
+    51%,
+    71% {
+      transform: rotate(-12deg);
+    }
+    61%,
+    80% {
+      transform: rotate(24deg);
+    }
+  }
+  .swell {
+    animation: swell var(--period) ease-in-out var(--phase) infinite alternate;
+  }
+  @keyframes swell {
+    from {
+      transform: translate(-18px, 2px);
+    }
+    to {
+      transform: translate(18px, -2px);
+    }
+  }
+  .glint {
+    animation: shimmer var(--period) ease-in-out var(--phase) infinite alternate;
+  }
+  @keyframes shimmer {
+    from {
+      stroke-dashoffset: 26;
+      opacity: 0.28;
+    }
+    55% {
+      opacity: 1;
+    }
+    to {
+      stroke-dashoffset: -44;
+      opacity: 0.4;
+    }
+  }
+  .current {
+    animation: drift 4.8s linear infinite;
+  }
+  @keyframes drift {
+    to {
+      stroke-dashoffset: -160;
+    }
+  }
+  .sail {
+    position: absolute;
+    top: calc(var(--height) * 0.416667);
+    width: 8.6%;
+    pointer-events: none;
+    transform: translate(-50%, -100%);
+    padding-bottom: 1.35%;
+    filter: drop-shadow(0 6px 6px #1761ff42);
+  }
+  .sail img {
+    display: block;
+    width: 100%;
+    animation: bob 3.4s ease-in-out infinite;
+    transform-origin: 50% 100%;
+  }
+  @keyframes bob {
+    50% {
+      transform: translateY(-5%) rotate(3deg);
+    }
+  }
+  .sail::before,
+  .sail::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    width: 1.45cqw;
+    aspect-ratio: 1;
+    background: #1b5bff;
+    border: 3px solid white;
+    box-shadow: 0 0 0 4px #367aff33;
+  }
+  .sail::before {
+    animation: ripple 2.4s ease-out infinite;
+    background: transparent;
+    border-color: #498fff66;
+  }
+  @keyframes ripple {
+    to {
+      transform: translate(-50%, -50%) scale(2.05);
+      opacity: 0;
+    }
+  }
+  .port {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: 15%;
+    transform: translate(-50%, 2.8cqw);
+    display: grid;
+    justify-items: center;
+    gap: 0.35cqw;
+    border-radius: 12px;
+    font-size: clamp(13px, 2.15cqw, 18px);
+    line-height: 1.45;
+  }
+  .port:nth-child(-n + 3) {
+    transition: color 0.22s;
+    transform: translate(-50%, calc(-100% - 2.9cqw - var(--lift) * 8.6cqw));
+  }
+  /* Keep the hit area under the cursor as the label rises. */
+  @container (width > 545px) {
+    .port:nth-child(-n + 3)::after {
+      content: '';
+      position: absolute;
+      inset: 100% 0 auto;
+      height: calc(var(--lift) * 8.6cqw);
+    }
+  }
+  .port :global(svg) {
+    width: 5.4cqw;
+    height: 5.4cqw;
+    transition: transform 0.4s;
+  }
+  .port small {
+    color: #304d75;
+    font-size: clamp(12px, 1.72cqw, 14px);
+  }
+  .port[aria-pressed='true'],
+  .port[aria-pressed='true'] small {
+    color: #135aef;
+  }
+  .port[aria-pressed='true'] :global(svg) {
+    transform: translateY(-3px) scale(1.16);
+    filter: drop-shadow(0 4px 5px #438aff36);
+  }
+  .details {
+    margin: 1cqw 2.6cqw 2.6cqw;
+    padding: 2cqw;
+    gap: 1cqw;
+    border-radius: 18px;
+    background: linear-gradient(108deg, #ffffffac, #ffffff64);
+    border: 1px solid #ffffff66;
+    -webkit-backdrop-filter: blur(7px);
+    backdrop-filter: blur(7px);
+  }
+  @media (min-width: 921px) and (max-height: 680px) {
+    .heading {
+      padding: 1.8cqw 3cqw 0;
+      min-height: calc(1.8cqw + 30px);
+    }
+    .details {
+      margin: 0.6cqw 2.2cqw 1.8cqw;
+      padding: 1.45cqw 1.8cqw;
+    }
+  }
+  .count {
+    font: 600 1.75cqw Arial;
+    color: #49618a;
+    gap: 0.6cqw;
+    white-space: nowrap;
+    border-right: 1px solid #d4e1f5;
+    padding-right: 1.6cqw;
+    margin-right: 0.6cqw;
+  }
+  .count b {
+    font-size: 2.8cqw;
+    color: #165bec;
+  }
+  .details a {
+    flex: 1;
+    gap: 1.5cqw;
+    font-size: 2.05cqw;
+    line-height: 1.45;
+    text-align: left;
+  }
+  .details strong [aria-hidden] {
+    color: #266afa;
+  }
+  .description {
+    font-size: 1.82cqw;
+    color: #304d75;
+  }
+  .voyage.still *,
+  .voyage.still .sail::before {
+    animation-play-state: paused;
+  }
+  @container (max-width:680px) {
+    .details a {
+      display: grid;
+      gap: 2px;
+      font-size: 15px;
+    }
+    .description {
+      font-size: 13px;
+    }
+    .count {
+      font-size: 12px;
+    }
+    .count b {
+      font-size: 18px;
+    }
+  }
+  @container (max-width:545px) {
+    .voyage {
+      border-radius: 22px;
+    }
+    .heading {
+      padding: 10px 14px 0;
+      gap: 10px;
+    }
+    .heading img {
+      width: 74px;
+    }
+    .heading a {
+      padding-right: 10px;
+    }
+    .chart {
+      aspect-ratio: auto;
+      padding-top: 29%;
+    }
+    .ocean {
+      height: 29cqw;
+    }
+    .flock {
+      transform: translate(-70px, 0) scale(0.85);
+    }
+    .sail {
+      width: 10%;
+      top: calc(var(--height) * 0.29);
+    }
+    .ports {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 0 9px;
+      gap: 5px;
+    }
+    .port,
+    .port:nth-child(-n + 3) {
+      position: static;
+      width: auto;
+      transform: none;
+      font-size: 13px;
+      padding: 5px 0;
+      gap: 1px;
+    }
+    .port[aria-pressed='true'] {
+      background: #ffffff9c;
+    }
+    .port :global(svg) {
+      width: 26px;
+      height: 26px;
+    }
+    .port small,
+    .count {
+      display: none;
+    }
+    .details {
+      border-radius: 15px;
+      margin: 8px;
+      padding: 9px 10px;
+      gap: 5px;
+      min-height: 83px;
+    }
+    .details a {
+      font-size: 14px;
+    }
+    .description {
+      font-size: 12px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .voyage *,
+    .sail::before {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+<script>
+  import { position } from './voyage-path';
+  const panel = document.querySelector<HTMLElement>('[data-voyage] .voyage')!;
+  const ports = [...panel.querySelectorAll<HTMLButtonElement>('.port')];
+  const ship = panel.querySelector<HTMLElement>('.sail')!;
+  const clip = panel.querySelector('[data-progress]')!;
+  const trail = panel.querySelector<SVGGElement>('[data-trail]')!;
+  const dots = panel.querySelectorAll('circle');
+  const detail = panel.querySelector<HTMLAnchorElement>('.details a')!;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let index = ports.findIndex((p) => p.getAttribute('aria-pressed') === 'true');
+  let t = (index + 0.5) / ports.length;
+  let frame = 0;
+  let visible = false;
+  let timer: number | undefined;
+  // Allow the full sail and its shadow to clear the glass before re-entry.
+  const overscan = 0.065;
+  const span = 1 + 2 * overscan;
+
+  function draw(progress: number) {
+    t = progress;
+    const { x, y } = position(Math.max(0, Math.min(1, t)));
+    ship.style.left = t * 100 + '%';
+    ship.style.setProperty('--height', y / 3 + 'cqw');
+    clip.setAttribute('width', String(x));
+    trail.style.opacity = String(Math.min(1, (1 + overscan - t) / overscan));
+    // Keep full clearance over the sail; ease back down as it leaves.
+    for (let i = 0; i < 3; i++) {
+      const distance = Math.abs(t * ports.length - i - 0.5);
+      const u = Math.max(0, Math.min(1, (0.93 - distance) / 0.64));
+      ports[i].style.setProperty('--lift', String(u * u * (3 - 2 * u)));
+    }
+    dots.forEach((dot, i) =>
+      dot.setAttribute('fill', (i + 0.5) / ports.length <= t ? '#225fff' : '#92b9f8'),
+    );
+  }
+
+  function select(next: number, previous = false) {
+    if (next === index) return;
+    const forwardWrap = index === ports.length - 1 && next === 0;
+    const backwardWrap = previous && index === 0;
+    index = next;
+    ports.forEach((port, i) => port.setAttribute('aria-pressed', String(i === index)));
+    const data = ports[index].dataset;
+    detail.href = data.href!;
+    detail.querySelector('.stage-title')!.textContent = data.title!;
+    detail.querySelector('.description')!.textContent = data.description!;
+    panel.querySelector('.count b')!.textContent = data.number!;
+    cancelAnimationFrame(frame);
+    const from = t,
+      target = (index + 0.5) / ports.length;
+    if (reduce.matches) return draw(target);
+    detail.animate(
+      [
+        { opacity: 0.45, transform: 'translateY(4px)' },
+        { opacity: 1, transform: 'none' },
+      ],
+      { duration: 320, easing: 'ease-out' },
+    );
+    const start = performance.now();
+    const end = target + (forwardWrap ? span : backwardWrap ? -span : 0);
+    const duration = 640 + Math.abs(end - from) * 2040;
+    function move(now: number) {
+      const p = Math.max(0, Math.min((now - start) / duration, 1));
+      const progress = from + (end - from) * p * p * (3 - 2 * p);
+      if (p === 1) return draw(target);
+      if (progress > 1 + overscan) draw(progress - span);
+      else if (progress < -overscan) draw(progress + span);
+      else draw(progress);
+      frame = requestAnimationFrame(move);
+    }
+    frame = requestAnimationFrame(move);
+  }
+
+  function schedule() {
+    clearTimeout(timer);
+    const idle = reduce.matches || !visible || document.hidden || !!panel.closest('.paused');
+    panel.classList.toggle('still', idle);
+    const browsing =
+      panel.querySelector(':focus-visible') ||
+      (matchMedia('(hover: hover)').matches && panel.matches(':hover'));
+    if (idle || browsing) return;
+    timer = window.setTimeout(() => {
+      select((index + 1) % ports.length);
+      schedule();
+    }, 3000);
+  }
+  ports.forEach((port, i) => {
+    port.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse') select(i);
+    });
+    port.addEventListener('click', () => {
+      select(i);
+      schedule();
+    });
+    port.addEventListener('focus', () => select(i));
+  });
+  panel.querySelectorAll('.step').forEach((step, i) =>
+    step.addEventListener('click', () => {
+      select((index + (i ? 1 : -1) + ports.length) % ports.length, i === 0);
+      schedule();
+    }),
+  );
+  for (const event of ['mouseenter', 'mouseleave', 'focusin', 'focusout'])
+    panel.addEventListener(event, schedule);
+  document.addEventListener('visibilitychange', schedule);
+  reduce.addEventListener('change', () => {
+    cancelAnimationFrame(frame);
+    draw((index + 0.5) / ports.length);
+    schedule();
+  });
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    schedule();
+  }).observe(panel);
+  new MutationObserver(schedule).observe(panel.closest('#hero')!, {
+    attributes: true,
+    attributeFilter: ['class'],
+  });
+</script>

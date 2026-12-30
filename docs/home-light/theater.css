@@ -1,0 +1,27 @@
+#films{background:linear-gradient(180deg,#fff,#f3f7fd);padding-bottom:64px}
+.screening{display:grid;grid-template-columns:27% minmax(0,1fr);gap:3%;margin-top:34px}
+.choices{display:flex;flex-direction:column;gap:7px}
+.choices button{position:relative;display:flex;flex-direction:column;justify-content:center;flex:1;text-align:left;padding:14px 16px;border-bottom:1px solid #dfe6ed}
+.choices button[aria-pressed=true]{background:#e8f1ff;border-radius:13px;border-color:transparent;color:#134fc0}
+.choices b{font-size:17px}.choices small{color:#536682;font-size:14px;margin-top:3px}.choices i{font-style:normal;font:600 12px/1.4 ui-monospace,monospace;letter-spacing:1px;color:#526889;margin-right:11px}.choices button[aria-pressed=true] i{color:#165bec}
+.player{position:relative;border-radius:17px;overflow:hidden;box-shadow:0 16px 40px #30528016;border:1px solid #dbe5f0;background:#f7fbff}
+#feature{display:block;width:100%;aspect-ratio:16/9;object-fit:contain}
+#watch{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:68px;width:68px;backdrop-filter:blur(9px);padding-left:4px;background:#135bead9;border:2px solid #ffffffc2;box-shadow:0 4px 30px #1a4e9045;border-radius:100%;font-size:25px;color:#fff}
+#watch:hover{background:#215ef9;transform:translate(-50%,-50%) scale(1.07)}
+.cuts{display:flex;gap:4px;margin-top:21px}.cuts button{flex:1;color:#4c6381;border-top:3px solid #dde6f3;padding-top:10px;text-align:left;font-size:14px}.cuts button.on,.cuts button:hover{border-color:#246af3;color:#165bec}.cuts small{display:block;font-size:12px;font-variant-numeric:tabular-nums}
+.movie-meta{font-size:13px;color:#617388;margin-top:17px}.movie-meta a{color:#165bec}
+#faq .wrap{max-width:1020px}details{border-bottom:1px solid #dfe6ef;padding:21px 0}summary{cursor:pointer;list-style:none;font-weight:600;font-size:18px}summary:before{content:'＋';float:right;color:#215ef9}details[open] summary:before{content:'−'}details p{color:#50617b;margin-top:15px;line-height:1.9}
+footer{background:linear-gradient(90deg,#eef5fc 10%,#eef5fced 40%,transparent 90%),url(../../public/images/editorial/port-horizon-monograph.jpg) center 56%/cover;padding:80px 0}footer .primary{display:inline-block;margin-top:20px}
+@media(max-width:1000px){.screening{display:flex;flex-direction:column;gap:20px}.choices{display:grid;grid-template-columns:repeat(3,1fr)}.choices button{padding:12px 7px;text-align:center;align-items:center}.choices i,.choices small{display:none}.choices b{font-size:14px}.rail{gap:17px}}
+@media(max-width:800px){.rail{font-size:13px;justify-content:space-evenly;gap:0}#films{padding-bottom:44px}.screening{margin-top:19px}.cuts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.cuts button{padding-top:5px;font-size:13px}.cuts small{display:inline;margin-right:4px;font-size:10px}#watch{width:46px;height:46px;font-size:16px}.movie-meta{font-size:12px}.movie-meta a{flex-shrink:0}.choices b{font-size:13px}footer{padding:42px 0}summary{font-size:16px}footer h2{max-width:9em}.choices button{padding-inline:0}}
+.player{isolation:isolate}
+#watch{display:flex;align-items:center;justify-content:center;gap:.6em;left:6%;top:auto;bottom:15%;font-weight:600;font-size:clamp(12px,1vw,17px);width:auto;height:auto;padding:.72em 1.55em;border:0;border-radius:10px;transform:none;box-shadow:0 9px 22px #185de634;background:#165bec}
+#watch[hidden],#intro[hidden]{display:none}
+#watch:hover{transform:translateY(-2px)}
+#intro{position:absolute;inset:0;overflow:hidden;container-type:inline-size;background:radial-gradient(ellipse at 83% 42%,var(--tint),transparent 62%),linear-gradient(135deg,#f7fbff,#eaf3ff);cursor:pointer}
+#intro .photo{position:absolute;width:64%;height:100%;right:0;object-fit:cover;object-position:68% center;mask-image:linear-gradient(90deg,transparent,#000 52%)}
+#intro .shot{position:absolute;top:21%;left:49%;width:70%;border-radius:2cqw;box-shadow:0 2cqw 5cqw #17345d2b;transform:perspective(110cqw) rotateY(-15deg) rotateZ(-4deg)}
+#intro .copy{position:absolute;left:6%;top:20%;font-size:2cqw;font-weight:650;color:#1659cf;letter-spacing:.08em}
+#intro strong{display:block;font-size:4.7cqw;line-height:1.32;color:#0c203b;letter-spacing:-.035em;margin-top:2.4cqw}
+#intro strong b{color:#195fdf}#intro img{transition:scale .65s ease}#intro:hover img{scale:1.035}
+@media(max-width:650px){#watch{padding:.5em 1em;font-size:11px;border-radius:7px;bottom:12%}#intro .copy{font-size:2.8cqw;top:17%}#intro strong{font-size:5.2cqw}}

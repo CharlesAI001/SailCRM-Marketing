@@ -1,0 +1,185 @@
+---
+interface Props {
+  name?: string;
+  size?: number;
+  defsOnly?: boolean;
+  class?: string;
+}
+
+const { name = 'pi', size, defsOnly = false, class: className } = Astro.props;
+
+const icons: Record<string, string> = {
+  radar: `
+    <circle cx="13.5" cy="14.2" r="8.8" fill="#9582F6" fill-opacity="0.25" />
+    <path d="M13.5 5.4A8.8 8.8 0 0 1 22.3 14.2H13.5V5.4Z" fill="url(#sgb-indigo)" fill-opacity="0.82" />
+    <circle cx="13.5" cy="14.2" r="5.3" fill="url(#sgb-blue)" />
+    <circle cx="13.5" cy="14.2" r="1.95" fill="#FFFFFF" />
+    <circle cx="20.2" cy="8.2" r="2.35" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.3" />
+  `,
+  coach: `
+    <path d="M3.8 7.6C3.8 6.05 5.05 4.8 6.6 4.8H14.8C16.35 4.8 17.6 6.05 17.6 7.6V12.6C17.6 14.15 16.35 15.4 14.8 15.4H8.2L5.2 17.5V15.4C4.35 15.1 3.8 14.3 3.8 13.3V7.6Z" fill="url(#sgb-indigo)" fill-opacity="0.46" />
+    <path d="M9.4 11.4C9.4 9.85 10.65 8.6 12.2 8.6H21.2C22.75 8.6 24 9.85 24 11.4V17.4C24 18.95 22.75 20.2 21.2 20.2H15.6L11.8 22.9V20.2C10.45 20.1 9.4 18.9 9.4 17.4V11.4Z" fill="url(#sgb-blue)" />
+    <rect x="12.4" y="12.2" width="8.4" height="1.8" rx="0.9" fill="#FFFFFF" />
+    <rect x="12.4" y="15.4" width="5.2" height="1.8" rx="0.9" fill="#BFDBFE" />
+    <circle cx="19.8" cy="16.3" r="1.1" fill="#FFFFFF" />
+  `,
+  pi: `
+    <rect x="4.8" y="5.6" width="13.2" height="17" rx="2.8" transform="rotate(-6 4.8 5.6)" fill="#9582F6" fill-opacity="0.38" />
+    <path d="M7.2 4.4H16.4L20.8 8.8V20.2C20.8 21.64 19.64 22.8 18.2 22.8H7.2C5.76 22.8 4.6 21.64 4.6 20.2V7C4.6 5.56 5.76 4.4 7.2 4.4Z" fill="url(#sgb-blue)" />
+    <path d="M16.2 4.4L20.8 9H17.6C16.83 9 16.2 8.37 16.2 7.6V4.4Z" fill="#BFDBFE" />
+    <rect x="7.6" y="11" width="8.8" height="1.75" rx="0.88" fill="#FFFFFF" />
+    <rect x="7.6" y="14.4" width="5.6" height="1.75" rx="0.88" fill="#DBEAFE" />
+    <circle cx="20.2" cy="19.8" r="4.3" fill="url(#sgb-indigo)" stroke="#FFFFFF" stroke-width="1.3" />
+    <path d="M18.5 19.8L19.65 20.95L21.95 18.65" stroke="#FFFFFF" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+  `,
+  schedule: `
+    <rect x="4.2" y="5.4" width="19.6" height="17.6" rx="3.8" fill="#9582F6" fill-opacity="0.22" />
+    <rect x="6.2" y="8.2" width="10.2" height="3.5" rx="1.75" fill="url(#sgb-indigo)" fill-opacity="0.64" />
+    <rect x="6.2" y="13.2" width="14.8" height="3.7" rx="1.85" fill="url(#sgb-blue)" />
+    <rect x="9.6" y="18.2" width="11.8" height="3.3" rx="1.65" fill="#3B82F6" fill-opacity="0.44" />
+    <path d="M20.6 5.2L24.1 8.7L20.6 12.2L17.1 8.7Z" fill="url(#sgb-blue)" stroke="#FFFFFF" stroke-width="1.25" />
+    <circle cx="20.6" cy="8.7" r="1.1" fill="#FFFFFF" />
+  `,
+  'shield-doc': `
+    <rect x="5" y="4.6" width="12.6" height="16.4" rx="2.6" transform="rotate(-5 5 4.6)" fill="url(#sgb-indigo)" fill-opacity="0.42" />
+    <path d="M15.2 5.4L22.4 8.1V13.8C22.4 18.2 19.35 21.85 15.2 23.4C11.05 21.85 8 18.2 8 13.8V8.1L15.2 5.4Z" fill="url(#sgb-blue)" />
+    <path d="M15.2 7.2L20.6 9.25V13.6C20.6 16.9 18.35 19.75 15.2 21.1" stroke="#93C5FD" stroke-opacity="0.45" stroke-width="1.1" stroke-linecap="round" />
+    <path d="M12.3 14.1L14.3 16.1L18.4 12" stroke="#FFFFFF" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" />
+  `,
+  reconcile: `
+    <rect x="3.8" y="6.2" width="15.8" height="11.2" rx="2.8" transform="rotate(-5 3.8 6.2)" fill="url(#sgb-indigo)" fill-opacity="0.48" />
+    <rect x="6.4" y="9.2" width="17.4" height="12.4" rx="3" fill="url(#sgb-blue)" />
+    <rect x="6.4" y="12" width="17.4" height="2.2" fill="#93C5FD" fill-opacity="0.38" />
+    <rect x="9.2" y="16.4" width="6.8" height="1.9" rx="0.95" fill="#FFFFFF" />
+    <circle cx="19.8" cy="17.35" r="2.35" fill="#FFFFFF" />
+    <path d="M18.85 17.35L19.55 18.05L20.9 16.7" stroke="#1D4ED8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+  `,
+  avatar: `
+    <circle cx="17.4" cy="9.4" r="3.1" fill="url(#sgb-indigo)" fill-opacity="0.54" />
+    <path d="M13 18.8C13.7 16.3 15.6 14.8 18.2 14.8C20.6 14.8 22.5 16.1 23.2 18.4C23.45 19.2 22.85 20 22 20H13.6" fill="url(#sgb-indigo)" fill-opacity="0.44" />
+    <circle cx="11.2" cy="9.6" r="3.7" fill="url(#sgb-blue)" />
+    <path d="M4.6 20.1C5.45 16.95 8 15.1 11.2 15.1C14.4 15.1 16.95 16.95 17.8 20.1C18.05 21 17.38 21.9 16.45 21.9H5.95C5.02 21.9 4.35 21 4.6 20.1Z" fill="url(#sgb-blue)" />
+    <circle cx="19.8" cy="18.6" r="4.1" fill="url(#sgb-indigo)" stroke="#FFFFFF" stroke-width="1.25" />
+    <path d="M19.8 16.1L20.45 17.95L22.3 18.6L20.45 19.25L19.8 21.1L19.15 19.25L17.3 18.6L19.15 17.95Z" fill="#FFFFFF" />
+  `,
+  layers: `
+    <path d="M14 15.2L22.8 19.3L14 23.4L5.2 19.3L14 15.2Z" fill="#9582F6" fill-opacity="0.36" />
+    <path d="M14 10.1L22.8 14.2L14 18.3L5.2 14.2L14 10.1Z" fill="url(#sgb-indigo)" fill-opacity="0.66" />
+    <path d="M14 4.8L22.8 8.9L14 13L5.2 8.9L14 4.8Z" fill="url(#sgb-blue)" />
+    <circle cx="14" cy="8.9" r="1.65" fill="#FFFFFF" />
+  `,
+  summary: `
+    <rect x="4.8" y="6" width="13.2" height="16.2" rx="3" transform="rotate(-8 4.8 6)" fill="url(#sgb-indigo)" fill-opacity="0.45" />
+    <rect x="8.2" y="5.2" width="14.6" height="17.6" rx="3.2" fill="url(#sgb-blue)" />
+    <rect x="11.2" y="9.2" width="8.4" height="1.8" rx="0.9" fill="#FFFFFF" />
+    <rect x="11.2" y="12.7" width="6.2" height="1.8" rx="0.9" fill="#BFDBFE" />
+    <path d="M18.8 15.2L19.65 17.15L21.6 18L19.65 18.85L18.8 20.8L17.95 18.85L16 18L17.95 17.15Z" fill="#FFFFFF" />
+  `,
+  chart: `
+    <path d="M4.6 21.6V15.4L10.2 12.6L15.6 14.2L22.8 7.8V21.6H4.6Z" fill="#9582F6" fill-opacity="0.24" />
+    <rect x="5.6" y="14.6" width="3.8" height="7.2" rx="1.3" fill="url(#sgb-indigo)" fill-opacity="0.58" />
+    <rect x="11.6" y="11.2" width="3.8" height="10.6" rx="1.3" fill="url(#sgb-blue)" fill-opacity="0.82" />
+    <rect x="17.6" y="7.2" width="3.8" height="14.6" rx="1.3" fill="url(#sgb-blue)" />
+    <circle cx="19.5" cy="6.2" r="2.1" fill="url(#sgb-indigo)" stroke="#FFFFFF" stroke-width="1.2" />
+  `,
+  mic: `
+    <circle cx="14" cy="12" r="7.6" fill="#9582F6" fill-opacity="0.24" />
+    <rect x="10.5" y="4.6" width="7" height="12.2" rx="3.5" fill="url(#sgb-blue)" />
+    <rect x="12.5" y="7.6" width="3" height="1.5" rx="0.75" fill="#FFFFFF" fill-opacity="0.92" />
+    <path d="M7.8 12.4A6.2 6.2 0 0 0 20.2 12.4" stroke="url(#sgb-indigo)" stroke-width="2" stroke-linecap="round" />
+    <path d="M14 18.8V22.4M10.8 22.4H17.2" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" />
+  `,
+  report: `
+    <rect x="4.6" y="6.8" width="16.4" height="15.8" rx="3.2" fill="#9582F6" fill-opacity="0.34" />
+    <rect x="6.4" y="5.2" width="16.8" height="17.2" rx="3.2" fill="url(#sgb-blue)" />
+    <path d="M6.4 8.4C6.4 6.63 7.83 5.2 9.6 5.2H20C21.77 5.2 23.2 6.63 23.2 8.4V9.6H6.4V8.4Z" fill="#93C5FD" fill-opacity="0.4" />
+    <rect x="10.2" y="3.6" width="2.1" height="3.3" rx="1.05" fill="url(#sgb-indigo)" />
+    <rect x="17.3" y="3.6" width="2.1" height="3.3" rx="1.05" fill="url(#sgb-indigo)" />
+    <path d="M11.2 15.6L13.4 17.8L18.4 12.8" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+  `,
+  camera: `
+    <rect x="4.4" y="5.8" width="14.5" height="13" rx="2.8" transform="rotate(-6 4.4 5.8)" fill="url(#sgb-indigo)" fill-opacity="0.44" />
+    <rect x="6.2" y="8" width="17.4" height="13.8" rx="3.4" fill="url(#sgb-blue)" />
+    <path d="M11 8L12.3 5.8H17.5L18.8 8H11Z" fill="url(#sgb-blue)" />
+    <circle cx="14.9" cy="14.9" r="4.1" fill="#DBEAFE" />
+    <circle cx="14.9" cy="14.9" r="2.3" fill="url(#sgb-indigo)" />
+    <circle cx="15.8" cy="14" r="0.8" fill="#FFFFFF" />
+  `,
+  audio: `
+    <rect x="4.2" y="5.8" width="19.6" height="16.4" rx="4.4" fill="#9582F6" fill-opacity="0.22" />
+    <rect x="6.6" y="12" width="2.2" height="4.8" rx="1.1" fill="url(#sgb-indigo)" fill-opacity="0.72" />
+    <rect x="9.9" y="9" width="2.3" height="10.4" rx="1.15" fill="url(#sgb-blue)" />
+    <rect x="13.3" y="6.8" width="2.4" height="14.4" rx="1.2" fill="url(#sgb-blue)" />
+    <rect x="16.8" y="9.8" width="2.3" height="8.8" rx="1.15" fill="url(#sgb-indigo)" fill-opacity="0.86" />
+    <rect x="20.1" y="12.2" width="2.2" height="4.4" rx="1.1" fill="url(#sgb-blue)" fill-opacity="0.76" />
+  `,
+  table: `
+    <rect x="4.4" y="6.2" width="14.8" height="14.8" rx="2.8" transform="rotate(-8 4.4 6.2)" fill="url(#sgb-indigo)" fill-opacity="0.42" />
+    <rect x="7.4" y="6.2" width="16" height="16" rx="3.2" fill="url(#sgb-blue)" />
+    <rect x="9.8" y="8.8" width="11.2" height="2.2" rx="0.9" fill="#FFFFFF" />
+    <rect x="9.8" y="12.8" width="5" height="2.2" rx="0.8" fill="#BFDBFE" />
+    <rect x="16" y="12.8" width="5" height="2.2" rx="0.8" fill="#DBEAFE" />
+    <rect x="9.8" y="16.6" width="5" height="2.2" rx="0.8" fill="#BFDBFE" />
+    <rect x="16" y="16.6" width="5" height="2.2" rx="0.8" fill="#FFFFFF" />
+  `,
+  users: `
+    <circle cx="18.2" cy="9.8" r="2.9" fill="url(#sgb-indigo)" fill-opacity="0.58" />
+    <path d="M14.2 19.8C14.8 17.2 16.6 15.6 19 15.6C21.3 15.6 23 17 23.6 19.3C23.8 20.1 23.2 20.8 22.4 20.8H14.5" fill="url(#sgb-indigo)" fill-opacity="0.48" />
+    <circle cx="11.2" cy="9.4" r="3.6" fill="url(#sgb-blue)" />
+    <path d="M4.6 19.9C5.5 16.8 8 15 11.2 15C14.4 15 16.9 16.8 17.8 19.9C18.05 20.8 17.4 21.7 16.45 21.7H5.95C5 21.7 4.35 20.8 4.6 19.9Z" fill="url(#sgb-blue)" />
+  `,
+  ship: `
+    <rect x="7.8" y="6.6" width="6" height="4.5" rx="1.1" fill="url(#sgb-indigo)" fill-opacity="0.68" />
+    <rect x="14.4" y="6.6" width="5.8" height="4.5" rx="1.1" fill="#60A5FA" fill-opacity="0.76" />
+    <path d="M4.2 13.4L14 10.6L23.8 13.4L21.2 20.1H6.8L4.2 13.4Z" fill="url(#sgb-blue)" />
+    <circle cx="14" cy="14.8" r="1.3" fill="#FFFFFF" />
+    <path d="M4.6 22C6.8 22 7.8 20.8 9.8 20.8C11.8 20.8 12.8 22 14.8 22C16.8 22 17.8 20.8 19.8 20.8C21.4 20.8 22.3 21.6 23.6 21.9" stroke="url(#sgb-indigo)" stroke-width="1.8" stroke-linecap="round" />
+  `,
+  settings: `
+    <rect x="4.6" y="5.4" width="18.8" height="17.2" rx="4" fill="#9582F6" fill-opacity="0.22" />
+    <rect x="7.4" y="9.6" width="13.2" height="2.4" rx="1.2" fill="url(#sgb-indigo)" fill-opacity="0.52" />
+    <circle cx="17.2" cy="10.8" r="2.9" fill="url(#sgb-blue)" stroke="#FFFFFF" stroke-width="1.2" />
+    <rect x="7.4" y="16" width="13.2" height="2.4" rx="1.2" fill="url(#sgb-blue)" fill-opacity="0.46" />
+    <circle cx="10.8" cy="17.2" r="2.9" fill="url(#sgb-indigo)" stroke="#FFFFFF" stroke-width="1.2" />
+  `,
+};
+
+icons.quote = icons.pi;
+icons.lock = icons.schedule;
+icons.slip = icons.reconcile;
+
+const glyph = icons[name] || icons.pi;
+---
+
+{defsOnly ? (
+  <svg
+    width="0"
+    height="0"
+    aria-hidden="true"
+    focusable="false"
+    style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;"
+  >
+    <defs>
+      <linearGradient id="sgb-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#3B82F6" />
+        <stop offset="52%" stop-color="#1E5EFF" />
+        <stop offset="100%" stop-color="#1D4ED8" />
+      </linearGradient>
+      <linearGradient id="sgb-indigo" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#9582F6" />
+        <stop offset="100%" stop-color="#4F46E5" />
+      </linearGradient>
+    </defs>
+  </svg>
+) : (
+  <svg
+    class:list={['sgb-svg', className]}
+    viewBox="0 0 28 28"
+    width={size}
+    height={size}
+    fill="none"
+    aria-hidden="true"
+    focusable="false"
+    set:html={glyph}
+  />
+)}

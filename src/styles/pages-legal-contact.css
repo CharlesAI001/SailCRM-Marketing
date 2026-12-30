@@ -1,0 +1,226 @@
+/* Clean Editorial Precision Styling for Legal, Contact Form Controls, Thank-You & 404 */
+
+.ap-document-page h1,
+.ap-result-page h1 {
+  font-family: var(--font-sans);
+  font-weight: 660;
+  letter-spacing: 0.012em;
+}
+
+.ap-form-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 16px;
+}
+
+@media (max-width: 560px) {
+  .ap-form-pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ap-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.ap-document-page {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 128px 0 96px !important;
+  background: #f4f6fa !important;
+}
+
+.ap-doc-container {
+  max-width: 860px !important;
+}
+
+.ap-nowrap {
+  white-space: nowrap;
+}
+
+.ap-404-label {
+  display: inline-block;
+  margin-top: 8px;
+}
+
+.ap-result-wrap {
+  display: grid;
+  place-items: center;
+}
+
+.ap-doc-cards {
+  display: grid;
+  gap: 16px;
+  margin: 28px 0 32px;
+}
+
+.ap-doc-cards section {
+  padding: 24px 28px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 12px 32px -20px rgba(15, 23, 42, 0.08);
+}
+
+.ap-doc-cards h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px !important;
+  font-size: 17.5px !important;
+  font-weight: 750;
+  color: #0f172a;
+}
+
+.ap-doc-cards h2 span {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  color: #2563eb;
+}
+
+.ap-doc-cards p {
+  margin: 0;
+  color: #475569;
+  font-size: 14.5px;
+  line-height: 1.85;
+}
+
+.legal-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0 24px;
+}
+
+.legal-nav a {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  background: #ffffff;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 150ms ease;
+}
+
+.legal-nav a:hover {
+  border-color: #2563eb;
+  color: #2563eb;
+}
+
+.legal-nav a[aria-current='page'] {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+}
+
+.legal-meta-card {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px 20px;
+  padding: 20px 24px;
+  margin: 20px 0 28px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.legal-meta-card div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.legal-meta-card dt {
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.legal-meta-card dd {
+  margin: 0;
+  font-size: 13.5px;
+  color: #0f172a;
+  font-weight: 600;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.legal-meta-card a {
+  color: #2563eb;
+  text-decoration: underline;
+}
+
+.ap-doc-cards .legal-en {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed #e2e8f0;
+  color: #475569;
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+
+.ap-doc-cards .legal-list {
+  margin: 10px 0 0;
+  padding-left: 20px;
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.ap-doc-cards .legal-list li + li {
+  margin-top: 6px;
+}
+
+.ap-doc-cards .legal-list a,
+.ap-doc-cards .legal-en a {
+  color: #2563eb;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+.legal-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 8px;
+}
+
+.ap-result-page {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  display: grid;
+  place-items: center;
+  padding: 140px 0 110px !important;
+  background: #f4f6fa !important;
+}
+
+.ap-result-card {
+  width: min(560px, 100%);
+  padding: 48px 38px;
+  border-radius: 28px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 24px 56px -24px rgba(15, 23, 42, 0.14);
+  text-align: center;
+}
+
+.ap-404-boat {
+  width: 116px;
+  height: 66px;
+  margin: 0 auto 12px;
+}
+
+@media (max-width: 600px) {
+  .ap-result-card {
+    padding: 32px 20px;
+  }
+}

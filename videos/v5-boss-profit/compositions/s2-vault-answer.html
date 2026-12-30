@@ -1,0 +1,188 @@
+<template>
+  <link rel="stylesheet" href="assets/toolkit/vault-craft.css" />
+  <style>
+    @font-face { font-family: "Noto Sans SC"; src: url("assets/fonts/NotoSansSC-VF.ttf") format("truetype"); font-weight: 100 900; font-style: normal; font-display: swap; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #090c11; font-family: "Outfit", "Noto Sans SC", sans-serif; color: #f8fafc; }
+
+    #s2v-stage { position: absolute; inset: 0; z-index: 12; }
+
+    #s2v-vault-center {
+      position: absolute;
+      left: 112px;
+      right: 112px;
+      top: 132px;
+      bottom: 136px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .s2v-medallion-wrap {
+      position: relative;
+      width: 312px;
+      height: 312px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #s2v-shockwave {
+      position: absolute;
+      inset: 28px;
+      border-radius: 50%;
+      border: 3.5px solid #34d399;
+      box-shadow: 0 0 40px rgba(52, 211, 153, 0.7);
+      pointer-events: none;
+    }
+    .s2v-vault-svg { position: absolute; inset: 0; width: 312px; height: 312px; }
+    .s2v-core {
+      position: relative;
+      width: 134px;
+      height: 134px;
+      border-radius: 32px;
+      background: radial-gradient(circle at 32% 26%, #1c2638 0%, #090c11 78%);
+      border: 2.5px solid rgba(251, 191, 36, 0.85);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 22px 48px rgba(0, 0, 0, 0.88), 0 0 36px rgba(245, 158, 11, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    #s2v-core-sheen {
+      position: absolute;
+      top: -30%;
+      bottom: -30%;
+      left: -68px;
+      width: 72px;
+      background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.5) 50%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .s2v-title {
+      font-size: 62px;
+      font-weight: 900;
+      color: #f8fafc;
+      letter-spacing: -0.025em;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .s2v-title .au { color: #fbbf24; text-shadow: 0 0 30px rgba(245, 158, 11, 0.28); }
+    .s2v-title .em { color: #34d399; text-shadow: 0 0 30px rgba(16, 185, 129, 0.28); }
+
+    .s2v-secret-pills {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 22px;
+      width: 100%;
+    }
+    .s2v-secret-chip {
+      background: rgba(15, 21, 32, 0.94);
+      border: 1.5px solid rgba(148, 163, 184, 0.28);
+      border-radius: 18px;
+      height: 86px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-size: 32px;
+      font-weight: 800;
+      color: #e2e8f0;
+      white-space: nowrap;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 16px 36px rgba(0, 0, 0, 0.55);
+    }
+    .s2v-chip-dot { width: 12px; height: 12px; border-radius: 50%; background: #64748b; flex-shrink: 0; }
+  </style>
+
+  <div id="root" data-composition-id="s2-vault-answer" data-width="1920" data-height="1080">
+    <div class="vc-ambient" data-layout-ignore></div>
+    <div class="vc-arch-grid" data-layout-ignore></div>
+    <div class="vc-matte-grain" data-layout-ignore></div>
+
+    <div id="s2v-stage" data-hold>
+      <div id="s2v-vault-center">
+        <div class="s2v-medallion-wrap">
+          <div id="s2v-shockwave" data-layout-ignore></div>
+          <svg class="s2v-vault-svg" viewBox="0 0 246 246" fill="none" data-layout-ignore>
+            <defs>
+              <linearGradient id="s2v-gold-m" x1="18" y1="18" x2="228" y2="228" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FDE68A" /><stop offset="45%" stop-color="#F59E0B" /><stop offset="100%" stop-color="#92400E" />
+              </linearGradient>
+              <linearGradient id="s2v-em-m" x1="228" y1="18" x2="18" y2="228" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#6EE7B7" /><stop offset="55%" stop-color="#10B981" /><stop offset="100%" stop-color="#065F46" />
+              </linearGradient>
+            </defs>
+            <circle cx="123" cy="123" r="116" stroke="rgba(245, 158, 11, 0.28)" stroke-width="1.5" />
+            <circle cx="123" cy="123" r="108" stroke="rgba(148, 163, 184, 0.22)" stroke-width="6" stroke-dasharray="2 10" />
+            <g id="s2v-outer-gear">
+              <circle cx="123" cy="123" r="94" stroke="url(#s2v-gold-m)" stroke-width="5" stroke-dasharray="24 14" />
+              <circle cx="123" cy="29" r="5" fill="#FDE68A" /><circle cx="217" cy="123" r="5" fill="#FDE68A" />
+              <circle cx="123" cy="217" r="5" fill="#FDE68A" /><circle cx="29" cy="123" r="5" fill="#FDE68A" />
+            </g>
+            <g id="s2v-inner-ratchet">
+              <circle cx="123" cy="123" r="76" stroke="url(#s2v-em-m)" stroke-width="4" stroke-dasharray="18 10" />
+            </g>
+            <rect id="s2v-bolt-n" x="115" y="8" width="16" height="28" rx="4" fill="url(#s2v-gold-m)" stroke="#090C11" stroke-width="1.5" />
+            <rect id="s2v-bolt-s" x="115" y="210" width="16" height="28" rx="4" fill="url(#s2v-gold-m)" stroke="#090C11" stroke-width="1.5" />
+            <rect id="s2v-bolt-w" x="8" y="115" width="28" height="16" rx="4" fill="url(#s2v-em-m)" stroke="#090C11" stroke-width="1.5" />
+            <rect id="s2v-bolt-e" x="210" y="115" width="28" height="16" rx="4" fill="url(#s2v-em-m)" stroke="#090C11" stroke-width="1.5" />
+          </svg>
+          <div class="s2v-core" data-layout-ignore>
+            <div id="s2v-core-sheen"></div>
+            <svg viewBox="218 158 598 542" fill="none" width="84" height="84">
+              <path d="M319.90 401.91C369.05 427.55 399.15 481.83 389.51 537.78C376.06 615.82 297.40 635.70 229.92 623.10C282.02 560.38 331.29 487.91 319.90 401.91Z" fill="#9582F6" />
+              <path d="M363.40 295.05C457.95 320.91 541.56 409.84 521.66 513.45C504.15 604.68 411.26 651.16 326.55 660.10C442.08 569.61 424.54 411.95 363.40 295.05Z" fill="#575CD1" />
+              <path d="M425.40 170.75C519.21 198.03 609.43 245.01 679.09 314.11C741.17 375.68 824.82 468.46 801.30 557.00C767.60 683.86 530.52 675.96 416.00 686.70C510.03 634.03 555.80 545.46 537.35 437.00C521.09 341.42 485.82 247.08 425.40 170.75Z" fill="#276AED" />
+            </svg>
+          </div>
+        </div>
+
+        <h2 class="s2v-title">SailAI · <span class="au">商业机密双向锁死</span> × <span class="em">唯一真账本</span></h2>
+
+        <div class="s2v-secret-pills">
+          <div id="s2v-chip-1" class="s2v-secret-chip"><span class="s2v-chip-dot" data-layout-ignore></span><span>工厂实名</span></div>
+          <div id="s2v-chip-2" class="s2v-secret-chip"><span class="s2v-chip-dot" data-layout-ignore></span><span>采购底价</span></div>
+          <div id="s2v-chip-3" class="s2v-secret-chip"><span class="s2v-chip-dot" data-layout-ignore></span><span>真实毛利</span></div>
+          <div id="s2v-chip-4" class="s2v-secret-chip"><span class="s2v-chip-dot" data-layout-ignore></span><span>买家邮箱</span></div>
+          <div id="s2v-chip-5" class="s2v-secret-chip"><span class="s2v-chip-dot" data-layout-ignore></span><span>外销单价</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    gsap.set("#s2v-shockwave", { autoAlpha: 0, scale: 0.55 });
+    gsap.set("#s2v-core-sheen", { x: -40, skewX: -20, autoAlpha: 0 });
+    gsap.set("#s2v-outer-gear", { rotation: -24, svgOrigin: "123 123" });
+    gsap.set("#s2v-inner-ratchet", { rotation: 36, svgOrigin: "123 123" });
+
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s2v-vault-center", { opacity: 0.35, scale: 0.94, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.36, ease: "expo.out" }, 0);
+
+    // 0.50s local (Beat 17 @ 120 BPM): 90° mechanical vault lock engagement + 5 secret chips clamp
+    tl.to("#s2v-outer-gear", { rotation: 90, duration: 0.44, ease: "back.out(1.6)" }, 0.50);
+    tl.to("#s2v-inner-ratchet", { rotation: -45, duration: 0.44, ease: "back.out(1.6)" }, 0.50);
+    tl.fromTo("#s2v-bolt-n", { y: 0 }, { y: 13, duration: 0.22, ease: "power4.out", immediateRender: false }, 0.54);
+    tl.fromTo("#s2v-bolt-s", { y: 0 }, { y: -13, duration: 0.22, ease: "power4.out", immediateRender: false }, 0.54);
+    tl.fromTo("#s2v-bolt-w", { x: 0 }, { x: 13, duration: 0.22, ease: "power4.out", immediateRender: false }, 0.54);
+    tl.fromTo("#s2v-bolt-e", { x: 0 }, { x: -13, duration: 0.22, ease: "power4.out", immediateRender: false }, 0.54);
+    tl.fromTo("#s2v-shockwave", { autoAlpha: 0.95, scale: 0.58 }, { autoAlpha: 0, scale: 1.55, duration: 0.56, ease: "power3.out", immediateRender: false }, 0.54);
+    tl.fromTo("#s2v-core-sheen", { x: -40, skewX: -20, autoAlpha: 0.95 }, { x: 220, skewX: -20, autoAlpha: 0, duration: 0.54, ease: "power2.out", immediateRender: false }, 0.56);
+
+    ["#s2v-chip-1", "#s2v-chip-2", "#s2v-chip-3", "#s2v-chip-4", "#s2v-chip-5"].forEach((sel, idx) => {
+      const tChip = 0.56 + idx * 0.06;
+      tl.fromTo(
+        sel,
+        { y: 6, borderColor: "rgba(148, 163, 184, 0.28)", backgroundColor: "rgba(15, 21, 32, 0.94)", color: "#E2E8F0" },
+        { y: 0, borderColor: "rgba(251, 191, 36, 0.78)", backgroundColor: "rgba(32, 24, 10, 0.96)", color: "#FDE68A", duration: 0.24, ease: "back.out(1.8)", immediateRender: false },
+        tChip,
+      );
+      tl.to(sel + " .s2v-chip-dot", { backgroundColor: "#34D399", boxShadow: "0 0 12px #10B981", duration: 0.18 }, tChip + 0.04);
+    });
+
+    // 4.22s -> 4.50s (12.36s -> 12.64s abs): Clean Z-axis zoom-through exit on the shared obsidian stage into Scene 3
+    tl.to("#s2v-vault-center", { autoAlpha: 0, scale: 1.08, filter: "blur(9px)", duration: 0.26, ease: "power3.in" }, 4.22);
+
+    window.__timelines["s2-vault-answer"] = tl;
+  </script>
+</template>

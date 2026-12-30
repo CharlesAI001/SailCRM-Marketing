@@ -1,0 +1,244 @@
+---
+import Icon from './Icon.astro';
+
+import {domains} from '../../data/capabilities';
+---
+
+<section class="vs-sec-white cpm-sec" id="panorama" aria-labelledby="cpm-heading" data-cpm-root data-filter="all">
+  <div class="container">
+    <div class="vs-head vs-head--split">
+      <div class="vs-head-copy">
+        <span class="vs-kicker">系统全貌一览 · 覆盖外贸 77 项日常业务</span>
+        <h2 class="vs-title" id="cpm-heading">
+          <span class="tw-light-ink">纯外贸轻装起步，或工贸工厂全管起来，</span><br />
+          <span class="tw-strong-ink">按您公司现阶段需要灵活开启。</span>
+        </h2>
+      </div>
+
+      <div class="cpm-filter-col">
+        <div class="vs-dock vs-dock--light vs-dock--compact cpm-filter" role="tablist" aria-label="切换公司规模与模式看功能" data-cpm-dock>
+          <span class="vs-dock-slider" data-cpm-slider aria-hidden="true"></span>
+          <button type="button" role="tab" class="vs-dock-tab is-active" aria-selected="true" data-cpm-btn="all">
+            <span>全部 · 77 项</span>
+          </button>
+          <button type="button" role="tab" class="vs-dock-tab" aria-selected="false" data-cpm-btn="core">
+            <span>纯外贸轻装版 · 39 项</span>
+          </button>
+          <button type="button" role="tab" class="vs-dock-tab" aria-selected="false" data-cpm-btn="pro">
+            <span>工贸与深度管理 · +38 项</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cpm-grid">
+      {domains.map((dom) => (
+        <article class="cpm-card">
+          <div class="cpm-card-head">
+            <div>
+              <span class="cpm-code">{dom.code}</span>
+              <h3>{dom.title}</h3>
+            </div>
+            <a href={dom.href} class="cpm-more" aria-label={`查看${dom.title}详情`}>
+              详情 <Icon name="arrow" size={12} />
+            </a>
+          </div>
+
+          <div class="cpm-chips">
+            {dom.chips.map((c) => (
+              <span class={`cpm-chip ${c.tier === 'pro' ? 'is-pro' : 'is-core'}`}>
+                {c.name}
+              </span>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const cpmRoot = document.querySelector<HTMLElement>('[data-cpm-root]');
+  if (cpmRoot) {
+    const dock = cpmRoot.querySelector<HTMLElement>('[data-cpm-dock]');
+    const slider = cpmRoot.querySelector<HTMLElement>('[data-cpm-slider]');
+    const btns = Array.from(cpmRoot.querySelectorAll<HTMLButtonElement>('[data-cpm-btn]'));
+    let activeBtn = btns[0];
+
+    const syncSlider = () => {
+      if (!dock || !slider || !activeBtn || activeBtn.offsetWidth === 0) return;
+      dock.classList.add('has-slider');
+      slider.style.width = `${activeBtn.offsetWidth}px`;
+      slider.style.height = `${activeBtn.offsetHeight}px`;
+      slider.style.transform = `translate3d(${activeBtn.offsetLeft}px, ${activeBtn.offsetTop}px, 0)`;
+    };
+
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeBtn = btn;
+        const mode = btn.dataset.cpmBtn || 'all';
+        cpmRoot.dataset.filter = mode;
+
+        btns.forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-selected', String(on));
+        });
+
+        syncSlider();
+      });
+    });
+
+    requestAnimationFrame(syncSlider);
+    window.addEventListener('resize', syncSlider, { passive: true });
+    if ('ResizeObserver' in window && dock) {
+      new ResizeObserver(syncSlider).observe(dock);
+    }
+  }
+</script>
+
+<style>
+  .cpm-sec {
+    padding: 96px 0;
+  }
+
+  .cpm-filter-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .cpm-filter-col .cpm-filter {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 720px) {
+    .cpm-filter-col {
+      width: 100%;
+      align-items: flex-start;
+    }
+  }
+
+  .cpm-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .cpm-card {
+    padding: 24px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid rgba(11, 15, 25, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transition: border-color 0.18s ease, background 0.18s ease;
+  }
+
+  .cpm-card:hover {
+    background: #ffffff;
+    border-color: rgba(11, 15, 25, 0.18);
+  }
+
+  .cpm-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(11, 15, 25, 0.07);
+  }
+
+  .cpm-code {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #64748b;
+    margin-bottom: 4px;
+  }
+
+  .cpm-card-head h3 {
+    margin: 0;
+    font-size: 16.5px;
+    font-weight: 680;
+    color: #070b14;
+  }
+
+  .cpm-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: #475569;
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: color 0.16s ease;
+  }
+
+  .cpm-more:hover {
+    color: #2563eb;
+  }
+
+  .cpm-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .cpm-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: #ffffff;
+    border: 1px solid rgba(11, 15, 25, 0.08);
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #334155;
+    transition: opacity 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  }
+
+  .cpm-chip.is-pro::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #3b82f6;
+    opacity: 0.75;
+    flex-shrink: 0;
+  }
+
+  /* Calm Interactive Filter States */
+  [data-cpm-root][data-filter='core'] .cpm-chip.is-pro {
+    opacity: 0.24;
+  }
+
+  [data-cpm-root][data-filter='core'] .cpm-chip.is-core {
+    border-color: rgba(11, 15, 25, 0.2);
+    color: #070b14;
+  }
+
+  [data-cpm-root][data-filter='pro'] .cpm-chip.is-core {
+    opacity: 0.24;
+  }
+
+  [data-cpm-root][data-filter='pro'] .cpm-chip.is-pro {
+    border-color: rgba(37, 99, 235, 0.42);
+    color: #070b14;
+  }
+
+  @media (max-width: 1040px) {
+    .cpm-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .cpm-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

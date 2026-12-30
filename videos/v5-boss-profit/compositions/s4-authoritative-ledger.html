@@ -1,0 +1,292 @@
+<template>
+  <link rel="stylesheet" href="assets/toolkit/vault-craft.css" />
+  <style>
+    @font-face { font-family: "Noto Sans SC"; src: url("assets/fonts/NotoSansSC-VF.ttf") format("truetype"); font-weight: 100 900; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Roboto Condensed"; src: url("assets/fonts/Roboto_Condensed-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #090c11; font-family: "Outfit", "Noto Sans SC", sans-serif; color: #f8fafc; }
+
+    .s4a-top-bar { position: absolute; left: 96px; right: 96px; top: 44px; height: 68px; display: flex; align-items: center; justify-content: center; z-index: 20; }
+    .s4a-act-title { font-size: 46px; font-weight: 900; color: #f8fafc; letter-spacing: -0.02em; white-space: nowrap; }
+    .s4a-act-title .em { color: #34d399; }
+
+    #s4a-stage-3d { position: absolute; inset: 0; perspective: 1800px; z-index: 12; }
+    #s4a-app-shell { position: absolute; left: 96px; right: 96px; top: 138px; height: 874px; transform-style: preserve-3d; }
+    #s4a-workspace { position: relative; padding: 26px 34px 30px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; overflow: hidden; }
+
+    #s4a-ledger-board {
+      background: rgba(18, 24, 36, 0.94);
+      border: 1.5px solid rgba(148, 163, 184, 0.18);
+      border-radius: 22px;
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .s4a-basis-grid { display: grid; grid-template-columns: 740px 1fr; gap: 28px; align-items: stretch; }
+
+    .s4a-kpi-card {
+      background: #0c1018;
+      border: 1.5px solid rgba(148, 163, 184, 0.18);
+      border-radius: 20px;
+      padding: 32px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+    .s4a-kpi-top { display: flex; align-items: center; justify-content: space-between; }
+    #s4a-kpi-eyebrow { font-size: 34px; font-weight: 800; color: #e2e8f0; white-space: nowrap; }
+    #s4a-kpi-pill { font-size: 30px; font-weight: 800; padding: 8px 20px; border-radius: 11px; background: #261b0a; border: 1.5px solid rgba(245, 158, 11, 0.55); color: #fcd34d; white-space: nowrap; }
+    #s4a-hero-kpi {
+      font-family: "Roboto Condensed", "Outfit", sans-serif;
+      font-size: 102px;
+      font-weight: 700;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: #fbbf24;
+      white-space: nowrap;
+      text-shadow: 0 12px 34px rgba(245, 158, 11, 0.25);
+    }
+
+    .s4a-bars-stack { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .s4a-dept-card { background: #0c1018; border: 1px solid rgba(148, 163, 184, 0.16); border-radius: 16px; padding: 16px 24px; display: flex; flex-direction: column; gap: 12px; }
+    .s4a-dept-top { display: flex; align-items: center; justify-content: space-between; }
+    .s4a-dept-lbl { font-size: 31px; font-weight: 800; color: #e2e8f0; white-space: nowrap; }
+    .s4a-dept-num { font-family: "Roboto Condensed", "Outfit", "Noto Sans SC", sans-serif; font-size: 35px; font-weight: 700; font-variant-numeric: tabular-nums; color: #f8fafc; white-space: nowrap; }
+    .s4a-track { position: relative; height: 13px; background: #06090e; border-radius: 99px; overflow: hidden; }
+    .s4a-ghost-mark { position: absolute; top: 0; bottom: 0; left: 0; border-right: 2px dashed rgba(251, 191, 36, 0.45); background: rgba(245, 158, 11, 0.08); }
+    .s4a-fill-bar { position: relative; width: 100%; height: 100%; border-radius: 99px; transform-origin: left center; background: linear-gradient(90deg, #d97706, #fbbf24); }
+
+    /* Ultra-clean Twin Financial Discipline Badges (one visual comparison + one bold stamp each!) */
+    .s4a-moats-wrap { position: relative; height: 174px; }
+    #s4a-moat-skels, .s4a-moats-row { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+    .s4a-moat-skel-card { background: rgba(16, 22, 33, 0.72); border: 1.5px dashed rgba(148, 163, 184, 0.16); border-radius: 22px; padding: 28px 34px; display: flex; align-items: center; justify-content: space-between; }
+    .s4a-moat {
+      position: relative;
+      overflow: hidden;
+      background: rgba(18, 24, 36, 0.96);
+      border-radius: 22px;
+      padding: 0 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+    #s4a-moat-amber { border: 2px solid rgba(245, 158, 11, 0.58); }
+    #s4a-moat-em { border: 2px solid rgba(16, 185, 129, 0.58); }
+
+    .s4a-fake-margin-wrap { position: relative; display: inline-flex; align-items: center; padding: 10px 20px; border-radius: 12px; background: rgba(244, 63, 94, 0.18); border: 1.5px solid rgba(244, 63, 94, 0.5); }
+    .s4a-fake-num { font-family: "Roboto Condensed", "Outfit", "Noto Sans SC", sans-serif; font-size: 33px; font-weight: 800; color: #fda4af; white-space: nowrap; }
+    #s4a-strike-line { position: absolute; left: 10px; right: 10px; top: 50%; height: 4px; background: #f43f5e; border-radius: 99px; transform-origin: left center; }
+
+    #s4a-amber-stamp { background: linear-gradient(180deg, #fcd34d 0%, #f59e0b 100%); color: #090c11; padding: 14px 26px; border-radius: 14px; font-size: 33px; font-weight: 900; white-space: nowrap; box-shadow: 0 12px 28px rgba(245, 158, 11, 0.3); }
+
+    .s4a-claim-pill { display: inline-flex; align-items: center; gap: 10px; background: rgba(16, 185, 129, 0.18); border: 1.5px solid rgba(52, 211, 153, 0.55); color: #6ee7b7; padding: 10px 20px; border-radius: 12px; font-size: 32px; font-weight: 800; white-space: nowrap; }
+    .s4a-audit-txt { font-size: 34px; font-weight: 900; color: #ecfdf5; white-space: nowrap; }
+
+    #s4a-moat-sheen { position: absolute; top: -30%; bottom: -30%; left: -240px; width: 180px; background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.18) 50%, transparent 100%); pointer-events: none; }
+    #s4a-light-beam { position: absolute; top: 0; bottom: 0; left: 1960px; width: 220px; background: linear-gradient(90deg, transparent 0%, rgba(52, 211, 153, 0.45) 50%, transparent 100%); filter: blur(12px); z-index: 45; pointer-events: none; }
+  </style>
+
+  <div id="root" data-composition-id="s4-authoritative-ledger" data-width="1920" data-height="1080">
+    <div class="vc-ambient" data-layout-ignore></div>
+    <div class="vc-arch-grid" data-layout-ignore></div>
+    <div class="vc-matte-grain" data-layout-ignore></div>
+
+    <div class="s4a-top-bar">
+      <h2 class="s4a-act-title">全公司唯一真账本 · <span class="em">三口径一键对账</span></h2>
+    </div>
+
+    <div id="s4a-stage-3d">
+      <div id="s4a-app-shell" class="vc-app-window vc-panel vc-panel-emerald">
+        <div class="vc-window-topbar" data-layout-ignore>
+          <div class="vc-traffic-dots"><span class="vc-dot vc-dot-r"></span><span class="vc-dot vc-dot-y"></span><span class="vc-dot vc-dot-g"></span></div>
+          <div class="vc-topbar-search"><span class="vc-skel vc-skel-em" style="width: 132px"></span><span class="vc-skel" style="width: 74px"></span></div>
+          <div class="vc-topbar-status"><span class="vc-live-led"></span><span class="vc-skel vc-skel-gold" style="width: 98px"></span></div>
+        </div>
+
+        <div class="vc-sidebar" data-layout-ignore>
+          <div class="vc-nav-stack">
+            <svg viewBox="218 158 598 542" fill="none" width="32" height="32"><path d="M319.90 401.91C369.05 427.55 399.15 481.83 389.51 537.78C376.06 615.82 297.40 635.70 229.92 623.10C282.02 560.38 331.29 487.91 319.90 401.91Z" fill="#9582F6" /><path d="M363.40 295.05C457.95 320.91 541.56 409.84 521.66 513.45C504.15 604.68 411.26 651.16 326.55 660.10C442.08 569.61 424.54 411.95 363.40 295.05Z" fill="#575CD1" /><path d="M425.40 170.75C519.21 198.03 609.43 245.01 679.09 314.11C741.17 375.68 824.82 468.46 801.30 557.00C767.60 683.86 530.52 675.96 416.00 686.70C510.03 634.03 555.80 545.46 537.35 437.00C521.09 341.42 485.82 247.08 425.40 170.75Z" fill="#276AED" /></svg>
+            <div class="vc-nav-icon"><span class="vc-skel" style="width: 20px"></span></div>
+            <div class="vc-nav-icon vc-nav-icon-active-em"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10" /><line x1="12" y1="20" x2="12" y2="4" /><line x1="6" y1="20" x2="6" y2="14" /></svg></div>
+            <div class="vc-nav-icon"><span class="vc-skel" style="width: 20px"></span></div>
+          </div>
+          <span class="vc-live-led"></span>
+        </div>
+
+        <div id="s4a-workspace" data-hold>
+          <div id="s4a-ledger-board">
+            <div class="vc-seg-rail">
+              <div id="s4a-seg-pill" class="vc-seg-pill" data-layout-ignore></div>
+              <div id="s4a-tab-1" class="vc-seg-btn" style="color: #090c11">01 签单合同额</div>
+              <div id="s4a-tab-2" class="vc-seg-btn">02 水单真到账</div>
+              <div id="s4a-tab-3" class="vc-seg-btn">03 落袋真净利</div>
+            </div>
+
+            <div class="s4a-basis-grid">
+              <div class="s4a-kpi-card">
+                <div class="s4a-kpi-top">
+                  <span id="s4a-kpi-eyebrow">本月签单总额</span>
+                  <span id="s4a-kpi-pill">含未收尾款</span>
+                </div>
+                <span id="s4a-hero-kpi">¥2,480,000</span>
+              </div>
+
+              <div class="s4a-bars-stack">
+                <div class="s4a-dept-card">
+                  <div class="s4a-dept-top"><span class="s4a-dept-lbl">汽配一组</span><span id="s4a-dv-1" class="s4a-dept-num">¥1,120,000</span></div>
+                  <div class="s4a-track" data-layout-ignore><div class="s4a-ghost-mark" style="width: 88%"></div><div id="s4a-bf-1" class="s4a-fill-bar"></div></div>
+                </div>
+                <div class="s4a-dept-card">
+                  <div class="s4a-dept-top"><span class="s4a-dept-lbl">装备二组</span><span id="s4a-dv-2" class="s4a-dept-num">¥840,000</span></div>
+                  <div class="s4a-track" data-layout-ignore><div class="s4a-ghost-mark" style="width: 68%"></div><div id="s4a-bf-2" class="s4a-fill-bar"></div></div>
+                </div>
+                <div class="s4a-dept-card">
+                  <div class="s4a-dept-top"><span class="s4a-dept-lbl">大客三组</span><span id="s4a-dv-3" class="s4a-dept-num">¥520,000</span></div>
+                  <div class="s4a-track" data-layout-ignore><div class="s4a-ghost-mark" style="width: 44%"></div><div id="s4a-bf-3" class="s4a-fill-bar"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="s4a-moats-wrap">
+            <div id="s4a-moat-skels" data-layout-ignore>
+              <div class="s4a-moat-skel-card"><span class="vc-skel vc-skel-gold" style="width: 34%; height: 22px"></span><span class="vc-skel" style="width: 46%; height: 42px; border-radius: 12px"></span></div>
+              <div class="s4a-moat-skel-card"><span class="vc-skel vc-skel-em" style="width: 34%; height: 22px"></span><span class="vc-skel" style="width: 46%; height: 42px; border-radius: 12px"></span></div>
+            </div>
+
+            <div class="s4a-moats-row">
+              <div id="s4a-moat-amber" class="s4a-moat">
+                <div class="s4a-fake-margin-wrap"><span class="s4a-fake-num">假毛利 62%</span><span id="s4a-strike-line" data-layout-ignore></span></div>
+                <div id="s4a-amber-stamp">缺成本标「待核算」</div>
+              </div>
+
+              <div id="s4a-moat-em" class="s4a-moat">
+                <div id="s4a-moat-sheen" data-layout-ignore></div>
+                <span id="s4a-claim-status" class="s4a-claim-pill">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" data-layout-ignore><polyline id="s4a-check-path" points="4 12.5 9.5 18 20 6.5" stroke-dasharray="28" /></svg>
+                  <span>水单入账</span>
+                </span>
+                <span class="s4a-audit-txt">禁私删 · 调账走红冲</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="s4a-light-beam" data-layout-ignore></div>
+
+    <div id="s4a-cursor" class="vc-cursor-layer" data-layout-ignore>
+      <div id="s4a-ripple" class="vc-click-ripple"></div>
+      <svg width="46" height="46" viewBox="0 0 48 48" fill="none" style="filter: drop-shadow(0 8px 16px rgba(0,0,0,0.75))"><path d="M9 5L38 22.5L23.5 26.2L17.2 41L9 5Z" fill="#F8FAFC" stroke="#090C11" stroke-width="3.2" stroke-linejoin="round" /></svg>
+    </div>
+  </div>
+
+  <script>
+    const heroEl = document.getElementById("s4a-hero-kpi");
+    const eyeEl = document.getElementById("s4a-kpi-eyebrow");
+    const pillEl = document.getElementById("s4a-kpi-pill");
+    const dv1 = document.getElementById("s4a-dv-1"), dv2 = document.getElementById("s4a-dv-2"), dv3 = document.getElementById("s4a-dv-3");
+
+    gsap.set("#s4a-bf-1", { scaleX: 0.88 });
+    gsap.set("#s4a-bf-2", { scaleX: 0.68 });
+    gsap.set("#s4a-bf-3", { scaleX: 0.44 });
+    gsap.set("#s4a-moat-amber", { autoAlpha: 0, y: 18 });
+    gsap.set("#s4a-moat-em", { autoAlpha: 0, y: 18 });
+    gsap.set("#s4a-strike-line", { scaleX: 0 });
+    gsap.set("#s4a-amber-stamp", { autoAlpha: 0, scale: 0.92 });
+    gsap.set("#s4a-claim-status", { scale: 0.92, autoAlpha: 0 });
+    gsap.set("#s4a-check-path", { strokeDashoffset: 28 });
+    gsap.set("#s4a-cursor", { autoAlpha: 0, x: 1280, y: 480 });
+    gsap.set("#s4a-ripple", { autoAlpha: 0, scale: 0.35 });
+
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo(".s4a-top-bar", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.34, ease: "expo.out" }, 0);
+    tl.fromTo("#s4a-workspace", { opacity: 0, scale: 1.02, filter: "blur(6px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.38, ease: "expo.out" }, 0);
+    tl.fromTo("#s4a-app-shell", { rotationX: 0, rotationY: 0 }, { rotationX: 1.1, rotationY: -0.8, duration: 2.2, ease: "sine.inOut" }, 0);
+    tl.fromTo(["#s4a-bf-1", "#s4a-bf-2", "#s4a-bf-3"], { scaleX: 0.2 }, { scaleX: (i) => [0.88, 0.68, 0.44][i], duration: 0.68, stagger: 0.08, ease: "expo.out" }, 0.08);
+
+    const easeOutExpo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * Math.max(0, x)));
+    const lerpN = (a, b, p) => Math.round(a + (b - a) * p);
+    const syncLedgerAt = () => {
+      const t = tl.time();
+      if (t < 2.52) {
+        if (eyeEl) eyeEl.textContent = "本月签单总额";
+        if (pillEl) { pillEl.textContent = "含未收尾款"; pillEl.style.background = "#261b0a"; pillEl.style.color = "#fcd34d"; pillEl.style.borderColor = "rgba(245,158,11,0.55)"; }
+        if (heroEl) heroEl.textContent = "¥2,480,000";
+        if (dv1) dv1.textContent = "¥1,120,000";
+        if (dv2) dv2.textContent = "¥840,000";
+        if (dv3) dv3.textContent = "¥520,000";
+      } else if (t < 5.52) {
+        const p = easeOutExpo(Math.min(1, (t - 2.52) / 0.60));
+        if (eyeEl) eyeEl.textContent = "银行水单实收";
+        if (pillEl) { pillEl.textContent = "真实结汇汇率"; pillEl.style.background = "#09261d"; pillEl.style.color = "#6ee7b7"; pillEl.style.borderColor = "rgba(16,185,129,0.55)"; }
+        if (heroEl) heroEl.textContent = "¥" + lerpN(2480000, 1642000, p).toLocaleString("en-US");
+        if (dv1) dv1.textContent = "¥" + lerpN(1120000, 764000, p).toLocaleString("en-US");
+        if (dv2) dv2.textContent = "¥" + lerpN(840000, 558000, p).toLocaleString("en-US");
+        if (dv3) dv3.textContent = "¥" + lerpN(520000, 320000, p).toLocaleString("en-US");
+      } else {
+        const p = easeOutExpo(Math.min(1, (t - 5.52) / 0.62));
+        if (eyeEl) eyeEl.textContent = "已核定真净利";
+        if (pillEl) { pillEl.textContent = "净利率 28.5%"; pillEl.style.background = "#fbbf24"; pillEl.style.color = "#090c11"; }
+        if (heroEl) heroEl.textContent = "¥" + lerpN(1642000, 468500, p).toLocaleString("en-US");
+        if (dv1) dv1.textContent = "¥" + lerpN(764000, 218400, p).toLocaleString("en-US");
+        if (dv2) dv2.textContent = "¥" + lerpN(558000, 162100, p).toLocaleString("en-US");
+        if (dv3) dv3.textContent = "¥" + lerpN(320000, 88000, p).toLocaleString("en-US");
+      }
+    };
+    tl.eventCallback("onUpdate", syncLedgerAt);
+
+    // 2.50s local: Click [02 水单真到账]
+    tl.fromTo("#s4a-cursor", { autoAlpha: 0, x: 1280, y: 460 }, { autoAlpha: 1, x: 1110, y: 254, duration: 0.44, ease: "power2.inOut", immediateRender: false }, 2.02);
+    tl.to("#s4a-cursor", { scale: 0.85, duration: 0.06, ease: "power2.in" }, 2.48);
+    tl.to("#s4a-cursor", { scale: 1, duration: 0.14, ease: "back.out(1.8)" }, 2.54);
+    tl.fromTo("#s4a-ripple", { autoAlpha: 0.95, scale: 0.35 }, { autoAlpha: 0, scale: 1.75, duration: 0.42, ease: "power2.out", immediateRender: false }, 2.50);
+
+    tl.to("#s4a-seg-pill", { xPercent: 100, background: "linear-gradient(180deg, #34d399 0%, #059669 100%)", duration: 0.34, ease: "expo.out" }, 2.50);
+    tl.to("#s4a-tab-1", { color: "#94A3B8", duration: 0.18 }, 2.50);
+    tl.to("#s4a-tab-2", { color: "#06150F", duration: 0.18 }, 2.50);
+    tl.to("#s4a-hero-kpi", { color: "#34D399", duration: 0.25 }, 2.50);
+
+    tl.to("#s4a-bf-1", { scaleX: 0.66, background: "linear-gradient(90deg, #059669, #34d399)", duration: 0.56, ease: "expo.out" }, 2.52);
+    tl.to("#s4a-bf-2", { scaleX: 0.49, background: "linear-gradient(90deg, #059669, #34d399)", duration: 0.56, ease: "expo.out" }, 2.56);
+    tl.to("#s4a-bf-3", { scaleX: 0.30, background: "linear-gradient(90deg, #059669, #34d399)", duration: 0.56, ease: "expo.out" }, 2.60);
+
+    // 5.50s local: Click [03 落袋真净利]
+    tl.to("#s4a-cursor", { x: 1245, y: 256, autoAlpha: 0.72, duration: 0.48, ease: "sine.out" }, 2.92);
+    tl.to("#s4a-cursor", { autoAlpha: 1, x: 1662, y: 254, duration: 0.44, ease: "power2.inOut" }, 5.02);
+    tl.to("#s4a-cursor", { scale: 0.85, duration: 0.06, ease: "power2.in" }, 5.48);
+    tl.to("#s4a-cursor", { scale: 1, duration: 0.14, ease: "back.out(1.8)" }, 5.54);
+    tl.fromTo("#s4a-ripple", { autoAlpha: 0.95, scale: 0.35 }, { autoAlpha: 0, scale: 1.75, duration: 0.42, ease: "power2.out", immediateRender: false }, 5.50);
+    tl.to("#s4a-cursor", { autoAlpha: 0, x: 1705, y: 260, duration: 0.24 }, 5.84);
+
+    tl.to("#s4a-seg-pill", { xPercent: 200, background: "linear-gradient(180deg, #fbbf24 0%, #d97706 100%)", duration: 0.34, ease: "expo.out" }, 5.50);
+    tl.to("#s4a-tab-2", { color: "#94A3B8", duration: 0.18 }, 5.50);
+    tl.to("#s4a-tab-3", { color: "#090C11", duration: 0.18 }, 5.50);
+
+    tl.to("#s4a-bf-1", { scaleX: 0.76, duration: 0.54, ease: "expo.out" }, 5.52);
+    tl.to("#s4a-bf-2", { scaleX: 0.56, duration: 0.54, ease: "expo.out" }, 5.56);
+    tl.to("#s4a-bf-3", { scaleX: 0.34, duration: 0.54, ease: "expo.out" }, 5.60);
+
+    // 6.00s & 6.50s local: Twin Minimalist Discipline Badges pop in and hold >5s!
+    tl.to("#s4a-moat-skels", { autoAlpha: 0, duration: 0.20 }, 5.96);
+    tl.to("#s4a-moat-amber", { autoAlpha: 1, y: 0, duration: 0.36, ease: "expo.out" }, 6.00);
+    tl.fromTo("#s4a-strike-line", { scaleX: 0 }, { scaleX: 1, duration: 0.24, ease: "power4.out", immediateRender: false }, 6.26);
+    tl.to("#s4a-amber-stamp", { autoAlpha: 1, scale: 1, duration: 0.28, ease: "back.out(1.8)" }, 6.38);
+
+    tl.to("#s4a-moat-em", { autoAlpha: 1, y: 0, duration: 0.36, ease: "expo.out" }, 6.50);
+    tl.to("#s4a-claim-status", { autoAlpha: 1, scale: 1, duration: 0.28, ease: "back.out(1.8)" }, 6.76);
+    tl.to("#s4a-check-path", { strokeDashoffset: 0, duration: 0.40, ease: "power3.out" }, 6.88);
+    tl.fromTo("#s4a-moat-sheen", { x: 0 }, { x: 1120, duration: 0.85, ease: "power2.inOut", immediateRender: false }, 7.80);
+
+    // 11.60s -> 12.00s: Whip-blur spatial push into Scene 5
+    tl.to([".s4a-top-bar", "#s4a-app-shell"], { x: -110, scale: 0.95, filter: "blur(8px)", opacity: 0.28, duration: 0.36, ease: "power3.in" }, 11.60);
+    tl.fromTo("#s4a-light-beam", { x: 0 }, { x: -2200, duration: 0.38, ease: "power2.inOut", immediateRender: false }, 11.54);
+
+    window.__timelines["s4-authoritative-ledger"] = tl;
+  </script>
+</template>

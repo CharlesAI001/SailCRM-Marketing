@@ -1,0 +1,701 @@
+/* ==========================================================================
+   SailAI — Custom Chinese Video Player Controls (video-controls.css)
+   Replaces browser-locale native <video controls> with SailAI's architectural
+   dark-glass dock, Chinese playback speed selector, and Picture-in-Picture UI.
+   ========================================================================== */
+
+.svp-host {
+  position: relative;
+  container-type: inline-size;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.svp-host:fullscreen,
+.svp-host:-webkit-full-screen {
+  container-type: normal;
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: none !important;
+  aspect-ratio: auto !important;
+  border-radius: 0 !important;
+  border: 0 !important;
+  background: #050b16 !important;
+}
+
+.svp-host:fullscreen video,
+.svp-host:-webkit-full-screen video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+}
+
+.svp-host.is-svp-idle:fullscreen {
+  cursor: none;
+}
+
+/* Root overlay container */
+.svp-ui {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  font-family:
+    'SailGeom', 'SailSansVF', -apple-system, BlinkMacSystemFont, 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  color: #f8fafc;
+  transition: opacity 0.2s ease;
+}
+
+.svp-ui[hidden],
+.svp-ui.is-inactive {
+  display: none !important;
+}
+
+/* Center Play/Pause Feedback Pulse */
+.svp-pulse {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 58px;
+  height: 58px;
+  margin-left: -29px;
+  margin-top: -29px;
+  border-radius: 50%;
+  background: rgba(11, 22, 42, 0.76);
+  border: 1px solid rgba(147, 197, 253, 0.34);
+  box-shadow: 0 14px 32px -8px rgba(4, 10, 24, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: scale(0.78);
+  pointer-events: none;
+}
+
+.svp-pulse.is-animating {
+  animation: svpPulsePop 0.44s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes svpPulsePop {
+  0% {
+    opacity: 0;
+    transform: scale(0.76);
+  }
+  28% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+}
+
+/* Picture-in-Picture Chinese Stage Cover (Replaces Chrome's English PiP banner) */
+.svp-pip-banner {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 38%, rgba(37, 99, 235, 0.22) 0%, rgba(11, 22, 40, 0.96) 68%),
+    #0b1628;
+  pointer-events: auto;
+}
+
+.svp-pip-banner[hidden] {
+  display: none !important;
+}
+
+.svp-pip-badge {
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  background: rgba(37, 99, 235, 0.2);
+  border: 1px solid rgba(96, 165, 250, 0.42);
+  color: #60a5fa;
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.svp-pip-banner strong {
+  font-size: 15.5px;
+  font-weight: 660;
+  color: #f8fafc;
+  letter-spacing: 0.01em;
+}
+
+.svp-pip-banner small {
+  font-size: 12.5px;
+  color: #94a9c9;
+}
+
+.svp-ui .svp-pip-return {
+  margin-top: 4px;
+  padding: 7px 15px;
+  border-radius: 9px;
+  border: 1px solid rgba(147, 197, 253, 0.38);
+  background: rgba(37, 99, 235, 0.28);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 620;
+  cursor: pointer;
+  transition:
+    background 0.16s ease,
+    border-color 0.16s ease,
+    transform 0.16s ease;
+}
+
+.svp-ui .svp-pip-return:hover {
+  background: #2563eb;
+  border-color: #60a5fa;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Bottom Control Bar & Gradient Scrim */
+.svp-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  padding: 22px 14px 10px;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 12, 24, 0) 0%,
+    rgba(6, 12, 24, 0.54) 44%,
+    rgba(6, 12, 24, 0.88) 100%
+  );
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  pointer-events: auto;
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.22s ease,
+    transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.svp-ui.is-idle .svp-bar {
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+}
+
+/* Timeline Progress Scrubber */
+.svp-progress {
+  position: relative;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  touch-action: none;
+  outline: none;
+}
+
+.svp-progress:focus-visible .svp-track {
+  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.75);
+}
+
+.svp-track {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  overflow: visible;
+  transition: height 0.15s ease;
+}
+
+.svp-progress:hover .svp-track,
+.svp-progress.is-scrubbing .svp-track {
+  height: 6px;
+}
+
+.svp-buffered {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0%;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.3);
+  pointer-events: none;
+}
+
+.svp-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2563eb 0%, #569bff 100%);
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.48);
+  pointer-events: none;
+}
+
+.svp-thumb {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2.5px solid #2563eb;
+  box-shadow: 0 2px 8px rgba(4, 10, 24, 0.55);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.svp-progress:hover .svp-thumb,
+.svp-progress:focus-visible .svp-thumb,
+.svp-progress.is-scrubbing .svp-thumb {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.svp-seek-tip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 0;
+  transform: translateX(-50%);
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(10, 20, 38, 0.94);
+  border: 1px solid rgba(147, 197, 253, 0.28);
+  box-shadow: 0 8px 20px -6px rgba(3, 8, 20, 0.65);
+  color: #f8fafc;
+  font-size: 11.5px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.svp-progress:hover .svp-seek-tip,
+.svp-progress.is-scrubbing .svp-seek-tip {
+  opacity: 1;
+}
+
+/* Main Controls Row */
+.svp-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 34px;
+}
+
+.svp-left,
+.svp-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.svp-right {
+  gap: 7px;
+  margin-left: auto;
+}
+
+/* Icon Buttons (Play, Mute, Fullscreen) */
+.svp-ui .svp-icon-btn {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #f1f5f9;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background 0.16s ease,
+    color 0.16s ease,
+    border-color 0.16s ease,
+    transform 0.14s ease;
+}
+
+.svp-ui .svp-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+.svp-ui .svp-icon-btn:active {
+  transform: scale(0.95);
+}
+
+.svp-ui .svp-icon-btn:focus-visible,
+.svp-ui .svp-pill-btn:focus-visible,
+.svp-ui .svp-speed-opt:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 2px;
+}
+
+/* Custom Chinese Hover Tooltips */
+.svp-ui [data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 9px);
+  left: 50%;
+  transform: translateX(-50%) translateY(3px);
+  padding: 4px 8.5px;
+  border-radius: 6px;
+  background: rgba(10, 20, 38, 0.94);
+  border: 1px solid rgba(147, 197, 253, 0.26);
+  box-shadow: 0 8px 20px -6px rgba(3, 8, 20, 0.65);
+  color: #f8fafc;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 0.14s ease,
+    transform 0.14s ease;
+  z-index: 8;
+}
+
+.svp-ui [data-tip][data-tip-align='left']::after {
+  left: 0;
+  transform: translateX(0) translateY(3px);
+}
+
+.svp-ui [data-tip][data-tip-align='right']::after {
+  left: auto;
+  right: 0;
+  transform: translateX(0) translateY(3px);
+}
+
+@media (hover: hover) {
+  .svp-ui [data-tip]:hover::after {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  .svp-ui [data-tip][data-tip-align='left']:hover::after,
+  .svp-ui [data-tip][data-tip-align='right']:hover::after {
+    transform: translateX(0) translateY(0);
+  }
+}
+
+/* Volume Group */
+.svp-vol {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.svp-vol-slider {
+  width: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  transition:
+    width 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.18s ease,
+    margin-left 0.18s ease;
+}
+
+.svp-vol:hover .svp-vol-slider,
+.svp-vol:focus-within .svp-vol-slider {
+  width: 64px;
+  opacity: 1;
+  margin-left: 2px;
+}
+
+.svp-ui .svp-vol-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 60px;
+  height: 4px;
+  margin: 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #3b82f6 0%,
+    #3b82f6 var(--vol-pct, 100%),
+    rgba(255, 255, 255, 0.26) var(--vol-pct, 100%),
+    rgba(255, 255, 255, 0.26) 100%
+  );
+  outline: none;
+  cursor: pointer;
+}
+
+.svp-ui .svp-vol-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid #2563eb;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+}
+
+.svp-ui .svp-vol-range::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid #2563eb;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+}
+
+/* Time Readout */
+.svp-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  color: rgba(226, 236, 250, 0.72);
+  white-space: nowrap;
+}
+
+.svp-time b {
+  font-weight: 660;
+  color: #ffffff;
+}
+
+/* Right-Side Chinese Pill Controls (倍速 & 画中画) */
+.svp-ui .svp-pill-btn {
+  position: relative;
+  height: 30px;
+  padding: 0 10.5px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.17);
+  background: rgba(15, 28, 52, 0.56);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #f1f5f9;
+  font-size: 12.5px;
+  font-weight: 620;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5.5px;
+  cursor: pointer;
+  transition:
+    background 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease,
+    box-shadow 0.16s ease,
+    transform 0.14s ease;
+}
+
+.svp-ui .svp-pill-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(191, 219, 254, 0.45);
+  color: #ffffff;
+}
+
+.svp-ui .svp-pill-btn:active {
+  transform: scale(0.97);
+}
+
+.svp-ui .svp-pill-btn.is-active,
+.svp-ui .svp-pill-btn[aria-expanded='true'] {
+  background: rgba(37, 99, 235, 0.38);
+  border-color: rgba(96, 165, 250, 0.72);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 4px 14px -4px rgba(37, 99, 235, 0.5);
+}
+
+.svp-ui .svp-pill-btn[hidden] {
+  display: none !important;
+}
+
+/* Playback Speed Wrapper & SailAI Frosted Glass Popover */
+.svp-speed-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.svp-speed-menu {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 10px);
+  width: 144px;
+  max-height: min(260px, calc(56.25cqw - 56px));
+  overflow-y: auto;
+  padding: 6px;
+  border-radius: 12px;
+  background: rgba(11, 22, 42, 0.94);
+  border: 1px solid rgba(147, 197, 253, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 20px 44px -10px rgba(3, 8, 22, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 12;
+  transform-origin: bottom right;
+  animation: svpMenuIn 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.svp-host:fullscreen .svp-speed-menu,
+.svp-host:-webkit-full-screen .svp-speed-menu {
+  max-height: 280px;
+}
+
+.svp-speed-menu[hidden] {
+  display: none !important;
+}
+
+@keyframes svpMenuIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.svp-menu-head {
+  padding: 4px 8px 5px;
+  margin-bottom: 2px;
+  border-bottom: 1px solid rgba(148, 184, 246, 0.14);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  color: #93adc8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.svp-ui .svp-speed-opt {
+  width: 100%;
+  padding: 6.5px 9px;
+  border-radius: 8px;
+  border: 0;
+  background: transparent;
+  color: #dbe7f6;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  cursor: pointer;
+  text-align: left;
+  transition:
+    background 0.14s ease,
+    color 0.14s ease;
+}
+
+.svp-ui .svp-speed-opt:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.svp-speed-opt-main {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.svp-speed-opt-main b {
+  font-weight: 680;
+  min-width: 34px;
+}
+
+.svp-speed-opt-main small {
+  font-size: 11.5px;
+  font-weight: 520;
+  color: #8ea6c4;
+}
+
+.svp-speed-check {
+  width: 14px;
+  height: 14px;
+  color: #60a5fa;
+  opacity: 0;
+  flex-shrink: 0;
+  transition: opacity 0.14s ease;
+}
+
+.svp-ui .svp-speed-opt.is-selected {
+  background: rgba(37, 99, 235, 0.32);
+  color: #ffffff;
+}
+
+.svp-ui .svp-speed-opt.is-selected .svp-speed-opt-main small {
+  color: #bfdbfe;
+}
+
+.svp-ui .svp-speed-opt.is-selected .svp-speed-check {
+  opacity: 1;
+}
+
+/* Container-Responsive Compact Rules for Mobile Screens */
+@media (max-width: 600px) {
+  .svp-bar {
+    padding: 16px 10px 8px;
+    gap: 3px;
+  }
+  .svp-vol-slider {
+    display: none;
+  }
+  .svp-time {
+    font-size: 11.5px;
+    margin-left: 1px;
+  }
+  .svp-ui .svp-pill-btn {
+    height: 28px;
+    padding: 0 8px;
+    font-size: 11.5px;
+    gap: 4px;
+  }
+  .svp-pip-text {
+    display: none;
+  }
+  .svp-speed-menu {
+    width: 132px;
+    padding: 5px;
+  }
+  .svp-menu-head {
+    display: none;
+  }
+  .svp-ui .svp-speed-opt {
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+}

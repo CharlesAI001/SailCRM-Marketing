@@ -1,0 +1,1076 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="UTF-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>业务模块 · 细节预览 | SailAI</title>
+  <style>
+    @font-face {
+      font-family: sc;
+      src: url(sail-sans-sc-vf.woff2);
+    }
+    @font-face {
+      font-family: geo;
+      src: url(sail-geom-750.woff2);
+      font-weight: 600 900;
+    }
+    @font-face {
+      font-family: geo;
+      src: url(sail-geom-500.woff2);
+      font-weight: 100 599;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #112746;
+      --blue: #155bec;
+      --sub: #506782;
+      --line: #dce7f6;
+      font:
+        15px/1.6 geo,
+        sc,
+        sans-serif;
+    }
+    button,
+    input {
+      font: inherit;
+      cursor: pointer;
+      color: inherit;
+      accent-color: var(--blue);
+    }
+    button {
+      background: none;
+      border: 0;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 9px;
+      transition: 0.2s;
+    }
+    button:hover {
+      background: #edf4ff;
+      color: var(--blue);
+    }
+    button:focus-visible {
+      outline: 3px solid #8fbaff;
+    }
+    button[aria-pressed='true'] {
+      color: var(--blue);
+      background: white;
+      box-shadow: 0 2px 7px #254e8c1c;
+    }
+    header {
+      background: #fffe;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      backdrop-filter: blur(12px);
+    }
+    nav,
+    .row,
+    .flex,
+    .opts,
+    .metrics {
+      display: flex;
+      align-items: center;
+    }
+    nav,
+    .row,
+    footer {
+      width: min(88%, 1300px);
+      margin: auto;
+    }
+    nav {
+      height: 76px;
+      justify-content: space-between;
+      font-size: 14px;
+    }
+    nav img {
+      width: 105px;
+      margin-right: 18px;
+    }
+    .flex {
+      gap: 9px;
+    }
+    .muted,
+    small,
+    p,
+    footer {
+      color: var(--sub);
+    }
+    .opts {
+      background: #edf3fc;
+      border: 1px solid #e0e9f6;
+      padding: 4px;
+      border-radius: 13px;
+      width: fit-content;
+      color: #445c7c;
+      gap: 3px;
+    }
+    .opts button {
+      padding: 8px 18px;
+      white-space: nowrap;
+    }
+    .outline {
+      border: 1px solid #cddcf2;
+      color: var(--blue);
+    }
+    .row {
+      min-height: clamp(365px, 27vw, 420px);
+      padding: 42px 0;
+      justify-content: space-between;
+      gap: 5%;
+    }
+    .reverse {
+      background: linear-gradient(115deg, #f5f9ff, #ebf4ff);
+    }
+    .reverse .row {
+      flex-direction: row-reverse;
+    }
+    .copy {
+      width: 38%;
+    }
+    .art {
+      width: 57%;
+      position: relative;
+    }
+    .art:before {
+      content: '';
+      position: absolute;
+      inset: -26px -5%;
+      background: radial-gradient(#abcaff 1px, transparent 1px) 0 0/16px 16px;
+      mask-image: radial-gradient(ellipse, #000 35%, transparent 75%);
+      pointer-events: none;
+    }
+    .tag {
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .tag:before {
+      content: '';
+      width: 23px;
+      height: 3px;
+      background: var(--blue);
+    }
+    h1,
+    h2 {
+      font-size: clamp(31px, 2.75vw, 43px);
+      line-height: 1.31;
+      margin: 15px 0 13px;
+      letter-spacing: -0.035em;
+      font-weight: 500;
+    }
+    strong {
+      color: var(--blue);
+      font-weight: 800;
+    }
+    p {
+      margin: 0 0 20px;
+      line-height: 1.85;
+      text-wrap: pretty;
+    }
+    .panel {
+      position: relative;
+      background: white;
+      box-shadow:
+        0 16px 42px #1b529111,
+        0 3px 7px #154f9610;
+      border: 1px solid #d4e2f7;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .top,
+    .bottom,
+    .between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .top {
+      padding: 16px 24px;
+      background: linear-gradient(105deg, #edf5ff, #fafcff);
+      border-bottom: 1px solid var(--line);
+    }
+    .ico {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      flex: none;
+      vertical-align: middle;
+    }
+    i {
+      font-style: normal;
+      color: var(--blue);
+      display: inline-grid;
+      place-items: center;
+    }
+    .status {
+      border-radius: 30px;
+      padding: 4px 11px;
+      background: #e3efff;
+      color: #1855c8;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 21px 0;
+    }
+    .metric {
+      padding: 0 28px;
+    }
+    .metric + .metric {
+      border-left: 1px solid var(--line);
+    }
+    .metric small {
+      display: block;
+      margin-top: 15px;
+    }
+    .price {
+      font-size: clamp(23px, 2.1vw, 32px);
+      font-weight: 750;
+      line-height: 1.35;
+    }
+    .hide {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #849bb9;
+      font-size: 13px;
+    }
+    .mask {
+      background: repeating-linear-gradient(-55deg, #d2dff0 0 3px, #edf3fa 3px 6px);
+      height: 18px;
+      width: 72px;
+      border-radius: 4px;
+    }
+    .bottom {
+      justify-content: flex-start;
+      border-top: 1px dashed #d0def0;
+      padding: 13px 24px;
+      color: #405d80;
+      font-size: 14px;
+    }
+    .bottom i {
+      background: #e7f1ff;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      flex: none;
+    }
+    .pulse {
+      animation: pop 0.35s both;
+    }
+    @keyframes pop {
+      from {
+        opacity: 0;
+        transform: translateY(5px);
+      }
+    }
+    .calc {
+      padding: 24px 30px;
+      display: grid;
+      grid-template-columns: 40% 1fr;
+      gap: 6%;
+      align-items: center;
+    }
+    .dial {
+      position: relative;
+      aspect-ratio: 1;
+      width: 100%;
+      max-width: 221px;
+      margin: auto;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      border-radius: 50%;
+      background: radial-gradient(white 52%, #ecf5ff 70%);
+    }
+    .dial svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      transform: rotate(-90deg);
+    }
+    #arc {
+      transition: stroke-dasharray 0.48s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .dial strong {
+      display: block;
+      font-size: clamp(28px, 3vw, 45px);
+      line-height: 1.25;
+    }
+    .big {
+      font-weight: 800;
+      font-size: clamp(32px, 3.2vw, 50px);
+      line-height: 1.35;
+    }
+    .bill {
+      border-top: 1px dashed #ccdaef;
+      margin-top: 12px;
+      padding-top: 8px;
+    }
+    .bill div {
+      margin-top: 6px;
+      font-size: 14px;
+    }
+    .bar {
+      height: 9px;
+      background: #cadeff;
+      border-radius: 10px;
+      margin: 9px 0 12px;
+      overflow: hidden;
+    }
+    .bar div {
+      background: var(--blue);
+      height: 100%;
+      margin-left: auto;
+      transition: width 0.48s;
+    }
+    .sl {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-top: 14px;
+      width: min(100%, 365px);
+    }
+    input {
+      width: 100%;
+      margin: 0;
+    }
+    output {
+      font-weight: 750;
+      color: var(--blue);
+      width: 55px;
+    }
+    .flow {
+      display: grid;
+      grid-template-columns: 37% 14% 49%;
+      align-items: center;
+      position: relative;
+    }
+    .paths {
+      width: 100%;
+      height: 198px;
+    }
+    .paths path {
+      fill: none;
+      stroke: #c3d5ed;
+      stroke-width: 1.6;
+    }
+    .paths .active {
+      stroke: #1d6eff;
+      stroke-width: 2.5;
+      stroke-dasharray: 6 5;
+      animation: move 1s linear infinite;
+    }
+    @keyframes move {
+      to {
+        stroke-dashoffset: -22;
+      }
+    }
+    .source {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 13px;
+      height: 54px;
+      border: 1px solid var(--line);
+      background: white;
+      border-radius: 12px;
+      color: #60758f;
+      width: 100%;
+      font-size: 13px;
+    }
+    .source + .source {
+      margin-top: 18px;
+    }
+    .source[aria-pressed='true'] {
+      border-color: #448aff;
+      background: #f3f8ff;
+      box-shadow: 0 6px 15px #1467dd14;
+    }
+    .contact {
+      padding: 23px;
+    }
+    .portrait {
+      width: 62px;
+      border-radius: 50%;
+      border: 3px solid white;
+      box-shadow: 0 0 0 1px #caddfa;
+    }
+    .contact h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+    .match {
+      background: #ecf9f6;
+      color: #08755e;
+      border-radius: 8px;
+      margin: 18px 0;
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+    .contact .between {
+      border-top: 1px solid var(--line);
+      padding-top: 13px;
+    }
+    .events {
+      padding: 10px 25px;
+    }
+    .event {
+      padding: 10px 0;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .event + .event {
+      border-top: 1px solid #edf2fa;
+    }
+    .event i {
+      background: #eff5ff;
+      border-radius: 9px;
+      width: 33px;
+      height: 33px;
+    }
+    .event small {
+      margin-left: auto;
+    }
+    .old {
+      overflow: hidden;
+    }
+    .old img {
+      width: 100%;
+      display: block;
+    }
+    footer {
+      padding: 18px 0;
+      font-size: 13px;
+    }
+    dialog {
+      width: min(680px, 95vw);
+      padding: 26px;
+      border: 0;
+      border-radius: 20px;
+      color: inherit;
+    }
+    dialog::backdrop {
+      background: #0a234875;
+      backdrop-filter: blur(5px);
+    }
+    dialog h3 {
+      margin: 0;
+    }
+    dialog p {
+      font-size: 14px;
+      margin: 5px 0 15px;
+    }
+    dialog b {
+      color: var(--blue);
+    }
+    dialog .between {
+      margin-bottom: 18px;
+    }
+    @media (max-width: 1160px) {
+      nav,
+      .row,
+      footer {
+        width: 93%;
+      }
+      .row {
+        gap: 3%;
+      }
+      .art {
+        width: 58%;
+      }
+      .copy {
+        width: 39%;
+      }
+      .opts button {
+        padding: 8px 12px;
+      }
+      .metric {
+        padding: 0 16px;
+      }
+      .source {
+        font-size: 11px;
+        padding: 0 7px;
+        gap: 5px;
+      }
+      .contact {
+        padding: 17px;
+      }
+      .contact h3 {
+        font-size: 15px;
+      }
+      .calc {
+        padding: 20px;
+      }
+      .art:before {
+        inset: -20px -3%;
+      }
+      nav .muted {
+        display: none;
+      }
+    }
+    @media (max-width: 900px) {
+      nav {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 10px 0;
+        gap: 8px;
+      }
+      nav img {
+        width: 86px;
+      }
+      nav .opts {
+        order: 3;
+        width: 100%;
+      }
+      nav .opts button {
+        flex: 1;
+      }
+      nav button {
+        padding: 6px 10px;
+      }
+      .row,
+      .reverse .row {
+        flex-direction: column;
+        gap: 24px;
+        padding: 32px 0;
+        width: min(90%, 650px);
+      }
+      .copy,
+      .art {
+        width: 100%;
+      }
+      .opts {
+        font-size: 14px;
+      }
+      .copy .opts {
+        width: 100%;
+      }
+      .copy button {
+        flex: 1;
+        padding: 9px 4px;
+      }
+      .source {
+        font-size: 13px;
+      }
+      h1,
+      h2 {
+        margin: 10px 0;
+      }
+      p {
+        font-size: 14px;
+        margin-bottom: 14px;
+      }
+      .calc {
+        padding: 18px;
+      }
+      .contact {
+        padding: 15px;
+      }
+    }
+    @media (max-width: 570px) {
+      .top,
+      .bottom {
+        padding: 12px 13px;
+        font-size: 12px;
+      }
+      .metric {
+        padding: 0 10px;
+        font-size: 12px;
+      }
+      .metric small,
+      .calc small {
+        font-size: 11px;
+      }
+      .metric .flex {
+        gap: 5px;
+      }
+      .mask {
+        width: 38px;
+      }
+      .metrics {
+        padding: 16px 0;
+      }
+      .status {
+        font-size: 11px;
+        padding: 3px 7px;
+      }
+      .price {
+        font-size: 19px;
+      }
+      .hide {
+        font-size: 11px;
+        gap: 4px;
+      }
+      .calc {
+        padding: 16px 10px;
+        gap: 4%;
+      }
+      .big {
+        font-size: 27px;
+      }
+      .bill div {
+        font-size: 12px;
+        gap: 2px;
+      }
+      .flow {
+        display: flex;
+        flex-direction: column;
+      }
+      .sources {
+        display: none;
+      }
+      .paths {
+        display: none;
+      }
+      .contact {
+        width: 100%;
+      }
+      .contact h3 {
+        font-size: 19px;
+      }
+      .events {
+        padding: 8px 12px;
+      }
+      .event {
+        font-size: 12px;
+        gap: 6px;
+      }
+      .event i {
+        width: 25px;
+        height: 25px;
+      }
+      .dial strong {
+        font-size: 24px;
+      }
+      .copy .opts {
+        font-size: 13px;
+      }
+      .bar {
+        margin: 6px 0;
+      }
+      .bill {
+        margin-top: 8px;
+        padding-top: 2px;
+      }
+      nav {
+        font-size: 13px;
+      }
+      .top .flex {
+        gap: 4px;
+      }
+      .ico {
+        width: 15px;
+        height: 15px;
+      }
+      .metric .ico {
+        display: none;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+  <body>
+    <header>
+      <nav>
+        <div class="flex">
+          <img src="sailai-navigation.svg" alt="SailAI" /><small class="muted"
+            >业务模块 · 设计预览</small
+          >
+        </div>
+        <div class="opts">
+          <button id="quote">比价与报价</button><button id="client">客户与跟进</button>
+        </div>
+        <div class="flex">
+          <button id="compare">查看原版</button
+          ><button class="outline" onclick="audit.showModal()">五页检查清单</button>
+        </div>
+      </nav>
+    </header>
+    <main></main>
+    <footer class="between"><span>交互预览 · 数据均为示例</span><button id="next"></button></footer>
+    <dialog id="audit">
+      <div class="between">
+        <h3>五个业务页，哪些细节值得改？</h3>
+        <button onclick="audit.close()">关闭 ×</button>
+      </div>
+      <b>优先调整 · 五页共用的版式</b>
+      <p>
+        三栏把图和结论隔开，特别是反向排列时，中间说明靠近右侧大标题。改为两栏，说明与操作一组，图和结果一组。手机上让结果紧跟按钮，减少来回滚动。
+      </p>
+      <b>比价与报价 · 让人看到哪些字段变了</b>
+      <p>
+        四行表格里的圆点容易被当成空值。将采购和外销并排，隐藏项配锁和原因，保留可见价格。试算原来把毛利率重复了三次，改为同时给出单价、总价和整单毛利。
+      </p>
+      <b>客户与跟进 · 把线索连到具体的人</b>
+      <p>
+        环形虚线没有指向查重结果。改成邮箱、电话、集团三条线索汇入同一份客户档案。邮件打开次数改用时间线，公海回收看名单分类，渠道成交再看金额对比。
+      </p>
+      <b>生产、验货与出运 · 区分来源与异常</b>
+      <p>
+        备货方块难以分清现货、自制和外采。按来源分组标数量，单独标缺口。验货不通过时直接标出暂停出运和待复验节点，放行后显示核款记录。
+      </p>
+      <b>财务与利润核算 · 分开待录和零金额</b>
+      <p>
+        未录入运费和零退税看起来都没有进度。待补录用虚线占位，收入、支出按正负对齐。回款区补上合同额与实收的差额，注明两者的统计口径。
+      </p>
+      <b>权限保密与自定义 · 让角色有可见的工作内容</b>
+      <p>
+        仓库视角四行全隐藏，看不出还能做什么。保留发货要求和装箱数量。表格修改、画册更新和离职交接分别展示新增字段、版本变化和负责人变化。
+      </p>
+      <b>共用细节 · 导航、视频与动效</b>
+      <p>
+        移动端视频目录只剩一排小字，可增加选中标志与时长。常见问题的展开图标可扩大点击反馈。切换时保留单号和联系人，优先让变化的数字、连线和字段动起来，并支持系统减少动态效果。
+      </p>
+      <small>本页仅演示前两组的四个区块，其余为待确认建议。</small>
+    </dialog>
+    <script>
+      const paths = {
+        lock: 'M5 10H19V21H5ZM8 10V7a4 4 0 0 1 8 0V10M12 14V17',
+        doc: 'M5 3H15L19 7V21H5ZM9 11H15M9 15H14M14 3V8H19',
+        shop: 'M3 21V9L9 13V8L15 12V3H20V21ZM7 17H8M12 17H13M17 17H18',
+        globe: 'M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M2 12H22M12 2Q3 12 12 22Q21 12 12 2',
+        mail: 'M3 5H21V19H3ZM3 6L12 13L21 6',
+        phone: 'M7 2H17V22H7ZM11 18H13',
+        check: 'M12 2L21 6V12Q20 19 12 22Q4 19 3 12V6ZM8 12L11 15L16 9',
+        time: 'M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M12 6V12L16 14',
+      };
+      const icon = (k) =>
+        '<i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="' +
+        paths[k] +
+        '"/></svg></i>';
+      const $ = (s) => document.querySelector(s),
+        main = $('main');
+      let customer = location.hash === '#customers',
+        old = false,
+        role = 0,
+        rate = 20,
+        lead = 0,
+        action = 0;
+      function opts(arr, id) {
+        return (
+          '<div class="opts" id="' +
+          id +
+          '">' +
+          arr.map((x) => '<button>' + x + '</button>').join('') +
+          '</div>'
+        );
+      }
+      function group(id, state, fn) {
+        Array.from($('#' + id).children).forEach((b, i) => {
+          b.setAttribute('aria-pressed', i === state);
+          b.onclick = () => fn(i);
+        });
+      }
+      function section(n, label, a, b, p, controls, art) {
+        return (
+          '<section class="' +
+          (n === 2 ? 'reverse' : '') +
+          '"><div class="row"><div class="copy"><div class="tag">0' +
+          n +
+          '　/　' +
+          label +
+          '</div><h2>' +
+          a +
+          '<br><strong>' +
+          b +
+          '</strong></h2><p>' +
+          p +
+          '</p>' +
+          controls +
+          '</div><div class="art">' +
+          art +
+          '</div></div></section>'
+        );
+      }
+      const panel = (title, tag, body) =>
+        '<div class="panel"><div class="top"><b class="flex">' +
+        icon('doc') +
+        title +
+        '</b><span class="status" id="badge' +
+        tag +
+        '"></span></div><div id="' +
+        tag +
+        '" aria-live="polite">' +
+        body +
+        '</div></div>';
+      function update(id, html) {
+        let el = $('#' + id);
+        el.innerHTML = html;
+        el.classList.remove('pulse');
+        void el.offsetWidth;
+        el.classList.add('pulse');
+      }
+      function changeRole(i) {
+        role = i;
+        group('roles', i, changeRole);
+        $('#badgeorder').textContent = ['销售', '采购', '主管'][i] + '可见范围';
+        const metric = (k, label, name, price) =>
+          '<div class="metric"><b class="flex">' +
+          icon(k) +
+          name +
+          '</b><small>' +
+          label +
+          ' · 每台</small><div class="price">' +
+          (price
+            ? '<strong>' + price + '</strong>'
+            : '<span class="hide">' + icon('lock') + '<span class="mask"></span>已隐藏</span>') +
+          '</div></div>';
+        update(
+          'order',
+          '<div class="metrics">' +
+            metric('shop', '采购价', i ? '工厂 B' : '合格工厂 #02', i ? '¥244.00' : '') +
+            metric('globe', '外销价', i === 1 ? '客户已隐藏' : 'MedPure', i === 1 ? '' : '$58.00') +
+            '</div><div class="bottom">' +
+            icon(i === 2 ? 'check' : 'lock') +
+            [
+              '销售只看工厂代号，导出时也会隐藏采购底价。',
+              '采购可见厂名和成本，买家名称与外销价已隐藏。',
+              '主管可核对两端价格。采购价为人民币，外销价为美元。',
+            ][i] +
+            '</div>',
+        );
+      }
+      function calc(v) {
+        rate = Number(v);
+        group('rates', [20, 25, 32].indexOf(rate), (i) => calc([20, 25, 32][i]));
+        $('#slider').value = rate;
+        $('#out').textContent = $('#percent').textContent = rate + '%';
+        $('#arc').setAttribute('stroke-dasharray', rate + ' 100');
+        $('#part').style.width = rate + '%';
+        const cents = Math.ceil(400000 / (100 - rate)),
+          money = (n) => '$' + n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+        $('#gain').textContent = '毛利 $' + ((cents - 4000) / 100).toFixed(2);
+        $('#unit').textContent = '$' + (cents / 100).toFixed(2);
+        $('#total').textContent = money(cents * 5);
+        $('#profit').textContent = money(cents * 5 - 20000);
+      }
+      function quotation() {
+        main.innerHTML =
+          section(
+            1,
+            '多厂比价与权限',
+            '同一张订单，',
+            '谁能看采购底价？',
+            '切换岗位，看看谁能查看厂名、客户和价格。',
+            opts(['销售视角', '采购视角', '主管视角'], 'roles'),
+            panel('SO-1108　·　500 台', 'order', ''),
+          ) +
+          section(
+            2,
+            '报价试算',
+            '想留多少毛利，',
+            '每件该报多少钱？',
+            '每件综合成本 $40，共 500 件。拖动毛利率试算，单价向上取整到美分。',
+            opts(['20% 毛利', '25% 毛利', '32% 毛利'], 'rates') +
+              '<div class="sl"><input type="range" id="slider" aria-label="目标毛利率" min="5" max="50"><output id="out"></output></div>',
+            '<div class="panel calc"><div class="dial"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="none" stroke="#9cb9e4" stroke-dasharray="1 4.78" stroke-width="5"/><g fill="none" stroke-width="13"><circle cx="100" cy="100" r="79" stroke="#dbeaff"/><circle id="arc" cx="100" cy="100" r="79" stroke="#175df1" pathLength="100" stroke-linecap="round"/></g></svg><div><small>目标毛利率</small><strong id="percent"></strong></div></div><div aria-live="polite"><small>建议报价 · 美元 / 件</small><div class="big" id="unit"></div><div class="bar"><div id="part"></div></div><div class="between"><small>成本 $40</small><small><strong id="gain">毛利</strong></small></div><div class="bill"><div class="between">报价总额<b id="total"></b></div><div class="between">整单毛利<strong id="profit"></strong></div></div></div></div>',
+          );
+        changeRole(role);
+        calc(rate);
+        $('#slider').oninput = (e) => calc(e.target.value);
+      }
+      const clues = ['@medpure-dental.com', '+1 312 *** 8492', 'MedPure Dental'];
+      function match(i) {
+        lead = i;
+        group('leads', i, match);
+        group('sources', i, match);
+        document
+          .querySelectorAll('.paths path')
+          .forEach((p, j) => p.classList.toggle('active', j === i));
+        update(
+          'matched',
+          ['公司域名匹配 · MedPure', '手机号码匹配 · 已有联系人', '同一集团 · 已成交 3 单'][i],
+        );
+        $('#matched').innerHTML = icon('check') + ' ' + $('#matched').textContent;
+        $('#clue').textContent = clues[i];
+        $('#advice').textContent = [
+          '先查林晓的跟进记录，避免重复联系。',
+          '已找到相同号码，无需再建一份档案。',
+          '先核对历史报价，再申请共同跟进。',
+        ][i];
+      }
+      function activity(i) {
+        action = i;
+        group('actions', i, activity);
+        const [before, after, tip] = [
+          [
+            '报价发出去后，',
+            '客户看了什么？',
+            '从邮件打开到查看附件，按时间看买家最近的动作，决定下一封邮件跟进什么。',
+          ],
+          [
+            '长时间没联系，',
+            '哪些客户该回收？',
+            '先核对最近一次往来，再排除正在寄样、报价和排产的客户。',
+          ],
+          [
+            '展会和主动开发，',
+            '哪个渠道成交多？',
+            '按线索来源对比同一时期的成交额，看看两种获客方式相差多少。',
+          ],
+        ][i];
+        $('.reverse h2').innerHTML = before + '<br><strong>' + after + '</strong>';
+        $('.reverse p').textContent = tip;
+        $('#badgeevents').textContent = ['报价邮件打开 4 次', '20 家客户', '本期成交额'][i];
+        const entries = [
+          [
+            ['doc', '查看认证附件', '今天 10:26'],
+            ['mail', '第 4 次打开报价邮件', '今天 10:23'],
+            ['time', '此前打开邮件 3 次', '昨天'],
+          ],
+          [
+            ['time', '连续 30 天无往来', '12 家待回收'],
+            ['check', '正在寄样、报价或排产', '8 家受保护'],
+          ],
+        ][i];
+        let content =
+          i === 2
+            ? ['德国展会', '主动开发']
+                .map(
+                  (v, j) =>
+                    '<div class="between">' +
+                    v +
+                    '<b>' +
+                    (j ? '$126,500' : '$184,000') +
+                    '</b></div><div class="bar"><div style="margin:0;width:' +
+                    (j ? 68.75 : 100) +
+                    '%"></div></div>',
+                )
+                .join('')
+            : entries
+                .map(
+                  ([k, v, t]) =>
+                    '<div class="event">' +
+                    icon(k) +
+                    '<b>' +
+                    v +
+                    '</b><small>' +
+                    t +
+                    '</small></div>',
+                )
+                .join('');
+        $('#activityTitle').textContent = [
+          'Rachel Meyer · 邮件动态',
+          '公海回收预览',
+          '渠道成交对比',
+        ][i];
+        update(
+          'events',
+          '<div class="events" style="min-height:177px;display:grid;align-content:center">' +
+            content +
+            '</div><div class="bottom">' +
+            icon('check') +
+            [
+              '买家刚查看认证附件，下一封邮件可以跟进认证要求。',
+              '回收前先核对名单，进行中的客户继续保留。',
+              '本期德国展会比主动开发多成交 $57,500。',
+            ][i] +
+            '</div>',
+        );
+      }
+      function clients() {
+        main.innerHTML =
+          section(
+            1,
+            '客户归属',
+            '展会带回的名片，',
+            '谁已经在跟进？',
+            '用邮箱、手机或集团名称查重。找到已有档案，就能看见负责人和跟进记录。',
+            opts(['公司邮箱', '手机号码', '集团客户'], 'leads'),
+            '<div class="flow"><div id="sources" class="sources">' +
+              clues
+                .map(
+                  (v, i) =>
+                    '<button class="source">' +
+                    icon(['mail', 'phone', 'shop'][i]) +
+                    v +
+                    '</button>',
+                )
+                .join('') +
+              '</div><svg viewBox="0 0 100 198" preserveAspectRatio="none" class="paths"><path d="M0 27C60 27 40 99 100 99"/><path d="M0 99H100"/><path d="M0 171C60 171 40 99 100 99"/></svg><div class="panel contact"><div class="flex"><img class="portrait" src="avatar-buyer.jpg" alt=""><div><h3>Rachel Meyer</h3><small>采购总监 · 芝加哥</small></div></div><div class="match" aria-live="polite"><b id="matched"></b><div id="clue"></div></div><div class="between"><small>客户负责人</small><b>林晓 · 跟进中</b></div><small id="advice"></small></div></div>',
+          ) +
+          section(
+            2,
+            '跟进与转化',
+            '报价发出去后，',
+            '客户看了什么？',
+            '',
+            opts(['邮件追踪', '公海回收', '渠道对比'], 'actions'),
+            panel('<span id="activityTitle"></span>', 'events', ''),
+          );
+        match(lead);
+        activity(action);
+      }
+      function render() {
+        $('#quote').setAttribute('aria-pressed', !customer);
+        $('#client').setAttribute('aria-pressed', customer);
+        $('#compare').textContent = old ? '返回新版' : '查看原版';
+        $('#next').textContent = (customer ? '比价与报价' : '客户与跟进') + ' →';
+        if (!old) {
+          customer ? clients() : quotation();
+          return;
+        }
+        const mobile = innerWidth <= 900,
+          [w, y, h] = mobile
+            ? customer
+              ? [390, 1282, 1070]
+              : [390, 1223, 1089]
+            : customer
+              ? [1440, 1162, 704]
+              : [1440, 1257, 706];
+        main.innerHTML =
+          '<div class="old" style="aspect-ratio:' +
+          w +
+          '/' +
+          h +
+          '"><img alt="原版页面截图" style="margin-top:-' +
+          (y / w) * 100 +
+          '%" src="' +
+          (customer ? 'customers' : 'quotation') +
+          (mobile ? '-mobile' : '') +
+          '.jpg"></div>';
+      }
+      function select(value) {
+        customer = value;
+        history.replaceState(null, '', value ? '#customers' : '#quotation');
+        render();
+        scrollTo(0, 0);
+      }
+      $('#quote').onclick = () => select(false);
+      $('#client').onclick = () => select(true);
+      $('#next').onclick = () => select(!customer);
+      $('#compare').onclick = () => {
+        old = !old;
+        render();
+        scrollTo(0, 0);
+      };
+      matchMedia('(max-width:900px)').onchange = () => {
+        if (old) render();
+      };
+      render();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,232 @@
+<template>
+  <link rel="stylesheet" href="assets/toolkit/vault-craft.css" />
+  <style>
+    @font-face { font-family: "Noto Sans SC"; src: url("assets/fonts/NotoSansSC-VF.ttf") format("truetype"); font-weight: 100 900; font-style: normal; font-display: swap; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #090c11; font-family: "Outfit", "Noto Sans SC", sans-serif; color: #f8fafc; }
+
+    #s6e-broll-wrap { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 2; }
+    #s6e-broll-mover { position: absolute; inset: 0; pointer-events: none; }
+    #s6e-broll-vid { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; display: block; }
+
+    .s6e-broll-matte {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(640px 140px at 50% 17%, rgba(9, 12, 17, 0.84) 0%, rgba(9, 12, 17, 0.44) 70%, transparent 100%),
+        radial-gradient(880px 140px at 50% 42%, rgba(9, 12, 17, 0.90) 0%, rgba(9, 12, 17, 0.72) 72%, rgba(9, 12, 17, 0.25) 100%),
+        radial-gradient(560px 110px at 50% 88%, rgba(9, 12, 17, 0.90) 0%, rgba(9, 12, 17, 0.70) 74%, transparent 100%),
+        linear-gradient(180deg, rgba(9, 12, 17, 0.74) 0%, rgba(9, 12, 17, 0.24) 28%, rgba(9, 12, 17, 0.18) 66%, rgba(9, 12, 17, 0.86) 100%);
+    }
+
+    .s6e-gold-frame {
+      position: absolute;
+      inset: 42px 58px;
+      border: 1.5px solid rgba(245, 158, 11, 0.48);
+      border-radius: 28px;
+      box-shadow: inset 0 1px 0 rgba(253, 230, 138, 0.28), inset 0 0 90px rgba(0, 0, 0, 0.62);
+      pointer-events: none;
+      z-index: 5;
+    }
+    .s6e-corner { position: absolute; width: 22px; height: 22px; border-color: #fbbf24; border-style: solid; pointer-events: none; z-index: 5; }
+    .s6e-c-tl { top: 58px; left: 74px; border-width: 2.5px 0 0 2.5px; }
+    .s6e-c-tr { top: 58px; right: 74px; border-width: 2.5px 2.5px 0 0; }
+    .s6e-c-bl { bottom: 58px; left: 74px; border-width: 0 0 2.5px 2.5px; }
+    .s6e-c-br { bottom: 58px; right: 74px; border-width: 0 2.5px 2.5px 0; }
+
+    .s6e-stack {
+      position: absolute;
+      left: 112px;
+      right: 112px;
+      top: 124px;
+      bottom: 112px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 10;
+    }
+
+    .s6e-headline {
+      font-size: 66px;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      color: #f8fafc;
+      text-align: center;
+      white-space: nowrap;
+    }
+    #s6e-phrase-1, #s6e-phrase-2 { display: inline-block; }
+    .s6e-em-phrase { position: relative; display: inline-block; color: #ecfdf5; text-shadow: 0 0 32px rgba(16, 185, 129, 0.28); }
+    .s6e-calligraphy-svg { position: absolute; left: -6px; right: -6px; bottom: -22px; width: calc(100% + 12px); height: 22px; pointer-events: none; }
+
+    #s6e-pills-row { display: flex; align-items: center; justify-content: center; gap: 26px; }
+    .s6e-cap-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: linear-gradient(168deg, rgba(24, 32, 46, 0.96) 0%, rgba(14, 19, 28, 0.98) 100%);
+      border: 1.5px solid rgba(245, 158, 11, 0.52);
+      border-radius: 16px;
+      padding: 16px 32px;
+      font-size: 31px;
+      font-weight: 800;
+      color: #f8fafc;
+      white-space: nowrap;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 20px 44px rgba(0, 0, 0, 0.62);
+    }
+    .s6e-cap-pill-em { border-color: rgba(16, 185, 129, 0.58); }
+
+    #s6e-cta-group { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+    #s6e-cta-btn {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #065f46 0%, #059669 50%, #064e3b 100%);
+      border: 2.5px solid #fbbf24;
+      border-radius: 20px;
+      padding: 22px 74px;
+      color: #ffffff;
+      font-size: 37px;
+      font-weight: 800;
+      white-space: nowrap;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 26px 68px rgba(16, 185, 129, 0.34);
+    }
+    #s6e-cta-sheen { position: absolute; top: -24px; bottom: -24px; left: 0; width: 160px; background: linear-gradient(90deg, rgba(251, 191, 36, 0) 0%, rgba(253, 230, 138, 0.56) 50%, rgba(52, 211, 153, 0) 100%); pointer-events: none; }
+    .s6e-site-url { font-size: 33px; font-weight: 800; color: #fbbf24; letter-spacing: 0.05em; white-space: nowrap; }
+
+    #s6e-door-left { position: absolute; top: 0; bottom: 0; left: 0; width: 962px; background: linear-gradient(90deg, #070a0e 0%, #0e131c 100%); border-right: 2px solid #fbbf24; box-shadow: 24px 0 60px rgba(0, 0, 0, 0.9); z-index: 60; pointer-events: none; }
+    #s6e-door-right { position: absolute; top: 0; bottom: 0; right: 0; width: 962px; background: linear-gradient(270deg, #070a0e 0%, #0e131c 100%); border-left: 2px solid #fbbf24; box-shadow: -24px 0 60px rgba(0, 0, 0, 0.9); z-index: 60; pointer-events: none; }
+  </style>
+
+  <div id="root" data-composition-id="s6-executive-closing" data-width="1920" data-height="1080">
+    <div class="vc-ambient" data-layout-ignore></div>
+    <div id="s6e-broll-wrap" data-layout-allow-overflow>
+      <div id="s6e-broll-mover" data-layout-allow-overflow>
+        <video
+          id="s6e-broll-vid"
+          class="clip"
+          src="assets/videos/s5-night-container-harbor.mp4"
+          muted
+          playsinline
+          data-start="0"
+          data-duration="6.0"
+          data-playback-rate="0.96"
+          data-hf-media-start-basis="local"
+          data-track-index="1"
+        ></video>
+      </div>
+      <div class="s6e-broll-matte" data-layout-ignore></div>
+    </div>
+    <div class="vc-matte-grain" data-layout-ignore></div>
+    <div class="s6e-gold-frame" data-layout-ignore></div>
+    <div class="s6e-corner s6e-c-tl" data-layout-ignore></div>
+    <div class="s6e-corner s6e-c-tr" data-layout-ignore></div>
+    <div class="s6e-corner s6e-c-bl" data-layout-ignore></div>
+    <div class="s6e-corner s6e-c-br" data-layout-ignore></div>
+
+    <div class="s6e-stack" data-hold="true">
+      <div id="s6e-brand-block">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="38 18 876 222" fill="none" height="86" role="img" aria-label="SailAI" data-layout-ignore>
+          <defs>
+            <linearGradient id="s6e-bw-crm" gradientUnits="userSpaceOnUse" x1="714" y1="196" x2="860" y2="76"><stop offset="0" stop-color="#7C68EE" /><stop offset="0.5" stop-color="#3B82F6" /><stop offset="1" stop-color="#38BDF8" /></linearGradient>
+            <radialGradient id="s6e-bw-star" cx="38%" cy="32%" r="73%"><stop offset="0" stop-color="#EDE9FE" /><stop offset="0.45" stop-color="#A78BFA" /><stop offset="1" stop-color="#6366F1" /></radialGradient>
+          </defs>
+          <g transform="translate(36 16) scale(.88)">
+            <path id="s6e-sail-1" d="M52.04 117.66C74.16 129.20 87.70 153.63 83.37 178.80C77.31 213.92 41.92 222.87 11.55 217.20C34.99 188.97 57.17 156.36 52.04 117.66Z" fill="#9582F6" />
+            <path id="s6e-sail-2" d="M71.62 69.58C114.16 81.21 151.79 121.23 142.83 167.86C134.95 208.91 93.15 229.82 55.03 233.85C107.02 193.13 99.13 122.18 71.62 69.58Z" fill="#575CD1" />
+            <path id="s6e-sail-3" d="M99.52 13.64C141.73 25.92 182.33 47.06 213.68 78.15C241.61 105.86 279.26 147.61 268.67 187.45C253.51 244.54 146.82 240.98 95.29 245.82C137.60 222.12 158.20 182.26 149.89 133.45C142.58 90.44 126.70 47.99 99.52 13.64Z" fill="#276AED" />
+          </g>
+          <g transform="translate(50 14)">
+            <g fill="#FFFFFF">
+              <path d="M360.91 207.43Q343.98 207.43 331.50 202.51Q319.03 197.59 311.96 188.28Q304.88 178.97 304.09 165.89L304.00 164.13H334.55L334.74 165.28Q335.65 170.20 339.27 173.79Q342.90 177.40 348.62 179.39Q354.35 181.38 361.52 181.38Q368.93 181.38 374.26 179.39Q379.59 177.40 382.51 173.80Q385.44 170.20 385.44 165.46V165.37Q385.44 158.93 380.17 155.31Q374.91 151.68 362.41 149.04L348.07 146.10Q334.49 143.31 325.27 137.94Q316.05 132.58 311.38 124.59Q306.72 116.61 306.72 106.04V105.93Q306.75 92.83 313.70 83.12Q320.64 73.41 332.83 68.03Q345.02 62.65 360.67 62.65Q377.47 62.65 389.40 67.76Q401.34 72.88 407.91 82.19Q414.48 91.50 415.11 103.96L415.20 105.95H384.65L384.52 104.73Q383.92 99.70 380.80 96.15Q377.69 92.59 372.58 90.65Q367.47 88.70 360.82 88.70Q354.05 88.70 349.22 90.65Q344.38 92.59 341.83 96.00Q339.28 99.41 339.28 103.84V103.95Q339.28 107.97 341.61 110.91Q343.92 113.87 348.78 115.99Q353.65 118.10 361.27 119.70L375.62 122.64Q390.23 125.64 399.59 130.82Q408.96 135.99 413.47 143.83Q417.99 151.65 417.99 162.67V162.77Q417.99 176.44 411.18 186.48Q404.38 196.52 391.59 201.98Q378.82 207.43 360.91 207.43Z" />
+              <path d="M457.15 206.57Q446.78 206.57 438.90 202.50Q431.04 198.43 426.62 191.28Q422.21 184.15 422.21 174.97V174.83Q422.21 165.10 427.03 158.22Q431.85 151.33 441.10 147.34Q450.34 143.34 463.66 142.46L504.39 139.84V158.73L468.59 161.16Q461.01 161.62 457.16 164.71Q453.31 167.79 453.31 172.90V173.03Q453.31 178.31 457.30 181.23Q461.30 184.17 467.95 184.17Q473.69 184.17 478.14 181.99Q482.60 179.80 485.17 175.98Q487.75 172.15 487.75 167.36V135.02Q487.75 128.79 483.85 125.19Q479.94 121.61 472.42 121.61Q465.19 121.61 460.98 124.59Q456.76 127.57 455.85 132.17L455.66 133.15H427.02L427.12 131.88Q427.93 121.85 433.63 114.22Q439.35 106.59 449.55 102.28Q459.75 97.97 473.91 97.97Q487.71 97.97 497.89 102.37Q508.08 106.78 513.71 114.72Q519.34 122.66 519.34 133.27V205.00H487.75V189.97H487.11Q484.20 195.13 479.77 198.87Q475.33 202.62 469.63 204.59Q463.93 206.57 457.15 206.57Z" transform="translate(15)" />
+              <path d="M530.54 104.96L562.13 98.48V205.00H530.54Z" transform="translate(25)" />
+              <path d="M574.00 63.42L605.59 56.95V205.00H574.00Z" transform="translate(39)" />
+            </g>
+            <g transform="translate(25)"><path id="s6e-star" d="M546.33 37.93C547.34 53.06 557.20 63.41 571.60 64.47C557.20 65.53 547.34 75.88 546.33 91.01C545.33 75.88 535.47 65.53 521.06 64.47C535.47 63.41 545.33 53.06 546.33 37.93Z" fill="url(#s6e-bw-star)" /></g>
+            <g fill="url(#s6e-bw-crm)">
+              <path transform="translate(48)" d="M617.80 205.00 664.91 65.08H694.59V94.19H684.34L652.12 205.00ZM644.50 173.09 651.93 149.12H717.38L724.81 173.09ZM717.15 205.00 684.97 94.19V65.08H704.40L751.48 205.00ZM766.99 65.08H799.66V205.00H766.99Z" fill-rule="nonzero" />
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <h1 class="s6e-headline">
+        <span id="s6e-phrase-1">守住底价与客资，</span><span id="s6e-phrase-2" class="s6e-em-phrase">算清每一分真净利<svg class="s6e-calligraphy-svg" viewBox="0 0 530 24" fill="none" data-layout-ignore><path id="s6e-em-underline" d="M6 16 C 145 6, 385 6, 524 15" stroke="#34D399" stroke-width="6.5" stroke-linecap="round" stroke-dasharray="560" /></svg></span>
+      </h1>
+
+      <div id="s6e-pills-row">
+        <div class="s6e-cap-pill">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2.5" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
+          <span>双向防飞单</span>
+        </div>
+        <div class="s6e-cap-pill s6e-cap-pill-em">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10" /><line x1="12" y1="20" x2="12" y2="4" /><line x1="6" y1="20" x2="6" y2="14" /></svg>
+          <span>水单真利润</span>
+        </div>
+        <div class="s6e-cap-pill">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="21" x2="21" y2="21" /><line x1="3" y1="10" x2="21" y2="10" /><polyline points="5 6 12 3 19 6" /><line x1="6" y1="10" x2="6" y2="21" /><line x1="12" y1="10" x2="12" y2="21" /><line x1="18" y1="10" x2="18" y2="21" /></svg>
+          <span>独享私有库</span>
+        </div>
+      </div>
+
+      <div id="s6e-cta-group">
+        <div id="s6e-cta-btn">
+          <span data-var-text="cta-label">预约老板视角实机演示 →</span>
+          <span id="s6e-cta-sheen" data-layout-ignore></span>
+        </div>
+        <span class="s6e-site-url" data-var-text="site-url">sailcrm.cn</span>
+      </div>
+    </div>
+
+    <div id="s6e-door-left" data-layout-ignore data-layout-allow-occlusion></div>
+    <div id="s6e-door-right" data-layout-ignore data-layout-allow-occlusion></div>
+
+    <div id="s6e-cursor" class="vc-cursor-layer" data-layout-ignore>
+      <div id="s6e-ripple" class="vc-click-ripple"></div>
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none" style="filter: drop-shadow(0 8px 16px rgba(0,0,0,0.75))"><path d="M9 5L38 22.5L23.5 26.2L17.2 41L9 5Z" fill="#F8FAFC" stroke="#090C11" stroke-width="3.2" stroke-linejoin="round" /></svg>
+    </div>
+  </div>
+
+  <script>
+    gsap.set("#s6e-broll-mover", { scale: 1.13, y: 32 });
+    gsap.set("#s6e-door-left", { x: 0 });
+    gsap.set("#s6e-door-right", { x: 0 });
+    gsap.set("#s6e-cta-sheen", { x: -220, skewX: -22, autoAlpha: 0 });
+    gsap.set("#s6e-cursor", { autoAlpha: 0, x: 1520, y: 940 });
+    gsap.set("#s6e-ripple", { autoAlpha: 0, scale: 0.35 });
+    gsap.set("#s6e-em-underline", { strokeDashoffset: 560 });
+
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s6e-broll-mover", { scale: 1.13, y: 32 }, { scale: 1.06, y: 20, duration: 6.0, ease: "power1.out" }, 0);
+    tl.to("#s6e-door-left", { x: -985, duration: 0.48, ease: "expo.out" }, 0.01);
+    tl.to("#s6e-door-right", { x: 985, duration: 0.48, ease: "expo.out" }, 0.01);
+
+    tl.fromTo("#s6e-sail-1", { scale: 0.72, rotation: -18, opacity: 0, svgOrigin: "50 218" }, { scale: 1, rotation: 0, opacity: 1, duration: 0.44, ease: "back.out(1.7)" }, 0.12);
+    tl.fromTo("#s6e-sail-2", { scale: 0.74, rotation: -14, opacity: 0, svgOrigin: "80 230" }, { scale: 1, rotation: 0, opacity: 1, duration: 0.46, ease: "back.out(1.7)" }, 0.19);
+    tl.fromTo("#s6e-sail-3", { scale: 0.76, rotation: -10, opacity: 0, svgOrigin: "120 242" }, { scale: 1, rotation: 0, opacity: 1, duration: 0.50, ease: "back.out(1.7)" }, 0.26);
+    tl.fromTo("#s6e-star", { scale: 0.25, rotation: -90, svgOrigin: "546.33 64.47" }, { scale: 1, rotation: 0, duration: 0.52, ease: "back.out(2.2)" }, 0.30);
+
+    tl.fromTo("#s6e-phrase-1", { opacity: 0, y: 12, filter: "blur(9px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.38, ease: "expo.out" }, 0.18);
+    tl.fromTo("#s6e-phrase-2", { opacity: 0, y: 12, filter: "blur(9px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.42, ease: "expo.out" }, 0.32);
+    tl.to("#s6e-em-underline", { strokeDashoffset: 0, duration: 0.54, ease: "expo.out" }, 0.50);
+
+    tl.fromTo(".s6e-cap-pill", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.38, stagger: 0.08, ease: "expo.out" }, 0.42);
+    tl.fromTo("#s6e-cta-group", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.42, ease: "expo.out" }, 0.58);
+
+    // 2.50s local: Hero Cursor clicks CTA -> >3.4s rock-steady hold!
+    tl.fromTo("#s6e-cursor", { autoAlpha: 0, x: 1520, y: 940 }, { autoAlpha: 1, x: 1188, y: 816, duration: 0.48, ease: "power2.inOut", immediateRender: false }, 1.98);
+    tl.to("#s6e-cta-btn", { y: -2, filter: "brightness(1.08)", duration: 0.14 }, 2.36);
+    tl.to("#s6e-cursor", { scale: 0.85, duration: 0.06, ease: "power2.in" }, 2.48);
+    tl.to("#s6e-cursor", { scale: 1, duration: 0.15, ease: "back.out(1.8)" }, 2.54);
+    tl.fromTo("#s6e-ripple", { autoAlpha: 0.95, scale: 0.35 }, { autoAlpha: 0, scale: 1.85, duration: 0.46, ease: "power2.out", immediateRender: false }, 2.50);
+
+    tl.to("#s6e-cta-btn", { scale: 0.982, y: 0, duration: 0.06, ease: "power2.in" }, 2.50);
+    tl.to("#s6e-cta-btn", { scale: 1.022, boxShadow: "inset 0 1px 0 rgba(255,255,255,0.45), 0 32px 88px rgba(16, 185, 129, 0.5), 0 0 0 2px rgba(251, 191, 36, 0.65)", duration: 0.26, ease: "back.out(1.7)" }, 2.56);
+    tl.fromTo("#s6e-cta-sheen", { autoAlpha: 0.95, x: -180, skewX: -22 }, { autoAlpha: 0, x: 690, skewX: -22, duration: 0.74, ease: "power2.out", immediateRender: false }, 2.54);
+    tl.to("#s6e-cursor", { autoAlpha: 0, x: 1248, y: 828, duration: 0.24, ease: "power2.in" }, 2.88);
+
+    window.__timelines["s6-executive-closing"] = tl;
+  </script>
+</template>

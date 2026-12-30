@@ -1,0 +1,202 @@
+---
+import '../../styles/consult-modal.css';
+import Icon from './Icon.astro';
+import { site } from '../../data/site';
+
+const advisorWechat = site.wechatId || 'sailcrm';
+const advisorQr = site.wechatQr;
+const hasRealWechat = Boolean(site.wechatId);
+const pathname = Astro.url.pathname;
+const hideStickyBar = pathname.startsWith('/contact') || pathname.startsWith('/thank-you');
+---
+
+{!hideStickyBar && (
+  <div class="ap-mobile-sticky-bar" data-mobile-sticky data-nosnippet aria-label="移动端快捷咨询栏">
+    <button type="button" class="ap-mobile-wechat-btn" data-open-consult="移动端快捷栏">
+      <Icon name="wechat" size={16} />
+      <span>微信顾问秒回</span>
+    </button>
+    <a
+      href="/contact/?source=direct"
+      class="button button-primary ap-mobile-cta-btn"
+    >
+      预约 15 分钟实测
+    </a>
+  </div>
+)}
+
+<!-- WeChat Direct Modal -->
+<dialog class="ap-consult-dialog" data-consult-dialog data-nosnippet aria-labelledby="consult-dialog-title">
+  <div class="ap-consult-card">
+    <div class="ap-consult-head">
+      <div>
+        <h3 id="consult-dialog-title">加顾问微信，拿真实业务直接测</h3>
+      </div>
+      <button
+        type="button"
+        class="ap-consult-close"
+        data-consult-close
+        aria-label="关闭窗口"
+      >
+        <Icon name="close" size={18} />
+      </button>
+    </div>
+
+    <p class="ap-consult-lead" data-consult-context>
+      把常用报价表或统计口径发给顾问，现场连线跑给您看。
+    </p>
+
+    <div class="ap-consult-grid">
+      <div class="ap-consult-qr-box">
+        {advisorQr ? (
+          <div class="ap-qr-frame">
+            <img
+              src={advisorQr}
+              alt={`SailAI 外贸方案顾问微信二维码（微信号：${advisorWechat}）`}
+              width="144"
+              height="144"
+              loading="lazy"
+            />
+          </div>
+        ) : (
+          <div class="ap-advisor-avatar" aria-hidden="true">
+            <Icon name="wechat" size={28} />
+          </div>
+        )}
+        <div class="ap-advisor-meta">
+          <b>SailAI 外贸方案顾问</b>
+          <small>工作日 15 分钟内响应 · 1v1 演示</small>
+        </div>
+        <div class="ap-wechat-id-row">
+          <span>
+            {hasRealWechat ? '顾问微信号：' : '咨询微信号：'}
+            <code>{advisorWechat}</code>
+          </span>
+          <button
+            type="button"
+            class="ap-copy-id-btn"
+            data-modal-copy-wechat={advisorWechat}
+          >
+            一键复制微信号
+          </button>
+          <small class="ap-wechat-tip">
+            {advisorQr ? '微信扫码添加，或复制微信号粘贴搜索' : '复制后打开微信「添加朋友」粘贴搜索'}
+          </small>
+        </div>
+      </div>
+
+      <div class="ap-consult-checklist">
+        <b>加上微信，直接帮你搞定：</b>
+        <ul>
+          <li>
+            <span>01</span>
+            <div>
+              <strong>5 分钟试跑您常用的报价表与对账单</strong>
+            </div>
+          </li>
+          <li>
+            <span>02</span>
+            <div>
+              <strong>不用找人定制，现场配好您的表格与流程</strong>
+            </div>
+          </li>
+          <li>
+            <span>03</span>
+            <div>
+              <strong>开通 7 天免费试用账号 &amp; 获取报价</strong>
+            </div>
+          </li>
+        </ul>
+        <div class="ap-consult-alt">
+          <span>想直接在线填写预约信息？</span>
+          <a href="/contact/?source=direct" data-consult-form-link>
+            前往预约专页 <Icon name="arrow" size={14} />
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  import {
+    setClarityTag,
+    trackClarityEvent,
+    upgradeClaritySession,
+  } from '../../scripts/shared/clarity';
+
+  const dialog = document.querySelector<HTMLDialogElement>('[data-consult-dialog]');
+  const closeBtn = dialog?.querySelector<HTMLButtonElement>('[data-consult-close]');
+  const copyBtn = dialog?.querySelector<HTMLButtonElement>('[data-modal-copy-wechat]');
+  const contextEl = dialog?.querySelector<HTMLElement>('[data-consult-context]');
+  const formLink = dialog?.querySelector<HTMLAnchorElement>('[data-consult-form-link]');
+  const stickyBar = document.querySelector<HTMLElement>('[data-mobile-sticky]');
+
+  const openModal = (el: HTMLDialogElement | null) => {
+    if (!el) return;
+    if (typeof el.showModal === 'function') {
+      if (!el.open) el.showModal();
+    } else {
+      el.setAttribute('open', '');
+    }
+  };
+
+  const closeModal = (el: HTMLDialogElement | null) => {
+    if (!el) return;
+    if (typeof el.close === 'function' && el.open) {
+      el.close();
+    } else {
+      el.removeAttribute('open');
+    }
+  };
+
+  document.addEventListener('click', (e) => {
+    const trigger = (e.target as Element | null)?.closest<HTMLElement>('[data-open-consult]');
+    if (!trigger) return;
+    const openFeatureModal = document.querySelector<HTMLDialogElement>('dialog.feature-dialog[open]');
+    if (openFeatureModal) openFeatureModal.close();
+    const scene = trigger.dataset.openConsult?.trim();
+    if (contextEl && scene) {
+      contextEl.textContent = scene.includes('报价') || scene.includes('配置')
+        ? '添加顾问微信，告知团队人数与业务模式即可获取专属配置方案与 7 天免费试跑账号。'
+        : '把常用报价表或统计口径发给顾问，现场录屏或连线跑给你看。';
+    }
+    if (formLink) {
+      formLink.href = '/contact/?source=direct';
+    }
+    if (copyBtn) {
+      copyBtn.textContent = '一键复制微信号';
+      copyBtn.classList.remove('is-copied');
+    }
+    if (scene) setClarityTag('consult_scene', scene);
+    trackClarityEvent('open_wechat_consult');
+    openModal(dialog);
+  });
+
+  closeBtn?.addEventListener('click', () => closeModal(dialog));
+  dialog?.addEventListener('click', (e) => {
+    if (e.target === dialog) closeModal(dialog);
+  });
+
+  copyBtn?.addEventListener('click', async () => {
+    const id = copyBtn.dataset.modalCopyWechat || '';
+    if (!id) return;
+    trackClarityEvent('copy_wechat_id');
+    upgradeClaritySession('copy_wechat_id');
+    try {
+      await navigator.clipboard.writeText(id);
+      copyBtn.textContent = '✓ 已复制，去微信粘贴添加';
+      copyBtn.classList.add('is-copied');
+    } catch {
+      copyBtn.textContent = `微信号：${id}`;
+    }
+  });
+
+  if (stickyBar) {
+    const syncSticky = () => {
+      stickyBar.classList.toggle('is-visible', window.scrollY > 420);
+    };
+    syncSticky();
+    window.addEventListener('scroll', syncSticky, { passive: true });
+  }
+</script>

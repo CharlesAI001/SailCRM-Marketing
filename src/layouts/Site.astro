@@ -1,0 +1,997 @@
+---
+import '../styles/global.css';
+import '../styles/integration.css';
+import '../styles/seascape.css';
+import '../styles/precision.css';
+import '../styles/video-stage.css';
+import '../styles/video-controls.css';
+import BrandWordmark from '../components/marketing/BrandWordmark.astro';
+import QuickConsultModal from '../components/marketing/QuickConsultModal.astro';
+import VideoLightboxModal from '../components/marketing/VideoLightboxModal.astro';
+import FloatingContactDock from '../components/marketing/FloatingContactDock.astro';
+import GlassBadgeIcon from '../components/marketing/GlassBadgeIcon.astro';
+import Icon from '../components/marketing/Icon.astro';
+import { site } from '../data/site';
+import { topics } from '../data/topics';
+
+interface Props {
+  title: string;
+  description: string;
+  robots?: string;
+  structuredData?: unknown;
+  canonicalPath?: string;
+  headerTone?: 'dark' | 'light';
+  preloadImage?: string;
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+}
+
+const {
+  title,
+  description,
+  robots = site.indexable
+    ? 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'
+    : 'noindex,follow',
+  structuredData,
+  canonicalPath,
+  headerTone = 'light',
+  preloadImage,
+  ogType = 'website',
+  ogImage = '/og.png',
+} = Astro.props;
+
+const pathname = Astro.url.pathname;
+const isNotFound = pathname === '/404' || pathname === '/404/' || pathname === '/404.html';
+const canonical = new URL(canonicalPath ?? pathname, Astro.site);
+const resolvedOgImage = new URL(ogImage, Astro.site);
+const isProduct = pathname.startsWith('/product/');
+const isMarketingSys = pathname === '/marketing-system' || pathname.startsWith('/marketing-system/');
+const isAiPage = pathname === '/ai' || pathname.startsWith('/ai/');
+const isBlog = pathname === '/blog' || pathname.startsWith('/blog/');
+const isFaq = pathname === '/faq' || pathname.startsWith('/faq/');
+const matchedProductTopic = topics.find(
+  (item) => pathname === `/product/${item.slug}/` || pathname === `/product/${item.slug}`,
+);
+
+const homeHref = new URL('/', Astro.site).href;
+const breadcrumbItems: { name: string; item: string }[] = [{ name: 'SailAI', item: homeHref }];
+if (!isNotFound && pathname !== '/' && !robots.startsWith('noindex')) {
+  if (isMarketingSys) {
+    breadcrumbItems.push({ name: '营销获客体系', item: canonical.href });
+  } else if (isAiPage) {
+    breadcrumbItems.push({ name: 'AI 智能提效', item: canonical.href });
+  } else if (matchedProductTopic) {
+    breadcrumbItems.push({ name: matchedProductTopic.short, item: canonical.href });
+  } else if (pathname === '/blog/' || pathname === '/blog') {
+    breadcrumbItems.push({ name: '外贸管理实战专栏', item: canonical.href });
+  } else if (isBlog) {
+    breadcrumbItems.push({
+      name: '外贸管理实战专栏',
+      item: new URL('/blog/', Astro.site).href,
+    });
+    breadcrumbItems.push({
+      name: title.split('｜')[0].trim(),
+      item: canonical.href,
+    });
+  } else if (pathname === '/videos/') {
+    breadcrumbItems.push({ name: '演示中心', item: canonical.href });
+  } else if (isFaq) {
+    breadcrumbItems.push({ name: '选型问答与技术规格', item: canonical.href });
+  } else if (pathname.startsWith('/contact')) {
+    breadcrumbItems.push({ name: '免费试用与预约演示', item: canonical.href });
+  } else {
+    breadcrumbItems.push({ name: title.split('｜')[0].trim(), item: canonical.href });
+  }
+}
+
+const breadcrumbSchema =
+  breadcrumbItems.length > 1
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbItems.map((crumb, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: crumb.name,
+          item: crumb.item,
+        })),
+      }
+    : null;
+
+const mergedStructuredData = (() => {
+  const list = Array.isArray(structuredData)
+    ? [...structuredData]
+    : structuredData
+      ? [structuredData]
+      : [];
+  if (breadcrumbSchema) list.push(breadcrumbSchema);
+  if (list.length === 0) return null;
+  return list.length === 1 ? list[0] : list;
+})();
+const pageGroup =
+  pathname === '/'
+    ? 'home'
+    : isProduct
+      ? 'product'
+      : isMarketingSys
+        ? 'marketing-system'
+        : isAiPage
+          ? 'ai'
+          : isBlog
+            ? 'blog'
+            : isFaq
+              ? 'faq'
+              : pathname.startsWith('/contact')
+              ? 'contact'
+              : pathname.startsWith('/thank-you')
+                ? 'thank-you'
+                : /^\/(privacy|terms|data-deletion)\b/.test(pathname)
+                  ? 'legal'
+                  : 'other';
+const enableClarity = import.meta.env.PROD && Boolean(site.clarityId);
+
+const megaEntries = topics.map((t, idx) => ({
+  slug: t.slug,
+  href: `/product/${t.slug}/`,
+  short: t.short,
+  num: `0${idx + 1}`,
+  tagline: t.tagline,
+  icon: t.icon,
+  previewImage: t.previewImage,
+  previewSummary: t.previewSummary,
+}));
+
+const initialMegaEntry =
+  megaEntries.find(
+    (entry) => pathname === entry.href || pathname === entry.href.replace(/\/$/, ''),
+  ) ?? megaEntries[0];
+---
+
+<!doctype html>
+<html lang="zh-CN" data-tone={headerTone}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content={headerTone === 'dark' ? '#060e1f' : '#2563eb'} />
+    {headerTone === 'dark' && (
+      <style is:inline>
+        html[data-tone='dark'],
+        html[data-tone='dark'] body {
+          background-color: #050a18;
+        }
+        html[data-tone='dark'] main {
+          background-color: #ffffff;
+        }
+      </style>
+    )}
+    <meta name="robots" content={robots} />
+    {site.googleSiteVerification && (
+      <meta name="google-site-verification" content={site.googleSiteVerification} />
+    )}
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {!isNotFound && <link rel="canonical" href={canonical} />}
+    {site.indexable && <link rel="sitemap" type="application/xml" href="/sitemap.xml" />}
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="SailAI Knowledge Index" />
+    <link rel="help" href="/faq/" title="SailAI 产品技术架构与选型知识库" />
+    <meta property="og:site_name" content="SailAI" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {!isNotFound && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={resolvedOgImage} />
+    {ogImage === '/og.png' && (
+      <>
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+      </>
+    )}
+    <meta property="og:image:alt" content="SailAI｜营销体系化 × AI 原生外贸业务平台" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={resolvedOgImage} />
+    <link rel="icon" href="/images/brand/sailai-mark.svg?v=2" type="image/svg+xml" />
+    <link rel="icon" href="/images/brand/sailcrm-128.png" type="image/png" sizes="128x128" />
+    <link rel="apple-touch-icon" href="/images/brand/sailcrm-128.png" />
+    {preloadImage && (
+      <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />
+    )}
+    <link
+      rel="preload"
+      href="/fonts/sail-sans-sc-vf.woff2?v=2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/sail-geom-750.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    {mergedStructuredData && (
+      <script type="application/ld+json" set:html={JSON.stringify(mergedStructuredData)} />
+    )}
+    {enableClarity && (
+      <script is:inline define:vars={{ clarityId: site.clarityId, pageGroup }}>
+        (function () {
+          var host = window.location.hostname;
+          var params = new URLSearchParams(window.location.search);
+          var debugMode = params.get('clarity_debug') === '1';
+          var isLocal =
+            !host ||
+            host === 'localhost' ||
+            host === '127.0.0.1' ||
+            host === '0.0.0.0' ||
+            host === '[::1]' ||
+            host.endsWith('.local');
+          if (isLocal && !debugMode) return;
+
+          function bootClarity() {
+            (function (c, l, a, r, i, t, y) {
+              c[a] =
+                c[a] ||
+                function () {
+                  (c[a].q = c[a].q || []).push(arguments);
+                };
+              t = l.createElement(r);
+              t.async = 1;
+              t.src = 'https://www.clarity.ms/tag/' + i;
+              y = l.getElementsByTagName(r)[0];
+              y.parentNode.insertBefore(t, y);
+            })(window, document, 'clarity', 'script', clarityId);
+
+            if (typeof window.clarity === 'function') {
+              window.clarity('set', 'page_group', pageGroup);
+              ['utm_source', 'utm_medium', 'utm_campaign', 'source'].forEach(function (key) {
+                var val = (params.get(key) || '').trim();
+                if (val) window.clarity('set', key, val.slice(0, 64));
+              });
+            }
+          }
+
+          function scheduleClarity() {
+            if (typeof window.requestIdleCallback === 'function') {
+              window.requestIdleCallback(bootClarity, { timeout: 2000 });
+            } else {
+              window.setTimeout(bootClarity, 400);
+            }
+          }
+
+          if (document.readyState === 'complete') {
+            scheduleClarity();
+          } else {
+            window.addEventListener('load', scheduleClarity, { once: true });
+          }
+        })();
+      </script>
+    )}
+  </head>
+  <body>
+    <GlassBadgeIcon defsOnly />
+    <a class="skip" href="#main">
+      跳转到正文
+    </a>
+
+    <div class="ps-header-wrap" data-site-header data-tone={headerTone} data-nosnippet>
+      <header class="ps-header">
+        <div class="ps-header-inner">
+          <a href="/" class="ps-brand" aria-label="SailAI 首页">
+            <BrandWordmark height={40} idPrefix="nav-bw" />
+          </a>
+
+          <nav class="ps-nav-links" id="ps-nav-links" aria-label="主导航">
+            <a
+              href="/"
+              class={`ps-nav-link ${pathname === '/' ? 'is-active' : ''}`}
+              aria-current={pathname === '/' ? 'page' : undefined}
+            >
+              首页
+            </a>
+
+            <a
+              href="/marketing-system/"
+              class={`ps-nav-link ${isMarketingSys ? 'is-active' : ''}`}
+              aria-current={isMarketingSys ? 'page' : undefined}
+            >
+              营销获客体系
+            </a>
+
+            <a
+              href="/ai/"
+              class={`ps-nav-link ${isAiPage ? 'is-active' : ''}`}
+              aria-current={isAiPage ? 'page' : undefined}
+            >
+              <span class="ps-nav-latin">AI</span> 智能提效
+            </a>
+
+            <div class="ps-dropdown" data-nav-dropdown>
+              <button
+                type="button"
+                class={`ps-dropdown-btn ${isProduct ? 'is-active' : ''}`}
+                aria-expanded="false"
+                aria-haspopup="true"
+                data-nav-dropdown-btn
+              >
+                业务模块
+                <Icon name="chevron" size={14} />
+              </button>
+              <div class="ps-dropdown-panel" role="menu" aria-label="SailAI 五大业务模块">
+                <div class="ps-mega-body">
+                  <!-- Left Column: 5 Sequential Business Modules -->
+                  <div class="ps-mega-list">
+                    <div class="ps-mega-group-label">
+                      五大业务模块 · 按外贸接单全流程
+                    </div>
+                    {topics.map((item, idx) => {
+                      const itemHref = `/product/${item.slug}/`;
+                      const isCurrent = itemHref === initialMegaEntry.href;
+                      const isPage = pathname === itemHref || pathname === `/product/${item.slug}`;
+                      return (
+                        <a
+                          href={itemHref}
+                          role="menuitem"
+                          class={`ps-mega-item ${isCurrent ? 'is-previewed' : ''}`}
+                          aria-current={isPage ? 'page' : undefined}
+                          data-mega-item
+                          data-mega-title={item.short}
+                          data-mega-img={item.previewImage}
+                          data-mega-summary={item.previewSummary}
+                          data-mega-href={itemHref}
+                        >
+                          <span class="ps-mega-icon">
+                            <GlassBadgeIcon name={item.icon} />
+                          </span>
+                          <span class="ps-mega-copy">
+                            <strong>
+                              <span class="ps-mega-name">0{idx + 1} · {item.short}</span>
+                            </strong>
+                            <small>{item.tagline}</small>
+                          </span>
+                          <span class="ps-mega-arrow" aria-hidden="true">
+                            <Icon name="arrow" size={13} />
+                          </span>
+                        </a>
+                      );
+                    })}
+                  </div>
+
+                  <!-- Right Column: Live UI Preview Cabin -->
+                  <a
+                    href={initialMegaEntry.href}
+                    class="ps-mega-preview"
+                    data-mega-preview-link
+                    tabindex="-1"
+                    aria-hidden="true"
+                  >
+                    <div class="ps-mega-pv-screen">
+                      <img
+                        src={initialMegaEntry.previewImage}
+                        alt={initialMegaEntry.short}
+                        width="320"
+                        height="180"
+                        loading="eager"
+                        data-mega-pv-img
+                      />
+                    </div>
+
+                    <div class="ps-mega-pv-info">
+                      <strong data-mega-pv-title>{initialMegaEntry.short}</strong>
+                      <p data-mega-pv-summary>{initialMegaEntry.previewSummary}</p>
+                    </div>
+
+                    <div class="ps-mega-pv-cta">
+                      <span>进入「<b data-mega-pv-cta-name>{initialMegaEntry.short}</b>」专页</span>
+                      <Icon name="arrow" size={13} />
+                    </div>
+                  </a>
+                </div>
+
+                <div class="ps-dropdown-foot">
+                  <span class="ps-mega-foot-note">
+                    支持现有 CRM 及杂乱 Excel 客户表无损迁入 · 每家企业独立数据库
+                  </span>
+                  <a href="/contact/?source=nav">
+                    预约实机演示
+                    <Icon name="arrow" size={12} />
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <a
+              href="/videos/"
+              class:list={['ps-nav-link', { 'is-active': pathname === '/videos/' || pathname === '/videos' }]}
+              aria-current={pathname === '/videos/' || pathname === '/videos' ? 'page' : undefined}
+            >
+              演示中心
+            </a>
+            <a
+              href="/blog/"
+              class={`ps-nav-link ${isBlog ? 'is-active' : ''}`}
+              aria-current={isBlog ? 'page' : undefined}
+            >
+              实战专栏
+            </a>
+          </nav>
+
+          <div class="ps-nav-actions">
+            <button
+              type="button"
+              class="ps-nav-wechat"
+              data-open-consult="顶部导航栏微信顾问"
+              aria-label="微信联系外贸顾问"
+            >
+              <Icon name="wechat" size={18} />
+              <span>微信顾问</span>
+            </button>
+            {site.demoUrl ? (
+              <a
+                href={site.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ps-nav-cta"
+                data-track-demo-link
+              >
+                免费试用 →
+              </a>
+            ) : (
+              <a
+                href="/contact/?source=header"
+                class="ps-nav-cta"
+              >
+                免费体验
+              </a>
+            )}
+            <button
+              class="ps-menu-toggle"
+              type="button"
+              aria-controls="ps-nav-links"
+              aria-expanded="false"
+              aria-label="展开导航菜单"
+            >
+              <span></span>
+              <span></span>
+            </button>
+          </div>
+        </div>
+      </header>
+    </div>
+
+    <script>
+      // Pause inline presentations when the consultation or dual-track player opens.
+      document.addEventListener('toggle', (event) => {
+        if (event.target instanceof HTMLDialogElement && event.target.open) {
+          document.querySelector<HTMLVideoElement>('.sail-motion #feature')?.pause();
+        }
+      }, true);
+    </script>
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="ps-footer" data-nosnippet>
+      <div class="container ps-footer-top">
+        <div>
+          <a href="/" class="ps-footer-word" aria-label="SailAI 首页">
+            <BrandWordmark height={38} tone="dark" idPrefix="footer-bw" />
+          </a>
+          <p class="ps-footer-tagline">
+            专为中国外贸公司与工贸工厂打造的智能业务管理系统。<br />
+            每家企业独立专属数据库 · 从找客户到算清真利润一套打通。
+          </p>
+        </div>
+
+        <div class="ps-footer-col">
+          <strong>核心方案</strong>
+          <a href="/marketing-system/">营销获客体系</a>
+          <a href="/ai/">AI 智能提效</a>
+          <button type="button" data-open-consult="页脚咨询专属配置与报价方案">
+            配置与报价方案
+          </button>
+          <a href="/blog/">实战专栏</a>
+        </div>
+
+        <div class="ps-footer-col">
+          <strong>业务模块</strong>
+          {topics.map((item) => (
+            <a href={`/product/${item.slug}/`}>{item.short}</a>
+          ))}
+        </div>
+
+        <div class="ps-footer-col">
+          <strong>联系与合规</strong>
+          {site.demoUrl && (
+            <a href={site.demoUrl} target="_blank" rel="noopener noreferrer">
+              注册试用 / 系统登录
+            </a>
+          )}
+          <a href="/contact/?source=footer">预约产品演示</a>
+          <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+          <a href="/privacy/">隐私政策</a>
+          <a href="/terms/">服务条款</a>
+          <a href="/data-deletion/">数据删除说明</a>
+        </div>
+      </div>
+
+      <div class="container ps-footer-slogan" lang="en">From Leads to Profit.</div>
+
+      <div class="container ps-footer-bottom">
+        <span>
+          © {new Date().getFullYear()} {site.companyNameZh}
+        </span>
+        <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;">
+          {site.icpNumber && (
+            <a href={site.icpUrl} target="_blank" rel="noopener noreferrer">
+              {site.icpNumber}
+            </a>
+          )}
+          <span>ALL RIGHTS RESERVED</span>
+        </div>
+      </div>
+    </footer>
+
+    <FloatingContactDock />
+    <QuickConsultModal />
+    <VideoLightboxModal />
+
+    <script>
+      import { trackClarityEvent, upgradeClaritySession } from '../scripts/shared/clarity';
+
+      document.querySelector<HTMLAnchorElement>('[data-track-demo-link]')?.addEventListener('click', () => {
+        trackClarityEvent('click_online_demo');
+        upgradeClaritySession('click_online_demo');
+      });
+
+      const headerWrap = document.querySelector<HTMLElement>('[data-site-header]');
+      const toggle = document.querySelector<HTMLButtonElement>('.ps-menu-toggle');
+      const links = document.querySelector<HTMLElement>('.ps-nav-links');
+      const dropdown = document.querySelector<HTMLElement>('[data-nav-dropdown]');
+      const dropdownBtn = dropdown?.querySelector<HTMLButtonElement>('[data-nav-dropdown-btn]');
+
+      let isHeaderHidden = false;
+      let lastScrollY = Math.max(0, window.scrollY);
+      let upAccum = 0;
+      let downAccum = 0;
+
+      const setHeaderHidden = (next: boolean) => {
+        const shouldHide = next && !links?.classList.contains('is-open');
+        if (shouldHide === isHeaderHidden) return;
+        isHeaderHidden = shouldHide;
+        headerWrap?.classList.toggle('is-hidden', shouldHide);
+        document.documentElement.style.setProperty(
+          '--ps-header-offset',
+          shouldHide ? '0px' : 'var(--ps-header-h)',
+        );
+        if (shouldHide && dropdown?.classList.contains('is-open')) {
+          dropdown.classList.remove('is-open');
+          dropdownBtn?.setAttribute('aria-expanded', 'false');
+        }
+      };
+
+      const syncMenuOpen = () => {
+        // Only force white mobile-drawer header background when mobile menu is open,
+        // NEVER flash the dark transparent desktop top bar white on dropdown hover!
+        const isMobileDrawerOpen = Boolean(links?.classList.contains('is-open'));
+        headerWrap?.classList.toggle('is-menu-open', isMobileDrawerOpen);
+        if (isMobileDrawerOpen) setHeaderHidden(false);
+      };
+
+      const syncHeader = () => {
+        const rawY = window.scrollY;
+        const currentY = Math.max(0, rawY);
+        headerWrap?.classList.toggle('is-scrolled', currentY > 10);
+
+        if (currentY <= 40) {
+          upAccum = 0;
+          downAccum = 0;
+          lastScrollY = currentY;
+          setHeaderHidden(false);
+          return;
+        }
+
+        const maxScroll = Math.max(
+          0,
+          document.documentElement.scrollHeight - window.innerHeight,
+        );
+        if (maxScroll > 0 && (rawY > maxScroll || lastScrollY > maxScroll)) {
+          lastScrollY = Math.min(currentY, maxScroll);
+          return;
+        }
+
+        const delta = currentY - lastScrollY;
+        lastScrollY = currentY;
+        if (Math.abs(delta) < 0.5) return;
+
+        if (delta > 0) {
+          downAccum += delta;
+          upAccum = 0;
+          if (downAccum > 10 && currentY > 72) {
+            setHeaderHidden(true);
+          }
+        } else {
+          upAccum += -delta;
+          downAccum = 0;
+          if (upAccum >= 3) {
+            setHeaderHidden(false);
+          }
+        }
+      };
+      syncHeader();
+      window.addEventListener('scroll', syncHeader, { passive: true });
+      headerWrap?.addEventListener('focusin', () => setHeaderHidden(false));
+
+      toggle?.addEventListener('click', () => {
+        const open = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!open));
+        links?.classList.toggle('is-open', !open);
+        syncMenuOpen();
+      });
+
+      links?.querySelectorAll('a').forEach((el) =>
+        el.addEventListener('click', () => {
+          links.classList.remove('is-open');
+          dropdown?.classList.remove('is-open');
+          dropdownBtn?.setAttribute('aria-expanded', 'false');
+          toggle?.setAttribute('aria-expanded', 'false');
+          syncMenuOpen();
+        }),
+      );
+
+      if (dropdown && dropdownBtn) {
+        let hoverCloseTimer: number | undefined;
+        let hoverOpenedAt = 0;
+        const desktopHoverMq = window.matchMedia('(hover: hover) and (min-width: 901px)');
+
+        const setDropdown = (next: boolean) => {
+          window.clearTimeout(hoverCloseTimer);
+          dropdown.classList.toggle('is-open', next);
+          dropdownBtn.setAttribute('aria-expanded', String(next));
+        };
+
+        dropdown.addEventListener('mouseenter', () => {
+          if (desktopHoverMq.matches) {
+            if (!dropdown.classList.contains('is-open')) {
+              hoverOpenedAt = performance.now();
+            }
+            setDropdown(true);
+          }
+        });
+
+        dropdown.addEventListener('mouseleave', () => {
+          if (desktopHoverMq.matches) {
+            hoverCloseTimer = window.setTimeout(() => setDropdown(false), 140);
+          }
+        });
+
+        dropdownBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (dropdown.classList.contains('is-open') && performance.now() - hoverOpenedAt < 500) {
+            hoverOpenedAt = 0;
+            setDropdown(true);
+            return;
+          }
+          setDropdown(!dropdown.classList.contains('is-open'));
+        });
+
+        document.addEventListener('click', (e) => {
+          if (!dropdown.contains(e.target as Node)) setDropdown(false);
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') setDropdown(false);
+        });
+
+        // Live Right-Cabin UI Preview Synchronizer
+        const megaReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const megaItems = Array.from(dropdown.querySelectorAll<HTMLAnchorElement>('[data-mega-item]'));
+        const pvLink = dropdown.querySelector<HTMLAnchorElement>('[data-mega-preview-link]');
+        const pvImg = dropdown.querySelector<HTMLImageElement>('[data-mega-pv-img]');
+        const pvScreen = pvImg?.parentElement as HTMLElement | null;
+        const pvTitle = dropdown.querySelector<HTMLElement>('[data-mega-pv-title]');
+        const pvSummary = dropdown.querySelector<HTMLElement>('[data-mega-pv-summary]');
+        const pvInfo = pvTitle?.parentElement as HTMLElement | null;
+        const pvCtaName = dropdown.querySelector<HTMLElement>('[data-mega-pv-cta-name]');
+        let currentPreviewHref = pvLink?.getAttribute('href') || '';
+
+        const activatePreview = (item: HTMLAnchorElement) => {
+          megaItems.forEach((el) => el.classList.toggle('is-previewed', el === item));
+          const title = item.dataset.megaTitle || '';
+          const img = item.dataset.megaImg || '';
+          const summary = item.dataset.megaSummary || '';
+          const href = item.dataset.megaHref || '#';
+          const changed = href !== currentPreviewHref;
+          currentPreviewHref = href;
+
+          if (pvLink) pvLink.href = href;
+          if (pvImg && img && pvImg.getAttribute('src') !== img) {
+            pvImg.src = img;
+            pvImg.alt = title;
+          }
+          if (pvTitle) pvTitle.textContent = title;
+          if (pvSummary) pvSummary.textContent = summary;
+          if (pvCtaName) pvCtaName.textContent = title;
+
+          if (changed && !megaReducedMotion.matches) {
+            pvScreen?.animate(
+              [
+                { opacity: 0.65, transform: 'scale(0.99)' },
+                { opacity: 1, transform: 'scale(1)' },
+              ],
+              { duration: 180, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+            );
+            pvInfo?.animate(
+              [
+                { opacity: 0.6, transform: 'translateY(3px)' },
+                { opacity: 1, transform: 'translateY(0)' },
+              ],
+              { duration: 180, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+            );
+          }
+        };
+
+        megaItems.forEach((item) => {
+          item.addEventListener('mouseenter', () => activatePreview(item));
+          item.addEventListener('focus', () => activatePreview(item));
+        });
+      }
+
+      // Global Choreographed Scroll Reveal & Cursor-Tracked Specular Rim Light
+      const siteReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (!siteReducedMotion.matches) {
+        document.documentElement.classList.add('has-motion');
+
+        const revealGroups: [string, number][] = [
+          ['.vs-head', 0],
+          ['.tms-bento-row1 > *', 70],
+          ['.tms-bento-row2 > *', 70],
+          ['.pbm-card, .ai-bcard, .ms-bcard, .cpm-card', 55],
+          ['.pd-diff-row', 50],
+          ['.of-finale-left, .of-glass-cabin', 70],
+          ['.bl-featured-card, .bl-card', 55],
+          ['.sdf-left, .sdf-next-col', 70],
+        ];
+
+        const pendingReveal: HTMLElement[] = [];
+        const vh = window.innerHeight || 800;
+
+        revealGroups.forEach(([selector, staggerMs]) => {
+          const nodes = Array.from(document.querySelectorAll<HTMLElement>(selector));
+          nodes.forEach((el, idx) => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < vh * 0.92) {
+              el.classList.add('is-revealed');
+            } else {
+              el.classList.add('sr-item');
+              if (staggerMs > 0) {
+                el.style.setProperty('--sr-delay', `${Math.min(idx % 4, 3) * staggerMs}ms`);
+              }
+              pendingReveal.push(el);
+            }
+          });
+        });
+
+        if (pendingReveal.length > 0 && 'IntersectionObserver' in window) {
+          const srObserver = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  const target = entry.target as HTMLElement;
+                  target.classList.add('is-revealed');
+                  srObserver.unobserve(target);
+                }
+              });
+            },
+            { threshold: 0.1, rootMargin: '0px 0px -36px 0px' },
+          );
+          pendingReveal.forEach((el) => srObserver.observe(el));
+        } else {
+          pendingReveal.forEach((el) => el.classList.add('is-revealed'));
+        }
+      }
+
+      // Global 0.7s Tabular Number Odometer Count-Up (Fires Once on First Visibility)
+      const runCountUp = (el: HTMLElement) => {
+        if (el.dataset.counted === 'true' || siteReducedMotion.matches) return;
+        const raw = (el.textContent || '').trim();
+        const m = raw.match(/^([^0-9]*)([0-9][0-9,]*(?:\.[0-9]+)?)(.*)$/);
+        if (!m) return;
+        const [, prefix, numStr, suffix] = m;
+        const clean = numStr.replace(/,/g, '');
+        const target = Number(clean);
+        if (!Number.isFinite(target) || target <= 0) return;
+
+        el.dataset.counted = 'true';
+        const hasCommas = numStr.includes(',');
+        const decMatch = clean.split('.')[1];
+        const decimals = decMatch ? decMatch.length : 0;
+        const dur = 720;
+        const t0 = performance.now();
+
+        const formatVal = (v: number) => {
+          const fixed = decimals > 0 ? v.toFixed(decimals) : String(Math.round(v));
+          if (!hasCommas) return fixed;
+          const [intPart, fracPart] = fixed.split('.');
+          const withComma = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+          return fracPart ? `${withComma}.${fracPart}` : withComma;
+        };
+
+        const tick = (now: number) => {
+          const p = Math.min(1, (now - t0) / dur);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = `${prefix}${formatVal(target * eased)}${suffix}`;
+          if (p < 1) requestAnimationFrame(tick);
+          else el.textContent = raw;
+        };
+        requestAnimationFrame(tick);
+      };
+
+      const countTargets = Array.from(document.querySelectorAll<HTMLElement>('[data-countup]'));
+      if (countTargets.length > 0 && 'IntersectionObserver' in window && !siteReducedMotion.matches) {
+        const countIo = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const el = entry.target as HTMLElement;
+                if (el.offsetParent !== null) {
+                  runCountUp(el);
+                  countIo.unobserve(el);
+                }
+              }
+            });
+          },
+          { threshold: 0.2 },
+        );
+        countTargets.forEach((el) => countIo.observe(el));
+      }
+
+      // Viewport-Gated Active State for Self-Playing Micro-UI Sections & Loop Videos (Sleeps Offscreen!)
+      const liveSections = Array.from(
+        document.querySelectorAll<HTMLElement>('.pbm-sec, .ai-bento-sec, .ms-bento-sec, .shh-stage'),
+      );
+      if (liveSections.length > 0 && 'IntersectionObserver' in window) {
+        const secIo = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              (entry.target as HTMLElement).classList.toggle('is-inview', entry.isIntersecting);
+            });
+          },
+          { threshold: 0.12 },
+        );
+        liveSections.forEach((sec) => secIo.observe(sec));
+      }
+
+      document.querySelectorAll<HTMLVideoElement>('[data-loop-video]').forEach((vid) => {
+        if (siteReducedMotion.matches) {
+          vid.pause();
+        } else if ('IntersectionObserver' in window) {
+          const vidIo = new IntersectionObserver(
+            (entries) => {
+              if (entries[0]?.isIntersecting) vid.play().catch(() => {});
+              else vid.pause();
+            },
+            { threshold: 0.08 },
+          );
+          vidIo.observe(vid);
+        }
+      });
+
+      // Unified Calm Sliding-Pill Engine for All [data-tab-group] Stages (Manual Only, No Auto-Jump)
+      document.querySelectorAll<HTMLElement>('[data-tab-group]').forEach((group) => {
+        if (group.dataset.tabEnhanced === 'true') return;
+        group.dataset.tabEnhanced = 'true';
+
+        const tabs = Array.from(group.querySelectorAll<HTMLButtonElement>('[data-tg-tab]'));
+        const panels = Array.from(group.querySelectorAll<HTMLElement>('[data-tg-panel]'));
+        const dock = tabs[0]?.closest<HTMLElement>('.vs-dock');
+        if (tabs.length < 2 || !dock) return;
+
+        let slider = dock.querySelector<HTMLElement>('.vs-dock-slider');
+        if (!slider) {
+          slider = document.createElement('span');
+          slider.className = 'vs-dock-slider';
+          slider.setAttribute('aria-hidden', 'true');
+          dock.prepend(slider);
+        }
+
+        let activeIdx = Math.max(
+          0,
+          tabs.findIndex((t) => t.classList.contains('is-active')),
+        );
+
+        const syncSlider = () => {
+          const tab = tabs[activeIdx];
+          if (!slider || !tab || tab.offsetWidth === 0) return;
+          dock.classList.add('has-slider');
+          slider.style.width = `${tab.offsetWidth}px`;
+          slider.style.height = `${tab.offsetHeight}px`;
+          slider.style.transform = `translate3d(${tab.offsetLeft}px, ${tab.offsetTop}px, 0)`;
+        };
+
+        const activate = (idx: number) => {
+          activeIdx = idx;
+          const targetVal = tabs[idx]?.dataset.tgTab;
+
+          tabs.forEach((t, i) => {
+            const on = i === idx;
+            t.classList.toggle('is-active', on);
+            t.setAttribute('aria-selected', String(on));
+          });
+          panels.forEach((p) => {
+            const on = p.dataset.tgPanel === targetVal;
+            p.classList.toggle('is-active', on);
+            if (on) {
+              p.querySelectorAll<HTMLElement>('[data-countup]').forEach((el) => runCountUp(el));
+            }
+          });
+          syncSlider();
+        };
+
+        tabs.forEach((tab, idx) => {
+          tab.addEventListener('click', () => activate(idx));
+        });
+
+        (group as HTMLElement & { __activatePanel?: (panelVal: string) => void }).__activatePanel = (
+          panelVal: string,
+        ) => {
+          const matchIdx = tabs.findIndex((t) => t.dataset.tgTab === panelVal);
+          if (matchIdx >= 0 && matchIdx !== activeIdx) activate(matchIdx);
+        };
+
+        requestAnimationFrame(syncSlider);
+        window.addEventListener('resize', syncSlider, { passive: true });
+        if ('ResizeObserver' in window) {
+          new ResizeObserver(syncSlider).observe(dock);
+        }
+      });
+
+      // Hash-Aware Deep-Link Target Focus (Auto-opens enclosing tab panel & highlights target section/card)
+      const focusHashTarget = (smooth = false) => {
+        const rawHash = window.location.hash;
+        if (!rawHash || rawHash.length < 2) return;
+        let id = '';
+        try {
+          id = decodeURIComponent(rawHash.slice(1));
+        } catch {
+          id = rawHash.slice(1);
+        }
+        const target = document.getElementById(id);
+        if (!target) return;
+
+        const panel = target.closest<HTMLElement>('[data-tg-panel]');
+        if (panel && panel.dataset.tgPanel !== undefined) {
+          const group = panel.closest<HTMLElement & { __activatePanel?: (v: string) => void }>(
+            '[data-tab-group]',
+          );
+          group?.__activatePanel?.(panel.dataset.tgPanel);
+        }
+
+        const scrollAnchor =
+          panel && target === panel
+            ? (panel.closest<HTMLElement>('section, .pms-root') ?? target)
+            : target;
+
+        requestAnimationFrame(() => {
+          scrollAnchor.scrollIntoView({
+            behavior: smooth && !siteReducedMotion.matches ? 'smooth' : 'auto',
+            block: 'center',
+          });
+          target.classList.remove('is-hash-spotlight');
+          void target.offsetWidth;
+          target.classList.add('is-hash-spotlight');
+          window.setTimeout(() => target.classList.remove('is-hash-spotlight'), 2600);
+        });
+      };
+
+      if (window.location.hash) {
+        if (document.readyState === 'complete') focusHashTarget(false);
+        else window.addEventListener('load', () => focusHashTarget(false), { once: true });
+      }
+      window.addEventListener('hashchange', () => focusHashTarget(true));
+    </script>
+  </body>
+</html>

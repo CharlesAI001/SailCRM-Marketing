@@ -1,0 +1,62 @@
+---
+import './showcase.css';
+import modules from './modules.json';
+import videos from './clips.json';
+import Ai from './Ai.astro';
+import Customers from './Customers.astro';
+import Marketing from './Marketing.astro';
+import Quotation from './Quotation.astro';
+import Delivery from './Delivery.astro';
+import Insights from './Insights.astro';
+import Collaboration from './Collaboration.astro';
+
+interface Props {
+  slug: string;
+}
+const { slug } = Astro.props;
+const config = modules.find((item) => item.slug === slug)!;
+const Hero = {
+  ai: Ai,
+  customers: Customers,
+  marketing: Marketing,
+  quotation: Quotation,
+  delivery: Delivery,
+  insights: Insights,
+  collaboration: Collaboration,
+}[slug]!;
+const clips = config.ids.map((key) => videos[key as keyof typeof videos]);
+---
+
+<div
+  class:list={['sail-motion', 'sub', slug]}
+  data-module={slug}
+  data-clips={JSON.stringify(clips)}
+>
+  <div>
+    <Hero />
+    <section id="cases" data-seascape="harbor">
+      <div class="wrap">
+        <div class="eyebrow">实机演示短片</div>
+        <h2>{config.title}</h2>
+        <div class="screening">
+          <div class="choices"></div>
+          <div class="stage">
+            <div class="player">
+              <video id="feature" preload="none" playsinline></video>
+              <div id="intro"></div>
+              <button id="watch" type="button" aria-label="播放讲解">
+                ▶　播放讲解
+              </button>
+            </div>
+            <div class="cuts"></div>
+            <div class="movie-meta between">
+              <span id="desc"></span>
+              <a href="/videos/">进入演示中心看全部 {Object.keys(videos).length} 部短片 →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<script src="./module.js"></script>

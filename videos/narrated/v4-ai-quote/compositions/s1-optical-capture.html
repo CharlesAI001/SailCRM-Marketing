@@ -1,0 +1,842 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/NotoSansSC-VF.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "DingTalk JinBuTi";
+      src: url("assets/fonts/DingTalk-JinBuTi.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #090910;
+      font-family: "Outfit", "Noto Sans SC", sans-serif;
+      color: #f8fafc;
+    }
+
+    /* Real Darkroom Chaotic Paperwork Desk Photographic & Live B-Roll Plate */
+    #s1-photo-plate {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    #s1-desk-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 0.44;
+    }
+    #s1-vid-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    #s1-broll-vid {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .s1-photo-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(880px 460px at 50% 50%, rgba(9, 9, 16, 0.95) 0%, rgba(9, 9, 16, 0.72) 56%, rgba(9, 9, 16, 0.34) 100%),
+        linear-gradient(90deg, rgba(124, 58, 237, 0.08) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(124, 58, 237, 0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 64px 64px, 64px 64px;
+      pointer-events: none;
+    }
+    .s1-reticle-svg,
+    #s1-stage {
+      position: absolute;
+      inset: 0;
+    }
+    .s1-reticle-svg {
+      width: 1920px;
+      height: 1080px;
+      pointer-events: none;
+    }
+
+    /* Tangible Visual Artifact Cards (Replacing flat text boxes!) */
+    .s1-frag {
+      position: absolute;
+      border-radius: 18px;
+      box-shadow: 0 28px 64px -14px rgba(0, 0, 0, 0.85);
+      overflow: hidden;
+    }
+
+    /* 1. WhatsApp Chat & Live Voice Bubble Visual Artifact */
+    #s1-card-wa {
+      left: 88px;
+      top: 76px;
+      width: 668px;
+      background: #101b18;
+      border: 1.5px solid #10b981;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .s1-wa-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s1-wa-badge {
+      font-family: "JetBrains Mono", "Noto Sans SC", monospace;
+      font-size: 28px;
+      font-weight: 800;
+      color: #6ee7b7;
+      white-space: nowrap;
+    }
+    .s1-wa-unread {
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: #065f46;
+      border: 1.5px solid #34d399;
+      color: #ecfdf5;
+      font-size: 28px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .s1-wa-voice-bar {
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: #064e3b;
+      border: 1.5px solid #10b981;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .s1-wa-play {
+      font-size: 28px;
+      font-weight: 800;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .s1-wa-msg {
+      font-size: 28px;
+      font-weight: 700;
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+
+    /* 2. Miniature Messy Excel Grid Visual Artifact */
+    #s1-card-xlsx {
+      left: 1152px;
+      top: 76px;
+      width: 680px;
+      background: #171624;
+      border: 1.5px solid #f59e0b;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .s1-xl-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s1-xl-title {
+      font-family: "JetBrains Mono", "Noto Sans SC", monospace;
+      font-size: 28px;
+      font-weight: 800;
+      color: #fcd34d;
+      white-space: nowrap;
+    }
+    .s1-xl-grid {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1.5px solid #3f3b5c;
+      background: #0f0f1a;
+      display: flex;
+      flex-direction: column;
+    }
+    .s1-xl-row {
+      display: flex;
+      border-bottom: 1px solid #2e2b4a;
+      font-family: "JetBrains Mono", "Noto Sans SC", monospace;
+      font-size: 28px;
+      font-weight: 700;
+    }
+    .s1-xl-row:last-child {
+      border-bottom: none;
+    }
+    .s1-xl-cell {
+      padding: 8px 14px;
+      border-right: 1px solid #2e2b4a;
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+    .s1-xl-err {
+      background: #3b1219;
+      color: #fca5a5;
+    }
+
+    /* 3. Tactile Paper Legacy Quotation Cutout with Red Stamp */
+    #s1-card-pdf {
+      left: 88px;
+      top: 736px;
+      width: 676px;
+      height: 242px;
+      background: #f3efe6;
+      color: #1e293b;
+      border: 2px solid #a855f7;
+      padding: 18px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s1-pdf-tex {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+    .s1-pdf-top,
+    .s1-pdf-grid-box,
+    .s1-pdf-note {
+      position: relative;
+      z-index: 2;
+    }
+    .s1-pdf-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s1-pdf-tag {
+      padding: 4px 14px;
+      border-radius: 8px;
+      background: #3b0764;
+      color: #f3e8ff;
+      font-size: 28px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .s1-pdf-name {
+      font-size: 29px;
+      font-weight: 900;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+    .s1-pdf-grid-box {
+      padding: 10px 16px;
+      border: 2px double #64748b;
+      background: rgba(255, 255, 255, 0.78);
+      font-family: "JetBrains Mono", "Noto Sans SC", monospace;
+      font-size: 28px;
+      font-weight: 800;
+      color: #1e293b;
+      white-space: nowrap;
+    }
+    .s1-pdf-note {
+      font-size: 28px;
+      font-weight: 800;
+      color: #991b1b;
+      white-space: nowrap;
+    }
+    .s1-mini-seal {
+      position: absolute;
+      right: 22px;
+      bottom: 14px;
+      width: 86px;
+      height: 86px;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* 4. Mechanical Flip Stopwatch */
+    #s1-card-timer {
+      position: absolute;
+      left: 1136px;
+      top: 752px;
+      width: 696px;
+      height: 226px;
+      background: #190e16;
+      border: 2px solid #dc2626;
+      border-left: 6px solid #ef4444;
+      border-radius: 18px;
+      padding: 24px 24px;
+      box-shadow: 0 28px 64px -14px rgba(0, 0, 0, 0.85);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .s1-flap-box {
+      width: 198px;
+      height: 138px;
+      border-radius: 12px;
+      background: #090910;
+      border: 2px solid #ef4444;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      flex: none;
+      box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.85);
+    }
+    .s1-flap-hinge {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.14);
+      pointer-events: none;
+    }
+    #s1-timer-num {
+      font-family: "DingTalk JinBuTi", "Outfit", sans-serif;
+      font-size: 62px;
+      line-height: 1;
+      color: #fca5a5;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .s1-timer-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    #s1-timer-label {
+      font-size: 32px;
+      font-weight: 800;
+      color: #f8fafc;
+      white-space: nowrap;
+    }
+    #s1-timer-note {
+      font-size: 28px;
+      font-weight: 600;
+      color: #fca5a5;
+      white-space: nowrap;
+    }
+
+    /* Center Kinetic Pain Headline */
+    #s1-center-pain {
+      position: absolute;
+      left: 220px;
+      width: 1480px;
+      top: 432px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      text-align: center;
+      z-index: 14;
+    }
+    .s1-pain-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 26px;
+      border-radius: 999px;
+      background: #24101c;
+      border: 1.5px solid #ef4444;
+      font-family: "JetBrains Mono", "Noto Sans SC", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #fca5a5;
+      white-space: nowrap;
+    }
+    .s1-pain-h1 {
+      font-size: 64px;
+      font-weight: 900;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: #f8fafc;
+      white-space: nowrap;
+    }
+    .s1-pain-h1 span {
+      color: #67e8f9;
+    }
+
+    /* Optical Viewfinder & Laser Capture */
+    .s1-vf-corner {
+      position: absolute;
+      width: 72px;
+      height: 72px;
+      pointer-events: none;
+      z-index: 25;
+    }
+    #s1-vf-tl { left: 106px; top: 86px; border-top: 5px solid #22d3ee; border-left: 5px solid #7c3aed; box-shadow: -6px -6px 24px rgba(34, 211, 238, 0.35); }
+    #s1-vf-tr { left: 1742px; top: 86px; border-top: 5px solid #22d3ee; border-right: 5px solid #7c3aed; box-shadow: 6px -6px 24px rgba(34, 211, 238, 0.35); }
+    #s1-vf-bl { left: 106px; top: 922px; border-bottom: 5px solid #7c3aed; border-left: 5px solid #22d3ee; box-shadow: -6px 6px 24px rgba(124, 58, 237, 0.35); }
+    #s1-vf-br { left: 1742px; top: 922px; border-bottom: 5px solid #7c3aed; border-right: 5px solid #22d3ee; box-shadow: 6px 6px 24px rgba(124, 58, 237, 0.35); }
+
+    #s1-hud-bar {
+      position: absolute;
+      left: 138px;
+      width: 1644px;
+      top: 102px;
+      height: 86px;
+      background: #12121f;
+      border: 1.5px solid #7c3aed;
+      border-radius: 12px;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.72), 0 0 28px rgba(124, 58, 237, 0.28);
+      z-index: 22;
+    }
+    .s1-hud-brand,
+    .s1-hud-chips {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .s1-hud-title {
+      font-size: 32px;
+      font-weight: 800;
+      color: #f8fafc;
+      white-space: nowrap;
+      letter-spacing: -0.01em;
+    }
+    .s1-hud-title em {
+      font-style: normal;
+      color: #a78bfa;
+      margin: 0 2px;
+    }
+    .s1-hud-title span {
+      color: #67e8f9;
+    }
+    .s1-hud-chip {
+      font-family: "JetBrains Mono", "Noto Sans SC", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .s1-chip-violet { background: #231347; border: 1.5px solid #8b5cf6; color: #ddd6fe; }
+    .s1-chip-cyan { background: #0a293a; border: 1.5px solid #22d3ee; color: #67e8f9; }
+
+    #s1-laser {
+      position: absolute;
+      left: 112px;
+      width: 1696px;
+      top: 196px;
+      height: 88px;
+      pointer-events: none;
+      z-index: 26;
+    }
+    .s1-laser-trail {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      bottom: 4px;
+      background: linear-gradient(180deg, rgba(124, 58, 237, 0) 0%, rgba(168, 85, 247, 0.24) 60%, rgba(34, 211, 238, 0.36) 100%);
+    }
+    .s1-laser-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #7c3aed 0%, #22d3ee 50%, #a855f7 100%);
+      box-shadow: 0 0 28px 6px rgba(34, 211, 238, 0.85);
+    }
+
+    /* Darkroom Optical Telemetry Convergence Core (Distinct from S2's white paper sheet!) */
+    #s1-optical-core {
+      position: absolute;
+      left: 152px;
+      top: 232px;
+      width: 936px;
+      height: 704px;
+      background: #111222;
+      border: 2px solid #22d3ee;
+      border-top: 8px solid #7c3aed;
+      border-radius: 20px;
+      padding: 28px 34px;
+      box-shadow: 0 34px 90px rgba(0, 0, 0, 0.88), 0 0 54px rgba(124, 58, 237, 0.34);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 18;
+    }
+    .s1-core-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 18px;
+      border-bottom: 1.5px solid #2e2b4a;
+    }
+    .s1-core-title {
+      font-size: 33px;
+      font-weight: 900;
+      color: #f8fafc;
+      white-space: nowrap;
+    }
+    .s1-core-sub {
+      font-family: "JetBrains Mono", "Noto Sans SC", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #67e8f9;
+      margin-top: 4px;
+      white-space: nowrap;
+    }
+    .s1-core-badge {
+      padding: 8px 20px;
+      border-radius: 10px;
+      background: #064e3b;
+      border: 1.5px solid #34d399;
+      color: #d1fae5;
+      font-size: 28px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .s1-core-streams {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .s1-stream-row {
+      padding: 18px 22px;
+      border-radius: 14px;
+      background: #18182e;
+      border: 1.5px solid #3b3763;
+      border-left: 6px solid #22d3ee;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s1-stream-row strong {
+      font-size: 29px;
+      font-weight: 800;
+      color: #f8fafc;
+      white-space: nowrap;
+    }
+    .s1-stream-row span {
+      font-family: "JetBrains Mono", "Noto Sans SC", monospace;
+      font-size: 28px;
+      font-weight: 800;
+      color: #a78bfa;
+      white-space: nowrap;
+    }
+    .s1-core-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 16px;
+      border-top: 1.5px solid #2e2b4a;
+    }
+    .s1-core-foot strong {
+      font-size: 29px;
+      font-weight: 800;
+      color: #6ee7b7;
+      white-space: nowrap;
+    }
+    .s1-core-foot span {
+      padding: 8px 20px;
+      border-radius: 10px;
+      background: #231347;
+      border: 1.5px solid #a855f7;
+      color: #f3e8ff;
+      font-size: 28px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s1-optical-capture" data-start="0" data-duration="14.16" data-width="1920" data-height="1080">
+    <div id="s1-photo-plate" data-layout-ignore>
+      <img id="s1-desk-img" src="assets/images/messy_desk_fragments.jpg" alt="Chaotic Foreign Trade Paperwork Desk" />
+      <div id="s1-vid-wrap">
+        <video
+          id="s1-broll-vid"
+          class="clip"
+          src="assets/videos/s1-chaos-desk.mp4"
+          muted
+          playsinline
+          data-start="0"
+          data-hf-media-start-basis="local"
+          data-duration="6.12"
+          data-playback-rate="0.8"
+          data-track-index="1"
+        ></video>
+      </div>
+      <div class="s1-photo-scrim"></div>
+    </div>
+
+    <svg class="s1-reticle-svg" viewBox="0 0 1920 1080" fill="none" data-layout-ignore>
+      <g stroke="#2E2B4A" stroke-width="1.5">
+        <line x1="960" y1="24" x2="960" y2="56" />
+        <line x1="960" y1="1024" x2="960" y2="1056" />
+        <line x1="24" y1="540" x2="56" y2="540" />
+        <line x1="1864" y1="540" x2="1896" y2="540" />
+      </g>
+      <g stroke="#4C1D95" stroke-width="1.5" opacity="0.7">
+        <path d="M480 352v16M472 360h16M1440 352v16M1432 360h16M480 712v16M472 720h16M1440 712v16M1432 720h16" />
+      </g>
+    </svg>
+
+    <div id="s1-stage" data-layout-allow-overflow>
+      <!-- 1. Tangibly Styled WhatsApp Voice + Chat Fragment -->
+      <div id="s1-card-wa" class="s1-frag">
+        <div class="s1-wa-head">
+          <span class="s1-wa-badge">💬 WhatsApp 询盘碎片</span>
+          <span class="s1-wa-unread">80+ 条未整理</span>
+        </div>
+        <div class="s1-wa-voice-bar">
+          <span class="s1-wa-play">▶ 买家口音语音 0:38</span>
+          <svg width="150" height="28" viewBox="0 0 150 28" fill="none" data-layout-ignore>
+            <rect class="s1-wv" x="4" y="8" width="6" height="12" rx="3" fill="#34D399" />
+            <rect class="s1-wv" x="18" y="3" width="6" height="22" rx="3" fill="#6EE7B7" />
+            <rect class="s1-wv" x="32" y="7" width="6" height="14" rx="3" fill="#34D399" />
+            <rect class="s1-wv" x="46" y="2" width="6" height="24" rx="3" fill="#22D3EE" />
+            <rect class="s1-wv" x="60" y="6" width="6" height="16" rx="3" fill="#34D399" />
+            <rect class="s1-wv" x="74" y="3" width="6" height="22" rx="3" fill="#22D3EE" />
+            <rect class="s1-wv" x="88" y="8" width="6" height="12" rx="3" fill="#34D399" />
+            <rect class="s1-wv" x="102" y="4" width="6" height="20" rx="3" fill="#6EE7B7" />
+            <rect class="s1-wv" x="116" y="7" width="6" height="14" rx="3" fill="#34D399" />
+            <rect class="s1-wv" x="130" y="5" width="6" height="18" rx="3" fill="#34D399" />
+          </svg>
+        </div>
+        <div class="s1-wa-msg">"2,000 pcs 500ml SS tumbler, FOB Ningbo ASAP?"</div>
+      </div>
+
+      <!-- 2. Miniature Chaotic Spreadsheet Table Fragment -->
+      <div id="s1-card-xlsx" class="s1-frag">
+        <div class="s1-xl-head">
+          <span class="s1-xl-title">📊 乱格式询盘表_final_v9.xlsx</span>
+        </div>
+        <div class="s1-xl-grid">
+          <div class="s1-xl-row">
+            <span class="s1-xl-cell">A: 型号</span>
+            <span class="s1-xl-cell">B: 数量</span>
+            <span class="s1-xl-cell s1-xl-err">C: HS缺失!</span>
+          </div>
+          <div class="s1-xl-row">
+            <span class="s1-xl-cell">BT-01杯</span>
+            <span class="s1-xl-cell">2,000只</span>
+            <span class="s1-xl-cell s1-xl-err">箱规未填</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Tactile Paper Legacy Quotation Cutout with Red Seal -->
+      <div id="s1-card-pdf" class="s1-frag">
+        <img class="s1-pdf-tex" src="assets/images/legacy_paper_tex.jpg" alt="" data-layout-ignore />
+        <div class="s1-pdf-top">
+          <span class="s1-pdf-name">公司老报价样单.pdf</span>
+          <span class="s1-pdf-tag">合并格 + 红公章</span>
+        </div>
+        <div class="s1-pdf-grid-box">表头 Logo ｜ 跨列合并公式 =C6*D6</div>
+        <div class="s1-pdf-note">换系统调模板动辄 40 分钟起</div>
+        <svg class="s1-mini-seal" viewBox="0 0 120 120" fill="none" data-layout-ignore>
+          <circle cx="60" cy="60" r="50" stroke="#DC2626" stroke-width="4" opacity="0.72" />
+          <circle cx="60" cy="60" r="41" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="5 4" opacity="0.65" />
+          <polygon points="60,32 65,46 80,46 68,55 72,69 60,60 48,69 52,55 40,46 55,46" fill="#DC2626" opacity="0.68" />
+        </svg>
+      </div>
+
+      <!-- 4. Mechanical Flip Stopwatch -->
+      <div id="s1-card-timer">
+        <div id="s1-flap-box" class="s1-flap-box">
+          <div class="s1-flap-hinge" data-layout-ignore></div>
+          <span id="s1-timer-num">39:56</span>
+        </div>
+        <div class="s1-timer-meta">
+          <div id="s1-timer-label">手工搬表对单耗时</div>
+          <div id="s1-timer-note">逐格复制易串行 · 肉眼核单易报错</div>
+        </div>
+      </div>
+
+      <!-- Center Pain Headline -->
+      <div id="s1-center-pain">
+        <div class="s1-pain-kicker">MANUAL BOTTLENECK · 传统外贸手工制单困局</div>
+        <h1 class="s1-pain-h1">还在对着聊天和老表，<span>逐格敲键盘？</span></h1>
+      </div>
+
+      <!-- Optical Viewfinder Corners -->
+      <div id="s1-vf-tl" class="s1-vf-corner" data-layout-ignore></div>
+      <div id="s1-vf-tr" class="s1-vf-corner" data-layout-ignore></div>
+      <div id="s1-vf-bl" class="s1-vf-corner" data-layout-ignore></div>
+      <div id="s1-vf-br" class="s1-vf-corner" data-layout-ignore></div>
+
+      <!-- Top HUD Bar -->
+      <div id="s1-hud-bar">
+        <div class="s1-hud-brand">
+          <svg viewBox="218 158 598 542" width="46" height="46" fill="none" data-layout-ignore>
+            <path d="M319.90 401.91C369.05 427.55 399.15 481.83 389.51 537.78C376.06 615.82 297.40 635.70 229.92 623.10C282.02 560.38 331.29 487.91 319.90 401.91Z" fill="#9582F6" />
+            <path d="M363.40 295.05C457.95 320.91 541.56 409.84 521.66 513.45C504.15 604.68 411.26 651.16 326.55 660.10C442.08 569.61 424.54 411.95 363.40 295.05Z" fill="#575CD1" />
+            <path d="M425.40 170.75C519.21 198.03 609.43 245.01 679.09 314.11C741.17 375.68 824.82 468.46 801.30 557.00C767.60 683.86 530.52 675.96 416.00 686.70C510.03 634.03 555.80 545.46 537.35 437.00C521.09 341.42 485.82 247.08 425.40 170.75Z" fill="#276AED" />
+          </svg>
+          <div class="s1-hud-title">Sail<em>✦</em>CRM · <span>AI 原生免录单引擎</span></div>
+        </div>
+        <div class="s1-hud-chips">
+          <span class="s1-hud-chip s1-chip-violet">[39类单据零追问预填]</span>
+          <span class="s1-hud-chip s1-chip-cyan">[全站0强制Token截断]</span>
+        </div>
+      </div>
+
+      <!-- Optical Laser Sweep -->
+      <div id="s1-laser" data-layout-ignore>
+        <div class="s1-laser-trail"></div>
+        <div class="s1-laser-line"></div>
+      </div>
+
+      <!-- Darkroom Optical Telemetry Convergence Core -->
+      <div id="s1-optical-core">
+        <div class="s1-core-head">
+          <div>
+            <div class="s1-core-title">三源异构单据 · 光学并流接管</div>
+            <div class="s1-core-sub">OPTICAL INGESTION · 39 DOC TYPES</div>
+          </div>
+          <span class="s1-core-badge">✓ 多模态已锁定</span>
+        </div>
+        <div class="s1-core-streams">
+          <div id="s1-st-1" class="s1-stream-row">
+            <strong>① 老报价样单（表头 · 红公章）</strong>
+            <span>→ 288-DPI 复刻</span>
+          </div>
+          <div id="s1-st-2" class="s1-stream-row">
+            <strong>② WhatsApp 语音 + 碎聊天</strong>
+            <span>→ 提纯型号数量</span>
+          </div>
+          <div id="s1-st-3" class="s1-stream-row">
+            <strong>③ 乱格式 Excel 采购表</strong>
+            <span>→ 匹配海关 HS 库</span>
+          </div>
+        </div>
+        <div class="s1-core-foot">
+          <strong>✓ 三源要素自动锁定 · 零手录</strong>
+          <span>ENGINE 01 启动 →</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    gsap.set("#s1-desk-img", { transformOrigin: "50% 50%", scale: 1.03, y: 0 });
+    gsap.set("#s1-vid-wrap", { transformOrigin: "50% 50%", scale: 1.02, autoAlpha: 0.72 });
+    gsap.set("#s1-stage", { transformOrigin: "620px 560px", scale: 1 });
+    gsap.set("#s1-card-wa", { rotation: -2.2, x: 0, y: 0 });
+    gsap.set("#s1-card-xlsx", { rotation: 2.1, x: 0, y: 0 });
+    gsap.set("#s1-card-pdf", { rotation: 1.7, x: 0, y: 0 });
+    gsap.set(["#s1-vf-tl", "#s1-vf-tr", "#s1-vf-bl", "#s1-vf-br"], { autoAlpha: 0, scale: 1.25 });
+    gsap.set("#s1-hud-bar", { autoAlpha: 0, y: -28 });
+    gsap.set("#s1-laser", { autoAlpha: 0, y: 0 });
+    gsap.set("#s1-optical-core", { autoAlpha: 0, scale: 0.88, y: 24 });
+
+    const timerEl = document.getElementById("s1-timer-num");
+    const labelEl = document.getElementById("s1-timer-label");
+    const noteEl = document.getElementById("s1-timer-note");
+    const timerState = { sec: 2396 };
+    const updateTimer = () => {
+      const total = Math.max(60, Math.round(timerState.sec));
+      if (timerEl) {
+        timerEl.textContent = String(Math.floor(total / 60)).padStart(2, "0") + ":" + String(total % 60).padStart(2, "0");
+      }
+    };
+
+    const tl = gsap.timeline({ paused: true });
+
+    /* Continuous desk camera push + live darkroom B-roll hands shuffling papers + floating parallax drift (0.00 - 6.12s @ 0.8x = 4.896s source) */
+    tl.fromTo("#s1-desk-img", { scale: 1.03, y: 6 }, { scale: 1.13, y: -14, duration: 6.8, ease: "sine.inOut" }, 0);
+    tl.fromTo("#s1-vid-wrap", { scale: 1.02 }, { scale: 1.07, duration: 6.10, ease: "sine.inOut" }, 0);
+    tl.fromTo("#s1-vid-wrap", { autoAlpha: 0.72 }, { autoAlpha: 0, duration: 0.38, ease: "power2.inOut", immediateRender: false }, 5.72);
+    tl.fromTo(
+      ["#s1-card-wa", "#s1-card-xlsx", "#s1-card-pdf", "#s1-card-timer"],
+      { scale: 0.94 },
+      { scale: 1, duration: 0.38, stagger: 0.05, ease: "power3.out" },
+      0
+    );
+    tl.fromTo("#s1-center-pain", { scale: 0.95 }, { scale: 1, duration: 0.38, ease: "power3.out" }, 0);
+
+    /* Continuous subtle parallax creep inward during Beat 1 + live voice waveform oscillation */
+    tl.to("#s1-card-wa", { x: 18, y: 14, rotation: -1.1, duration: 5.75, ease: "sine.inOut" }, 0.1);
+    tl.to("#s1-card-xlsx", { x: -18, y: 16, rotation: 1.0, duration: 5.75, ease: "sine.inOut" }, 0.1);
+    tl.to("#s1-card-pdf", { x: 16, y: -14, rotation: 0.8, duration: 5.75, ease: "sine.inOut" }, 0.1);
+    tl.fromTo(
+      ".s1-wv",
+      { scaleY: 0.55, transformOrigin: "50% 50%" },
+      { scaleY: 1.25, duration: 0.28, stagger: 0.04, yoyo: true, repeat: 17, ease: "sine.inOut" },
+      0.2
+    );
+
+    /* Mechanical split-flap ticks 39:56 -> 40:00 synced with "四十分钟" in vo-s1a */
+    tl.to(timerState, { sec: 2397, duration: 0.05, onUpdate: updateTimer }, 0.95);
+    tl.to(timerState, { sec: 2398, duration: 0.05, onUpdate: updateTimer }, 1.90);
+    tl.to(timerState, { sec: 2399, duration: 0.05, onUpdate: updateTimer }, 2.90);
+    tl.to(timerState, { sec: 2400, duration: 0.05, onUpdate: updateTimer }, 3.90);
+    tl.fromTo("#s1-flap-box", { scale: 1 }, { scale: 1.06, duration: 0.14, yoyo: true, repeat: 1, immediateRender: false }, 3.90);
+    tl.fromTo("#s1-card-timer", { borderColor: "#DC2626" }, { borderColor: "#F87171", duration: 0.24, yoyo: true, repeat: 1, immediateRender: false }, 3.90);
+
+    /* Beat 2 (5.96 - 14.16s): Clear top HUD zone in breath gap, Optical Viewfinder Locks + Laser Sweeps on vo-s1b */
+    tl.fromTo("#s1-center-pain", { autoAlpha: 1, scale: 1 }, { autoAlpha: 0, scale: 0.92, duration: 0.24, ease: "power3.in", immediateRender: false }, 5.96);
+    tl.to(["#s1-card-wa", "#s1-card-xlsx"], { y: 140, rotation: 0, duration: 0.26, ease: "power3.inOut" }, 5.96);
+    tl.to("#s1-card-pdf", { y: -32, rotation: 0, duration: 0.26, ease: "power3.inOut" }, 5.96);
+    tl.fromTo(["#s1-vf-tl", "#s1-vf-tr", "#s1-vf-bl", "#s1-vf-br"], { autoAlpha: 0, scale: 1.28 }, { autoAlpha: 1, scale: 1, duration: 0.24, ease: "power4.out", immediateRender: false }, 6.22);
+    tl.fromTo("#s1-hud-bar", { autoAlpha: 0, y: -28 }, { autoAlpha: 1, y: 0, duration: 0.28, ease: "power4.out", immediateRender: false }, 6.25);
+
+    tl.fromTo("#s1-laser", { autoAlpha: 0, y: 0 }, { autoAlpha: 1, y: 40, duration: 0.16, ease: "power2.out", immediateRender: false }, 6.85);
+    tl.fromTo("#s1-laser", { y: 40 }, { y: 740, duration: 1.36, ease: "power1.inOut", immediateRender: false }, 7.01);
+    tl.to("#s1-laser", { autoAlpha: 0, duration: 0.18 }, 8.37);
+
+    /* Fragments physically suck into the optical core */
+    tl.to("#s1-card-wa", { x: 280, y: 260, rotation: -8, scale: 0.42, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 7.18);
+    tl.to("#s1-card-xlsx", { x: -360, y: 260, rotation: 8, scale: 0.42, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 7.24);
+    tl.to("#s1-card-pdf", { x: 280, y: -220, rotation: 6, scale: 0.42, autoAlpha: 0, duration: 0.30, ease: "power3.in" }, 7.48);
+
+    tl.fromTo("#s1-optical-core", { autoAlpha: 0, scale: 0.88, y: 24 }, { autoAlpha: 1, scale: 1, y: 0, duration: 0.40, ease: "back.out(1.4)", immediateRender: false }, 7.95);
+    tl.fromTo(["#s1-st-1", "#s1-st-2", "#s1-st-3"], { x: -20, autoAlpha: 0 }, { x: 0, autoAlpha: 1, stagger: 0.10, duration: 0.30, ease: "power2.out", immediateRender: false }, 8.08);
+
+    tl.to(timerState, { sec: 60, duration: 1.05, ease: "power3.inOut", onUpdate: updateTimer }, 7.35);
+    tl.to("#s1-card-timer", { backgroundColor: "#0D1A2B", borderColor: "#22D3EE", y: -268, duration: 0.48, ease: "power3.out" }, 7.82);
+    tl.to("#s1-flap-box", { borderColor: "#22D3EE", duration: 0.34 }, 7.94);
+    tl.to("#s1-timer-num", { color: "#67E8F9", duration: 0.34 }, 7.94);
+    tl.to("#s1-timer-note", { color: "#67E8F9", duration: 0.34 }, 8.12);
+
+    tl.eventCallback("onUpdate", () => {
+      const t = tl.time();
+      if (t < 8.12) {
+        if (labelEl && labelEl.textContent !== "手工搬表对单耗时") {
+          labelEl.textContent = "手工搬表对单耗时";
+          noteEl.textContent = "逐格复制易串行 · 肉眼核单易报错";
+        }
+      } else if (labelEl && labelEl.textContent !== "AI 逆向复刻 + 预填") {
+        labelEl.textContent = "AI 逆向复刻 + 预填";
+        noteEl.textContent = "像素级锁定老表与询盘要素";
+      }
+    });
+
+    /* Subtle continuous ambient micro-drift during reading hold (8.50 - 13.65s) + Z-axis zoom into Scene 2 */
+    tl.fromTo("#s1-optical-core", { y: 0 }, { y: -4, duration: 2.5, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, 8.55);
+
+    tl.fromTo(
+      "#s1-photo-plate",
+      { autoAlpha: 1 },
+      { autoAlpha: 0, duration: 0.44, ease: "power3.in", immediateRender: false },
+      13.68
+    );
+    tl.fromTo(
+      "#s1-stage",
+      { scale: 1, autoAlpha: 1 },
+      { scale: 1.32, autoAlpha: 0, duration: 0.44, ease: "power3.in", immediateRender: false },
+      13.68
+    );
+
+    window.__timelines["s1-optical-capture"] = tl;
+  </script>
+</template>

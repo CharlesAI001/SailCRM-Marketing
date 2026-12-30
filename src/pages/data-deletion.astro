@@ -1,0 +1,133 @@
+---
+import LegalDocument from '../layouts/LegalDocument.astro';
+import { site } from '../data/site';
+import { PRIVACY_VERSION } from '../../services/contact/schema.mjs';
+---
+
+<LegalDocument
+  title="用户数据删除说明 / User Data Deletion Instructions｜SailAI"
+  description="SailAI（武汉远帆数创科技有限公司 / Wuhan Yuanfan Shuchuang Technology Co., Ltd.）用户数据及 Meta（Facebook Messenger / WhatsApp Business API）授权数据删除操作指南。"
+  canonicalPath="/data-deletion"
+  sectionLabel="用户数据删除说明 / USER DATA DELETION"
+  heading="用户数据删除说明 / User Data Deletion Instructions"
+  operatorTitle="运营主体 / Operator"
+>
+  <Fragment slot="lead">
+    更新日期 / Last Updated: {PRIVACY_VERSION}。本页面说明您如何随时撤销 SailAI 对 Facebook / WhatsApp 的应用授权，并请求永久删除由 {site.companyNameZh}（{site.companyNameEn}）存储的相关用户数据。
+  </Fragment>
+  <div slot="meta-middle">
+    <dt>数据删除与支持邮箱 / Deletion &amp; Support Email</dt>
+    <dd>
+      删除受理：<a href={`mailto:${site.legalEmail}?subject=Data%20Deletion%20Request`}>{site.legalEmail}</a>
+      <br />
+      技术支持：<a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+    </dd>
+  </div>
+  <div slot="meta-end">
+    <dt>处理承诺 / SLA</dt>
+    <dd>3 个工作日核验 · 最长 15 个工作日完成清除 / Verify within 3 business days · Purge within 15 business days</dd>
+  </div>
+        <section>
+          <h2><span>01</span> 可申请删除的数据范围 / Scope of Deletable Data</h2>
+          <p>
+            您可以通过下方任意方式请求断开授权并删除 SailAI 关联存储的以下数据：
+          </p>
+          <ul class="legal-list">
+            <li>Meta 平台授权凭据与标识：Facebook 主页（Page）访问令牌、Page ID、WhatsApp Business 账号（WABA）访问令牌、电话号码 ID、主页范围用户标识（PSID）；</li>
+            <li>同步的会话与媒体记录：通过 WhatsApp Business API 或 Facebook Messenger API 同步至企业工作区的消息正文、图片/文件附件及收发状态记录；</li>
+            <li>联系人资料与官网咨询记录：您的姓名/昵称、手机号、邮箱及通过 sailcrm.cn 提交的咨询信息。</li>
+          </ul>
+          <div class="legal-en">
+            <p>
+              You may disconnect authorization and request permanent deletion of any of the following data held by SailAI:
+            </p>
+            <ul class="legal-list legal-en-list">
+              <li>Meta Platform credentials and identifiers: Facebook Page access tokens, Page ID, WhatsApp Business Account (WABA) tokens, Phone Number ID, and Page-Scoped User IDs (PSIDs);</li>
+              <li>Synchronized messaging data: Chat messages, attachments/media files, and delivery status records synced via WhatsApp Business API or Facebook Messenger API;</li>
+              <li>Contact profiles and website consultation records submitted via https://sailcrm.cn.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2><span>02</span> 方式一：在 Facebook / Meta 设置中撤销应用授权 / Method 1: Revoke Access in Facebook / Meta Settings</h2>
+          <p>如果您曾通过 Facebook 账号为 SailAI 授予主页或消息权限，可随时按以下步骤立即撤销授权：</p>
+          <ol class="legal-list">
+            <li>登录您的 Facebook 账号，点击右上角头像进入<strong>「设置与隐私」→「设置」</strong>；</li>
+            <li>在左侧菜单中选择<strong>「商业集成（Business Integrations）」</strong>或<strong>「应用和网站（Apps and Websites）」</strong>；</li>
+            <li>在已连接列表中找到 <strong>SailAI</strong>，点击<strong>「移除（Remove）」</strong>并确认；</li>
+            <li>移除后，SailAI 将立即失去访问权限并停止接收后续 Webhook 消息转发。如需同步清除历史已留存消息，请继续通过方式二或方式三提交删除。</li>
+          </ol>
+          <div class="legal-en">
+            <p>If you authorized SailAI through your Facebook account, you can immediately revoke permissions at any time:</p>
+            <ol class="legal-list legal-en-list">
+              <li>Log in to your Facebook account and go to <strong>Settings &amp; Privacy</strong> &rarr; <strong>Settings</strong>.</li>
+              <li>Open <strong>Business Integrations</strong> (or <strong>Apps and Websites</strong>) from the left navigation menu.</li>
+              <li>Locate <strong>SailAI</strong> in the active list and click <strong>Remove</strong> to revoke OAuth permissions immediately.</li>
+              <li>Webhook forwarding and API access stop immediately upon removal. To also purge previously synced historical messages from SailAI storage, follow Method 2 or Method 3 below.</li>
+            </ol>
+          </div>
+        </section>
+
+        <section>
+          <h2><span>03</span> 方式二：在 SailAI 企业工作台内解绑与删除 / Method 2: Disconnect &amp; Delete Inside SailAI</h2>
+          <p>如果您是 SailAI 企业管理员，可以直接在系统后台完成解绑与数据清理：</p>
+          <ol class="legal-list">
+            <li>登录您的 SailAI 企业工作空间，进入<strong>「系统设置 / 渠道集成」</strong>；</li>
+            <li>选择已绑定的 WhatsApp Business 或 Facebook Messenger 渠道，点击<strong>「解绑 / 断开连接」</strong>，系统将立即销毁存储的访问令牌并停止消息同步；</li>
+            <li>在客户或会话管理中删除对应联系人及聊天记录，或联系我们协助执行整个工作区的数据彻底清除。</li>
+          </ol>
+          <div class="legal-en">
+            <p>If you are a SailAI enterprise administrator, you can remove integrations directly inside the application:</p>
+            <ol class="legal-list legal-en-list">
+              <li>Sign in to your SailAI workspace and navigate to <strong>Settings &rarr; Channel Integrations</strong>.</li>
+              <li>Select the connected WhatsApp Business or Facebook Messenger channel and click <strong>Disconnect</strong> to immediately invalidate stored access tokens and stop syncing.</li>
+              <li>Delete the relevant contacts or conversation threads inside your workspace, or email us to request a full workspace purge.</li>
+            </ol>
+          </div>
+        </section>
+
+        <section>
+          <h2><span>04</span> 方式三：通过邮件发起数据删除请求（终端客户与企业均适用） / Method 3: Request Deletion via Email (End Users &amp; Enterprises)</h2>
+          <p>
+            无论您是与企业沟通过的 WhatsApp / Facebook 终端用户、企业管理员还是官网访客，均可直接发送邮件至{' '}
+            <a href={`mailto:${site.legalEmail}?subject=Data%20Deletion%20Request`}>{site.legalEmail}</a>{' '}
+            提交人工数据删除请求。请在邮件中注明：
+          </p>
+          <ul class="legal-list">
+            <li><strong>邮件主题：</strong>Data Deletion Request / 用户数据删除请求；</li>
+            <li><strong>身份与定位信息：</strong>您的联系邮箱、所涉企业名称（如有），以及待删除账号对应的标识符（如 WhatsApp 手机号 / WABA ID、Facebook Page ID、Messenger 昵称或 PSID）；</li>
+            <li><strong>删除范围：</strong>说明需要删除全部关联数据还是指定渠道/会话记录。</li>
+          </ul>
+          <div class="legal-en">
+            <p>
+              Whether you are an end user who communicated via WhatsApp or Facebook Messenger, an enterprise administrator, or a website visitor, you may request permanent deletion directly by emailing{' '}
+              <a href={`mailto:${site.legalEmail}?subject=Data%20Deletion%20Request`}>{site.legalEmail}</a>{' '}
+              with the following details:
+            </p>
+            <ul class="legal-list legal-en-list">
+              <li><strong>Subject Line:</strong> Data Deletion Request</li>
+              <li><strong>Identification Details:</strong> Your contact email, associated enterprise name (if known), and the relevant identifier (WhatsApp phone number / WABA ID, Facebook Page ID, Messenger display name, or PSID);</li>
+              <li><strong>Deletion Scope:</strong> Whether you request deletion of all associated data or specific channel/conversation records.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2><span>05</span> 处理时限与删除确认 / Processing Timeline &amp; Confirmation</h2>
+          <ul class="legal-list">
+            <li><strong>即时停止授权：</strong>在 Facebook 撤销授权或工作台解绑后，相关 API 访问令牌与 Webhook 转发立即失效；</li>
+            <li><strong>身份核验：</strong>收到邮件删除请求后，我们将在 <strong>3 个工作日</strong>内通过邮件回复受理编号并完成必要身份核验（防止他人恶意删除）；</li>
+            <li><strong>永久清除：</strong>核验通过后，我们将在 <strong>15 个工作日</strong>内（最长不超过 30 个自然日）从生产数据库与对象存储中永久删除您的授权令牌、聊天记录、附件及联系信息（适用法律法规明确要求留存的最小合规审计日志除外）；</li>
+            <li><strong>完成通知：</strong>删除完成后，我们将向您的联系邮箱发送书面删除确认回执。</li>
+          </ul>
+          <div class="legal-en">
+            <ul class="legal-list legal-en-list">
+              <li><strong>Immediate Token Revocation:</strong> API access tokens and webhook syncing stop immediately upon disconnecting in Facebook or SailAI.</li>
+              <li><strong>Verification:</strong> Within <strong>3 business days</strong> of receiving your email request, we will issue a confirmation reference number and verify identity to prevent unauthorized deletion.</li>
+              <li><strong>Permanent Purge:</strong> Within <strong>15 business days</strong> (and no later than 30 calendar days) after verification, all active tokens, messages, attachments, and contact data are permanently deleted from production databases and object storage, except minimal records strictly required by applicable law.</li>
+              <li><strong>Written Confirmation:</strong> Once deletion is complete, we will send a written confirmation notice to your contact email.</li>
+            </ul>
+          </div>
+        </section>
+</LegalDocument>

@@ -1,0 +1,882 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/NotoSansSC-VF.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #f2f9f9;
+      font-family: "Outfit", "Noto Sans SC", sans-serif;
+      color: #0b1922;
+    }
+    .s2-canvas-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(960px 580px at 72% 48%, rgba(8, 145, 178, 0.10) 0%, rgba(242, 249, 249, 0) 72%),
+        #f2f9f9;
+      pointer-events: none;
+    }
+    .s2-grid-pattern {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(14, 116, 144, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(14, 116, 144, 0.055) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+    #s2-stage-wrap,
+    #s2-cam {
+      position: absolute;
+      inset: 0;
+    }
+
+    /* Top Continuous Pipeline Stepper */
+    #s2-stepper {
+      position: absolute;
+      left: 64px;
+      right: 64px;
+      top: 32px;
+      height: 74px;
+      background: #ffffff;
+      border: 1.5px solid #cbe4e8;
+      border-radius: 20px;
+      padding: 0 28px;
+      box-shadow: 0 14px 32px -16px rgba(11, 25, 34, 0.10);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      z-index: 25;
+    }
+    .s2-brand-mini {
+      display: inline-flex;
+      align-items: center;
+      padding-right: 14px;
+      border-right: 1.5px solid #cbe4e8;
+    }
+    .s2-step-active {
+      padding: 9px 24px;
+      border-radius: 12px;
+      background: #0e7490;
+      color: #ffffff;
+      font-size: 29px;
+      font-weight: 800;
+      white-space: nowrap;
+      box-shadow: 0 10px 22px -10px rgba(14, 116, 144, 0.55);
+    }
+    .s2-step-idle {
+      font-size: 28px;
+      font-weight: 700;
+      color: #334e5e;
+      white-space: nowrap;
+    }
+    .s2-step-line {
+      flex: 1;
+      height: 3px;
+      background: #cbe4e8;
+      border-radius: 2px;
+    }
+
+    /* Left Live Search & Filtering Pool */
+    .s2-left-col {
+      position: absolute;
+      left: 64px;
+      top: 126px;
+      width: 734px;
+      bottom: 54px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 12;
+    }
+    .s2-pool-head {
+      background: #ffffff;
+      border: 1.5px solid #cbe4e8;
+      border-radius: 18px;
+      padding: 15px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s2-pool-kw {
+      font-size: 29px;
+      font-weight: 800;
+      color: #0b1922;
+      white-space: nowrap;
+    }
+    .s2-pool-badge {
+      padding: 5px 16px;
+      border-radius: 999px;
+      background: #ecfeff;
+      border: 1.5px solid #67e8f9;
+      color: #0e7490;
+      font-size: 28px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .s2-cand-card {
+      background: #ffffff;
+      border: 1.5px solid #cbe4e8;
+      border-radius: 20px;
+      padding: 15px 22px;
+      box-shadow: 0 14px 30px -18px rgba(11, 25, 34, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .s2-cand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .s2-strike-wrap {
+      position: relative;
+      display: inline-block;
+    }
+    .s2-cand-title-muted {
+      font-size: 29px;
+      font-weight: 800;
+      color: #334e5e;
+      white-space: nowrap;
+    }
+    .s2-strike-bar {
+      position: absolute;
+      left: -4px;
+      right: -4px;
+      top: 52%;
+      height: 4px;
+      background: #dc2626;
+      border-radius: 3px;
+      transform-origin: left center;
+    }
+    .s2-pill-cut {
+      padding: 5px 16px;
+      border-radius: 999px;
+      background: #fef2f2;
+      border: 1.5px solid #fca5a5;
+      color: #b91c1c;
+      font-size: 28px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .s2-cand-desc {
+      font-size: 28px;
+      font-weight: 600;
+      color: #334e5e;
+      white-space: nowrap;
+    }
+
+    .s2-cand-amber {
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      border-radius: 20px;
+      padding: 15px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .s2-cand-title-dark {
+      font-size: 29px;
+      font-weight: 800;
+      color: #0b1922;
+      white-space: nowrap;
+    }
+    .s2-mask-mail {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #92400e;
+      white-space: nowrap;
+    }
+    .s2-pill-amber {
+      align-self: flex-start;
+      padding: 5px 16px;
+      border-radius: 10px;
+      background: #fef3c7;
+      border: 1.5px solid #f59e0b;
+      color: #92400e;
+      font-size: 28px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* Authentic Buyer Brand Identity Card (Clean Vector Outdoor Brand Emblem instead of raw product cutout) */
+    #s2-target-card {
+      background: #ffffff;
+      border: 2.5px solid #0891b2;
+      border-radius: 22px;
+      padding: 16px 20px;
+      box-shadow: 0 22px 46px -16px rgba(8, 145, 178, 0.28);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .s2-brand-badge {
+      width: 96px;
+      height: 96px;
+      border-radius: 20px;
+      background: #0b161e;
+      border: 2px solid #0891b2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 12px 24px -10px rgba(11, 22, 30, 0.35);
+    }
+    .s2-target-info {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .s2-target-name {
+      font-size: 32px;
+      font-weight: 900;
+      color: #0b1922;
+      white-space: nowrap;
+    }
+    .s2-target-sub {
+      font-size: 28px;
+      font-weight: 700;
+      color: #334e5e;
+      white-space: nowrap;
+    }
+    .s2-target-lock {
+      align-self: flex-start;
+      padding: 5px 18px;
+      border-radius: 999px;
+      background: #047857;
+      color: #ffffff;
+      font-size: 28px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .s2-conduit-svg {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      z-index: 16;
+      pointer-events: none;
+    }
+
+    /* Right Buyer Website Viewport: Full Uncropped 16:9 Hero + 10-Page Crawl Rail + Compact Dossier */
+    #s2-dossier {
+      position: absolute;
+      left: 840px;
+      top: 126px;
+      width: 1016px;
+      bottom: 54px;
+      background: #ffffff;
+      border: 2.5px solid #0891b2;
+      border-radius: 26px;
+      padding: 16px 22px 18px;
+      box-shadow: 0 26px 60px -20px rgba(8, 145, 178, 0.25);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      z-index: 14;
+    }
+    #s2-scan-beam {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      top: 0;
+      height: 64px;
+      background: linear-gradient(180deg, rgba(6, 182, 212, 0) 0%, rgba(6, 182, 212, 0.24) 84%, #0891b2 95%, #22d3ee 100%);
+      border-radius: 8px;
+      pointer-events: none;
+      z-index: 22;
+    }
+
+    .s2-browser-bar {
+      height: 50px;
+      background: #0b161e;
+      border-radius: 14px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .s2-browser-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .s2-dots {
+      display: inline-flex;
+      gap: 6px;
+    }
+    .s2-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+    .s2-domain-url {
+      font-family: "JetBrains Mono", "Outfit", monospace;
+      font-size: 28px;
+      font-weight: 800;
+      color: #f8fafc;
+      white-space: nowrap;
+    }
+    .s2-domain-pill {
+      padding: 4px 16px;
+      border-radius: 999px;
+      background: #0e7490;
+      border: 1.5px solid #38bdf8;
+      color: #ffffff;
+      font-size: 28px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* Full Native 16:9 Website Photo (756 x 425 = 1.7788 = Exact 16:9, ZERO CROP!) + 202px 10-Page Crawl Rail */
+    .s2-web-stage {
+      display: flex;
+      align-items: stretch;
+      gap: 14px;
+      height: 425px;
+      flex-shrink: 0;
+    }
+    .s2-web-hero {
+      position: relative;
+      width: 756px;
+      height: 425px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px solid #9bd3dd;
+      background: url("assets/images/voltpeak_website_hero.jpg") center / cover no-repeat #0b161e;
+      flex-shrink: 0;
+    }
+    .s2-web-vid-wrap {
+      width: 100%;
+      height: 100%;
+    }
+    #s2-web-vid {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 50%;
+      display: block;
+    }
+    /* Minimal brand tag placed ONLY in the clean empty upper-left sky — ZERO overlap on SUV or Power Station! */
+    .s2-sky-chip {
+      position: absolute;
+      left: 14px;
+      top: 14px;
+      z-index: 2;
+      padding: 6px 16px;
+      border-radius: 10px;
+      background: #0b161e;
+      border: 1.5px solid #38bdf8;
+      color: #f8fafc;
+      font-family: "Outfit", "Noto Sans SC", sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .s2-crawl-rail {
+      flex: 1;
+      background: #f4fafa;
+      border: 1.5px solid #cbe4e8;
+      border-radius: 18px;
+      padding: 14px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s2-rail-head {
+      font-size: 28px;
+      font-weight: 900;
+      color: #0e7490;
+      text-align: center;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid #cbe4e8;
+      white-space: nowrap;
+    }
+    .s2-rail-item {
+      padding: 12px 12px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1.5px solid #cbe4e8;
+      font-size: 28px;
+      font-weight: 800;
+      color: #0b1922;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .s2-rail-item span {
+      color: #047857;
+      margin-right: 4px;
+    }
+
+    /* Compact Bottom Dossier Area (With Pre-Scan Skeleton so 0:13 NEVER looks half-empty!) */
+    .s2-bottom-zone {
+      position: relative;
+      height: 356px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    #s2-skel-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .s2-skel-box {
+      border-radius: 16px;
+      background: #f2f8f9;
+      border: 1.5px dashed #b6dce3;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+    .s2-skel-bar {
+      height: 16px;
+      border-radius: 999px;
+      background: #d9eef2;
+    }
+
+    .s2-ev-grid {
+      display: flex;
+      gap: 14px;
+      height: 132px;
+    }
+    #s2-ev-1 {
+      flex: 1.28;
+      background: #f6fbfc;
+      border: 1.5px solid #cbe4e8;
+      border-left: 7px solid #0e7490;
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s2-ev-kicker {
+      font-size: 28px;
+      font-weight: 800;
+      color: #0e7490;
+      white-space: nowrap;
+    }
+    .s2-ev-main {
+      font-size: 29px;
+      font-weight: 900;
+      color: #0b1922;
+      white-space: nowrap;
+    }
+
+    #s2-ev-3 {
+      flex: 0.92;
+      background: #fef2f2;
+      border: 1.5px dashed #f87171;
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s2-guess-kicker {
+      font-size: 28px;
+      font-weight: 800;
+      color: #b91c1c;
+      white-space: nowrap;
+    }
+    .s2-guess-mail {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #991b1b;
+      text-decoration: line-through;
+      white-space: nowrap;
+    }
+
+    #s2-ev-2 {
+      height: 118px;
+      background: #ecfdf5;
+      border: 2.5px solid #10b981;
+      border-radius: 18px;
+      padding: 12px 22px;
+      box-shadow: 0 16px 34px -16px rgba(4, 120, 87, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .s2-contact-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .s2-avatar-sm {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 18%;
+      border: 2.5px solid #047857;
+      flex-shrink: 0;
+    }
+    .s2-contact-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .s2-contact-name {
+      font-size: 30px;
+      font-weight: 900;
+      color: #0b1922;
+      white-space: nowrap;
+    }
+    .s2-contact-mail {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 800;
+      color: #065f46;
+      white-space: nowrap;
+    }
+    .s2-verified-badge {
+      padding: 9px 18px;
+      border-radius: 12px;
+      background: #047857;
+      color: #ffffff;
+      font-size: 28px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    #s2-next-btn {
+      height: 74px;
+      border-radius: 18px;
+      background: #0e7490;
+      color: #ffffff;
+      font-size: 30px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      box-shadow: 0 18px 40px -14px rgba(14, 116, 144, 0.58);
+    }
+
+    #s2-console-morph {
+      position: absolute;
+      left: 862px;
+      top: 932px;
+      width: 972px;
+      height: 74px;
+      border-radius: 20px;
+      background: #0b161e;
+      border: 2px solid #0891b2;
+      z-index: 30;
+      pointer-events: none;
+    }
+    #s2-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 58px;
+      height: 58px;
+      z-index: 35;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s2-verify" data-start="0" data-duration="14.70" data-width="1920" data-height="1080">
+    <div class="s2-canvas-bg" data-layout-ignore></div>
+    <div class="s2-grid-pattern" data-layout-ignore></div>
+
+    <div id="s2-stage-wrap" data-layout-allow-overflow>
+      <div id="s2-cam">
+        <div id="s2-stepper">
+          <div class="s2-brand-mini">
+            <svg viewBox="218 158 598 542" fill="none" width="38" height="38" data-layout-ignore>
+              <path d="M319.90 401.91C369.05 427.55 399.15 481.83 389.51 537.78C376.06 615.82 297.40 635.70 229.92 623.10C282.02 560.38 331.29 487.91 319.90 401.91Z" fill="#9582F6" />
+              <path d="M363.40 295.05C457.95 320.91 541.56 409.84 521.66 513.45C504.15 604.68 411.26 651.16 326.55 660.10C442.08 569.61 424.54 411.95 363.40 295.05Z" fill="#575CD1" />
+              <path d="M425.40 170.75C519.21 198.03 609.43 245.01 679.09 314.11C741.17 375.68 824.82 468.46 801.30 557.00C767.60 683.86 530.52 675.96 416.00 686.70C510.03 634.03 555.80 545.46 537.35 437.00C521.09 341.42 485.82 247.08 425.40 170.75Z" fill="#276AED" />
+            </svg>
+          </div>
+          <span class="s2-step-active">① 官网 10 页零幻觉背调</span>
+          <span class="s2-step-line" data-layout-ignore></span>
+          <span class="s2-step-idle">② 独立子域 100 分发信</span>
+          <span class="s2-step-line" data-layout-ignore></span>
+          <span class="s2-step-idle">③ AI 分身夜守 &amp; 全归档</span>
+        </div>
+
+        <svg class="s2-conduit-svg" viewBox="0 0 1920 1080" fill="none" data-layout-ignore>
+          <path id="s2-conduit-line" d="M 798 942 C 824 942, 816 420, 840 420" stroke="#0891B2" stroke-width="5" stroke-linecap="round" />
+          <circle id="s2-conduit-dot" cx="840" cy="420" r="9" fill="#0891B2" stroke="#FFFFFF" stroke-width="3" />
+        </svg>
+
+        <div class="s2-left-col" data-layout-allow-caption-zone>
+          <div id="s2-pool-head" class="s2-pool-head">
+            <span class="s2-pool-kw">🔍 1200W Power Station · US</span>
+            <span class="s2-pool-badge">实时公网过滤池</span>
+          </div>
+
+          <div id="s2-c1" class="s2-cand-card">
+            <div class="s2-cand-row">
+              <span class="s2-strike-wrap">
+                <span class="s2-cand-title-muted">GlobalB2B YellowPages</span>
+                <span id="s2-strike-1" class="s2-strike-bar" data-layout-ignore></span>
+              </span>
+              <span id="s2-cut-1" class="s2-pill-cut">✕ 剔除 B2B 黄页</span>
+            </div>
+            <div class="s2-cand-desc">第三方聚合名录网站 · 非真实采购商</div>
+          </div>
+
+          <div id="s2-c2" class="s2-cand-card">
+            <div class="s2-cand-row">
+              <span class="s2-strike-wrap">
+                <span class="s2-cand-title-muted">Shenzhen Solar Co.</span>
+                <span id="s2-strike-2" class="s2-strike-bar" data-layout-ignore></span>
+              </span>
+              <span id="s2-cut-2" class="s2-pill-cut">✕ 剔除出口同行</span>
+            </div>
+            <div class="s2-cand-desc">国内跨境同行供应商 · 自动排除</div>
+          </div>
+
+          <div id="s2-c3" class="s2-cand-amber">
+            <div class="s2-cand-row">
+              <span class="s2-cand-title-dark">Apex Camping LLC</span>
+              <span class="s2-mask-mail">b***@apexcamp.com</span>
+            </div>
+            <span class="s2-pill-amber">🛡️ CRM 撞库已隐私脱敏 · 防抢同事单</span>
+          </div>
+
+          <div id="s2-target-card">
+            <div class="s2-brand-badge" data-layout-ignore>
+              <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                <path d="M8 48L24 20L35 37L43 25L56 48H8Z" fill="#0E7490" stroke="#38BDF8" stroke-width="2.5" stroke-linejoin="round" />
+                <path d="M35 12L28 25H35L31 36L42 22H34L35 12Z" fill="#F97316" />
+              </svg>
+            </div>
+            <div class="s2-target-info">
+              <div class="s2-target-name">VoltPeak Outdoor</div>
+              <div class="s2-target-sub">美国科罗拉多户外分销商</div>
+              <span class="s2-target-lock">✓ 锁定真买家 · 10页穿透中</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="s2-dossier" data-layout-allow-caption-zone>
+          <div id="s2-scan-beam" data-layout-ignore></div>
+
+          <div class="s2-browser-bar">
+            <div class="s2-browser-left">
+              <span class="s2-dots" data-layout-ignore>
+                <span class="s2-dot" style="background: #ef4444"></span>
+                <span class="s2-dot" style="background: #f59e0b"></span>
+                <span class="s2-dot" style="background: #10b981"></span>
+              </span>
+              <span class="s2-domain-url">voltpeakoutdoor.com/oem</span>
+            </div>
+            <span class="s2-domain-pill">穿透官网 10 页 + 14 社媒矩阵</span>
+          </div>
+
+          <!-- Full Native 16:9 Uncropped Website Photo + 10-Page Site Crawl Rail -->
+          <div class="s2-web-stage">
+            <div id="s2-web-hero" class="s2-web-hero">
+              <div id="s2-web-vid-wrap" class="s2-web-vid-wrap">
+                <video
+                  id="s2-web-vid"
+                  class="clip"
+                  src="assets/videos/s2-voltpeak-hero.mp4"
+                  muted
+                  playsinline
+                  data-start="3.18"
+                  data-hf-media-start-basis="local"
+                  data-duration="11.48"
+                  data-playback-rate="0.85"
+                  data-track-index="1"
+                ></video>
+              </div>
+              <span class="s2-sky-chip">VOLTPEAK OUTDOOR · DENVER</span>
+            </div>
+
+            <div class="s2-crawl-rail">
+              <div class="s2-rail-head">10 页穿透目录</div>
+              <div id="s2-r1" class="s2-rail-item"><span>✓</span>品牌首页</div>
+              <div id="s2-r2" class="s2-rail-item"><span>✓</span>380+ 门店</div>
+              <div id="s2-r3" class="s2-rail-item"><span>✓</span>储能产品线</div>
+              <div id="s2-r4" class="s2-rail-item"><span>✓</span>采购负责人</div>
+            </div>
+          </div>
+
+          <!-- Compact Lower Evidence Area (Pre-populated with Skeleton Bars so 0:13 has zero blank void!) -->
+          <div class="s2-bottom-zone">
+            <div id="s2-skel-layer" data-layout-ignore>
+              <div class="s2-skel-box" style="height: 132px">
+                <div class="s2-skel-bar" style="width: 48%"></div>
+                <div class="s2-skel-bar" style="width: 78%"></div>
+              </div>
+              <div class="s2-skel-box" style="height: 118px">
+                <div class="s2-skel-bar" style="width: 38%"></div>
+                <div class="s2-skel-bar" style="width: 64%"></div>
+              </div>
+              <div class="s2-skel-box" style="height: 74px; align-items: center">
+                <div class="s2-skel-bar" style="width: 44%"></div>
+              </div>
+            </div>
+
+            <div class="s2-ev-grid">
+              <div id="s2-ev-1">
+                <span class="s2-ev-kicker">✓ 门店版图 + LinkedIn 核实</span>
+                <span class="s2-ev-main">全美 380+ 门店 · 寻 1200W OEM</span>
+              </div>
+
+              <div id="s2-ev-3">
+                <span class="s2-guess-kicker">✕ 零幻觉门禁 100% 丢弃</span>
+                <span class="s2-guess-mail">info-guess@voltpeak.us</span>
+              </div>
+            </div>
+
+            <div id="s2-ev-2">
+              <div class="s2-contact-left">
+                <img class="s2-avatar-sm" src="assets/images/buyer_mark_tight.jpg" alt="Mark Sullivan Verified" />
+                <div class="s2-contact-stack">
+                  <span class="s2-contact-name">采购总监 Mark Sullivan</span>
+                  <span class="s2-contact-mail">m.sullivan@voltpeak.us</span>
+                </div>
+              </div>
+              <span class="s2-verified-badge">✓ 网页原文逐字核验</span>
+            </div>
+
+            <div id="s2-next-btn">一键回填 8 项资料并转入安全发信 →</div>
+          </div>
+        </div>
+
+        <div id="s2-cursor" data-layout-ignore>
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M10 6L39 22.5L24.5 26.5L19 41L10 6Z" fill="#0B1922" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </div>
+
+      <div id="s2-console-morph" data-layout-ignore></div>
+    </div>
+  </div>
+
+  <script>
+    const conduitPath = document.getElementById("s2-conduit-line");
+    const conduitLen = conduitPath && conduitPath.getTotalLength ? conduitPath.getTotalLength() : 540;
+
+    gsap.set("#s2-cam", { transformOrigin: "960px 560px", scale: 1.018, x: 14, y: 4 });
+    gsap.set(".s2-grid-pattern", { transformOrigin: "960px 540px", scale: 1.05, x: 18 });
+    gsap.set(".s2-left-col", { transformOrigin: "left center", scale: 1.015, x: 0 });
+    gsap.set("#s2-dossier", { transformOrigin: "right center", scale: 0.985, x: 0 });
+    gsap.set("#s2-web-vid-wrap", { transformOrigin: "50% 50%", scale: 1 });
+    gsap.set(["#s2-r1", "#s2-r2", "#s2-r3", "#s2-r4"], { autoAlpha: 0.35, x: 8 });
+    gsap.set(conduitPath, { strokeDasharray: conduitLen, strokeDashoffset: conduitLen, autoAlpha: 0 });
+    gsap.set("#s2-conduit-dot", { scale: 0, autoAlpha: 0, svgOrigin: "840 420" });
+    gsap.set("#s2-scan-beam", { autoAlpha: 0, y: -60 });
+    gsap.set(["#s2-ev-1", "#s2-ev-2", "#s2-ev-3", "#s2-next-btn"], { autoAlpha: 0, y: 16 });
+    gsap.set("#s2-console-morph", { autoAlpha: 0, scaleX: 1, scaleY: 1, x: 0, y: 0 });
+    gsap.set("#s2-cursor", { autoAlpha: 0, x: 1480, y: 760 });
+
+    const tl = gsap.timeline({ paused: true });
+
+    /* Phase 1 (0.00 - 3.35s): Left Public-Web Filtering Pool */
+    tl.fromTo("#s2-stepper", { y: -20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.36, ease: "power3.out" }, 0.02);
+    tl.fromTo("#s2-pool-head", { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.32, ease: "power2.out" }, 0.08);
+
+    tl.fromTo("#s2-c1", { x: -24, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.34, ease: "power2.out" }, 0.24);
+    tl.fromTo("#s2-c2", { x: -24, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.34, ease: "power2.out" }, 0.44);
+    tl.fromTo("#s2-strike-1", { scaleX: 0 }, { scaleX: 1, duration: 0.28, ease: "power3.out" }, 0.86);
+    tl.fromTo("#s2-cut-1", { scale: 0.96, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.26, ease: "back.out(1.6)" }, 0.92);
+    tl.to("#s2-c1", { x: -8, duration: 0.28, ease: "power2.out" }, 0.92);
+
+    tl.fromTo("#s2-strike-2", { scaleX: 0 }, { scaleX: 1, duration: 0.28, ease: "power3.out" }, 1.54);
+    tl.fromTo("#s2-cut-2", { scale: 0.96, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.26, ease: "back.out(1.6)" }, 1.60);
+    tl.to("#s2-c2", { x: -8, duration: 0.28, ease: "power2.out" }, 1.60);
+
+    tl.fromTo("#s2-c3", { x: -24, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.38, ease: "power2.out" }, 2.16);
+    tl.fromTo("#s2-target-card", { y: 20, scale: 0.97, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, duration: 0.46, ease: "back.out(1.4)" }, 2.90);
+
+    /* Phase 2 (3.22 - 12.20s): Conduit draws & Multi-Plane Z-Depth shifts to Full 16:9 Buyer Website Penetration */
+    tl.fromTo("#s2-dossier", { x: 28, scale: 0.97, autoAlpha: 0 }, { x: -6, scale: 1.02, autoAlpha: 1, duration: 0.40, ease: "power3.out" }, 3.22);
+    tl.to(conduitPath, { autoAlpha: 1, strokeDashoffset: 0, duration: 0.48, ease: "power2.inOut" }, 3.42);
+    tl.to("#s2-conduit-dot", { scale: 1, autoAlpha: 1, duration: 0.28, ease: "back.out(2)" }, 3.80);
+
+    tl.to("#s2-cam", { scale: 1.02, x: -14, y: -4, duration: 0.88, ease: "power2.inOut" }, 3.46);
+    tl.to(".s2-grid-pattern", { x: -28, duration: 0.95, ease: "power2.inOut" }, 3.46);
+    tl.to(".s2-left-col", { scale: 0.975, x: 6, duration: 0.84, ease: "power2.inOut" }, 3.46);
+
+    /* 10-Page Crawl Rail items light up as optical beam sweeps across voltpeakoutdoor.com */
+    tl.fromTo("#s2-scan-beam", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 80, duration: 0.22, ease: "power1.out", immediateRender: false }, 3.85);
+    tl.to("#s2-scan-beam", { y: 820, duration: 2.40, ease: "power1.inOut" }, 4.07);
+    tl.to("#s2-scan-beam", { autoAlpha: 0, duration: 0.28 }, 6.48);
+
+    tl.to("#s2-r1", { autoAlpha: 1, x: 0, borderColor: "#10B981", backgroundColor: "#ECFDF5", duration: 0.26 }, 4.15);
+    tl.to("#s2-r2", { autoAlpha: 1, x: 0, borderColor: "#10B981", backgroundColor: "#ECFDF5", duration: 0.26 }, 4.70);
+    tl.to("#s2-r3", { autoAlpha: 1, x: 0, borderColor: "#10B981", backgroundColor: "#ECFDF5", duration: 0.26 }, 5.25);
+    tl.to("#s2-r4", { autoAlpha: 1, x: 0, borderColor: "#10B981", backgroundColor: "#ECFDF5", duration: 0.26 }, 5.80);
+
+    /* Zero-Hallucination Dossier Extraction synced to vo-s2b */
+    tl.fromTo("#s2-ev-1", { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.36, ease: "power3.out", immediateRender: false }, 6.05);
+    tl.fromTo("#s2-ev-3", { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.38, ease: "power3.out", immediateRender: false }, 7.38);
+    tl.fromTo("#s2-ev-2", { y: 16, scale: 0.96, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, duration: 0.42, ease: "back.out(1.4)", immediateRender: false }, 9.45);
+    tl.to("#s2-skel-layer", { autoAlpha: 0, duration: 0.24 }, 9.82);
+    tl.fromTo("#s2-next-btn", { y: 14, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.36, ease: "power3.out", immediateRender: false }, 10.15);
+
+    tl.to("#s2-ev-2", { scale: 1.02, duration: 0.55, yoyo: true, repeat: 1, ease: "sine.inOut" }, 11.10);
+
+    /* Phase 3 (12.35 - 14.70s): Settle & Button Morph into Dark Console */
+    tl.to(["#s2-cam", ".s2-left-col", "#s2-dossier"], { scale: 1, x: 0, y: 0, duration: 0.78, ease: "power2.inOut" }, 12.35);
+    tl.to(".s2-grid-pattern", { x: 0, scale: 1, duration: 0.78, ease: "power2.inOut" }, 12.35);
+
+    tl.fromTo(
+      "#s2-cursor",
+      { autoAlpha: 0, x: 1460, y: 760, scale: 1 },
+      { autoAlpha: 1, x: 1776, y: 966, duration: 0.62, ease: "power3.out", immediateRender: false },
+      13.18
+    );
+    tl.to("#s2-cursor", { scale: 0.86, duration: 0.08, ease: "power2.in" }, 13.84);
+    tl.to("#s2-cursor", { scale: 1, duration: 0.16, ease: "back.out(2)" }, 13.92);
+
+    tl.to("#s2-next-btn", { scale: 0.97, duration: 0.08, ease: "power2.in" }, 13.86);
+    tl.to("#s2-next-btn", { scale: 1, backgroundColor: "#047857", duration: 0.18, ease: "back.out(2)" }, 13.94);
+    tl.to("#s2-cursor", { autoAlpha: 0, duration: 0.16 }, 14.12);
+
+    tl.fromTo(
+      "#s2-console-morph",
+      { autoAlpha: 1, x: 0, y: 0, scaleX: 1, scaleY: 1, borderRadius: "20px" },
+      {
+        autoAlpha: 1,
+        x: -866,
+        y: -936,
+        scaleX: 2.0,
+        scaleY: 14.8,
+        borderRadius: "0px",
+        transformOrigin: "left top",
+        duration: 0.42,
+        ease: "power3.inOut",
+        immediateRender: false,
+      },
+      14.26
+    );
+
+    window.__timelines["s2-verify"] = tl;
+  </script>
+</template>

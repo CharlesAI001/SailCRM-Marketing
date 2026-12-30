@@ -1,0 +1,519 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/NotoSansSC-VF.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #061024;
+      font-family: "Outfit", "Noto Sans SC", sans-serif;
+      color: #f8fafc;
+    }
+    #s4-bg {
+      position: absolute;
+      inset: -40px;
+      width: 2000px;
+      height: 1160px;
+      object-fit: cover;
+      opacity: 0.76;
+      pointer-events: none;
+    }
+    .s4-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(960px 620px at 50% 52%, rgba(6, 16, 36, 0.38) 0%, rgba(6, 16, 36, 0.88) 100%);
+      pointer-events: none;
+    }
+
+    .s4-topbar {
+      position: absolute;
+      left: 128px;
+      right: 128px;
+      top: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 20;
+    }
+    .s4-pill {
+      padding: 10px 26px;
+      border-radius: 999px;
+      background: rgba(15, 34, 68, 0.92);
+      border: 1.5px solid rgba(125, 211, 252, 0.45);
+      color: #e0f2fe;
+      font-size: 30px;
+      font-weight: 800;
+    }
+    .s4-title {
+      font-size: 45px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+    .s4-title span {
+      color: #38bdf8;
+    }
+
+    /* Phase A Input Cards (Glide directly into Optical Viewfinder!) */
+    #s4-inputs {
+      position: absolute;
+      left: 156px;
+      top: 300px;
+      width: 520px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      z-index: 14;
+    }
+    .s4-in-card {
+      padding: 28px 32px;
+      border-radius: 26px;
+      background: rgba(12, 28, 58, 0.94);
+      border: 2px solid rgba(125, 211, 252, 0.4);
+      box-shadow: 0 28px 60px -16px rgba(2, 6, 23, 0.85);
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+    .s4-in-ico {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+    .s4-ico-wa {
+      background: rgba(16, 185, 129, 0.2);
+      border: 1.5px solid #34d399;
+    }
+    .s4-ico-xls {
+      background: rgba(56, 189, 248, 0.2);
+      border: 1.5px solid #38bdf8;
+    }
+    .s4-in-txt strong {
+      display: block;
+      font-size: 34px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+    .s4-in-txt span {
+      display: block;
+      font-size: 29px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    /* Centered Crisp A4 Pure-English PROFORMA INVOICE (Zero modal covering it!) */
+    #s4-pi-wrap {
+      position: absolute;
+      left: 520px;
+      top: 162px;
+      width: 880px;
+      height: 828px;
+      z-index: 12;
+    }
+    .s4-bracket {
+      position: absolute;
+      width: 56px;
+      height: 56px;
+      border-color: #38bdf8;
+      border-style: solid;
+      pointer-events: none;
+      z-index: 18;
+    }
+    .s4-tl { top: -16px; left: -16px; border-width: 5px 0 0 5px; border-radius: 14px 0 0 0; }
+    .s4-tr { top: -16px; right: -16px; border-width: 5px 5px 0 0; border-radius: 0 14px 0 0; }
+    .s4-bl { bottom: -16px; left: -16px; border-width: 0 0 5px 5px; border-radius: 0 0 0 14px; }
+    .s4-br { bottom: -16px; right: -16px; border-width: 0 5px 5px 0; border-radius: 0 0 14px 0; }
+
+    .s4-paper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 28px;
+      border-top: 12px solid #2563eb;
+      background: #ffffff;
+      color: #0f172a;
+      padding: 36px 46px 38px;
+      box-shadow: 0 48px 108px -20px rgba(2, 6, 23, 0.92);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .s4-pi-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding-bottom: 22px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .s4-pi-h1 {
+      font-family: "Outfit", sans-serif;
+      font-size: 44px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+    }
+    .s4-pi-sub {
+      font-family: "Outfit", sans-serif;
+      font-size: 29px;
+      font-weight: 600;
+      color: #475569;
+      margin-top: 6px;
+    }
+    .s4-pdf-chip {
+      padding: 8px 22px;
+      border-radius: 12px;
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      font-family: "Outfit", sans-serif;
+      font-size: 29px;
+      font-weight: 800;
+      color: #1d4ed8;
+    }
+
+    .s4-items {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .s4-item-row {
+      padding: 24px 28px;
+      border-radius: 18px;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s4-item-name {
+      font-family: "Outfit", sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .s4-item-amt {
+      font-family: "Outfit", sans-serif;
+      font-size: 36px;
+      font-weight: 800;
+      color: #0f172a;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .s4-skel-terms {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .s4-term-bar {
+      height: 18px;
+      border-radius: 999px;
+      background: #e2e8f0;
+    }
+
+    .s4-pi-foot {
+      padding-top: 22px;
+      border-top: 2px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+    }
+    .s4-tot-lbl {
+      font-family: "Outfit", sans-serif;
+      font-size: 29px;
+      font-weight: 700;
+      color: #475569;
+    }
+    #s4-tot-val {
+      font-family: "Outfit", sans-serif;
+      font-size: 58px;
+      font-weight: 800;
+      color: #0f172a;
+      font-variant-numeric: tabular-nums;
+    }
+    .s4-ready-badge {
+      padding: 10px 24px;
+      border-radius: 999px;
+      background: #ecfdf5;
+      border: 2px solid #10b981;
+      color: #065f46;
+      font-size: 29px;
+      font-weight: 800;
+    }
+
+    /* Authentic Red Company Seal SVG */
+    #s4-seal {
+      position: absolute;
+      right: 264px;
+      bottom: 14px;
+      width: 124px;
+      height: 124px;
+      pointer-events: none;
+    }
+
+    /* Optical Laser Sweep */
+    #s4-laser {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 76px;
+      pointer-events: none;
+      z-index: 22;
+    }
+    .s4-laser-glow {
+      position: absolute;
+      inset: 0 0 8px 0;
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0) 0%, rgba(56, 189, 248, 0.28) 100%);
+    }
+    .s4-laser-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 8px;
+      background: linear-gradient(90deg, transparent 0%, #38bdf8 20%, #a5b4fc 50%, #38bdf8 80%, transparent 100%);
+      box-shadow: 0 0 30px 8px rgba(56, 189, 248, 0.72);
+    }
+
+    /* Flanking Bold Visual Comparison (40 min vs 1 min) */
+    #s4-left-stat {
+      position: absolute;
+      left: 84px;
+      top: 452px;
+      width: 390px;
+      text-align: right;
+      z-index: 15;
+    }
+    .s4-old-num {
+      position: relative;
+      display: inline-block;
+      font-size: 74px;
+      font-weight: 800;
+      color: #94a3b8;
+      line-height: 1.05;
+    }
+    #s4-strike {
+      position: absolute;
+      left: -8px;
+      right: -8px;
+      top: 52%;
+      height: 8px;
+      background: #ef4444;
+      border-radius: 4px;
+      transform-origin: left center;
+    }
+    .s4-stat-sub {
+      font-size: 31px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-top: 10px;
+    }
+
+    #s4-right-stat {
+      position: absolute;
+      right: 84px;
+      top: 446px;
+      width: 390px;
+      text-align: left;
+      z-index: 15;
+    }
+    .s4-new-num {
+      font-size: 80px;
+      font-weight: 800;
+      color: #38bdf8;
+      line-height: 1.05;
+    }
+    .s4-new-sub {
+      font-size: 32px;
+      font-weight: 800;
+      color: #e0f2fe;
+      margin-top: 10px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s4-fast-pi" data-width="1920" data-height="1080">
+    <img id="s4-bg" src="assets/images/bg_3d_glass_ocean.jpg" alt="" data-layout-ignore />
+    <div class="s4-vignette" data-layout-ignore></div>
+
+    <div class="s4-topbar">
+      <span class="s4-pill">AI 免录单 · 解放销售时间</span>
+      <div class="s4-title">聊天加老表，<span>1 分钟直出</span>纯正英文 PI</div>
+    </div>
+
+    <!-- Step 1: Chat + Legacy Template Input Cards -->
+    <div id="s4-inputs">
+      <div id="s4-in-1" class="s4-in-card">
+        <div class="s4-in-ico s4-ico-wa" data-layout-ignore>
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.4">
+            <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.7 8.7 0 0 1-4-.9L3 20.5l1.6-4.7A8.3 8.3 0 0 1 3.5 11.5a8.5 8.5 0 0 1 17.5 0Z" />
+          </svg>
+        </div>
+        <div class="s4-in-txt">
+          <strong>聊天与语音记录</strong>
+          <span>自动提取 500 台成交明细</span>
+        </div>
+      </div>
+
+      <div id="s4-in-2" class="s4-in-card">
+        <div class="s4-in-ico s4-ico-xls" data-layout-ignore>
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.4">
+            <rect x="3" y="3" width="18" height="18" rx="3" />
+            <path d="M3 9h18M9 21V9" />
+          </svg>
+        </div>
+        <div class="s4-in-txt">
+          <strong>公司老报价样单</strong>
+          <span>1:1 还原表头与企业印章</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2: Optical Scanned Pure-English PROFORMA INVOICE -->
+    <div id="s4-pi-wrap" data-beat="optical-english-pi">
+      <div class="s4-bracket s4-tl" data-layout-ignore></div>
+      <div class="s4-bracket s4-tr" data-layout-ignore></div>
+      <div class="s4-bracket s4-bl" data-layout-ignore></div>
+      <div class="s4-bracket s4-br" data-layout-ignore></div>
+
+      <div class="s4-paper">
+        <div id="s4-laser" data-layout-ignore>
+          <div class="s4-laser-glow"></div>
+          <div class="s4-laser-line"></div>
+        </div>
+
+        <div class="s4-pi-head">
+          <div>
+            <div class="s4-pi-h1">PROFORMA INVOICE</div>
+            <div class="s4-pi-sub">PI-202608 · MedPure Dental Inc.</div>
+          </div>
+          <span class="s4-pdf-chip">PDF</span>
+        </div>
+
+        <div class="s4-items">
+          <div id="s4-item-1" class="s4-item-row">
+            <span class="s4-item-name">LED High-Speed Handpiece × 500</span>
+            <span class="s4-item-amt">$33,600</span>
+          </div>
+          <div id="s4-item-2" class="s4-item-row">
+            <span class="s4-item-name">Class-B Autoclave 23L × 40</span>
+            <span class="s4-item-amt">$14,900</span>
+          </div>
+        </div>
+
+        <div class="s4-skel-terms" data-layout-ignore>
+          <div class="s4-term-bar" style="width: 86%"></div>
+          <div class="s4-term-bar" style="width: 62%"></div>
+        </div>
+
+        <div class="s4-pi-foot">
+          <div>
+            <div class="s4-tot-lbl">TOTAL AMOUNT (USD)</div>
+            <div id="s4-tot-val">$0.00</div>
+          </div>
+
+          <svg id="s4-seal" viewBox="0 0 140 140" fill="none" data-layout-ignore>
+            <circle cx="70" cy="70" r="58" stroke="#DC2626" stroke-width="5" stroke-dasharray="10 4" opacity="0.82" />
+            <circle cx="70" cy="70" r="44" stroke="#DC2626" stroke-width="2.5" opacity="0.72" />
+            <path d="M70 42L76 58H93L79 68L84 85L70 75L56 85L61 68L47 58H64L70 42Z" fill="#DC2626" opacity="0.75" />
+          </svg>
+
+          <span id="s4-ready" class="s4-ready-badge">✓ 0 残留汉字</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3: Flanking Instant Contrast -->
+    <div id="s4-left-stat">
+      <div class="s4-old-num">40 分钟<div id="s4-strike" data-layout-ignore></div></div>
+      <div class="s4-stat-sub">传统手工抄表对单</div>
+    </div>
+
+    <div id="s4-right-stat">
+      <div class="s4-new-num">1 分钟</div>
+      <div class="s4-new-sub">AI 直出 · 时间还给谈单</div>
+    </div>
+  </div>
+
+  <script>
+    gsap.set("#s4-pi-wrap", { x: 240, scale: 0.92, autoAlpha: 0.4 });
+    gsap.set(["#s4-item-1", "#s4-item-2"], { autoAlpha: 0.25 });
+    gsap.set("#s4-laser", { autoAlpha: 0, y: -60 });
+    gsap.set("#s4-seal", { autoAlpha: 0, scale: 1.5, rotation: -18 });
+    gsap.set("#s4-ready", { autoAlpha: 0, scale: 0.85 });
+    gsap.set(["#s4-left-stat", "#s4-right-stat"], { autoAlpha: 0, y: 20 });
+    gsap.set("#s4-strike", { scaleX: 0 });
+
+    const totState = { v: 0 };
+    const totEl = document.getElementById("s4-tot-val");
+
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s4-bg", { scale: 1.05, x: -12 }, { scale: 1.0, x: 12, duration: 8.0, ease: "none" }, 0);
+    tl.fromTo(["#s4-in-1", "#s4-in-2"], { opacity: 0, x: -34 }, { opacity: 1, x: 0, duration: 0.4, stagger: 0.12, ease: "power4.out" }, 0.06);
+
+    // 2.2s: Input cards glide into center PI stage as optical laser sweeps top-to-bottom!
+    tl.fromTo(
+      "#s4-inputs",
+      { x: 0, scale: 1, autoAlpha: 1, filter: "blur(0px)" },
+      { x: 320, scale: 0.78, autoAlpha: 0, filter: "blur(10px)", duration: 0.42, ease: "power3.in", immediateRender: false },
+      2.18,
+    );
+    tl.fromTo(
+      "#s4-pi-wrap",
+      { x: 240, scale: 0.92, autoAlpha: 0.4 },
+      { x: 0, scale: 1, autoAlpha: 1, duration: 0.48, ease: "power4.out", immediateRender: false },
+      2.24,
+    );
+
+    tl.fromTo("#s4-laser", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.16, ease: "power2.out", immediateRender: false }, 2.55);
+    tl.fromTo("#s4-laser", { y: -40 }, { y: 780, duration: 1.35, ease: "power2.inOut", immediateRender: false }, 2.55);
+    tl.fromTo("#s4-laser", { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.2, immediateRender: false }, 3.75);
+
+    tl.fromTo("#s4-item-1", { autoAlpha: 0.25 }, { autoAlpha: 1, duration: 0.25, immediateRender: false }, 2.95);
+    tl.fromTo("#s4-item-2", { autoAlpha: 0.25 }, { autoAlpha: 1, duration: 0.25, immediateRender: false }, 3.25);
+
+    tl.to(
+      totState,
+      {
+        v: 48500,
+        duration: 1.1,
+        ease: "power3.out",
+        onUpdate: () => {
+          if (totEl) {
+            totEl.textContent = "$" + Math.round(totState.v).toLocaleString("en-US") + ".00";
+          }
+        },
+      },
+      3.1,
+    );
+
+    tl.fromTo("#s4-seal", { autoAlpha: 0, scale: 1.5, rotation: -18 }, { autoAlpha: 1, scale: 1, rotation: -8, duration: 0.34, ease: "back.out(1.7)", immediateRender: false }, 3.85);
+    tl.fromTo("#s4-ready", { autoAlpha: 0, scale: 0.85 }, { autoAlpha: 1, scale: 1, duration: 0.32, ease: "back.out(1.5)", immediateRender: false }, 3.95);
+
+    // 4.35s: Flanking 40 min vs 1 min callouts ("把时间全留给谈客户")
+    tl.fromTo("#s4-left-stat", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.36, ease: "power3.out", immediateRender: false }, 4.35);
+    tl.fromTo("#s4-strike", { scaleX: 0 }, { scaleX: 1, duration: 0.28, ease: "power3.out", immediateRender: false }, 4.65);
+    tl.fromTo("#s4-right-stat", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.38, ease: "back.out(1.5)", immediateRender: false }, 4.75);
+
+    // Clean handoff into Scene 5
+    tl.fromTo(
+      ["#s4-pi-wrap", "#s4-left-stat", "#s4-right-stat"],
+      { autoAlpha: 1, filter: "blur(0px)" },
+      { autoAlpha: 0, filter: "blur(10px)", duration: 0.28, ease: "power2.in", immediateRender: false },
+      7.7,
+    );
+
+    window.__timelines["s4-fast-pi"] = tl;
+  </script>
+</template>

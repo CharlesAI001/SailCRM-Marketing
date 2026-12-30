@@ -1,0 +1,641 @@
+---
+import Icon from './Icon.astro';
+import { theaterCaseVideos } from '../../data/videos';
+
+const initial = theaterCaseVideos[0];
+const parseTimeSec = (ts: string) => {
+  const parts = ts.split(':').map(Number);
+  return parts.length === 2 ? parts[0] * 60 + parts[1] : 0;
+};
+---
+
+<section class="vs-sec-pearl" id="case-theater" aria-labelledby="cth-heading" data-theater-root>
+  <div class="container vs-rel">
+    <div class="vs-head">
+      <div class="vs-head-copy">
+        <span class="vs-kicker">眼见为实 · 五部 1 分钟实机演示短片</span>
+        <h2 class="vs-title" id="cth-heading">
+          <span class="tw-light-ink">外贸老板最头疼的五个管理难题，</span><br />
+          <span class="tw-strong-ink">直接看系统怎么解决。</span>
+        </h2>
+      </div>
+    </div>
+
+    <div class="cth-layout">
+      <!-- Left 44%: Visual Filmstrip Selector Cards with Clean Pure-UI Stills -->
+      <div class="cth-questions" role="tablist" aria-label="外贸五大实战拷问">
+        {theaterCaseVideos.map((vid, idx) => (
+          <button
+            type="button"
+            role="tab"
+            class={`cth-q-card ${idx === 0 ? 'is-active' : ''}`}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            data-th-item={String(idx)}
+            data-bgm={vid.bgmSrc}
+            data-vo={vid.voSrc}
+            data-vo-label={vid.voLabel}
+            data-bgm-label={vid.bgmLabel}
+            data-badge={vid.badge}
+            data-title={vid.title}
+            data-hint={vid.hint}
+            data-poster={vid.poster}
+            data-start={String(vid.previewStart)}
+            data-dur={vid.voDuration}
+            data-bgm-dur={vid.bgmDuration}
+            data-moments={JSON.stringify(vid.moments)}
+          >
+            <div class="cth-q-thumb">
+              <img src={vid.poster} alt={vid.shortTitle} width="180" height="101" loading="lazy" />
+              <span class="cth-q-dur vs-num">{vid.voDuration}</span>
+            </div>
+
+            <div class="cth-q-body">
+              <div class="cth-q-meta">
+                <span class="vs-num">0{idx + 1} · {vid.roleTag}</span>
+              </div>
+              <strong class="cth-q-title">{vid.questionHook}</strong>
+            </div>
+          </button>
+        ))}
+      </div>
+
+      <!-- Right 56%: Clean Dark Cinema Console + Compact Chapter Timestamps -->
+      <div class="cth-console">
+        <div class="cth-console-inner">
+          <div class="cth-console-top vs-num">
+            <span class="cth-live-dot"><i></i> <b data-th-badge>{initial.badge}</b></span>
+            <span>实机录屏 · 双音轨可切换</span>
+          </div>
+
+          <div
+            class="cth-screen"
+            data-th-screen-trigger
+            data-open-video={initial.bgmSrc}
+            data-video-vo={initial.voSrc}
+            data-video-vo-label={initial.voLabel}
+            data-video-badge={initial.badge}
+            data-video-title={initial.title}
+            data-video-hint={initial.hint}
+            data-video-poster={initial.poster}
+            role="button"
+            tabindex="0"
+            aria-label="点击开启全屏有声播放"
+          >
+            <video
+              data-th-preview
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster={initial.poster}
+            ></video>
+
+            <div class="cth-screen-overlay">
+              <span class="cth-center-play" aria-hidden="true">
+                <svg class="cth-play-ring" viewBox="0 0 78 78" fill="none">
+                  <circle cx="39" cy="39" r="36.5" stroke="rgba(37, 99, 235, 0.22)" stroke-width="1.6" />
+                  <circle
+                    class="cth-ring-prog"
+                    data-th-ring-prog
+                    cx="39"
+                    cy="39"
+                    r="36.5"
+                    pathLength="100"
+                    stroke="#2563eb"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                <Icon name="play" size={20} />
+              </span>
+            </div>
+          </div>
+
+          <!-- Interactive Chapter Timestamp Cards -->
+          <div class="cth-moments" data-th-moments>
+            {initial.moments.map(([ts, label]) => (
+              <button
+                type="button"
+                class="cth-moment"
+                data-open-video={initial.bgmSrc}
+                data-video-vo={initial.voSrc}
+                data-video-vo-label={initial.voLabel}
+                data-video-badge={initial.badge}
+                data-video-title={initial.title}
+                data-video-hint={initial.hint}
+                data-video-poster={initial.poster}
+                data-video-start={String(parseTimeSec(ts))}
+                aria-label={`跳至 ${ts} 观看：${label}`}
+              >
+                <b class="vs-num">▶ {ts} ↗</b>
+                <span>{label}</span>
+              </button>
+            ))}
+          </div>
+
+          <div class="cth-actions">
+            <button
+              type="button"
+              class="button button-primary cth-btn-main"
+              data-th-play-main
+              data-open-video={initial.bgmSrc}
+              data-video-vo={initial.voSrc}
+              data-video-vo-label={initial.voLabel}
+              data-video-bgm-label={initial.bgmLabel}
+              data-video-badge={initial.badge}
+              data-video-title={initial.title}
+              data-video-hint={initial.hint}
+              data-video-poster={initial.poster}
+              data-video-default-mode="vo"
+            >
+              <Icon name="play" size={13} />
+              <span data-th-main-txt>立即播放短片（{initial.voDuration}）</span>
+            </button>
+
+            <button
+              type="button"
+              class="button button-glass cth-btn-sub"
+              data-th-play-fast
+              data-open-video={initial.bgmSrc}
+              data-video-vo={initial.voSrc}
+              data-video-vo-label={initial.voLabel}
+              data-video-bgm-label={initial.bgmLabel}
+              data-video-badge={initial.badge}
+              data-video-title={initial.title}
+              data-video-hint={initial.hint}
+              data-video-poster={initial.poster}
+              data-video-default-mode="bgm"
+            >
+              <span data-th-fast-txt>切换{initial.bgmLabel}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-theater-root]');
+  if (root) {
+    const items = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-th-item]'));
+    const preview = root.querySelector<HTMLVideoElement>('[data-th-preview]');
+    const ringProg = root.querySelector<SVGCircleElement>('[data-th-ring-prog]');
+    const badgeEl = root.querySelector<HTMLElement>('[data-th-badge]');
+    const momentsEl = root.querySelector<HTMLElement>('[data-th-moments]');
+    const mainTxt = root.querySelector<HTMLElement>('[data-th-main-txt]');
+    const fastTxt = root.querySelector<HTMLElement>('[data-th-fast-txt]');
+    const triggers = [
+      root.querySelector<HTMLElement>('[data-th-screen-trigger]'),
+      root.querySelector<HTMLElement>('[data-th-play-main]'),
+      root.querySelector<HTMLElement>('[data-th-play-fast]'),
+    ].filter(Boolean) as HTMLElement[];
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let inView = false;
+    let currentStart = Number(items[0]?.dataset.start || 12);
+
+    const seekAndPlayPreview = (src: string, poster: string, startSec: number) => {
+      if (!preview) return;
+      currentStart = startSec;
+      preview.poster = poster;
+      if (preview.getAttribute('data-active-src') !== src) {
+        preview.setAttribute('data-active-src', src);
+        preview.src = src;
+      }
+      const jump = () => {
+        try {
+          if (preview.duration && startSec < preview.duration) {
+            preview.currentTime = startSec;
+          }
+        } catch {}
+        if (inView && !reduced.matches) {
+          preview.play().catch(() => {});
+        }
+      };
+      if (preview.readyState >= 1) jump();
+      else preview.addEventListener('loadedmetadata', jump, { once: true });
+    };
+
+    const resetRingInstant = () => {
+      if (!ringProg) return;
+      ringProg.style.transition = 'none';
+      ringProg.style.strokeDashoffset = '100';
+      void ringProg.getBoundingClientRect();
+      ringProg.style.transition = '';
+    };
+
+    preview?.addEventListener('timeupdate', () => {
+      if (!preview) return;
+      const elapsed = preview.currentTime - currentStart;
+      if (elapsed > 12 || elapsed < -0.5) {
+        try {
+          preview.currentTime = currentStart;
+        } catch {}
+        resetRingInstant();
+      } else if (ringProg) {
+        const frac = Math.max(0, Math.min(1, elapsed / 12));
+        ringProg.style.strokeDashoffset = `${(100 - frac * 100).toFixed(1)}`;
+      }
+    });
+
+    const selectCase = (btn: HTMLButtonElement) => {
+      items.forEach((el) => {
+        const active = el === btn;
+        el.classList.toggle('is-active', active);
+        el.setAttribute('aria-selected', String(active));
+      });
+
+      const bgm = btn.dataset.bgm || '';
+      const vo = btn.dataset.vo || '';
+      const voLabel = btn.dataset.voLabel || '实机精讲版';
+      const bgmLabel = btn.dataset.bgmLabel || '高燃快看版';
+      const badge = btn.dataset.badge || '';
+      const title = btn.dataset.title || '';
+      const hint = btn.dataset.hint || '';
+      const poster = btn.dataset.poster || '';
+      const dur = btn.dataset.dur || '';
+      const start = Number(btn.dataset.start || 12);
+
+      if (badgeEl) badgeEl.textContent = badge;
+      if (mainTxt) mainTxt.textContent = `立即播放短片（${dur}）`;
+      if (fastTxt) fastTxt.textContent = `切换${bgmLabel}`;
+
+      triggers.forEach((tr) => {
+        tr.dataset.openVideo = bgm;
+        tr.dataset.videoVo = vo;
+        tr.dataset.videoVoLabel = voLabel;
+        tr.dataset.videoBgmLabel = bgmLabel;
+        tr.dataset.videoBadge = badge;
+        tr.dataset.videoTitle = title;
+        tr.dataset.videoHint = hint;
+        tr.dataset.videoPoster = poster;
+      });
+
+      if (momentsEl && btn.dataset.moments) {
+        try {
+          const parsed = JSON.parse(btn.dataset.moments) as [string, string][];
+          const esc = (s: string) =>
+            s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          momentsEl.innerHTML = parsed
+            .map(([ts, lbl]) => {
+              const p = ts.split(':').map(Number);
+              const sec = p.length === 2 ? p[0] * 60 + p[1] : 0;
+              return `<button type="button" class="cth-moment" data-open-video="${esc(bgm)}" data-video-vo="${esc(vo)}" data-video-vo-label="${esc(voLabel)}" data-video-badge="${esc(badge)}" data-video-title="${esc(title)}" data-video-hint="${esc(hint)}" data-video-poster="${esc(poster)}" data-video-start="${sec}" aria-label="跳至 ${esc(ts)} 观看：${esc(lbl)}"><b class="vs-num">▶ ${esc(ts)} ↗</b><span>${esc(lbl)}</span></button>`;
+            })
+            .join('');
+        } catch {}
+      }
+
+      resetRingInstant();
+      seekAndPlayPreview(vo || bgm, poster, start);
+    };
+
+    items.forEach((btn) => {
+      btn.addEventListener('click', () => selectCase(btn));
+    });
+
+    const screenTrigger = root.querySelector<HTMLElement>('[data-th-screen-trigger]');
+    screenTrigger?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        screenTrigger.click();
+      }
+    });
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        inView = Boolean(entries[0]?.isIntersecting);
+        if (!preview) return;
+        if (inView && !reduced.matches) {
+          if (!preview.getAttribute('data-active-src')) {
+            selectCase(items[0]);
+          } else {
+            preview.play().catch(() => {});
+          }
+        } else {
+          preview.pause();
+        }
+      },
+      { threshold: 0.15 },
+    );
+    io.observe(root);
+  }
+</script>
+
+<style>
+  .cth-layout {
+    display: grid;
+    grid-template-columns: minmax(420px, 0.72fr) minmax(0, 1.28fr);
+    gap: clamp(32px, 3.2vw, 54px);
+    align-items: start;
+  }
+
+  /* Left: Tactile Filmstrip Selector Cards with Pure-UI Still Thumbnails */
+  .cth-questions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .cth-q-card {
+    position: relative;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(11, 15, 25, 0.08);
+    background: rgba(255, 255, 255, 0.72);
+    text-align: left;
+    color: #475569;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition:
+      background 0.16s ease,
+      border-color 0.16s ease,
+      color 0.16s ease;
+  }
+
+  .cth-q-card:hover {
+    background: #ffffff;
+    border-color: rgba(11, 15, 25, 0.18);
+    color: #070b14;
+  }
+
+  .cth-q-card.is-active {
+    background: #ffffff;
+    border-color: #070b14;
+    box-shadow: 0 10px 24px -16px rgba(30, 72, 123, 0.12);
+    color: #070b14;
+  }
+
+  .cth-q-thumb {
+    position: relative;
+    width: 124px;
+    aspect-ratio: 16 / 9;
+    border-radius: 7px;
+    overflow: hidden;
+    background: #edf4fc;
+    border: 1px solid rgba(11, 15, 25, 0.14);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .cth-q-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.25s ease;
+  }
+
+  .cth-q-card:hover .cth-q-thumb img,
+  .cth-q-card.is-active .cth-q-thumb img {
+    transform: scale(1.05);
+  }
+
+  .cth-q-dur {
+    position: absolute;
+    right: 5px;
+    bottom: 4px;
+    padding: 1.5px 5px;
+    border-radius: 4px;
+    background: rgba(6, 9, 17, 0.86);
+    color: #ffffff;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 700;
+  }
+
+  .cth-q-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .cth-q-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #64748b;
+    margin-bottom: 4px;
+  }
+
+  .cth-q-card.is-active .cth-q-meta {
+    color: #2563eb;
+  }
+
+  .cth-q-title {
+    display: block;
+    font-size: 14.5px;
+    font-weight: 620;
+    line-height: 1.42;
+  }
+
+  /* Right: Clean Dark Cinema Console */
+  .cth-console {
+    position: sticky;
+    top: 86px;
+  }
+
+  .cth-console-inner {
+    position: relative;
+    z-index: 1;
+    padding: 20px;
+    border-radius: 14px;
+    background: #ffffff;
+    border: 1px solid #d6e3f1;
+    box-shadow: 0 24px 56px -24px rgba(30, 72, 123, 0.12);
+    color: #132943;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .cth-console-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    color: #526680;
+    padding: 0 2px;
+  }
+
+  .cth-live-dot {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #132943;
+  }
+
+  .cth-live-dot i {
+    width: 6.5px;
+    height: 6.5px;
+    border-radius: 50%;
+    background: #3b82f6;
+  }
+
+  .cth-screen {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 11px;
+    overflow: hidden;
+    background: #edf4fc;
+    border: 1px solid #d6e3f1;
+    cursor: pointer;
+  }
+
+  .cth-screen video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .cth-screen-overlay {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.01) 0%, rgba(15, 23, 42, 0.08) 100%);
+    transition: background 0.18s ease;
+  }
+
+  .cth-screen:hover .cth-screen-overlay {
+    background: linear-gradient(180deg, rgba(37, 99, 235, 0.03) 0%, rgba(15, 23, 42, 0.11) 100%);
+  }
+
+  .cth-center-play {
+    position: relative;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    background: rgba(37, 99, 235, 0.94);
+    border: 2px solid #ffffff;
+    box-shadow:
+      0 0 0 8px rgba(37, 99, 235, 0.16),
+      0 14px 30px -6px rgba(29, 78, 216, 0.48);
+    color: #ffffff;
+    display: grid;
+    place-items: center;
+    transition: transform 0.22s var(--ease-out), background 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .cth-play-ring {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 78px;
+    height: 78px;
+    max-width: none;
+    transform: translate(-50%, -50%) rotate(-90deg);
+    pointer-events: none;
+  }
+
+  .cth-ring-prog {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    transition: stroke-dashoffset 0.25s linear;
+  }
+
+  .cth-center-play :global(.m-icon) {
+    fill: currentColor;
+    transform: translateX(1.5px);
+  }
+
+  .cth-screen:hover .cth-center-play {
+    background: #1d4ed8;
+    transform: scale(1.07);
+    box-shadow:
+      0 0 0 12px rgba(37, 99, 235, 0.22),
+      0 18px 36px -6px rgba(29, 78, 216, 0.58);
+  }
+
+  /* Chapter Cards inside Dark Console */
+  :global(.cth-moments) {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  :global(.cth-moment) {
+    padding: 11px 12px;
+    border-radius: 9px;
+    border: 1px solid #d6e3f1;
+    background: #f4f8fe;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 4px;
+    cursor: pointer;
+    transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+  }
+
+  :global(.cth-moment:hover) {
+    background: rgba(37, 99, 235, 0.09);
+    border-color: rgba(96, 165, 250, 0.55);
+    transform: translateY(-1px);
+  }
+
+  :global(.cth-moment b) {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: #195abc;
+  }
+
+  :global(.cth-moment span) {
+    font-size: 12.5px;
+    font-weight: 650;
+    color: #132943;
+    line-height: 1.38;
+  }
+
+  .cth-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .cth-actions :global(.button) {
+    min-height: 42px;
+    font-size: 13.5px;
+  }
+
+  .cth-btn-main {
+    flex: 1.2;
+  }
+
+  .cth-btn-sub {
+    flex: 0.8;
+  }
+
+  @media (max-width: 1020px) {
+    .cth-layout {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .cth-console {
+      position: static;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .cth-q-thumb {
+      width: 88px;
+    }
+    :global(.cth-moments) {
+      grid-template-columns: 1fr;
+    }
+    .cth-actions {
+      flex-direction: column;
+    }
+  }
+</style>

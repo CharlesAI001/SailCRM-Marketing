@@ -1,0 +1,1174 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/NotoSansSC-VF.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "DouyinSans";
+      src: url("assets/fonts/DouyinSansBold.otf") format("opentype");
+      font-weight: 700 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "MontserratCustom";
+      src: url("assets/fonts/Montserrat-ExtraBold.ttf") format("truetype");
+      font-weight: 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #050d1e;
+      font-family: "Noto Sans SC", sans-serif;
+      color: #ffffff;
+    }
+    .s1-base-fill {
+      position: absolute;
+      inset: 0;
+      background: #050d1e;
+      pointer-events: none;
+    }
+
+    /* ================= BEAT 1A (0.00 - 4.02s): Seedance Live-Action Midnight Office (De-cluttered Cinematic Focus) ================= */
+    #s1-live-world {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+    }
+    #s1-vid-mover {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    #s1-live-vid {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+    }
+    .s1-cinematic-matte {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, #050d1e 0%, rgba(5, 13, 30, 0.92) 32%, rgba(5, 13, 30, 0.28) 56%, rgba(5, 13, 30, 0.06) 78%, rgba(5, 13, 30, 0.42) 100%),
+        linear-gradient(180deg, rgba(5, 13, 30, 0.5) 0%, transparent 26%, transparent 74%, rgba(5, 13, 30, 0.72) 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Left Cinematic Headline (Breathing Room, No Redundant 5-Grid Dump!) */
+    .s1-left-hud {
+      position: absolute;
+      left: 112px;
+      top: 232px;
+      width: 740px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      z-index: 6;
+    }
+    #s1-clock-chip {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 26px;
+      border-radius: 999px;
+      background: rgba(127, 29, 29, 0.86);
+      border: 1.5px solid #f87171;
+      box-shadow: 0 16px 36px rgba(220, 38, 38, 0.36);
+      font-family: "MontserratCustom", "Noto Sans SC", sans-serif;
+      font-size: 29px;
+      font-weight: 800;
+      color: #fee2e2;
+      font-variant-numeric: tabular-nums;
+    }
+    .s1-rec-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #ef4444;
+      box-shadow: 0 0 14px #ef4444;
+    }
+
+    .s1-ktitle {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .s1-mask-line {
+      overflow: hidden;
+      padding-bottom: 8px;
+    }
+    .s1-kword {
+      display: inline-block;
+      font-family: "DouyinSans", "Noto Sans SC", sans-serif;
+      font-size: 104px;
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+    .s1-kword-accent {
+      color: #38bdf8;
+    }
+    .s1-neon-line {
+      width: 510px;
+      height: 14px;
+      margin-top: -4px;
+    }
+
+    #s1-sub-lead {
+      align-self: flex-start;
+      padding: 16px 28px;
+      border-radius: 20px;
+      background: rgba(12, 23, 48, 0.88);
+      border: 1.5px solid rgba(148, 163, 184, 0.3);
+      box-shadow: 0 22px 48px -14px rgba(2, 6, 23, 0.85);
+      font-size: 32px;
+      font-weight: 800;
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+    #s1-sub-lead span {
+      color: #fca5a5;
+    }
+
+    /* Right AR Tracking Callout Anchored Above Laptop Screen (Strictly Below Actor's Face!) */
+    #s1-ar-hud {
+      position: absolute;
+      right: 88px;
+      bottom: 108px;
+      width: 556px;
+      height: 176px;
+      z-index: 7;
+      pointer-events: none;
+    }
+    .s1-ar-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    #s1-ar-card {
+      position: absolute;
+      right: 0;
+      top: 0;
+      padding: 14px 24px;
+      border-radius: 20px;
+      background: rgba(48, 14, 24, 0.94);
+      border: 1.5px solid #f87171;
+      box-shadow: 0 22px 48px rgba(2, 6, 23, 0.88);
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 29px;
+      font-weight: 800;
+      color: #fee2e2;
+      white-space: nowrap;
+    }
+    #s1-unread-cnt {
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+      color: #ffffff;
+      font-family: "MontserratCustom", sans-serif;
+      font-size: 29px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ================= BEAT 1B (3.92 - 7.56s): 4-Window Foreign-Trade Crisis -> Full Body+Status Takeover ================= */
+    #s1-macro-world {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(980px 640px at 50% 50%, #0d1f42 0%, #050d1e 100%);
+      z-index: 16;
+    }
+    .s1-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+      background-size: 64px 64px;
+      pointer-events: none;
+    }
+
+    .s1-crisis-grid {
+      position: absolute;
+      left: 96px;
+      right: 96px;
+      top: 82px;
+      bottom: 82px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 36px;
+      z-index: 18;
+    }
+    .s1-cwin {
+      position: relative;
+      border-radius: 30px;
+      background: linear-gradient(160deg, rgba(24, 22, 46, 0.96) 0%, rgba(9, 17, 36, 0.98) 100%);
+      border: 2px solid rgba(248, 113, 113, 0.52);
+      box-shadow: 0 36px 80px -18px rgba(2, 6, 23, 0.92);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .s1-cwin-top {
+      padding: 30px 36px 82px;
+    }
+    .s1-cwin-bot {
+      padding: 82px 36px 30px;
+    }
+    .s1-cwin-ok-bdr {
+      position: absolute;
+      inset: 0;
+      border-radius: 30px;
+      border: 2.5px solid #34d399;
+      background: linear-gradient(160deg, rgba(6, 78, 59, 0.34) 0%, rgba(15, 38, 78, 0.92) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .s1-cw-head {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .s1-cw-title {
+      font-size: 33px;
+      font-weight: 800;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .s1-cw-st-slot {
+      position: relative;
+      min-width: 184px;
+      height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex: none;
+    }
+    .s1-st-bad {
+      position: absolute;
+      right: 0;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: rgba(185, 28, 28, 0.42);
+      border: 1.5px solid #f87171;
+      font-size: 29px;
+      font-weight: 800;
+      color: #fecaca;
+      white-space: nowrap;
+    }
+    .s1-st-good {
+      position: absolute;
+      right: 0;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: rgba(6, 95, 70, 0.92);
+      border: 1.5px solid #34d399;
+      font-size: 29px;
+      font-weight: 800;
+      color: #d1fae5;
+      white-space: nowrap;
+    }
+
+    /* Synchronized Bad -> Good Body Slot so Green Badges NEVER Sit Over Red Crisis Text! */
+    .s1-cw-body-slot {
+      position: relative;
+      z-index: 3;
+      height: 92px;
+    }
+    .s1-cw-body {
+      position: absolute;
+      inset: 0;
+      padding: 0 24px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1.5px solid rgba(148, 163, 184, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .s1-cw-body-ok {
+      background: rgba(6, 78, 59, 0.45);
+      border-color: rgba(52, 211, 153, 0.45);
+    }
+    .s1-cw-av {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #f87171;
+      flex: none;
+    }
+    .s1-cw-av-ok {
+      border-color: #34d399;
+    }
+    .s1-cw-desc {
+      font-size: 30px;
+      font-weight: 800;
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+    .s1-cw-desc .is-bad {
+      color: #fca5a5;
+    }
+    .s1-cw-desc .is-ok {
+      color: #6ee7b7;
+    }
+
+    .s1-cw-bar-wrap {
+      position: relative;
+      z-index: 3;
+      height: 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+    .s1-cw-bar-bad {
+      position: absolute;
+      inset: 0;
+      width: 34%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ef4444 0%, #f59e0b 100%);
+    }
+    .s1-cw-bar-ok {
+      position: absolute;
+      inset: 0;
+      width: 94%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2563eb 0%, #10b981 100%);
+      transform-origin: left center;
+    }
+
+    /* Shockwave Ring & Center SailAI Core Hub */
+    #s1-shockwave {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 200px;
+      height: 200px;
+      margin: -100px 0 0 -100px;
+      border-radius: 50%;
+      border: 5px solid #38bdf8;
+      pointer-events: none;
+      z-index: 26;
+    }
+    #s1-core-hub {
+      position: absolute;
+      left: 690px;
+      top: 482px;
+      width: 540px;
+      height: 116px;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #2563eb 0%, #0284c7 100%);
+      border: 2.5px solid #bae6fd;
+      box-shadow:
+        0 30px 76px -10px rgba(37, 99, 235, 0.92),
+        0 0 0 14px rgba(5, 13, 30, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      font-family: "DouyinSans", "Noto Sans SC", sans-serif;
+      font-size: 40px;
+      font-weight: 900;
+      color: #ffffff;
+      z-index: 28;
+    }
+
+    /* ================= BEAT 1C (7.26 - 11.54s): Clean Portal Reveal -> Pearl Keynote Brand Lockup + 5 Micro-Widgets ================= */
+    #s1-brand-world {
+      position: absolute;
+      inset: 0;
+      background: #f7faff;
+      color: #0b1324;
+      z-index: 35;
+    }
+    #s1-pearl-img {
+      position: absolute;
+      inset: -32px;
+      width: 1984px;
+      height: 1144px;
+      object-fit: cover;
+      opacity: 0.88;
+      pointer-events: none;
+    }
+    .s1-pearl-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(980px 560px at 50% 38%, rgba(255, 255, 255, 0.86) 0%, rgba(239, 246, 255, 0.56) 54%, transparent 100%);
+      pointer-events: none;
+    }
+    #s1-portal-ring {
+      position: absolute;
+      left: 690px;
+      top: 482px;
+      width: 540px;
+      height: 116px;
+      border-radius: 32px;
+      border: 6px solid #38bdf8;
+      box-shadow: 0 0 48px rgba(56, 189, 248, 0.75);
+      pointer-events: none;
+      z-index: 38;
+    }
+
+    .s1-brand-hero {
+      position: absolute;
+      left: 120px;
+      right: 120px;
+      top: 132px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      z-index: 6;
+    }
+    .s1-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 30px;
+    }
+    #s1-logo-box {
+      position: relative;
+      width: 136px;
+      height: 136px;
+      border-radius: 36px;
+      background: linear-gradient(155deg, #ffffff 0%, #f4f7ff 56%, #e8effe 100%);
+      border: 2px solid rgba(147, 197, 253, 0.85);
+      box-shadow:
+        0 26px 58px -14px rgba(37, 99, 235, 0.3),
+        0 8px 20px -6px rgba(99, 102, 241, 0.16),
+        0 0 0 10px rgba(37, 99, 235, 0.055),
+        inset 0 2px 0 #ffffff;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex: none;
+    }
+    #s1-box-sheen {
+      position: absolute;
+      top: -30%;
+      bottom: -30%;
+      left: -130px;
+      width: 96px;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.82) 50%, transparent 100%);
+      pointer-events: none;
+    }
+    #s1-wordmark {
+      display: inline-flex;
+      align-items: center;
+      height: 128px;
+      line-height: 0;
+      flex: none;
+    }
+    #s1-wordmark-svg {
+      height: 128px;
+      width: auto;
+      display: block;
+    }
+    #s1-claim-pill {
+      padding: 12px 38px;
+      border-radius: 999px;
+      background: rgba(232, 240, 254, 0.94);
+      border: 1.5px solid #bfdbfe;
+      box-shadow: 0 14px 32px -12px rgba(37, 99, 235, 0.18);
+      color: #1e40af;
+      font-size: 35px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    /* Crisp Deep-Ocean Circular Iris Behind Rising Dock (Zero Muddy Cross-Fade!) */
+    #s1-night-iris {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(980px 620px at 50% 52%, #0b1c3c 0%, #061024 100%);
+      z-index: 8;
+      pointer-events: none;
+    }
+
+    /* 5-Highlight Live Micro-Widget Bento Strip -> Crisp Non-Distorted Dock Morph! */
+    .s1-bento-strip {
+      position: absolute;
+      left: 84px;
+      right: 84px;
+      top: 544px;
+      height: 368px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 22px;
+      z-index: 12;
+    }
+    .s1-bcard {
+      position: relative;
+      border-radius: 28px;
+      padding: 28px 24px;
+      background: #ffffff;
+      border: 2px solid #dbe7fb;
+      box-shadow: 0 28px 60px -18px rgba(15, 23, 42, 0.14);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    #s1-bc-1.is-primed {
+      border-color: #2563eb;
+      box-shadow: 0 32px 72px -14px rgba(37, 99, 235, 0.38);
+    }
+    .s1-bc-num {
+      font-family: "MontserratCustom", sans-serif;
+      font-size: 29px;
+      font-weight: 800;
+      color: #2563eb;
+      position: relative;
+      z-index: 3;
+    }
+
+    .s1-mw-stage {
+      height: 132px;
+      border-radius: 20px;
+      background: #f4f7fc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .s1-mw-waves {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 68px;
+    }
+    .s1-wbar {
+      width: 11px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #2563eb 0%, #38bdf8 100%);
+    }
+    .s1-mw-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      height: 78px;
+    }
+    .s1-cbar {
+      width: 22px;
+      border-radius: 8px 8px 4px 4px;
+      transform-origin: bottom center;
+    }
+    .s1-mw-doc {
+      width: 82px;
+      height: 98px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 2px solid #93c5fd;
+      position: relative;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      overflow: hidden;
+    }
+    .s1-doc-ln {
+      height: 8px;
+      border-radius: 999px;
+      background: #cbd5e1;
+    }
+    #s1-mini-laser {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 5px;
+      background: #0284c7;
+      box-shadow: 0 0 14px #38bdf8;
+    }
+    .s1-bc-title {
+      font-size: 32px;
+      font-weight: 800;
+      color: #0b1324;
+      text-align: center;
+      white-space: nowrap;
+      position: relative;
+      z-index: 3;
+    }
+
+    #s1-bento-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 62px;
+      height: 62px;
+      z-index: 42;
+      pointer-events: none;
+      filter: drop-shadow(0 10px 18px rgba(15, 23, 42, 0.32));
+    }
+  </style>
+
+  <div id="root" data-composition-id="s1-opening" data-start="0" data-duration="14.2" data-width="1920" data-height="1080">
+    <div class="s1-base-fill" data-layout-ignore></div>
+
+    <!-- ================= BEAT 1A: Seedance Live-Action Midnight Office (Focused Cinematic Tension) ================= -->
+    <div id="s1-live-world">
+      <div id="s1-vid-mover">
+        <video
+          id="s1-live-vid"
+          class="clip"
+          src="assets/videos/s1-midnight-office.mp4"
+          muted
+          playsinline
+          data-start="0"
+          data-duration="4.25"
+          data-track-index="1"
+        ></video>
+      </div>
+      <div class="s1-cinematic-matte" data-layout-ignore></div>
+
+      <div class="s1-left-hud">
+        <div id="s1-clock-chip">
+          <i class="s1-rec-dot" data-layout-ignore></i>
+          <span id="s1-clock-txt">02:34:16 · 跨时区失守</span>
+        </div>
+
+        <div class="s1-ktitle">
+          <div class="s1-mask-line" data-layout-allow-overflow>
+            <span id="s1-kw-1" class="s1-kword">外贸团队</span>
+          </div>
+          <div class="s1-mask-line" data-layout-allow-overflow>
+            <span id="s1-kw-2" class="s1-kword">还在<span class="s1-kword-accent">靠散养</span>？</span>
+          </div>
+          <svg class="s1-neon-line" viewBox="0 0 510 14" fill="none" data-layout-ignore>
+            <path id="s1-underline" d="M4 9 Q 255 2, 506 9" stroke="#38BDF8" stroke-width="6.5" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <div id="s1-sub-lead">盯不住夜盘 · 守不住<span>毛利</span> · 算不清<span>真账</span></div>
+      </div>
+
+      <!-- AR Tracking Callout Above Glowing Laptop -->
+      <div id="s1-ar-hud">
+        <svg class="s1-ar-svg" viewBox="0 0 556 176" fill="none" data-layout-ignore>
+          <circle id="s1-ar-dot" cx="28" cy="148" r="8" fill="#F87171" />
+          <circle id="s1-ar-ring" cx="28" cy="148" r="18" stroke="#F87171" stroke-width="2.5" opacity="0.65" />
+          <path id="s1-ar-line" d="M28 148 L96 42 L138 42" stroke="#F87171" stroke-width="2.5" stroke-linecap="round" />
+        </svg>
+        <div id="s1-ar-card">
+          <span>海外大客深夜催单</span>
+          <span id="s1-unread-cnt">+14</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= BEAT 1B: 4-Window Multi-Line Crisis -> Full Status & Body Takeover ================= -->
+    <div id="s1-macro-world">
+      <div class="s1-grid-bg" data-layout-ignore></div>
+
+      <div class="s1-crisis-grid">
+        <!-- Window 1 (Top-Left): Midnight Inquiry Flood -->
+        <div id="s1-cw-1" class="s1-cwin s1-cwin-top">
+          <div id="s1-ok-1" class="s1-cwin-ok-bdr" data-layout-ignore></div>
+          <div class="s1-cw-head">
+            <span class="s1-cw-title">WhatsApp 深夜询盘 (38)</span>
+            <div class="s1-cw-st-slot" data-layout-allow-overlap>
+              <span id="s1-bad-1" class="s1-st-bad">超时漏接</span>
+              <span id="s1-good-1" class="s1-st-good">✓ 分身秒回</span>
+            </div>
+          </div>
+          <div class="s1-cw-body-slot" data-layout-allow-overlap>
+            <div id="s1-bbody-1" class="s1-cw-body">
+              <img class="s1-cw-av" src="assets/images/buyer_rachel_tight.jpg" alt="海外买家" />
+              <span class="s1-cw-desc"><span class="is-bad">大客急单无人回</span></span>
+            </div>
+            <div id="s1-gbody-1" class="s1-cw-body s1-cw-body-ok">
+              <img class="s1-cw-av s1-cw-av-ok" src="assets/images/buyer_rachel_tight.jpg" alt="海外买家" />
+              <span class="s1-cw-desc"><span class="is-ok">02:34 秒回留客</span></span>
+            </div>
+          </div>
+          <div class="s1-cw-bar-wrap" data-layout-ignore>
+            <div class="s1-cw-bar-bad" style="width: 24%"></div>
+            <div id="s1-okbar-1" class="s1-cw-bar-ok"></div>
+          </div>
+        </div>
+
+        <!-- Window 2 (Top-Right): Rookie Price-Cut Panic -->
+        <div id="s1-cw-2" class="s1-cwin s1-cwin-top">
+          <div id="s1-ok-2" class="s1-cwin-ok-bdr" data-layout-ignore></div>
+          <div class="s1-cw-head">
+            <span class="s1-cw-title">客户砍价 · 申请裸降 10%</span>
+            <div class="s1-cw-st-slot" data-layout-allow-overlap>
+              <span id="s1-bad-2" class="s1-st-bad">跌破红线</span>
+              <span id="s1-good-2" class="s1-st-good">✓ 九招护盘</span>
+            </div>
+          </div>
+          <div class="s1-cw-body-slot" data-layout-allow-overlap>
+            <div id="s1-bbody-2" class="s1-cw-body">
+              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#F87171" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" data-layout-ignore>
+                <polyline points="23 18 13.5 8.5 8.5 13.5 1 6" />
+                <polyline points="17 18 23 18 23 12" />
+              </svg>
+              <span class="s1-cw-desc"><span class="is-bad">毛利跌剩 12%</span></span>
+            </div>
+            <div id="s1-gbody-2" class="s1-cw-body s1-cw-body-ok">
+              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" data-layout-ignore>
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="M9 12l2 2 4-4" />
+              </svg>
+              <span class="s1-cw-desc"><span class="is-ok">稳守 36.4% 毛利</span></span>
+            </div>
+          </div>
+          <div class="s1-cw-bar-wrap" data-layout-ignore>
+            <div class="s1-cw-bar-bad" style="width: 28%"></div>
+            <div id="s1-okbar-2" class="s1-cw-bar-ok" style="width: 90%"></div>
+          </div>
+        </div>
+
+        <!-- Window 3 (Bottom-Left): Manual Excel Quote Chaos -->
+        <div id="s1-cw-3" class="s1-cwin s1-cwin-bot">
+          <div id="s1-ok-3" class="s1-cwin-ok-bdr" data-layout-ignore></div>
+          <div class="s1-cw-head">
+            <span class="s1-cw-title">手抄报价单_v5.xlsx</span>
+            <div class="s1-cw-st-slot" data-layout-allow-overlap>
+              <span id="s1-bad-3" class="s1-st-bad">算错漏译</span>
+              <span id="s1-good-3" class="s1-st-good">✓ 1分出PI</span>
+            </div>
+          </div>
+          <div class="s1-cw-body-slot" data-layout-allow-overlap>
+            <div id="s1-bbody-3" class="s1-cw-body">
+              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" data-layout-ignore>
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <path d="M14 2v6h6M12 12v4M12 19h.01" />
+              </svg>
+              <span class="s1-cw-desc"><span class="is-bad">手抄耗时 40分</span></span>
+            </div>
+            <div id="s1-gbody-3" class="s1-cw-body s1-cw-body-ok">
+              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" data-layout-ignore>
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <path d="M9 15l2 2 4-4" />
+              </svg>
+              <span class="s1-cw-desc"><span class="is-ok">纯英文 0 差错</span></span>
+            </div>
+          </div>
+          <div class="s1-cw-bar-wrap" data-layout-ignore>
+            <div class="s1-cw-bar-bad" style="width: 38%"></div>
+            <div id="s1-okbar-3" class="s1-cw-bar-ok" style="width: 96%"></div>
+          </div>
+        </div>
+
+        <!-- Window 4 (Bottom-Right): Leaked Factory Cost & 5-Sheet Accounting Mess -->
+        <div id="s1-cw-4" class="s1-cwin s1-cwin-bot">
+          <div id="s1-ok-4" class="s1-cwin-ok-bdr" data-layout-ignore></div>
+          <div class="s1-cw-head">
+            <span class="s1-cw-title">工厂底价 &amp; 月底 5 张表</span>
+            <div class="s1-cw-st-slot" data-layout-allow-overlap>
+              <span id="s1-bad-4" class="s1-st-bad">烂账泄密</span>
+              <span id="s1-good-4" class="s1-st-good">✓ 锁价真账</span>
+            </div>
+          </div>
+          <div class="s1-cw-body-slot" data-layout-allow-overlap>
+            <div id="s1-bbody-4" class="s1-cw-body">
+              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#F87171" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" data-layout-ignore>
+                <rect x="4" y="11" width="16" height="10" rx="2" />
+                <path d="M8 11V7a4 4 0 0 1 7.4-2" />
+              </svg>
+              <span class="s1-cw-desc"><span class="is-bad">拼表苦等 3天</span></span>
+            </div>
+            <div id="s1-gbody-4" class="s1-cw-body s1-cw-body-ok">
+              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" data-layout-ignore>
+                <rect x="4" y="11" width="16" height="10" rx="2" />
+                <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+              </svg>
+              <span class="s1-cw-desc"><span class="is-ok">真账 10秒直出</span></span>
+            </div>
+          </div>
+          <div class="s1-cw-bar-wrap" data-layout-ignore>
+            <div class="s1-cw-bar-bad" style="width: 32%"></div>
+            <div id="s1-okbar-4" class="s1-cw-bar-ok" style="width: 92%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="s1-shockwave" data-layout-ignore></div>
+
+      <div id="s1-core-hub">
+        <div id="s1-core-hub-inner" style="display:flex;align-items:center;gap:16px">
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-layout-ignore>
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="M9 12l2 2 4-4" />
+          </svg>
+          <span>SailAI 全线接管</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="s1-portal-ring" data-layout-ignore></div>
+
+    <!-- ================= BEAT 1C: Pearl Keynote Brand Lockup + 5 Live Micro-Widgets -> Crisp Dock Lift ================= -->
+    <div id="s1-brand-world">
+      <img id="s1-pearl-img" src="assets/images/bg_light_silk_pearl.jpg" alt="" data-layout-ignore />
+      <div class="s1-pearl-glow" data-layout-ignore></div>
+
+      <div class="s1-brand-hero" data-motion-blur="off">
+        <div class="s1-lockup">
+          <div id="s1-logo-box">
+            <svg viewBox="0 0 282 260" fill="none" width="92" height="85">
+              <defs>
+                <linearGradient id="s1-grad-sail-1" x1="20" y1="118" x2="78" y2="220" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#C4B5FD" />
+                  <stop offset="1" stop-color="#8B5CF6" />
+                </linearGradient>
+                <linearGradient id="s1-grad-sail-2" x1="72" y1="70" x2="132" y2="230" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#7C3AED" />
+                  <stop offset="1" stop-color="#4F46E5" />
+                </linearGradient>
+                <linearGradient id="s1-grad-sail-3" x1="98" y1="18" x2="262" y2="224" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#1D4ED8" />
+                  <stop offset="0.52" stop-color="#2563EB" />
+                  <stop offset="1" stop-color="#0EA5E9" />
+                </linearGradient>
+              </defs>
+              <path id="s1-sail-1" d="M52.04 117.66C74.16 129.20 87.70 153.63 83.37 178.80C77.31 213.92 41.92 222.87 11.55 217.20C34.99 188.97 57.17 156.36 52.04 117.66Z" fill="url(#s1-grad-sail-1)" />
+              <path id="s1-sail-2" d="M71.62 69.58C114.16 81.21 151.79 121.23 142.83 167.86C134.95 208.91 93.15 229.82 55.03 233.85C107.02 193.13 99.13 122.18 71.62 69.58Z" fill="url(#s1-grad-sail-2)" />
+              <path id="s1-sail-3" d="M99.52 13.64C141.73 25.92 182.33 47.06 213.68 78.15C241.61 105.86 279.26 147.61 268.67 187.45C253.51 244.54 146.82 240.98 95.29 245.82C137.60 222.12 158.20 182.26 149.89 133.45C142.58 90.44 126.70 47.99 99.52 13.64Z" fill="url(#s1-grad-sail-3)" />
+            </svg>
+            <div id="s1-box-sheen" data-layout-ignore></div>
+          </div>
+          <div id="s1-wordmark" role="img" aria-label="SailAI">
+            <svg id="s1-wordmark-svg" viewBox="300 26 560 206" fill="none">
+              <defs>
+                <linearGradient id="s1-wm-crm-grad" gradientUnits="userSpaceOnUse" x1="664" y1="196" x2="850" y2="70">
+                  <stop offset="0" stop-color="#6366F1" />
+                  <stop offset="0.5" stop-color="#2563EB" />
+                  <stop offset="1" stop-color="#0EA5E9" />
+                </linearGradient>
+                <radialGradient id="s1-wm-star-grad" cx="38%" cy="32%" r="73%">
+                  <stop offset="0" stop-color="#DDD6FE" />
+                  <stop offset="0.45" stop-color="#8B5CF6" />
+                  <stop offset="1" stop-color="#4F46E5" />
+                </radialGradient>
+                <linearGradient id="s1-wm-sheen-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#38BDF8" stop-opacity="0" />
+                  <stop offset="32%" stop-color="#38BDF8" stop-opacity="0.34" />
+                  <stop offset="50%" stop-color="#818CF8" stop-opacity="0.58" />
+                  <stop offset="68%" stop-color="#C4B5FD" stop-opacity="0.34" />
+                  <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+                </linearGradient>
+                <radialGradient id="s1-wm-halo-grad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
+                  <stop offset="38%" stop-color="#C4B5FD" stop-opacity="0.6" />
+                  <stop offset="100%" stop-color="#6366F1" stop-opacity="0" />
+                </radialGradient>
+                <g id="s1-wm-mask-shape">
+                  <path d="M360.91 207.43Q343.98 207.43 331.50 202.51Q319.03 197.59 311.96 188.28Q304.88 178.97 304.09 165.89L304.00 164.13H334.55L334.74 165.28Q335.65 170.20 339.27 173.79Q342.90 177.40 348.62 179.39Q354.35 181.38 361.52 181.38Q368.93 181.38 374.26 179.39Q379.59 177.40 382.51 173.80Q385.44 170.20 385.44 165.46V165.37Q385.44 158.93 380.17 155.31Q374.91 151.68 362.41 149.04L348.07 146.10Q334.49 143.31 325.27 137.94Q316.05 132.58 311.38 124.59Q306.72 116.61 306.72 106.04V105.93Q306.75 92.83 313.70 83.12Q320.64 73.41 332.83 68.03Q345.02 62.65 360.67 62.65Q377.47 62.65 389.40 67.76Q401.34 72.88 407.91 82.19Q414.48 91.50 415.11 103.96L415.20 105.95H384.65L384.52 104.73Q383.92 99.70 380.80 96.15Q377.69 92.59 372.58 90.65Q367.47 88.70 360.82 88.70Q354.05 88.70 349.22 90.65Q344.38 92.59 341.83 96.00Q339.28 99.41 339.28 103.84V103.95Q339.28 107.97 341.61 110.91Q343.92 113.87 348.78 115.99Q353.65 118.10 361.27 119.70L375.62 122.64Q390.23 125.64 399.59 130.82Q408.96 135.99 413.47 143.83Q417.99 151.65 417.99 162.67V162.77Q417.99 176.44 411.18 186.48Q404.38 196.52 391.59 201.98Q378.82 207.43 360.91 207.43Z" />
+                  <path d="M457.15 206.57Q446.78 206.57 438.90 202.50Q431.04 198.43 426.62 191.28Q422.21 184.15 422.21 174.97V174.83Q422.21 165.10 427.03 158.22Q431.85 151.33 441.10 147.34Q450.34 143.34 463.66 142.46L504.39 139.84V158.73L468.59 161.16Q461.01 161.62 457.16 164.71Q453.31 167.79 453.31 172.90V173.03Q453.31 178.31 457.30 181.23Q461.30 184.17 467.95 184.17Q473.69 184.17 478.14 181.99Q482.60 179.80 485.17 175.98Q487.75 172.15 487.75 167.36V135.02Q487.75 128.79 483.85 125.19Q479.94 121.61 472.42 121.61Q465.19 121.61 460.98 124.59Q456.76 127.57 455.85 132.17L455.66 133.15H427.02L427.12 131.88Q427.93 121.85 433.63 114.22Q439.35 106.59 449.55 102.28Q459.75 97.97 473.91 97.97Q487.71 97.97 497.89 102.37Q508.08 106.78 513.71 114.72Q519.34 122.66 519.34 133.27V205.00H487.75V189.97H487.11Q484.20 195.13 479.77 198.87Q475.33 202.62 469.63 204.59Q463.93 206.57 457.15 206.57Z" transform="translate(15)" />
+                  <path d="M530.54 104.96L562.13 98.48V205.00H530.54Z" transform="translate(25)" />
+                  <path d="M574.00 63.42L605.59 56.95V205.00H574.00Z" transform="translate(39)" />
+                  <path d="M546.33 37.93C547.34 53.06 557.20 63.41 571.60 64.47C557.20 65.53 547.34 75.88 546.33 91.01C545.33 75.88 535.47 65.53 521.06 64.47C535.47 63.41 545.33 53.06 546.33 37.93Z" transform="translate(25)" />
+                  <path transform="translate(48)" d="M617.80 205.00 664.91 65.08H694.59V94.19H684.34L652.12 205.00ZM644.50 173.09 651.93 149.12H717.38L724.81 173.09ZM717.15 205.00 684.97 94.19V65.08H704.40L751.48 205.00ZM766.99 65.08H799.66V205.00H766.99Z" fill-rule="nonzero" />
+                </g>
+                <mask id="s1-wm-mask" maskUnits="userSpaceOnUse" x="300" y="26" width="560" height="206">
+                  <use href="#s1-wm-mask-shape" fill="#FFFFFF" />
+                </mask>
+              </defs>
+
+              <g id="s1-wm-sail" fill="#0B1324">
+                <path d="M360.91 207.43Q343.98 207.43 331.50 202.51Q319.03 197.59 311.96 188.28Q304.88 178.97 304.09 165.89L304.00 164.13H334.55L334.74 165.28Q335.65 170.20 339.27 173.79Q342.90 177.40 348.62 179.39Q354.35 181.38 361.52 181.38Q368.93 181.38 374.26 179.39Q379.59 177.40 382.51 173.80Q385.44 170.20 385.44 165.46V165.37Q385.44 158.93 380.17 155.31Q374.91 151.68 362.41 149.04L348.07 146.10Q334.49 143.31 325.27 137.94Q316.05 132.58 311.38 124.59Q306.72 116.61 306.72 106.04V105.93Q306.75 92.83 313.70 83.12Q320.64 73.41 332.83 68.03Q345.02 62.65 360.67 62.65Q377.47 62.65 389.40 67.76Q401.34 72.88 407.91 82.19Q414.48 91.50 415.11 103.96L415.20 105.95H384.65L384.52 104.73Q383.92 99.70 380.80 96.15Q377.69 92.59 372.58 90.65Q367.47 88.70 360.82 88.70Q354.05 88.70 349.22 90.65Q344.38 92.59 341.83 96.00Q339.28 99.41 339.28 103.84V103.95Q339.28 107.97 341.61 110.91Q343.92 113.87 348.78 115.99Q353.65 118.10 361.27 119.70L375.62 122.64Q390.23 125.64 399.59 130.82Q408.96 135.99 413.47 143.83Q417.99 151.65 417.99 162.67V162.77Q417.99 176.44 411.18 186.48Q404.38 196.52 391.59 201.98Q378.82 207.43 360.91 207.43Z" />
+                <path d="M457.15 206.57Q446.78 206.57 438.90 202.50Q431.04 198.43 426.62 191.28Q422.21 184.15 422.21 174.97V174.83Q422.21 165.10 427.03 158.22Q431.85 151.33 441.10 147.34Q450.34 143.34 463.66 142.46L504.39 139.84V158.73L468.59 161.16Q461.01 161.62 457.16 164.71Q453.31 167.79 453.31 172.90V173.03Q453.31 178.31 457.30 181.23Q461.30 184.17 467.95 184.17Q473.69 184.17 478.14 181.99Q482.60 179.80 485.17 175.98Q487.75 172.15 487.75 167.36V135.02Q487.75 128.79 483.85 125.19Q479.94 121.61 472.42 121.61Q465.19 121.61 460.98 124.59Q456.76 127.57 455.85 132.17L455.66 133.15H427.02L427.12 131.88Q427.93 121.85 433.63 114.22Q439.35 106.59 449.55 102.28Q459.75 97.97 473.91 97.97Q487.71 97.97 497.89 102.37Q508.08 106.78 513.71 114.72Q519.34 122.66 519.34 133.27V205.00H487.75V189.97H487.11Q484.20 195.13 479.77 198.87Q475.33 202.62 469.63 204.59Q463.93 206.57 457.15 206.57Z" transform="translate(15)" />
+                <path d="M530.54 104.96L562.13 98.48V205.00H530.54Z" transform="translate(25)" />
+                <path d="M574.00 63.42L605.59 56.95V205.00H574.00Z" transform="translate(39)" />
+              </g>
+
+              <g transform="translate(25 0)">
+                <path
+                  id="s1-wm-star"
+                  d="M546.33 37.93C547.34 53.06 557.20 63.41 571.60 64.47C557.20 65.53 547.34 75.88 546.33 91.01C545.33 75.88 535.47 65.53 521.06 64.47C535.47 63.41 545.33 53.06 546.33 37.93Z"
+                  fill="url(#s1-wm-star-grad)"
+                />
+              </g>
+
+              <g id="s1-wm-crm" fill="url(#s1-wm-crm-grad)">
+                <path transform="translate(48)" d="M617.80 205.00 664.91 65.08H694.59V94.19H684.34L652.12 205.00ZM644.50 173.09 651.93 149.12H717.38L724.81 173.09ZM717.15 205.00 684.97 94.19V65.08H704.40L751.48 205.00ZM766.99 65.08H799.66V205.00H766.99Z" fill-rule="nonzero" />
+              </g>
+
+              <g mask="url(#s1-wm-mask)" pointer-events="none">
+                <g id="s1-wm-sheen">
+                  <rect x="120" y="10" width="240" height="230" fill="url(#s1-wm-sheen-grad)" transform="skewX(-22)" />
+                </g>
+              </g>
+
+              <g transform="translate(571.33 64.47)" pointer-events="none">
+                <g id="s1-wm-sparkle">
+                  <circle r="34" fill="url(#s1-wm-halo-grad)" />
+                  <path d="M0 -28 C2.2 -6.4 6.4 -2.2 28 0 C6.4 2.2 2.2 6.4 0 28 C-2.2 6.4 -6.4 2.2 -28 0 C-6.4 -2.2 -2.2 -6.4 0 -28 Z" fill="#FFFFFF" />
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div id="s1-claim-pill" data-var-text="brand-claim">AI 原生外贸销售与业务系统</div>
+      </div>
+
+      <div id="s1-night-iris" data-layout-ignore></div>
+
+      <div class="s1-bento-strip" data-layout-allow-overflow>
+        <!-- 01: 24h AI Digital Avatar -->
+        <div id="s1-bc-1" class="s1-bcard is-primed" data-layout-allow-overlap>
+          <span class="s1-bc-num">01</span>
+          <div id="s1-mw-1" class="s1-mw-stage" data-layout-ignore>
+            <div class="s1-mw-waves">
+              <div id="s1-wb-1" class="s1-wbar" style="height: 26px"></div>
+              <div id="s1-wb-2" class="s1-wbar" style="height: 54px"></div>
+              <div id="s1-wb-3" class="s1-wbar" style="height: 66px"></div>
+              <div id="s1-wb-4" class="s1-wbar" style="height: 40px"></div>
+              <div id="s1-wb-5" class="s1-wbar" style="height: 22px"></div>
+            </div>
+          </div>
+          <div id="s1-bt-1" class="s1-bc-title">24h 数字分身</div>
+        </div>
+
+        <!-- 02: Nine-Moves Sales Coach -->
+        <div id="s1-bc-2" class="s1-bcard" data-layout-allow-overlap>
+          <span class="s1-bc-num">02</span>
+          <div id="s1-mw-2" class="s1-mw-stage" data-layout-ignore>
+            <div class="s1-mw-bars">
+              <div id="s1-cb-1" class="s1-cbar" style="height: 36px; background: #93c5fd"></div>
+              <div id="s1-cb-2" class="s1-cbar" style="height: 56px; background: #3b82f6"></div>
+              <div id="s1-cb-3" class="s1-cbar" style="height: 76px; background: #10b981"></div>
+            </div>
+          </div>
+          <div id="s1-bt-2" class="s1-bc-title">九招复制销冠</div>
+        </div>
+
+        <!-- 03: 1-Minute Pure-English PI -->
+        <div id="s1-bc-3" class="s1-bcard" data-layout-allow-overlap>
+          <span class="s1-bc-num">03</span>
+          <div id="s1-mw-3" class="s1-mw-stage" data-layout-ignore>
+            <div class="s1-mw-doc">
+              <div id="s1-mini-laser"></div>
+              <div class="s1-doc-ln" style="width: 75%"></div>
+              <div class="s1-doc-ln" style="width: 100%"></div>
+              <div class="s1-doc-ln" style="width: 60%"></div>
+            </div>
+          </div>
+          <div id="s1-bt-3" class="s1-bc-title">1 分钟英文 PI</div>
+        </div>
+
+        <!-- 04: Physical Bottom-Price Lock & Profit -->
+        <div id="s1-bc-4" class="s1-bcard" data-layout-allow-overlap>
+          <span class="s1-bc-num">04</span>
+          <div id="s1-mw-4" class="s1-mw-stage" data-layout-ignore>
+            <svg width="68" height="68" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="11" width="16" height="10" rx="2" fill="rgba(16,185,129,0.14)" />
+              <path id="s1-lock-shackle" d="M8 11V7a4 4 0 0 1 8 0v4" />
+            </svg>
+          </div>
+          <div id="s1-bt-4" class="s1-bc-title">锁底价算真利</div>
+        </div>
+
+        <!-- 05: Full-Chain AI Data Analytics -->
+        <div id="s1-bc-5" class="s1-bcard" data-layout-allow-overlap>
+          <span class="s1-bc-num">05</span>
+          <div id="s1-mw-5" class="s1-mw-stage" data-layout-ignore>
+            <svg width="108" height="76" viewBox="0 0 108 76" fill="none">
+              <rect x="10" y="42" width="16" height="24" rx="4" fill="#93C5FD" />
+              <rect x="36" y="30" width="16" height="36" rx="4" fill="#3B82F6" />
+              <rect x="62" y="18" width="16" height="48" rx="4" fill="#2563EB" />
+              <rect x="88" y="26" width="12" height="40" rx="4" fill="#F59E0B" />
+              <path id="s1-bi-trend" d="M16 40 L44 26 L70 14 L94 22" stroke="#0EA5E9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+              <circle id="s1-bi-dot" cx="94" cy="22" r="6" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2.5" />
+            </svg>
+          </div>
+          <div id="s1-bt-5" class="s1-bc-title">AI 全链路分析</div>
+        </div>
+      </div>
+
+      <svg id="s1-bento-cursor" viewBox="0 0 48 48" fill="none" data-layout-ignore>
+        <path d="M9 5L38 22.5L23.5 26.2L17.2 41L9 5Z" fill="#0F172A" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" />
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    const ulPath = document.getElementById("s1-underline");
+    const ulLen = ulPath ? ulPath.getTotalLength() : 504;
+    const arLine = document.getElementById("s1-ar-line");
+    const arLen = arLine ? arLine.getTotalLength() : 185;
+
+    gsap.set("#s1-vid-mover", { x: 245, scale: 1.15 });
+    gsap.set("#s1-kw-2", { yPercent: 112 });
+    gsap.set("#s1-underline", { strokeDasharray: ulLen, strokeDashoffset: ulLen, autoAlpha: 0 });
+    gsap.set("#s1-sub-lead", { autoAlpha: 0, y: 20 });
+    gsap.set(["#s1-ar-dot", "#s1-ar-ring", "#s1-ar-card"], { autoAlpha: 0 });
+    gsap.set("#s1-ar-line", { strokeDasharray: arLen, strokeDashoffset: arLen, autoAlpha: 0 });
+
+    gsap.set("#s1-macro-world", { autoAlpha: 0, scale: 1.08 });
+    gsap.set(["#s1-cw-1", "#s1-cw-2", "#s1-cw-3", "#s1-cw-4"], { autoAlpha: 0, scale: 0.9 });
+    gsap.set(["#s1-ok-1", "#s1-ok-2", "#s1-ok-3", "#s1-ok-4"], { autoAlpha: 0 });
+    gsap.set(["#s1-good-1", "#s1-good-2", "#s1-good-3", "#s1-good-4"], { autoAlpha: 0, scale: 0.85 });
+    gsap.set(["#s1-gbody-1", "#s1-gbody-2", "#s1-gbody-3", "#s1-gbody-4"], { autoAlpha: 0, y: 12 });
+    gsap.set(["#s1-okbar-1", "#s1-okbar-2", "#s1-okbar-3", "#s1-okbar-4"], { autoAlpha: 0, scaleX: 0.25 });
+    gsap.set("#s1-shockwave", { autoAlpha: 0, scale: 0.3 });
+    gsap.set("#s1-core-hub", { autoAlpha: 0, scale: 1.28 });
+    gsap.set("#s1-portal-ring", { autoAlpha: 0, scale: 1 });
+
+    gsap.set("#s1-brand-world", { autoAlpha: 0, clipPath: "inset(482px 690px 482px 690px round 30px)" });
+    gsap.set("#s1-pearl-img", { scale: 1.07 });
+    gsap.set("#s1-logo-box", { autoAlpha: 0, scale: 0.86, y: 12 });
+    gsap.set("#s1-box-sheen", { x: 0, skewX: -22 });
+    gsap.set("#s1-sail-1", { autoAlpha: 0, scale: 0.72, rotation: -12, transformOrigin: "15% 92%" });
+    gsap.set("#s1-sail-2", { autoAlpha: 0, scale: 0.72, rotation: -10, transformOrigin: "15% 92%" });
+    gsap.set("#s1-sail-3", { autoAlpha: 0, scale: 0.74, rotation: -8, transformOrigin: "15% 92%" });
+    gsap.set("#s1-wm-sail", { autoAlpha: 0, y: 16 });
+    gsap.set("#s1-wm-crm", { autoAlpha: 0, y: 16 });
+    gsap.set("#s1-wm-star", { autoAlpha: 0, scale: 0.25, transformOrigin: "50% 50%" });
+    gsap.set("#s1-wm-sheen", { x: 0, autoAlpha: 0 });
+    gsap.set("#s1-wm-sparkle", { autoAlpha: 0, scale: 0.25, rotation: -14, transformOrigin: "50% 50%" });
+    gsap.set("#s1-claim-pill", { autoAlpha: 0, y: 14, scale: 0.96 });
+    gsap.set("#s1-night-iris", { autoAlpha: 0, clipPath: "circle(0% at 240px 728px)" });
+    gsap.set(["#s1-bc-1", "#s1-bc-2", "#s1-bc-3", "#s1-bc-4", "#s1-bc-5"], { autoAlpha: 0, y: 42, scale: 0.92, clipPath: "inset(0px 0px 0px 0px round 28px)" });
+    gsap.set("#s1-wb-2", { scaleY: 0.55, transformOrigin: "50% 50%" });
+    gsap.set("#s1-wb-3", { scaleY: 1.15, transformOrigin: "50% 50%" });
+    gsap.set("#s1-wb-4", { scaleY: 0.65, transformOrigin: "50% 50%" });
+    gsap.set(["#s1-cb-1", "#s1-cb-2", "#s1-cb-3"], { scaleY: 0.24 });
+    gsap.set("#s1-mini-laser", { y: 0 });
+    gsap.set("#s1-lock-shackle", { y: -4 });
+    gsap.set("#s1-bi-trend", { opacity: 0.35 });
+    gsap.set("#s1-bi-dot", { scale: 0.85, transformOrigin: "50% 50%" });
+    gsap.set("#s1-bento-cursor", { autoAlpha: 0, x: 960, y: 980 });
+
+    const unreadState = { v: 14 };
+    const unreadEl = document.getElementById("s1-unread-cnt");
+    const clockEl = document.getElementById("s1-clock-txt");
+
+    const tl = gsap.timeline({ paused: true });
+
+    // ================= BEAT 1A (0.00 - 3.82s): Focused Midnight Cinema =================
+    tl.fromTo("#s1-vid-mover", { x: 245, scale: 1.15 }, { x: 212, scale: 1.21, duration: 4.15, ease: "none" }, 0);
+
+    tl.fromTo("#s1-kw-2", { yPercent: 112 }, { yPercent: 0, duration: 0.36, ease: "expo.out", immediateRender: false }, 0.26);
+    tl.fromTo("#s1-underline", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.02, immediateRender: false }, 0.38);
+    tl.fromTo("#s1-underline", { strokeDashoffset: ulLen }, { strokeDashoffset: 0, duration: 0.4, ease: "power3.out", immediateRender: false }, 0.38);
+
+    tl.fromTo("#s1-sub-lead", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.36, ease: "expo.out", immediateRender: false }, 0.62);
+
+    // 1.05s: AR Tracking Leader Line locks onto glowing laptop + unread surges +14 -> +38
+    tl.fromTo(["#s1-ar-dot", "#s1-ar-ring"], { autoAlpha: 0, scale: 0.4 }, { autoAlpha: 1, scale: 1, duration: 0.24, ease: "back.out(1.8)", immediateRender: false }, 1.02);
+    tl.fromTo("#s1-ar-line", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.02, immediateRender: false }, 1.06);
+    tl.fromTo("#s1-ar-line", { strokeDashoffset: arLen }, { strokeDashoffset: 0, duration: 0.26, ease: "power3.out", immediateRender: false }, 1.06);
+    tl.fromTo("#s1-ar-card", { autoAlpha: 0, x: 18 }, { autoAlpha: 1, x: 0, duration: 0.28, ease: "power3.out", immediateRender: false }, 1.2);
+
+    tl.to(
+      unreadState,
+      {
+        v: 38,
+        duration: 2.35,
+        ease: "power2.out",
+        onUpdate: () => {
+          if (unreadEl) unreadEl.textContent = "+" + Math.round(unreadState.v);
+          if (clockEl) {
+            const sec = 16 + Math.min(4, Math.floor((unreadState.v - 14) / 6));
+            clockEl.textContent = "02:34:" + String(sec) + " · 跨时区失守";
+          }
+        },
+      },
+      1.15,
+    );
+
+    // ================= BEAT 1B (3.82 - 8.92s): Zoom Through Laptop Into 4-Window Crisis -> Full Green Takeover =================
+    tl.fromTo("#s1-live-world", { x: 0, scale: 1, autoAlpha: 1, filter: "blur(0px)" }, { x: -160, scale: 1.18, autoAlpha: 0, filter: "blur(16px)", duration: 0.28, ease: "power3.in", immediateRender: false }, 3.74);
+    tl.fromTo("#s1-macro-world", { autoAlpha: 0, scale: 1.08, filter: "blur(12px)" }, { autoAlpha: 1, scale: 1, filter: "blur(0px)", duration: 0.3, ease: "expo.out", immediateRender: false }, 3.82);
+    tl.fromTo(["#s1-cw-1", "#s1-cw-2", "#s1-cw-3", "#s1-cw-4"], { autoAlpha: 0, scale: 0.9 }, { autoAlpha: 1, scale: 1, duration: 0.28, stagger: 0.04, ease: "back.out(1.45)", immediateRender: false }, 3.84);
+
+    // 6.94s (right inside vo-s1a -> vo-s1b breath gap!): SailAI Central Hub Slams Into Center -> Flips BOTH Badges AND Body Copy From Red Crisis to Emerald Controlled!
+    tl.fromTo("#s1-shockwave", { autoAlpha: 0.95, scale: 0.3 }, { autoAlpha: 0, scale: 6.4, duration: 0.58, ease: "expo.out", immediateRender: false }, 6.94);
+    tl.fromTo("#s1-core-hub", { autoAlpha: 0, scale: 1.28 }, { autoAlpha: 1, scale: 1, duration: 0.32, ease: "back.out(1.75)", immediateRender: false }, 6.94);
+
+    tl.fromTo(["#s1-ok-1", "#s1-ok-2", "#s1-ok-3", "#s1-ok-4"], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2, stagger: 0.03, immediateRender: false }, 6.98);
+    tl.fromTo(["#s1-bad-1", "#s1-bad-2", "#s1-bad-3", "#s1-bad-4"], { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.08, immediateRender: false }, 6.96);
+    tl.fromTo(["#s1-bbody-1", "#s1-bbody-2", "#s1-bbody-3", "#s1-bbody-4"], { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: -10, duration: 0.1, stagger: 0.02, immediateRender: false }, 6.96);
+    tl.fromTo(["#s1-good-1", "#s1-good-2", "#s1-good-3", "#s1-good-4"], { autoAlpha: 0, scale: 0.85 }, { autoAlpha: 1, scale: 1, duration: 0.24, stagger: 0.03, ease: "back.out(1.8)", immediateRender: false }, 7.02);
+    tl.fromTo(["#s1-gbody-1", "#s1-gbody-2", "#s1-gbody-3", "#s1-gbody-4"], { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.24, stagger: 0.03, ease: "expo.out", immediateRender: false }, 7.02);
+    tl.fromTo(["#s1-okbar-1", "#s1-okbar-2", "#s1-okbar-3", "#s1-okbar-4"], { autoAlpha: 0, scaleX: 0.25 }, { autoAlpha: 1, scaleX: 1, duration: 0.48, stagger: 0.03, ease: "expo.out", immediateRender: false }, 7.0);
+
+    // 8.86s -> 9.36s: All 4 Controlled Windows Converge Into Central Hub -> Direct Crystal-Clear Rounded Portal (Zero Blank Wash!)
+    tl.fromTo("#s1-cw-1", { x: 0, y: 0, scale: 1 }, { x: 220, y: 130, scale: 0.72, autoAlpha: 0, duration: 0.28, ease: "power3.in", immediateRender: false }, 8.86);
+    tl.fromTo("#s1-cw-2", { x: 0, y: 0, scale: 1 }, { x: -220, y: 130, scale: 0.72, autoAlpha: 0, duration: 0.28, ease: "power3.in", immediateRender: false }, 8.86);
+    tl.fromTo("#s1-cw-3", { x: 0, y: 0, scale: 1 }, { x: 220, y: -130, scale: 0.72, autoAlpha: 0, duration: 0.28, ease: "power3.in", immediateRender: false }, 8.86);
+    tl.fromTo("#s1-cw-4", { x: 0, y: 0, scale: 1 }, { x: -220, y: -130, scale: 0.72, autoAlpha: 0, duration: 0.28, ease: "power3.in", immediateRender: false }, 8.86);
+    tl.fromTo("#s1-core-hub-inner", { autoAlpha: 1, scale: 1 }, { autoAlpha: 0, scale: 0.9, duration: 0.12, ease: "power2.in", immediateRender: false }, 8.86);
+
+    tl.fromTo("#s1-brand-world", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.02, immediateRender: false }, 8.92);
+    tl.fromTo("#s1-brand-world", { clipPath: "inset(482px 690px 482px 690px round 30px)" }, { clipPath: "inset(-48px -48px -48px -48px round 48px)", duration: 0.44, ease: "expo.inOut", immediateRender: false }, 8.92);
+    tl.fromTo("#s1-portal-ring", { autoAlpha: 0.95, scaleX: 1, scaleY: 1 }, { autoAlpha: 0, scaleX: 3.8, scaleY: 9.8, duration: 0.44, ease: "expo.inOut", immediateRender: false }, 8.92);
+    tl.fromTo("#s1-pearl-img", { scale: 1.07 }, { scale: 1, duration: 1.8, ease: "power2.out", immediateRender: false }, 8.94);
+    tl.fromTo("#s1-macro-world", { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.02, immediateRender: false }, 9.36);
+
+    // ================= BEAT 1C (8.94 - 14.20s): Three-Sail Unfurl + Sail✦CRM Wordmark Already Inside Expanding Portal! =================
+    tl.fromTo("#s1-logo-box", { autoAlpha: 0, scale: 0.86, y: 12 }, { autoAlpha: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(1.35)", immediateRender: false }, 8.94);
+    tl.fromTo("#s1-sail-1", { autoAlpha: 0, scale: 0.72, rotation: -12 }, { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.26, ease: "expo.out", immediateRender: false }, 8.94);
+    tl.fromTo("#s1-sail-2", { autoAlpha: 0, scale: 0.72, rotation: -10 }, { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.28, ease: "expo.out", immediateRender: false }, 8.97);
+    tl.fromTo("#s1-sail-3", { autoAlpha: 0, scale: 0.74, rotation: -8 }, { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(1.35)", immediateRender: false }, 9.0);
+
+    tl.fromTo("#s1-wm-sail", { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.28, ease: "expo.out", immediateRender: false }, 8.97);
+    tl.fromTo("#s1-wm-crm", { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: "expo.out", immediateRender: false }, 9.0);
+    tl.fromTo("#s1-wm-star", { autoAlpha: 0, scale: 0.25 }, { autoAlpha: 1, scale: 1, duration: 0.26, ease: "back.out(2)", immediateRender: false }, 9.06);
+
+    tl.fromTo("#s1-box-sheen", { x: 0 }, { x: 310, duration: 0.44, ease: "power2.inOut", immediateRender: false }, 9.28);
+    tl.fromTo("#s1-wm-sheen", { x: 0, autoAlpha: 0.9 }, { x: 960, autoAlpha: 0, duration: 0.52, ease: "power2.inOut", immediateRender: false }, 9.3);
+    tl.fromTo("#s1-wm-sparkle", { autoAlpha: 0, scale: 0.25, rotation: -14 }, { autoAlpha: 0.95, scale: 1.05, rotation: 4, duration: 0.16, ease: "power2.out", immediateRender: false }, 9.3);
+    tl.fromTo("#s1-wm-sparkle", { autoAlpha: 0.95, scale: 1.05, rotation: 4 }, { autoAlpha: 0, scale: 0.3, rotation: 20, duration: 0.24, ease: "power2.in", immediateRender: false }, 9.46);
+
+    tl.fromTo("#s1-claim-pill", { autoAlpha: 0, y: 14, scale: 0.96 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.28, ease: "expo.out", immediateRender: false }, 9.14);
+
+    // 5 Bento Micro-Widget Cards pop on beat stagger (9.82s -> 10.14s) right on "用五大 AI 经营闭环"
+    tl.fromTo(["#s1-bc-1", "#s1-bc-2", "#s1-bc-3", "#s1-bc-4", "#s1-bc-5"], { autoAlpha: 0, y: 42, scale: 0.92 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.36, stagger: 0.065, ease: "back.out(1.5)", immediateRender: false }, 9.82);
+
+    // Micro-Widget Internal Motion
+    tl.fromTo("#s1-wb-2", { scaleY: 0.55 }, { scaleY: 1.18, duration: 0.38, yoyo: true, repeat: 8, ease: "sine.inOut", immediateRender: false }, 9.98);
+    tl.fromTo("#s1-wb-3", { scaleY: 1.15 }, { scaleY: 0.5, duration: 0.34, yoyo: true, repeat: 9, ease: "sine.inOut", immediateRender: false }, 9.98);
+    tl.fromTo("#s1-wb-4", { scaleY: 0.65 }, { scaleY: 1.25, duration: 0.42, yoyo: true, repeat: 8, ease: "sine.inOut", immediateRender: false }, 9.98);
+    tl.fromTo(["#s1-cb-1", "#s1-cb-2", "#s1-cb-3"], { scaleY: 0.24 }, { scaleY: 1, duration: 0.72, stagger: 0.1, ease: "expo.out", immediateRender: false }, 10.04);
+    tl.fromTo("#s1-mini-laser", { y: 0 }, { y: 86, duration: 1.15, yoyo: true, repeat: 2, ease: "power2.inOut", immediateRender: false }, 10.14);
+    tl.fromTo("#s1-lock-shackle", { y: -4 }, { y: 0, duration: 0.32, ease: "back.out(2)", immediateRender: false }, 10.32);
+    tl.fromTo("#s1-bi-trend", { opacity: 0.35 }, { opacity: 1, duration: 0.55, yoyo: true, repeat: 4, ease: "sine.inOut", immediateRender: false }, 10.22);
+    tl.fromTo("#s1-bi-dot", { scale: 0.85 }, { scale: 1.35, duration: 0.45, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, 10.26);
+
+    // 12.96s: Hero Cursor glides to Card 01 -> clicks @ 13.70s -> Crisp Non-Distorted clipPath Compact Into Top Dock + Circular Midnight Iris!
+    tl.fromTo("#s1-bento-cursor", { autoAlpha: 0, x: 940, y: 980 }, { autoAlpha: 1, x: 342, y: 862, duration: 0.46, ease: "power3.out", immediateRender: false }, 12.96);
+    tl.fromTo("#s1-bc-1", { scale: 1, y: 0 }, { scale: 1.04, y: -8, duration: 0.22, ease: "back.out(1.7)", immediateRender: false }, 13.42);
+    tl.fromTo("#s1-bc-1", { scale: 1.04 }, { scale: 0.96, duration: 0.08, ease: "power2.in", immediateRender: false }, 13.7);
+    tl.fromTo("#s1-bento-cursor", { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.14, immediateRender: false }, 13.76);
+    tl.fromTo(".s1-brand-hero", { y: 0, autoAlpha: 1 }, { y: -180, autoAlpha: 0, duration: 0.24, ease: "power3.in", immediateRender: false }, 13.76);
+
+    // Circular Midnight Iris blooms cleanly from Card 01 click point (zero muddy grey veil!)
+    tl.fromTo("#s1-night-iris", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.02, immediateRender: false }, 13.76);
+    tl.fromTo("#s1-night-iris", { clipPath: "circle(0% at 240px 728px)" }, { clipPath: "circle(150% at 240px 728px)", duration: 0.38, ease: "power3.inOut", immediateRender: false }, 13.76);
+
+    // Cards compact via clipPath + 1:1 text translate upward into top dock band (zero scaleY text distortion!)
+    tl.fromTo(["#s1-mw-1", "#s1-mw-2", "#s1-mw-3", "#s1-mw-4", "#s1-mw-5"], { autoAlpha: 1, scale: 1 }, { autoAlpha: 0, scale: 0.65, duration: 0.16, ease: "power2.in", immediateRender: false }, 13.76);
+    tl.fromTo(["#s1-bt-1", "#s1-bt-2", "#s1-bt-3", "#s1-bt-4", "#s1-bt-5"], { y: 0, x: 0 }, { y: -272, x: 22, duration: 0.32, ease: "expo.inOut", immediateRender: false }, 13.78);
+    tl.fromTo(["#s1-bc-1", "#s1-bc-2", "#s1-bc-3", "#s1-bc-4", "#s1-bc-5"], { clipPath: "inset(0px 0px 0px 0px round 28px)", autoAlpha: 1 }, { clipPath: "inset(0px 0px 290px 0px round 18px)", autoAlpha: 0.85, duration: 0.38, ease: "expo.inOut", immediateRender: false }, 13.8);
+    tl.fromTo(".s1-bento-strip", { y: 0 }, { y: -520, duration: 0.38, ease: "expo.inOut", immediateRender: false }, 13.8);
+
+    window.__timelines["s1-opening"] = tl;
+  </script>
+</template>

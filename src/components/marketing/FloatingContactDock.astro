@@ -1,0 +1,130 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../../data/site';
+
+const advisorWechat = site.wechatId || 'sailcrm';
+const advisorQr = site.wechatQr;
+const pathname = Astro.url.pathname;
+const hideDock = pathname.startsWith('/thank-you') || pathname.startsWith('/contact');
+---
+
+{!hideDock && (
+  <aside class="ps-dock" data-floating-dock data-nosnippet aria-label="快捷咨询悬浮栏">
+    <!-- 1. WeChat Direct Hover Popover -->
+    <div class="ps-dock-item ps-dock-item--wechat">
+      <button
+        type="button"
+        class="ps-dock-btn ps-dock-btn--wechat"
+        data-open-consult="右侧悬浮胶囊微信直连"
+        aria-label="微信联系外贸顾问"
+      >
+        <i class="ps-dock-online" aria-hidden="true"></i>
+        <Icon name="wechat" size={22} />
+      </button>
+      <div class="ps-dock-popover ps-dock-popover--wechat" role="tooltip">
+        <span class="ps-dock-status">
+          <i aria-hidden="true"></i>
+          外贸顾问在线 · 15 分钟内响应
+        </span>
+        <div class="ps-dock-qr-box">
+          {advisorQr ? (
+            <>
+              <img
+                src={advisorQr}
+                alt={`SailAI 顾问微信二维码（微信号：${advisorWechat}）`}
+                width="148"
+                height="148"
+                loading="lazy"
+              />
+              <div class="ps-dock-wechat-id">
+                <small>微信扫码或搜索</small>
+                <code>{advisorWechat}</code>
+              </div>
+            </>
+          ) : (
+            <div class="ps-dock-qr-placeholder">
+              <small style="color:#64748b;font-size:11.5px;">微信搜索添加顾问</small>
+              <code>{advisorWechat}</code>
+            </div>
+          )}
+          <small style="display:block;color:#64748b;font-size:11px;">
+            发老报价表或对账单，5 分钟实测
+          </small>
+        </div>
+        <button
+          type="button"
+          class="ps-dock-copy-btn"
+          data-dock-copy-wechat={advisorWechat}
+        >
+          一键复制微信号
+        </button>
+      </div>
+    </div>
+
+    <!-- 2. Unified Booking Page Shortcut -->
+    <div class="ps-dock-item ps-dock-item--demo">
+      <a
+        href="/contact/?source=direct"
+        class="ps-dock-btn ps-dock-btn--demo"
+        aria-label="预约 15 分钟演示与 7 天免费试用"
+      >
+        <Icon name="chat" size={18} />
+      </a>
+      <div class="ps-dock-popover" role="tooltip">
+        <div class="ps-dock-tip">
+          <strong>预约 15 分钟 1v1 演示</strong>
+          <small>免费开通 7 天独立试用账号</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Back to Top (Only appears on scroll) -->
+    <div class="ps-dock-item ps-dock-top">
+      <button
+        type="button"
+        class="ps-dock-btn"
+        data-dock-top
+        aria-label="回到页面顶部"
+      >
+        <Icon name="arrowUp" size={17} />
+      </button>
+    </div>
+  </aside>
+)}
+
+<script>
+  import { trackClarityEvent, upgradeClaritySession } from '../../scripts/shared/clarity';
+
+  const dock = document.querySelector<HTMLElement>('[data-floating-dock]');
+  const topBtn = dock?.querySelector<HTMLButtonElement>('[data-dock-top]');
+  const copyBtn = dock?.querySelector<HTMLButtonElement>('[data-dock-copy-wechat]');
+
+  if (dock) {
+    const syncDock = () => {
+      dock.classList.toggle('has-scrolled', window.scrollY > 420);
+    };
+    syncDock();
+    window.addEventListener('scroll', syncDock, { passive: true });
+  }
+
+  topBtn?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  copyBtn?.addEventListener('click', async () => {
+    const id = copyBtn.dataset.dockCopyWechat || '';
+    if (!id) return;
+    trackClarityEvent('copy_wechat_id_dock');
+    upgradeClaritySession('copy_wechat_id');
+    try {
+      await navigator.clipboard.writeText(id);
+      const prev = copyBtn.textContent;
+      copyBtn.textContent = '✓ 已复制，打开微信添加';
+      setTimeout(() => {
+        copyBtn.textContent = prev || '一键复制微信号';
+      }, 2400);
+    } catch {
+      copyBtn.textContent = `微信号：${id}`;
+    }
+  });
+</script>

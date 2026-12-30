@@ -1,0 +1,137 @@
+---
+import LegalDocument from '../layouts/LegalDocument.astro';
+import { site } from '../data/site';
+import { PRIVACY_VERSION } from '../../services/contact/schema.mjs';
+---
+
+<LegalDocument
+  title="服务条款 / Terms of Service｜SailAI"
+  description="SailAI（武汉远帆数创科技有限公司 / Wuhan Yuanfan Shuchuang Technology Co., Ltd.）服务条款，规范官网访问、企业 CRM 服务及 Meta（WhatsApp / Facebook Messenger）接口集成使用规则。"
+  canonicalPath="/terms"
+  sectionLabel="服务条款 / TERMS OF SERVICE"
+  heading="服务条款 / Terms of Service"
+  operatorTitle="服务提供方 / Service Provider"
+  domainTitle="适用域名与服务 / Domain & Service"
+>
+  <Fragment slot="lead">
+    生效与更新日期 / Effective &amp; Last Updated: {PRIVACY_VERSION}。本条款构成您（或您所代表的企业组织）与 {site.companyNameZh}（{site.companyNameEn}）之间关于使用 SailAI 官网及软件服务的法律协议。
+  </Fragment>
+  <div slot="meta-end">
+    <dt>支持与法务邮箱 / Support &amp; Legal</dt>
+    <dd>
+      支持：<a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+      <br />
+      法务与隐私：<a href={`mailto:${site.legalEmail}`}>{site.legalEmail}</a>
+    </dd>
+  </div>
+        <section>
+          <h2><span>01</span> 条款接受与主体资格 / Acceptance &amp; Eligibility</h2>
+          <p>
+            访问或使用 SailAI 官网（https://sailcrm.cn）及 <strong>{site.companyNameZh}</strong>（<strong>{site.companyNameEn}</strong>）提供的 SailAI 产品与接口服务，即表示您已阅读、理解并同意受本服务条款及
+            <a href="/privacy/">《隐私政策》</a>约束。如果您代表企业或机构使用本服务，您声明并保证您有权代表该主体接受本条款。
+          </p>
+          <div class="legal-en">
+            <p>
+              By accessing or using the SailAI website (https://sailcrm.cn) or any software and integration services provided by <strong>{site.companyNameEn}</strong> ({site.companyNameZh}), you agree to be bound by these Terms of Service and our{' '}
+              <a href="/privacy/">Privacy Policy</a>. If you use the services on behalf of a business or organization, you represent and warrant that you have authority to bind that entity to these Terms.
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <h2><span>02</span> 服务内容与官网示例说明 / Scope of Services</h2>
+          <p>
+            SailAI 面向外贸企业提供客户关系管理、询报价、订单履约、经营报表及多渠道业务通信协同工具（含企业邮箱、以及经企业自主授权连接的 WhatsApp Business API 与 Facebook Messenger API 消息同步与回复功能）。官网页面中展示的交互示例及数据图表仅用于产品功能演示与选型参考，不构成任何收益承诺，也不读取访客真实企业数据。
+          </p>
+          <div class="legal-en">
+            <p>
+              SailAI provides B2B foreign-trade customer management, quotation, order fulfillment, reporting, and omnichannel business communication tools, including enterprise email and customer-authorized messaging integrations via official WhatsApp Business API and Facebook Messenger API. Interactive demonstrations and sample metrics shown on this website are for product evaluation only and do not access visitor enterprise data.
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <h2><span>03</span> 账号管理与合法使用义务 / Accounts &amp; Acceptable Use</h2>
+          <p>企业客户及其授权用户应对账号凭证安全及账号下的一切操作承担责任，并承诺在使用本服务过程中不得从事以下行为：</p>
+          <ul class="legal-list">
+            <li>违反任何适用法律法规，或传播欺诈、侵权、违法违规及骚扰性内容；</li>
+            <li>未经授权访问、干扰、反向工程、批量抓取或破坏本服务及相关接口的正常运行；</li>
+            <li>将接口通道转售、出借给未经授权的第三方，或发送未经收件人同意的垃圾营销信息。</li>
+          </ul>
+          <div class="legal-en">
+            <p>Enterprise customers and authorized users are responsible for safeguarding account credentials and all activities under their workspace, and agree not to:</p>
+            <ul class="legal-list legal-en-list">
+              <li>Violate applicable laws or transmit fraudulent, infringing, unlawful, or abusive content;</li>
+              <li>Attempt unauthorized access, reverse engineering, automated scraping, or disruption of the service or its APIs;</li>
+              <li>Resell API access without authorization or send unsolicited spam messages without recipient consent.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2><span>04</span> Meta 等第三方平台集成规则 / Third-Party Platform Integrations (Meta / WhatsApp / Facebook)</h2>
+          <p>
+            当企业客户在 SailAI 中主动绑定 WhatsApp Business 账号（WABA）或 Facebook 主页以启用消息收发与 Webhook 转发能力时：
+          </p>
+          <ul class="legal-list">
+            <li>企业客户保证其对所绑定的 Facebook 主页、Meta 商业资产及 WhatsApp 电话号码拥有合法所有权或明确授权；</li>
+            <li>企业客户必须严格遵守 Meta 平台条款（Meta Platform Terms）、WhatsApp 商业消息政策（WhatsApp Business Messaging Policy）、商业政策及消息触达前的客户明确同意（Opt-in）要求；</li>
+            <li>因企业客户违反第三方平台规则导致的账号受限、消息拒发或接口封禁，责任由该企业客户自行承担；我们有权在发现违规风险时暂停对应通道集成。</li>
+          </ul>
+          <div class="legal-en">
+            <p>
+              When an enterprise customer connects a WhatsApp Business Account (WABA) or Facebook Page to SailAI for messaging and webhook forwarding:
+            </p>
+            <ul class="legal-list legal-en-list">
+              <li>The customer warrants that it owns or holds valid authorization for the connected Facebook Page, Meta Business assets, and WhatsApp phone number;</li>
+              <li>The customer must comply with Meta Platform Terms, WhatsApp Business Messaging Policy, Commerce Policy, and all applicable opt-in and anti-spam requirements;</li>
+              <li>The customer is solely responsible for any account restrictions or API suspensions resulting from its violation of third-party policies, and we reserve the right to suspend non-compliant channel connections.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2><span>05</span> 客户数据所有权与知识产权 / Data Ownership &amp; Intellectual Property</h2>
+          <p>
+            企业客户始终对其录入 SailAI 及通过授权渠道同步的全部客户档案、往来消息和业务单据享有完整所有权；我们仅按企业指令及
+            <a href="/privacy/">《隐私政策》</a>处理相关数据，并支持按
+            <a href="/data-deletion/">《用户数据删除说明》</a>解绑和删除数据。SailAI 网站及软件的全部源代码、界面设计、商标、标识、文档及其他知识产权均归 <strong>{site.companyNameZh}</strong>（<strong>{site.companyNameEn}</strong>）所有。
+          </p>
+          <div class="legal-en">
+            <p>
+              Enterprise customers retain full ownership of all CRM records, customer contacts, and synchronized messages. We process such data solely on the customer&rsquo;s instructions in accordance with our{' '}
+              <a href="/privacy/">Privacy Policy</a> and{' '}
+              <a href="/data-deletion/">User Data Deletion Instructions</a>. All intellectual property rights in SailAI software, website design, trademarks, logos, and documentation remain the exclusive property of <strong>{site.companyNameEn}</strong>.
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <h2><span>06</span> 服务可用性与责任限制 / Service Availability &amp; Limitation of Liability</h2>
+          <p>
+            我们将尽合理商业努力保障官网及服务稳定运行，但不对因不可抗力、基础通信网络故障、第三方平台（包括 Meta API / WhatsApp / Facebook 服务变更、限流或中断）或客户自行配置错误导致的服务中断或间接损失承担责任。在适用法律允许的最大范围内，我们在本条款下承担的累计责任不超过争议发生前十二（12）个月内客户就涉事服务实际向我们支付的服务费用总额。
+          </p>
+          <div class="legal-en">
+            <p>
+              We use commercially reasonable efforts to maintain service reliability, but are not liable for interruptions or indirect, incidental, or consequential damages resulting from force majeure, network outages, third-party platform downtime or API changes (including Meta, WhatsApp, or Facebook services), or customer misconfiguration. To the maximum extent permitted by law, our aggregate liability under these Terms shall not exceed the fees actually paid by the customer to us for the affected service during the twelve (12) months preceding the claim.
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <h2><span>07</span> 条款变更、终止与适用法律 / Modifications, Termination &amp; Governing Law</h2>
+          <p>
+            我们可根据业务发展或法律法规变化适时修订本条款，并在本页面发布更新版本。企业客户可随时停止使用服务并申请导出或删除数据。本条款的订立、执行与解释适用中华人民共和国法律（不含冲突法规则）；如发生争议，双方应首先友好协商解决，协商不成的，提交运营主体所在地有管辖权的人民法院处理。
+          </p>
+          <p style="margin-top: 10px;">
+            联系方式：{site.companyNameZh}（{site.companyNameEn}）·{' '}
+            <a href={`mailto:${site.legalEmail}`}>{site.legalEmail}</a>
+          </p>
+          <div class="legal-en">
+            <p>
+              We may revise these Terms periodically and publish updated terms on this page. Customers may discontinue use at any time and request data export or deletion. These Terms are governed by the laws of the People&rsquo;s Republic of China (without regard to conflict-of-law principles), and any unresolved disputes shall be submitted to the competent people&rsquo;s court where <strong>{site.companyNameEn}</strong> is domiciled. Contact us at{' '}
+              <a href={`mailto:${site.legalEmail}`}>{site.legalEmail}</a>.
+            </p>
+          </div>
+        </section>
+</LegalDocument>

@@ -1,0 +1,4 @@
+[0:v]split=2[src][patch];
+[src]format=rgb24,lut3d=paper.cube:enable='between(n,864,1305)'[light];
+[patch]crop=180:166:950:610,format=yuva420p,geq=lum='lum(X,Y)':cb='cb(X,Y)':cr='cr(X,Y)':a='st(0,clip((N-1278)/9,0,1));255*clip(34-hypot(X-60-48*ld(0),Y-83-22*ld(0)),0,1)'[face];
+[light][face]overlay=950:610:enable='between(n,1124,1304)'[out]

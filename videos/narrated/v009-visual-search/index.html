@@ -1,0 +1,183 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>SailAI · V009</title>
+<script src="assets/gsap.min.js"></script><script src="assets/motion-kit.js"></script><link rel="stylesheet" href="assets/motion-kit.css">
+<style>
+@font-face{font-family:N;src:url(assets/fonts/NotoSansSC-VF.ttf)}
+@font-face{font-family:D;src:url(assets/fonts/DouyinSansBold.otf)}
+@font-face{font-family:M;src:url(assets/fonts/Montserrat-ExtraBold.ttf)}
+@font-face{font-family:B;src:url(assets/fonts/Roboto_Condensed-Bold.ttf)}
+@font-face{font-family:T;src:url(assets/fonts/Staatliches-Regular.ttf)}
+@font-face{font-family:P;src:url(assets/fonts/PlayfairDisplay-Bold.ttf)}
+@font-face{font-family:R;src:url(assets/fonts/Montserrat-Medium.ttf)}
+*{box-sizing:border-box}body{margin:0;font:640 38px N;background:var(--bg);color:var(--ink)}
+main,section,.full{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden}
+section{opacity:0;background:var(--bg);padding:68px 105px 0}#start{opacity:1}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:110px/1.23 D,N;letter-spacing:-2px}h2{font-size:75px}h3{font-size:50px}
+em{font-style:normal;color:var(--accent)}b{font-family:M,N}small{font:560 29px N}
+.row,.bar,.brand{display:flex;align-items:center;gap:22px}.bar{justify-content:space-between}.brand{font:44px M;letter-spacing:-2px;gap:12px}.brand img{width:59px}
+.top{font:600 29px N;letter-spacing:1px}
+#cursor{width:60px;position:absolute;left:0;top:0;opacity:0;z-index:50;filter:drop-shadow(0 4px 7px #15142155)}
+.sub{position:absolute;bottom:32px;width:100%;text-align:center;opacity:0;z-index:99}
+.sub span{display:inline-block;color:white;background:#101319ed;border-radius:12px;padding:10px 34px 14px;font:630 43px N}
+#cta{font:36px M;gap:39px}#cta b{background:var(--accent);color:white;font:42px D,N;padding:21px 46px;border-radius:17px}
+:root{--bg:#ffffff;--ink:#191b1e;--accent:#ec4c12}
+ .line{display:flex;align-items:center;justify-content:space-between;padding:26px 0;border-bottom:2px solid #8794a64a}
+ .pos{position:absolute}.mid{position:absolute;top:47%;left:50%;translate:-50% -50%;text-align:center;width:100%}
+ #end .brand{font-size:76px;justify-content:center}#end img{width:95px}#end h1{margin:50px 0 48px}
+ .tag{font:32px M,N;letter-spacing:2px}.cta{display:inline-block;padding:20px 42px;border-radius:60px;background:var(--ink);color:var(--bg);font:32px M,N}
+ 
+#start{background:linear-gradient(90deg,#ff6227 45%,white 45%)}#start .pos{top:300px}
+.photo{width:940px;position:absolute;right:55px;top:45px;z-index:-1}
+section{isolation:isolate}.top{position:relative;z-index:5}
+#start h1{font-size:134px;margin:25px 0 45px}.code{font:44px B;letter-spacing:4px}
+#search{background:#f2f2ef}#drop{margin:36px auto;width:1450px;height:505px;border:4px dashed #afafaa;border-radius:26px;background:white;display:flex;align-items:center;justify-content:space-evenly}
+#drop img{width:485px}#drop h3{margin:30px 0}#go{padding:22px 60px;border-radius:15px;background:#ed5013;color:white;display:inline-block}
+#scan{width:420px;height:5px;background:#ff5a00;box-shadow:0 0 25px #f60;left:415px;top:363px}
+#lens .photo{width:1120px;right:0;top:-55px}
+#lens h1{margin:145px 0 50px}#lens .code{color:#da4600}
+.mark{border:7px solid #ff5618;position:absolute;border-radius:35px;box-shadow:0 0 0 7px #ffffff80}
+#record{background:#191b1e;color:white}.sheet{background:white;color:#191b1e;border-radius:26px;margin-top:65px;padding:38px 90px;display:flex;align-items:center;justify-content:space-between}
+.sheet img{width:588px}.sheet>div{width:790px}
+#reply{background:#ff6227}#bubble{background:white;border-radius:60px 60px 0 60px;padding:55px;width:1320px;margin:45px auto;font:54px M,N}
+
+ #end .cta{background:transparent;color:var(--ink);font:38px M,N}
+ #end .cta b{padding:22px 38px;background:var(--accent);color:var(--bg);border-radius:18px;font:42px D,N}
+ .paperCard{background:white;color:#132c4e;box-shadow:0 16px 52px #12375418;border-radius:28px;padding:36px 45px}
+ 
+#start{background:linear-gradient(115deg,#ffdfb8,#fff7ed 40%,white 52%)}
+#start h1{font-size:114px}#start .pos{top:238px}#start p{background:#dc470c;color:white;border-radius:20px;padding:19px 32px;display:inline-block;font:37px M,N;box-shadow:0 12px 38px #ac431534}
+#catalog,#matches,#compare{background:linear-gradient(120deg,#fff5eb,#f1f4fa)}
+.pair{display:flex;gap:48px;margin-top:43px}
+.pair article{flex:1;text-align:center;color:#192536;padding:26px 30px}
+.pair img{display:block;height:370px;margin:auto}
+.pair .bar{padding:12px 22px;font-size:36px}
+.pair footer{font:40px M,N;padding:12px 0;background:#fff0df;color:#a33305;border-radius:12px}
+.pair article:first-child{border:4px solid #ff773b}
+.listTitle{margin-top:58px}
+#matches .pair img{height:343px}
+#matches .pair article{padding:22px}
+#matches h2 small{font-size:32px}
+#matches article:first-child footer{background:#d64c16;color:white}
+#search .code{min-width:375px}
+#lens button{display:block;margin-top:54px;font:38px N;background:#182435;color:white;border:0;border-radius:15px;padding:21px 32px}
+#reply{background:linear-gradient(135deg,#162438,#304965);color:white}
+#bubble{color:#182435;text-align:left;font:48px/1.55 R,N}
+#reply .code{color:#ffcf91}
+#end .mid{width:1110px;left:30%;text-align:left;padding-left:100px}
+#end .brand{justify-content:flex-start}#end video,#end .shade{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#end .shade{background:linear-gradient(90deg,#fff8ed 3%,#fff8ede8 32%,transparent 69%)}
+#end .cta{padding-left:0}
+
+</style></head><body><main id="film" data-composition-id="film" data-start="0" data-duration="76" data-width="1920" data-height="1080" data-fps="30">
+
+<section data-layout-allow-occlusion id="start"><div class="bar top"><div class="brand"></div><span>以图搜产品　 /　 演示示例　　 V009</span></div><img class="photo" src="assets/product_powerstation.jpg"><div class="pos"><div class="code">IMG_4826.JPG</div><h1>这款电源，<br><em>怎么报价？</em></h1><p>1,000 units. Best price?</p></div></section>
+<section data-layout-allow-occlusion id="catalog"><div class="bar top"><div class="brand"></div><span>以图搜产品　 /　 演示示例　　 V009</span></div><h2 class="listTitle">黑色，带提手。<em>是哪一款？</em></h2><div class="pair"><article class="paperCard"><img src="assets/product_powerstation.jpg"><div class="bar"><b>PS-1000</b><small>户外电源</small></div><footer>深灰外壳　 /　 一体提手</footer></article><article class="paperCard"><img src="assets/product_powerstation.jpg"><div class="bar"><b>PS-500</b><small>户外电源</small></div><footer>深灰外壳　 /　 一体提手</footer></article></div></section><section data-layout-allow-occlusion id="search"><div class="bar top"><div class="brand"></div><span>以图搜产品　 /　 演示示例　　 V009</span></div><h2 style="margin:73px 0 0;text-align:center">产品库　 /　 <em>以图搜产品</em></h2>
+<div id="drop"><img src="assets/product_powerstation.jpg"><div><div class="code">IMG_4826.JPG</div><div class="line">货号　　 <small>未填写</small></div><h3 id="state">拖入客户原图</h3><div id="go">搜索相似产品</div></div></div><div class="pos" id="scan"></div></section>
+<section data-layout-allow-occlusion id="matches"><div class="bar top"><div class="brand"></div><span>以图搜产品　 /　 演示示例　　 V009</span></div><h2 class="listTitle">相似产品　<small>按外观相似度排序</small></h2><div class="pair"><article class="paperCard"><img src="assets/product_powerstation.jpg"><div class="bar"><b>PS-1000</b><small>户外电源</small></div><footer>查看第一款　→</footer></article><article class="paperCard"><img src="assets/product_powerstation.jpg"><div class="bar"><b>PS-500</b><small>户外电源</small></div><footer>查看第二款　→</footer></article></div></section><section data-layout-allow-occlusion id="lens"><div class="bar top"><div class="brand"></div><span>以图搜产品　 /　 演示示例　　 V009</span></div><img class="photo" src="assets/product_powerstation.jpg"><h1>先核对<br><em>外观细节</em></h1><p class="code">01　 /　 正面</p><h3 style="margin-top:30px">显示屏与蓝色接口</h3><button>打开产品档案　→</button>
+<div class="mark" style="left:1375px;top:380px;width:218px;height:360px"></div><div class="mark" style="left:918px;top:243px;width:170px;height:210px"></div><div class="mark" style="left:1088px;top:130px;width:570px;height:175px"></div></section>
+<section data-layout-allow-occlusion id="record"><div class="bar top"><div class="brand"></div><span>以图搜产品　 /　 演示示例　　 V009</span></div><div class="sheet"><img src="assets/product_powerstation.jpg"><div><div class="code">PRODUCT FILE　 /　 01</div><h2 style="margin:24px 0">户外电源</h2><div class="line">货号<b>PS-1000</b></div><div class="line">外壳<b>深灰　 /　 橙色护角</b></div><div class="line">额定容量<em>1,000 Wh</em></div></div></div></section>
+<section data-layout-allow-occlusion id="compare"><div class="bar top"><div class="brand"></div><span>以图搜产品　 /　 演示示例　　 V009</span></div><h2 class="listTitle">相同的外壳，<em>两种电池容量。</em></h2><div class="pair"><article class="paperCard"><img src="assets/product_powerstation.jpg"><div class="bar"><b>PS-1000</b><small>户外电源</small></div><footer>1,000 Wh</footer></article><article class="paperCard"><img src="assets/product_powerstation.jpg"><div class="bar"><b>PS-500</b><small>户外电源</small></div><footer>500 Wh</footer></article></div></section><section data-layout-allow-occlusion id="reply"><div class="mid"><div class="code">PS-500　 /　 PS-1000</div><div id="bubble">Which model do you need for the 1,000 units?<br><b>PS-500</b>　 (500 Wh)<br><b>PS-1000</b>　(1,000 Wh)</div><h3>先确认容量，再报单价。</h3></div></section><section data-layout-allow-occlusion id="end"><video class="clip" id="camp" muted playsinline data-start="67.5" data-duration="8.5" data-track-index="1" src="assets/s2-voltpeak-hero.mp4"></video><div class="shade"></div><div class="mid"><div class="brand"></div><h1>一张图，<br><em>找到相似款。</em></h1><div class="cta"><b>预约演示　→</b>　 sailcrm.cn</div></div></section>
+<svg id="cursor" viewBox="0 0 58 65"><path d="M5 4L50 35 31 37 42 56 32 61 21 41 6 55Z" fill="#151820" stroke="white" stroke-width="4" stroke-linejoin="round"/></svg>
+<audio class="clip" id="voice0" data-start="0.320" data-duration="5.103" data-track-index="3" data-volume="1" src="assets/vo/fast0.wav" ></audio>
+<audio class="clip" id="voice1" data-start="5.743" data-duration="5.265" data-track-index="3" data-volume="1" src="assets/vo/fast1.wav" ></audio>
+<audio class="clip" id="voice2" data-start="11.328" data-duration="6.683" data-track-index="3" data-volume="1" src="assets/vo/fast2.wav" ></audio>
+<audio class="clip" id="voice3" data-start="18.331" data-duration="4.305" data-track-index="3" data-volume="1" src="assets/vo/fast3.wav" ></audio>
+<audio class="clip" id="voice4" data-start="22.956" data-duration="4.704" data-track-index="3" data-volume="1" src="assets/vo/fast4.wav" ></audio>
+<audio class="clip" id="voice5" data-start="27.980" data-duration="6.944" data-track-index="3" data-volume="1" src="assets/vo/fast5.wav" ></audio>
+<audio class="clip" id="voice6" data-start="35.244" data-duration="5.585" data-track-index="3" data-volume="1" src="assets/vo/fast6.wav" ></audio>
+<audio class="clip" id="voice7" data-start="41.149" data-duration="5.905" data-track-index="3" data-volume="1" src="assets/vo/fast7.wav" ></audio>
+<audio class="clip" id="voice8" data-start="47.374" data-duration="5.383" data-track-index="3" data-volume="1" src="assets/vo/fast8.wav" ></audio>
+<audio class="clip" id="voice9" data-start="53.078" data-duration="7.525" data-track-index="3" data-volume="1" src="assets/vo/fast9.wav" ></audio>
+<audio class="clip" id="voice10" data-start="60.923" data-duration="6.845" data-track-index="3" data-volume="1" src="assets/vo/fast10.wav" ></audio>
+<audio class="clip" id="voice11" data-start="68.088" data-duration="6.663" data-track-index="3" data-volume="1" src="assets/vo/fast11.wav" ></audio>
+<audio class="clip" id="music" data-start="0.000" data-duration="76.000" data-track-index="2" data-volume="0.106" src="assets/bgm/Viral_Beat.mp3" data-fade-out="1.6"></audio>
+<audio class="clip" id="fx0" data-start="0.200" data-duration="0.490" data-track-index="4" data-volume="0.126" src="assets/sfx/whoosh.mp3" ></audio>
+<audio class="clip" id="fx1" data-start="2.180" data-duration="1.200" data-track-index="5" data-volume="0.126" src="assets/sfx/notification.mp3" ></audio>
+<audio class="clip" id="fx2" data-start="6.100" data-duration="0.480" data-track-index="6" data-volume="0.126" src="assets/sfx/pop.mp3" ></audio>
+<audio class="clip" id="fx3" data-start="11.300" data-duration="0.490" data-track-index="7" data-volume="0.126" src="assets/sfx/whoosh.mp3" ></audio>
+<audio class="clip" id="fx4" data-start="12.600" data-duration="0.480" data-track-index="8" data-volume="0.126" src="assets/sfx/pop.mp3" ></audio>
+<audio class="clip" id="fx5" data-start="18.400" data-duration="0.490" data-track-index="9" data-volume="0.126" src="assets/sfx/whoosh.mp3" ></audio>
+<audio class="clip" id="fx6" data-start="21.750" data-duration="0.300" data-track-index="10" data-volume="0.126" src="assets/sfx/click.mp3" ></audio>
+<audio class="clip" id="fx7" data-start="24.200" data-duration="0.480" data-track-index="4" data-volume="0.126" src="assets/sfx/pop.mp3" ></audio>
+<audio class="clip" id="fx8" data-start="27.250" data-duration="0.300" data-track-index="5" data-volume="0.126" src="assets/sfx/click.mp3" ></audio>
+<audio class="clip" id="fx9" data-start="29.650" data-duration="0.620" data-track-index="6" data-volume="0.126" src="assets/sfx/ping.mp3" ></audio>
+<audio class="clip" id="fx10" data-start="30.450" data-duration="0.480" data-track-index="7" data-volume="0.126" src="assets/sfx/pop.mp3" ></audio>
+<audio class="clip" id="fx11" data-start="33.940" data-duration="0.300" data-track-index="8" data-volume="0.126" src="assets/sfx/click.mp3" ></audio>
+<audio class="clip" id="fx12" data-start="35.100" data-duration="0.480" data-track-index="9" data-volume="0.126" src="assets/sfx/whoosh-short.mp3" ></audio>
+<audio class="clip" id="fx13" data-start="36.430" data-duration="0.480" data-track-index="10" data-volume="0.126" src="assets/sfx/pop.mp3" ></audio>
+<audio class="clip" id="fx14" data-start="41.630" data-duration="0.480" data-track-index="4" data-volume="0.126" src="assets/sfx/pop.mp3" ></audio>
+<audio class="clip" id="fx15" data-start="43.410" data-duration="0.480" data-track-index="5" data-volume="0.126" src="assets/sfx/pop.mp3" ></audio>
+<audio class="clip" id="fx16" data-start="47.800" data-duration="0.300" data-track-index="6" data-volume="0.126" src="assets/sfx/click.mp3" ></audio>
+<audio class="clip" id="fx17" data-start="51.230" data-duration="0.620" data-track-index="7" data-volume="0.126" src="assets/sfx/ping.mp3" ></audio>
+<audio class="clip" id="fx18" data-start="53.100" data-duration="0.490" data-track-index="8" data-volume="0.126" src="assets/sfx/whoosh.mp3" ></audio>
+<audio class="clip" id="fx19" data-start="54.680" data-duration="0.480" data-track-index="9" data-volume="0.126" src="assets/sfx/pop.mp3" ></audio>
+<audio class="clip" id="fx20" data-start="56.540" data-duration="0.480" data-track-index="10" data-volume="0.126" src="assets/sfx/pop.mp3" ></audio>
+<audio class="clip" id="fx21" data-start="61.460" data-duration="1.200" data-track-index="4" data-volume="0.126" src="assets/sfx/notification.mp3" ></audio>
+<audio class="clip" id="fx22" data-start="68.100" data-duration="1.600" data-track-index="5" data-volume="0.126" src="assets/sfx/chime.mp3" ></audio>
+<div class="sub" data-a="0.320" data-b="2.234"><span>客户发来一张照片</span></div>
+<div class="sub" data-a="2.234" data-b="5.423"><span>这款户外电源，一千台，多少钱？</span></div>
+<div class="sub" data-a="5.743" data-b="9.011"><span>照片里看不见铭牌，客户也说不出型号</span></div>
+<div class="sub" data-a="9.011" data-b="11.008"><span>你会拿哪个货号去报价？</span></div>
+<div class="sub" data-a="11.328" data-b="12.746"><span>打开产品目录</span></div>
+<div class="sub" data-a="12.746" data-b="14.163"><span>黑色，带提手</span></div>
+<div class="sub" data-a="14.163" data-b="18.011"><span>光看这两个条件，几款电源长得都差不多</span></div>
+<div class="sub" data-a="18.331" data-b="21.431"><span>在 SailAI 里，打开产品库</span></div>
+<div class="sub" data-a="21.431" data-b="22.636"><span>点以图搜产品</span></div>
+<div class="sub" data-a="22.956" data-b="25.308"><span>把客户发来的照片拖进来</span></div>
+<div class="sub" data-a="25.308" data-b="27.660"><span>货号不用填，直接点搜索</span></div>
+<div class="sub" data-a="27.980" data-b="31.259"><span>看，产品库里和这张照片相似的款式</span></div>
+<div class="sub" data-a="31.259" data-b="32.610"><span>已经排出来了</span></div>
+<div class="sub" data-a="32.610" data-b="34.924"><span>先打开第一款，对照原图</span></div>
+<div class="sub" data-a="35.244" data-b="36.361"><span>把正面放大</span></div>
+<div class="sub" data-a="36.361" data-b="39.526"><span>显示屏在中间，下面有三个蓝色接口</span></div>
+<div class="sub" data-a="39.526" data-b="40.829"><span>位置都能对上</span></div>
+<div class="sub" data-a="41.149" data-b="44.692"><span>再看左边的橙色护角，还有顶部的提手</span></div>
+<div class="sub" data-a="44.692" data-b="47.054"><span>外观对上了，能报价了吗？</span></div>
+<div class="sub" data-a="47.374" data-b="49.031"><span>先点开产品档案</span></div>
+<div class="sub" data-a="49.031" data-b="52.758"><span>这个货号对应的电池容量，是一千瓦时</span></div>
+<div class="sub" data-a="53.078" data-b="56.464"><span>可你看，旁边还有一款，外壳几乎一样</span></div>
+<div class="sub" data-a="56.464" data-b="58.345"><span>容量却只有五百瓦时</span></div>
+<div class="sub" data-a="58.345" data-b="60.603"><span>光看照片，很容易报错价</span></div>
+<div class="sub" data-a="60.923" data-b="64.526"><span>把两款的货号和容量列出来，发给客户确认</span></div>
+<div class="sub" data-a="64.526" data-b="67.768"><span>您要的是五百瓦时，还是一千瓦时这款？</span></div>
+<div class="sub" data-a="68.088" data-b="70.609"><span>SailAI 以图搜产品</span></div>
+<div class="sub" data-a="70.609" data-b="72.410"><span>先用照片找到相似款</span></div>
+<div class="sub" data-a="72.410" data-b="74.752"><span>再把影响价格的规格问清楚</span></div>
+</main>
+<script>
+const tl=gsap.timeline({paused:true}),$=s=>document.querySelector(s),all=s=>document.querySelectorAll(s),fx=SailMotionKit.transitions,t=[0.32, 5.743, 11.328, 18.331, 22.956, 27.98, 35.244, 41.149, 47.374, 53.078, 60.923, 68.088]
+all('.brand').forEach(e=>e.innerHTML='<img src="assets/sailcrm-128.png">SailAI')
+all('.sub').forEach(e=>tl.set(e,{opacity:1},+e.dataset.a).set(e,{opacity:0},+e.dataset.b))
+function up(s,a,d=.53){tl.from(s,{opacity:0,y:44,duration:d,ease:'power3.out',stagger:.14},a)}
+function pop(s,a){tl.from(s,{scale:.75,opacity:0,duration:.44,ease:'back.out(1.35)'},a)}
+function off(s,a){tl.to(s,{opacity:0,y:-29,duration:.27},a)}
+function pulse(s,a){tl.to(s,{scale:1.065,yoyo:true,repeat:1,duration:.29},a)}
+function txt(s,str,a){tl.set(s,{textContent:str},a)}
+function reveal(s,a,dir='left'){const opts={at:a-.44,duration:.91,direction:dir,ease:'power3.inOut'}
+ if(dir==='iris')fx.radialIris(tl,$(s),{...opts,cx:54,cy:47})
+ else if(dir==='split')fx.verticalSplitReveal(tl,$(s),opts)
+ else if(dir==='fade')tl.to(s,{opacity:1,duration:.64},a-.32)
+ else fx.wipeReveal(tl,$(s),opts)}
+function click(x,y,a){
+tl.fromTo('#cursor',{x:x+99,y:y+87,opacity:0},{x,y,opacity:1,duration:.47,ease:'power2.out',immediateRender:false},a-.49)
+.to('#cursor',{scale:.74,duration:.105,yoyo:true,repeat:1},a-.1)
+.to('#cursor',{opacity:0,duration:.21},a+.15)}
+
+tl.from('#start .photo',{x:255,scale:.76,duration:1.26,ease:'power4.out'},0).to('#start .photo',{scale:1.12,duration:9.7},1.28)
+up('#start h1',.24);pop('#start p',2.18);txt('#start p','没有铭牌，也没有型号。',6.08);pulse('#start p',6.1)
+reveal('#catalog',11.3,'right');up('#catalog h2',11.6);up('#catalog article',12.5);up('#catalog footer',14.2);tl.to('#catalog img',{scale:1.09,duration:3},14.7)
+reveal('#search',18.4,'up');up('#search h2,#drop',18.75);click(1120,245,21.75);pulse('#search em',21.8)
+tl.from('#drop img',{opacity:0,x:455,y:-175,scale:.24,rotation:14,duration:1.1,ease:'power3.out'},23.1)
+up('#drop .code',24);txt('#state','图片已添加',24.27);pulse('#drop .line',25.36);click(1185,696,27.25);txt('#go','正在比对…',27.37)
+tl.fromTo('#scan',{opacity:0,y:0},{opacity:1,y:350,duration:1.05,repeat:1,yoyo:true},27.42)
+reveal('#matches',29.6,'left');up('#matches h2',29.9);up('#matches article',30.4);pulse('#matches article:first-child footer',32.6);click(515,788,33.94)
+reveal('#lens',34.29,'split');up('#lens h1,#lens p,#lens h3',34.68);tl.from('#lens img',{scale:.62,duration:1.24,ease:'power3.out'},35.03)
+all('.mark').forEach((e,i)=>pop(e,[36.43,41.63,43.41][i]));off($('.mark'),40.88)
+txt('#lens p','02　 /　 侧面与顶部',41.16);txt('#lens h3','橙色护角与提手',41.16);up('#lens button',45.08);click(390,790,47.8)
+reveal('#record',48.18,'up');up('.sheet',48.4);up('.sheet .line',49.06);pulse('.sheet em',51.23)
+reveal('#compare',53.1,'left');up('#compare h2',53.33);up('#compare article',53.66);pop('#compare article:first-child footer',54.68);pop('#compare article:last-child footer',56.54);pulse('#compare footer',58.65)
+reveal('#reply',60.94,'up');pop('#bubble',61.45);up('#reply h3',64.61)
+
+reveal('#end',t[11],'iris');up('#end .brand,#end h1',t[11]+.24);pop('.cta',t[11]+2.65);tl.to('#end .mid',{scale:1.035,duration:4},t[11]+.4)
+
+window.__timelines={film:tl}
+</script></body></html>

@@ -1,0 +1,421 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/NotoSansSC-VF.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "DingTalkJinBuTi";
+      src: url("assets/fonts/DingTalk-JinBuTi.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "MontserratCustom";
+      src: url("assets/fonts/Montserrat-ExtraBold.ttf") format("truetype");
+      font-weight: 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #061126;
+      font-family: "Noto Sans SC", sans-serif;
+      color: #ffffff;
+    }
+    .s5-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(920px 540px at 26% 52%, rgba(37, 99, 235, 0.28) 0%, transparent 70%),
+        radial-gradient(820px 480px at 76% 36%, rgba(16, 185, 129, 0.14) 0%, transparent 70%),
+        #061126;
+      pointer-events: none;
+    }
+    .s5-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(96, 165, 250, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(96, 165, 250, 0.07) 1px, transparent 1px);
+      background-size: 56px 56px;
+      pointer-events: none;
+    }
+
+    .s5-topbar {
+      position: absolute;
+      left: 104px;
+      right: 104px;
+      top: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 20;
+    }
+    .s5-title {
+      font-size: 45px;
+      font-weight: 900;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .s5-title span { color: #34d399; }
+    .s5-subpill {
+      padding: 10px 26px;
+      border-radius: 999px;
+      background: rgba(15, 35, 74, 0.95);
+      border: 1.5px solid #38bdf8;
+      color: #e0f2fe;
+      font-size: 29px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    #s5-arena {
+      position: absolute;
+      left: 104px;
+      right: 104px;
+      top: 148px;
+      bottom: 58px;
+      display: grid;
+      grid-template-columns: 760px 1fr;
+      gap: 36px;
+      z-index: 14;
+    }
+
+    /* Left: 9-Axis Real-Deal Radar (Auto-filters mass blasts & roleplay sandbox!) */
+    .s5-radar-card {
+      position: relative;
+      border-radius: 30px;
+      background: linear-gradient(160deg, rgba(14, 30, 64, 0.96) 0%, rgba(8, 18, 40, 0.98) 100%);
+      border: 2px solid rgba(56, 189, 248, 0.4);
+      box-shadow: 0 36px 80px -20px rgba(2, 6, 23, 0.92);
+      padding: 24px 28px;
+    }
+    .s5-radar-head {
+      position: absolute;
+      left: 30px;
+      right: 30px;
+      top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s5-radar-head strong {
+      font-size: 31px;
+      font-weight: 800;
+      color: #f8fafc;
+      white-space: nowrap;
+    }
+    .s5-radar-score {
+      font-family: "DingTalkJinBuTi", "MontserratCustom", sans-serif;
+      font-size: 46px;
+      color: #34d399;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .s5-radar-svg {
+      position: absolute;
+      left: 18px;
+      top: 86px;
+      width: 724px;
+      height: 566px;
+      display: block;
+    }
+    .s5-radar-foot {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 20px;
+      padding: 10px 18px;
+      border-radius: 14px;
+      background: rgba(8, 20, 44, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      text-align: center;
+      font-size: 29px;
+      font-weight: 700;
+      color: #bae6fd;
+      white-space: nowrap;
+    }
+
+    /* Right: 3 Exclusive Governance Cards (2-Week Mastery Loop, Evidence Appeal, Move 09 Payment Guard) */
+    .s5-ledger {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .s5-row {
+      flex: 1;
+      border-radius: 24px;
+      padding: 24px 30px;
+      background: linear-gradient(160deg, rgba(15, 32, 68, 0.95) 0%, rgba(9, 20, 44, 0.98) 100%);
+      border: 1.5px solid rgba(56, 189, 248, 0.36);
+      border-left: 8px solid #38bdf8;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 24px 52px -18px rgba(2, 6, 23, 0.85);
+    }
+    .s5-row-em {
+      border-color: rgba(52, 211, 153, 0.45);
+      border-left: 8px solid #10b981;
+    }
+    .s5-row-warn {
+      background: linear-gradient(160deg, rgba(69, 18, 30, 0.95) 0%, rgba(36, 12, 24, 0.98) 100%);
+      border: 2px solid #f87171;
+      border-left: 8px solid #ef4444;
+      box-shadow: 0 28px 60px -16px rgba(239, 68, 68, 0.42);
+    }
+    .s5-rt {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .s5-rm {
+      font-size: 32px;
+      font-weight: 900;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .s5-b-em {
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: rgba(6, 78, 59, 0.92);
+      border: 1.5px solid #34d399;
+      color: #d1fae5;
+      font-size: 29px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .s5-b-cy {
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: rgba(12, 74, 110, 0.92);
+      border: 1.5px solid #38bdf8;
+      color: #e0f2fe;
+      font-size: 29px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .s5-b-red {
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 29px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .s5-rd {
+      font-size: 29px;
+      font-weight: 700;
+      color: #e2e8f0;
+      line-height: 1.34;
+      white-space: nowrap;
+    }
+
+    #s5-link-svg {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      pointer-events: none;
+      z-index: 16;
+    }
+
+    /* Ice-Daylight Iris into Act 6 Architectural Finale */
+    #s5-day-iris {
+      position: absolute;
+      inset: 0;
+      background: #f4f8ff;
+      z-index: 40;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s5-warroom-review" data-width="1920" data-height="1080">
+    <div class="s5-bg" data-layout-ignore></div>
+    <div class="s5-grid" data-layout-ignore></div>
+
+    <div class="s5-topbar">
+      <div class="s5-title">每周真单扫描复盘 · <span>连续两周观察验收达标</span></div>
+      <span class="s5-subpill">武器 04 · 团队九招成长闭环</span>
+    </div>
+
+    <div id="s5-arena" data-hold>
+      <div class="s5-radar-card">
+        <div class="s5-radar-head">
+          <strong>团队九招实战雷达</strong>
+          <span id="s5-score-num" class="s5-radar-score">64.0</span>
+        </div>
+
+        <svg class="s5-radar-svg" viewBox="0 0 780 610" fill="none" data-layout-ignore>
+          <defs>
+            <linearGradient id="s5-sweep-grad" x1="390" y1="305" x2="390" y2="113" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.04" />
+              <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.45" />
+            </linearGradient>
+          </defs>
+
+          <polygon points="390,113 513,158 579,272 556,401 456,485 324,485 224,401 201,272 267,158" stroke="rgba(148,163,184,0.24)" stroke-width="1.5" />
+          <polygon points="390,171 476,202 522,282 506,372 436,431 344,431 274,372 258,282 304,202" stroke="rgba(148,163,184,0.18)" stroke-width="1.5" />
+          <polygon points="390,229 439,247 465,292 456,343 416,376 364,376 324,343 315,292 341,247" stroke="rgba(148,163,184,0.14)" stroke-width="1.5" />
+
+          <g stroke="rgba(148,163,184,0.18)" stroke-width="1.2">
+            <line x1="390" y1="305" x2="390" y2="113" />
+            <line x1="390" y1="305" x2="513" y2="158" />
+            <line x1="390" y1="305" x2="579" y2="272" />
+            <line x1="390" y1="305" x2="556" y2="401" />
+            <line x1="390" y1="305" x2="456" y2="485" />
+            <line x1="390" y1="305" x2="324" y2="485" />
+            <line x1="390" y1="305" x2="224" y2="401" />
+            <line x1="390" y1="305" x2="201" y2="272" />
+            <line x1="390" y1="305" x2="267" y2="158" />
+          </g>
+
+          <g id="s5-radar-sweep">
+            <path d="M 390 305 L 390 113 A 192 192 0 0 1 513 158 Z" fill="url(#s5-sweep-grad)" />
+            <line x1="390" y1="305" x2="513" y2="158" stroke="#7DD3FC" stroke-width="2.5" />
+          </g>
+
+          <polygon points="390,188 464,216 502,285 486,360 428,410 352,410 292,360 278,285 316,216" fill="rgba(148,163,184,0.12)" stroke="#94A3B8" stroke-width="2.2" stroke-dasharray="7 5" />
+
+          <g id="s5-cyan-poly">
+            <polygon points="390,128 500,174 562,275 542,392 454,472 328,466 242,390 218,275 316,216" fill="rgba(56,189,248,0.26)" stroke="#38BDF8" stroke-width="3.5" />
+            <circle class="s5-vdot" cx="390" cy="128" r="7" fill="#34D399" stroke="#061126" stroke-width="2.5" />
+            <circle class="s5-vdot" cx="500" cy="174" r="7" fill="#38BDF8" stroke="#061126" stroke-width="2.5" />
+            <circle class="s5-vdot" cx="562" cy="275" r="7" fill="#38BDF8" stroke="#061126" stroke-width="2.5" />
+            <circle class="s5-vdot" cx="542" cy="392" r="7" fill="#38BDF8" stroke="#061126" stroke-width="2.5" />
+            <circle class="s5-vdot" cx="454" cy="472" r="8" fill="#34D399" stroke="#FFFFFF" stroke-width="2.5" />
+            <circle class="s5-vdot" cx="328" cy="466" r="7" fill="#38BDF8" stroke="#061126" stroke-width="2.5" />
+            <circle class="s5-vdot" cx="242" cy="390" r="7" fill="#34D399" stroke="#061126" stroke-width="2.5" />
+            <circle class="s5-vdot" cx="218" cy="275" r="7" fill="#38BDF8" stroke="#061126" stroke-width="2.5" />
+            <circle id="s5-warn-ring" cx="316" cy="216" r="15" stroke="#EF4444" stroke-width="3" />
+            <circle class="s5-vdot" cx="316" cy="216" r="9.5" fill="#EF4444" stroke="#FFFFFF" stroke-width="2.5" />
+          </g>
+
+          <g font-family="Noto Sans SC, sans-serif" font-size="29" font-weight="800" fill="#F8FAFC">
+            <text x="390" y="84" text-anchor="middle">01 信任</text>
+            <text x="536" y="148" text-anchor="start">02 解读</text>
+            <text x="602" y="278" text-anchor="start">03 需求</text>
+            <text x="578" y="420" text-anchor="start">04 立项</text>
+            <text x="466" y="536" text-anchor="start" fill="#34D399">05 指标</text>
+            <text x="314" y="536" text-anchor="end">06 对手</text>
+            <text x="202" y="420" text-anchor="end">07 疑虑</text>
+            <text x="178" y="278" text-anchor="end">08 期望</text>
+            <text x="244" y="148" text-anchor="end" fill="#FCA5A5">09 回款</text>
+          </g>
+        </svg>
+
+        <div class="s5-radar-foot">自动过滤群发与模拟练习 · 100% 真单计分</div>
+      </div>
+
+      <div class="s5-ledger">
+        <div id="s5-r1" class="s5-row s5-row-em">
+          <div class="s5-rt">
+            <span class="s5-rm">连续两周持续观察 · 达标验收</span>
+            <span class="s5-b-em">双周确认完成 ✓</span>
+          </div>
+          <div class="s5-rd">机电一部抗砍价 61% → 89%（稳超 70% 目标线）</div>
+        </div>
+
+        <div id="s5-r2" class="s5-row">
+          <div class="s5-rt">
+            <span class="s5-rm">连周未达标预警 · 申诉复核</span>
+            <span class="s5-b-cy">凭原记录公允裁决</span>
+          </div>
+          <div class="s5-rd">自动揪出团队薄弱招式，定向派发 AI 陪练任务</div>
+        </div>
+
+        <div id="s5-r3" class="s5-row s5-row-warn">
+          <div class="s5-rt">
+            <span class="s5-rm">09 回收账款 · 出运锁款护栏</span>
+            <span class="s5-b-red">红线自动拦停</span>
+          </div>
+          <div class="s5-rd">尾款未齐自动锁死放单 · 守住大单最后一分净利</div>
+        </div>
+      </div>
+    </div>
+
+    <svg id="s5-link-svg" viewBox="0 0 1920 1080" fill="none" data-layout-ignore data-layout-allow-overlap>
+      <path
+        id="s5-link-path"
+        d="M 424 435 L 876 435 Q 884 435, 884 449 L 884 840 Q 884 854, 896 854 L 902 854"
+        stroke="#F87171"
+        stroke-width="3.5"
+        stroke-linecap="round"
+      />
+      <circle id="s5-link-dot" cx="902" cy="854" r="8" fill="#EF4444" stroke="#FFFFFF" stroke-width="2.5" />
+    </svg>
+
+    <div id="s5-day-iris" data-layout-ignore data-layout-allow-occlusion></div>
+  </div>
+
+  <script>
+    const linkEl = document.getElementById("s5-link-path");
+    const linkLen = linkEl ? linkEl.getTotalLength() : 900;
+    gsap.set("#s5-link-path", { strokeDasharray: linkLen, strokeDashoffset: linkLen, autoAlpha: 0 });
+    gsap.set("#s5-link-dot", { autoAlpha: 0, scale: 0.3, svgOrigin: "902 854" });
+
+    gsap.set("#s5-radar-sweep", { autoAlpha: 0, rotation: -40, svgOrigin: "390 305" });
+    gsap.set("#s5-cyan-poly", { scale: 0.28, autoAlpha: 0, svgOrigin: "390 305" });
+    gsap.set(".s5-vdot", { scale: 0.2, autoAlpha: 0, transformOrigin: "center center" });
+    gsap.set("#s5-warn-ring", { autoAlpha: 0, scale: 0.5, svgOrigin: "316 216" });
+    gsap.set(["#s5-r1", "#s5-r2", "#s5-r3"], { autoAlpha: 0, x: 36 });
+    gsap.set("#s5-day-iris", { autoAlpha: 0, clipPath: "circle(0% at 50% 50%)" });
+
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s5-arena", { scale: 0.96, opacity: 0.4 }, { scale: 1, opacity: 1, duration: 0.28, ease: "expo.out" }, 0);
+
+    // 0.40s -> 1.95s: Cyan Radar Sweep + Polygon Bloom + Score 64.0 -> 89.2
+    const scoreObj = { v: 64.0 };
+    const scoreNode = document.getElementById("s5-score-num");
+    tl.to("#s5-radar-sweep", { autoAlpha: 1, duration: 0.18 }, 0.38);
+    tl.to("#s5-radar-sweep", { rotation: 320, duration: 1.55, ease: "power2.inOut" }, 0.40);
+    tl.to("#s5-radar-sweep", { autoAlpha: 0, duration: 0.28 }, 1.82);
+
+    tl.fromTo("#s5-cyan-poly", { scale: 0.28, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.85, ease: "back.out(1.35)", immediateRender: false }, 0.52);
+    tl.to(".s5-vdot", { autoAlpha: 1, scale: 1, duration: 0.24, stagger: 0.06, ease: "back.out(1.8)" }, 0.66);
+    tl.to(
+      scoreObj,
+      {
+        v: 89.2,
+        duration: 0.95,
+        ease: "power2.out",
+        onUpdate: () => {
+          if (scoreNode) scoreNode.textContent = scoreObj.v.toFixed(1);
+        },
+      },
+      0.52,
+    );
+
+    // Right Governance Cards + Causal Move 09 Payment Guard Linkage (3.02s local = 40.14s global)
+    tl.fromTo("#s5-r1", { autoAlpha: 0, x: 36 }, { autoAlpha: 1, x: 0, duration: 0.34, ease: "expo.out", immediateRender: false }, 1.48);
+    tl.fromTo("#s5-r2", { autoAlpha: 0, x: 36 }, { autoAlpha: 1, x: 0, duration: 0.34, ease: "expo.out", immediateRender: false }, 2.15);
+
+    tl.fromTo("#s5-warn-ring", { autoAlpha: 0.95, scale: 0.6 }, { autoAlpha: 0, scale: 2.8, duration: 0.95, ease: "power2.out", immediateRender: false }, 3.00);
+    tl.to("#s5-link-path", { autoAlpha: 1, strokeDashoffset: 0, duration: 0.36, ease: "power3.out" }, 3.04);
+    tl.to("#s5-link-dot", { autoAlpha: 1, scale: 1, duration: 0.22, ease: "back.out(2)" }, 3.34);
+    tl.fromTo("#s5-r3", { autoAlpha: 0, x: 36, scale: 0.96 }, { autoAlpha: 1, x: 0, scale: 1, duration: 0.34, ease: "back.out(1.5)", immediateRender: false }, 3.16);
+
+    // 9.78s -> 10.18s: Crisp Ice-Daylight Circular Iris into Act 6 Architectural Finale!
+    tl.set("#s5-day-iris", { autoAlpha: 1 }, 9.78);
+    tl.fromTo(
+      "#s5-day-iris",
+      { clipPath: "circle(0% at 50% 50%)" },
+      { clipPath: "circle(160% at 50% 50%)", duration: 0.38, ease: "power3.in", immediateRender: false },
+      9.78,
+    );
+
+    window.__timelines["s5-warroom-review"] = tl;
+  </script>
+</template>

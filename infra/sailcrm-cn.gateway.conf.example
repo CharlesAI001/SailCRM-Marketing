@@ -1,0 +1,45 @@
+# Host gateway snippet for /etc/nginx/conf.d/sailcrm-cn.conf
+# Ensures all HTTP and www traffic 301-redirects to canonical https://sailcrm.cn
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name sailcrm.cn www.sailcrm.cn;
+
+    location ^~ /.well-known/acme-challenge/ {
+        root /var/www/html;
+    }
+
+    location / {
+        return 301 https://sailcrm.cn$request_uri;
+    }
+}
+
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name www.sailcrm.cn;
+
+    # Reuse the existing SSL certificate paths already configured in sailcrm-cn.conf:
+    # ssl_certificate     /etc/letsencrypt/live/sailcrm.cn/fullchain.pem;
+    # ssl_certificate_key /etc/letsencrypt/live/sailcrm.cn/privkey.pem;
+
+    return 301 https://sailcrm.cn$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name sailcrm.cn;
+
+    # Reuse existing SSL & security headers in sailcrm-cn.conf...
+
+    location / {
+        proxy_pass http://127.0.0.1:4321;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}

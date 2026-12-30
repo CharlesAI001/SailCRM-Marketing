@@ -1,0 +1,197 @@
+{
+  "V001": {
+    "code": "V001",
+    "title": "夜间询盘",
+    "first": "凌晨两点的询盘",
+    "last": "早上怎么接手？",
+    "src": "/media/showcase/V001.mp4",
+    "poster": "/media/showcase/posters/1.jpg",
+    "steps": [
+      [0, "开场"],
+      [8, "分身接待"],
+      [29, "追问数量"],
+      [47, "交接简报"]
+    ],
+    "duration": 73
+  },
+  "V002": {
+    "code": "V002",
+    "title": "经营问数",
+    "first": "八万美元逾期款",
+    "last": "先给谁打电话？",
+    "src": "/media/showcase/V002.mp4",
+    "poster": "/media/showcase/posters/2.jpg",
+    "steps": [
+      [0, "开场"],
+      [27, "欠款排名"],
+      [38, "查看订单"],
+      [53, "核对水单"]
+    ],
+    "duration": 75
+  },
+  "V003": {
+    "code": "V003",
+    "title": "发信检查",
+    "first": "报价邮件发送前",
+    "last": "再查四个细节",
+    "src": "/media/showcase/V003.mp4",
+    "poster": "/media/showcase/posters/3.jpg",
+    "steps": [
+      [0, "开场"],
+      [19, "核对称呼"],
+      [38, "补发附件"],
+      [53, "确认交期"]
+    ],
+    "duration": 74
+  },
+  "V004": {
+    "code": "V004",
+    "title": "划词速算",
+    "first": "三百箱货",
+    "last": "一个柜装得下吗？",
+    "src": "/media/showcase/V004.mp4",
+    "poster": "/media/showcase/posters/4.jpg",
+    "steps": [
+      [0, "开场"],
+      [26, "换算汇率"],
+      [31, "估算装柜"],
+      [57, "核对时差"]
+    ],
+    "duration": 78
+  },
+  "V005": {
+    "code": "V005",
+    "title": "画册更新",
+    "first": "画册改了价格",
+    "last": "链接还能用吗？",
+    "src": "/media/showcase/V005.mp4",
+    "poster": "/media/showcase/posters/5.jpg",
+    "steps": [
+      [0, "开场"],
+      [21, "分享链接"],
+      [36, "替换版本"],
+      [63, "本地副本"]
+    ],
+    "duration": 77
+  },
+  "V006": {
+    "code": "V006",
+    "title": "单证核验",
+    "first": "最迟装船日",
+    "last": "为什么差了两天？",
+    "src": "/media/showcase/V006.mp4",
+    "poster": "/media/showcase/posters/6.jpg",
+    "steps": [
+      [0, "开场"],
+      [14, "导入单证"],
+      [41, "核对毛重"],
+      [55, "装船期限"]
+    ],
+    "duration": 82
+  },
+  "V007": {
+    "code": "V007",
+    "title": "AI 智能报价",
+    "first": "三份询价资料",
+    "last": "整理成一张报价单",
+    "src": "/media/showcase/V007.mp4",
+    "poster": "/media/showcase/posters/7.jpg",
+    "steps": [
+      [0, "开场"],
+      [13, "提取信息"],
+      [37, "补目的港"],
+      [51, "确认单价"]
+    ],
+    "duration": 71
+  },
+  "V008": {
+    "code": "V008",
+    "title": "现金流预测",
+    "first": "账上还有 42 万",
+    "last": "够付工厂货款吗？",
+    "src": "/media/showcase/V008.mp4",
+    "poster": "/media/showcase/posters/8.jpg",
+    "steps": [
+      [0, "开场"],
+      [15, "查收支"],
+      [36, "看缺口"],
+      [61, "看 90 天"]
+    ],
+    "duration": 85
+  },
+  "V009": {
+    "code": "V009",
+    "title": "以图搜产品",
+    "first": "客户只发一张图",
+    "last": "怎么找到货号？",
+    "src": "/media/showcase/V009.mp4",
+    "poster": "/media/showcase/posters/9.jpg",
+    "steps": [
+      [0, "开场"],
+      [23, "上传原图"],
+      [30, "比对相似款"],
+      [53, "确认容量"]
+    ],
+    "duration": 76
+  },
+  "V010": {
+    "code": "V010",
+    "title": "海外买家开发",
+    "first": "露营灯卖到英国",
+    "last": "先给谁写信？",
+    "src": "/media/showcase/V010.mp4",
+    "poster": "/media/showcase/posters/10.jpg",
+    "steps": [
+      [0, "开场"],
+      [12, "筛选买家"],
+      [30, "核对品类"],
+      [43, "查采购邮箱"]
+    ],
+    "duration": 78
+  },
+  "V012": {
+    "code": "V012",
+    "title": "统一收件箱",
+    "first": "四个平台的消息",
+    "last": "一个窗口接手",
+    "src": "/media/showcase/V012.mp4",
+    "poster": "/media/showcase/posters/12.jpg",
+    "steps": [
+      [0, "开场"],
+      [25, "翻译消息"],
+      [42, "切换渠道"],
+      [56, "历史记录"]
+    ],
+    "duration": 72
+  },
+  "V018": {
+    "code": "V018",
+    "title": "销售教练",
+    "first": "别家便宜一成",
+    "last": "这单怎么谈？",
+    "src": "/media/showcase/V018.mp4",
+    "poster": "/media/showcase/posters/18.jpg",
+    "steps": [
+      [0, "开场"],
+      [25, "核对规格"],
+      [43, "阶梯报价"],
+      [52, "模拟陪练"]
+    ],
+    "duration": 75
+  },
+  "V020": {
+    "code": "V020",
+    "title": "打印模板",
+    "first": "换了系统",
+    "last": "还能用旧报价单吗？",
+    "src": "/media/showcase/V020.mp4",
+    "poster": "/media/showcase/posters/20.jpg",
+    "steps": [
+      [0, "开场"],
+      [12, "导入样单"],
+      [39, "替换字段"],
+      [63, "导出预览"]
+    ],
+    "duration": 74
+  }
+}

@@ -1,0 +1,378 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/NotoSansSC-VF.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "DingTalkJinBuTi";
+      src: url("assets/fonts/DingTalk-JinBuTi.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "MontserratCustom";
+      src: url("assets/fonts/Montserrat-ExtraBold.ttf") format("truetype");
+      font-weight: 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    /* CRISP ICE-DAYLIGHT ARCHITECTURAL COMPASS FINALE (0% V1 Container Ship Reuse!) */
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #f4f8ff;
+      font-family: "Noto Sans SC", sans-serif;
+      color: #0b1528;
+    }
+    .s6-canvas-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(960px 540px at 50% 48%, rgba(37, 99, 235, 0.1) 0%, rgba(244, 248, 255, 0) 70%),
+        #f4f8ff;
+      pointer-events: none;
+    }
+    .s6-grid-pattern {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(30, 64, 175, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 64, 175, 0.055) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+
+    /* Slowly Rotating 9-Point Tactical Compass Watermark Ring */
+    #s6-compass-ring {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 820px;
+      height: 820px;
+      margin-left: -410px;
+      margin-top: -410px;
+      pointer-events: none;
+      opacity: 0.22;
+    }
+
+    /* Architectural Double Royal-Blue Bezel & Corner Brackets */
+    .s6-frame-outer {
+      position: absolute;
+      inset: 38px;
+      border: 2px solid #93c5fd;
+      border-radius: 30px;
+      pointer-events: none;
+    }
+    .s6-frame-inner {
+      position: absolute;
+      inset: 52px;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 22px;
+      pointer-events: none;
+    }
+    .s6-corner {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border-color: #1d4ed8;
+      border-style: solid;
+      pointer-events: none;
+    }
+    .s6-c-tl { left: 38px; top: 38px; border-width: 4px 0 0 4px; border-top-left-radius: 12px; }
+    .s6-c-tr { right: 38px; top: 38px; border-width: 4px 4px 0 0; border-top-right-radius: 12px; }
+    .s6-c-bl { left: 38px; bottom: 38px; border-width: 0 0 4px 4px; border-bottom-left-radius: 12px; }
+    .s6-c-br { right: 38px; bottom: 38px; border-width: 0 4px 4px 0; border-bottom-right-radius: 12px; }
+
+    /* Center Balanced Stack */
+    .s6-stage {
+      position: absolute;
+      left: 96px;
+      right: 96px;
+      top: 112px;
+      bottom: 104px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 12;
+    }
+
+    /* Top 3 Nine-Moves Exclusive Capability Seals */
+    .s6-seals-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+    }
+    .s6-seal {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 28px;
+      border-radius: 18px;
+      background: #ffffff;
+      border: 2px solid #3b82f6;
+      box-shadow: 0 18px 38px -16px rgba(37, 99, 235, 0.22);
+      font-size: 29px;
+      font-weight: 800;
+      color: #0b1528;
+      white-space: nowrap;
+    }
+    .s6-seal-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #059669;
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      font-weight: 900;
+      flex: none;
+    }
+
+    /* Center Elevated White Brand Pedestal + Hero Thesis */
+    .s6-center-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+    }
+    #s6-pedestal {
+      padding: 22px 48px;
+      border-radius: 30px;
+      background: #ffffff;
+      border: 2px solid #bfdbfe;
+      box-shadow: 0 28px 64px -20px rgba(15, 23, 42, 0.16);
+      display: inline-flex;
+      align-items: center;
+      gap: 26px;
+    }
+    .s6-mark-box {
+      width: 96px;
+      height: 96px;
+      border-radius: 24px;
+      background: linear-gradient(155deg, #eff6ff 0%, #dbeafe 100%);
+      border: 1.5px solid #93c5fd;
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+    .s6-wm-svg {
+      height: 94px;
+      width: auto;
+      display: block;
+    }
+
+    #s6-claim {
+      font-size: 62px;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      color: #0b1528;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    /* Bottom CTA Button + Site URL Pill (Generous Padding Prevents Any Click Overflow!) */
+    #s6-cta-wrap {
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+    }
+    #s6-cta-btn {
+      position: relative;
+      padding: 24px 82px 24px 44px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+      border: 2px solid #93c5fd;
+      box-shadow: 0 26px 60px -14px rgba(29, 78, 216, 0.65);
+      font-size: 35px;
+      font-weight: 900;
+      color: #ffffff;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    #s6-sheen {
+      position: absolute;
+      top: -20%;
+      bottom: -20%;
+      left: -140px;
+      width: 110px;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.62) 50%, transparent 100%);
+      pointer-events: none;
+    }
+    #s6-url-pill {
+      padding: 24px 34px;
+      border-radius: 24px;
+      background: #ffffff;
+      border: 2px solid #60a5fa;
+      box-shadow: 0 18px 40px -16px rgba(15, 23, 42, 0.14);
+      font-family: "MontserratCustom", sans-serif;
+      font-size: 33px;
+      font-weight: 800;
+      color: #1e3a8a;
+      white-space: nowrap;
+    }
+
+    #s6-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 64px;
+      height: 64px;
+      z-index: 40;
+      pointer-events: none;
+      filter: drop-shadow(0 12px 20px rgba(15, 23, 42, 0.35));
+    }
+  </style>
+
+  <div id="root" data-composition-id="s6-closing" data-width="1920" data-height="1080">
+    <div class="s6-canvas-bg" data-layout-ignore></div>
+    <div class="s6-grid-pattern" data-layout-ignore></div>
+
+    <svg id="s6-compass-ring" viewBox="0 0 820 820" fill="none" data-layout-ignore>
+      <circle cx="410" cy="410" r="380" stroke="#3B82F6" stroke-width="2" stroke-dasharray="10 10" />
+      <circle cx="410" cy="410" r="290" stroke="#60A5FA" stroke-width="1.5" />
+      <polygon points="410,46 644,132 768,346 726,592 534,752 286,752 94,592 52,346 176,132" stroke="#2563EB" stroke-width="2" />
+    </svg>
+
+    <div class="s6-frame-outer" data-layout-ignore></div>
+    <div class="s6-frame-inner" data-layout-ignore></div>
+    <div class="s6-corner s6-c-tl" data-layout-ignore></div>
+    <div class="s6-corner s6-c-tr" data-layout-ignore></div>
+    <div class="s6-corner s6-c-bl" data-layout-ignore></div>
+    <div class="s6-corner s6-c-br" data-layout-ignore></div>
+
+    <div class="s6-stage" data-hold>
+      <div class="s6-seals-row">
+        <div id="s6-seal-1" class="s6-seal">
+          <i class="s6-seal-dot" data-layout-ignore>✓</i>
+          <span>写信实时拆招喂话术</span>
+        </div>
+        <div id="s6-seal-2" class="s6-seal">
+          <i class="s6-seal-dot" data-layout-ignore>✓</i>
+          <span>90 天红黑榜逐句取证</span>
+        </div>
+        <div id="s6-seal-3" class="s6-seal">
+          <i class="s6-seal-dot" data-layout-ignore>✓</i>
+          <span>AI 陪练 + 双周达标闭环</span>
+        </div>
+      </div>
+
+      <div class="s6-center-group">
+        <div id="s6-pedestal" data-motion-blur="off">
+          <div class="s6-mark-box">
+            <svg viewBox="0 0 282 260" fill="none" width="68" height="62">
+              <defs>
+                <linearGradient id="s6-gs-1" x1="20" y1="118" x2="78" y2="220" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#A78BFA" />
+                  <stop offset="1" stop-color="#7C3AED" />
+                </linearGradient>
+                <linearGradient id="s6-gs-2" x1="72" y1="70" x2="132" y2="230" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#6366F1" />
+                  <stop offset="1" stop-color="#4338CA" />
+                </linearGradient>
+                <linearGradient id="s6-gs-3" x1="98" y1="18" x2="262" y2="224" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#1D4ED8" />
+                  <stop offset="0.52" stop-color="#2563EB" />
+                  <stop offset="1" stop-color="#0284C7" />
+                </linearGradient>
+              </defs>
+              <path d="M52.04 117.66C74.16 129.20 87.70 153.63 83.37 178.80C77.31 213.92 41.92 222.87 11.55 217.20C34.99 188.97 57.17 156.36 52.04 117.66Z" fill="url(#s6-gs-1)" />
+              <path d="M71.62 69.58C114.16 81.21 151.79 121.23 142.83 167.86C134.95 208.91 93.15 229.82 55.03 233.85C107.02 193.13 99.13 122.18 71.62 69.58Z" fill="url(#s6-gs-2)" />
+              <path d="M99.52 13.64C141.73 25.92 182.33 47.06 213.68 78.15C241.61 105.86 279.26 147.61 268.67 187.45C253.51 244.54 146.82 240.98 95.29 245.82C137.60 222.12 158.20 182.26 149.89 133.45C142.58 90.44 126.70 47.99 99.52 13.64Z" fill="url(#s6-gs-3)" />
+            </svg>
+          </div>
+
+          <svg class="s6-wm-svg" viewBox="300 26 560 206" fill="none" role="img" aria-label="SailAI">
+            <defs>
+              <linearGradient id="s6-wm-crm" gradientUnits="userSpaceOnUse" x1="664" y1="196" x2="850" y2="70">
+                <stop offset="0" stop-color="#6366F1" />
+                <stop offset="0.5" stop-color="#2563EB" />
+                <stop offset="1" stop-color="#0284C7" />
+              </linearGradient>
+              <radialGradient id="s6-wm-star" cx="38%" cy="32%" r="73%">
+                <stop offset="0" stop-color="#DDD6FE" />
+                <stop offset="0.45" stop-color="#8B5CF6" />
+                <stop offset="1" stop-color="#4F46E5" />
+              </radialGradient>
+            </defs>
+            <g fill="#0B1528">
+              <path d="M360.91 207.43Q343.98 207.43 331.50 202.51Q319.03 197.59 311.96 188.28Q304.88 178.97 304.09 165.89L304.00 164.13H334.55L334.74 165.28Q335.65 170.20 339.27 173.79Q342.90 177.40 348.62 179.39Q354.35 181.38 361.52 181.38Q368.93 181.38 374.26 179.39Q379.59 177.40 382.51 173.80Q385.44 170.20 385.44 165.46V165.37Q385.44 158.93 380.17 155.31Q374.91 151.68 362.41 149.04L348.07 146.10Q334.49 143.31 325.27 137.94Q316.05 132.58 311.38 124.59Q306.72 116.61 306.72 106.04V105.93Q306.75 92.83 313.70 83.12Q320.64 73.41 332.83 68.03Q345.02 62.65 360.67 62.65Q377.47 62.65 389.40 67.76Q401.34 72.88 407.91 82.19Q414.48 91.50 415.11 103.96L415.20 105.95H384.65L384.52 104.73Q383.92 99.70 380.80 96.15Q377.69 92.59 372.58 90.65Q367.47 88.70 360.82 88.70Q354.05 88.70 349.22 90.65Q344.38 92.59 341.83 96.00Q339.28 99.41 339.28 103.84V103.95Q339.28 107.97 341.61 110.91Q343.92 113.87 348.78 115.99Q353.65 118.10 361.27 119.70L375.62 122.64Q390.23 125.64 399.59 130.82Q408.96 135.99 413.47 143.83Q417.99 151.65 417.99 162.67V162.77Q417.99 176.44 411.18 186.48Q404.38 196.52 391.59 201.98Q378.82 207.43 360.91 207.43Z" />
+              <path d="M457.15 206.57Q446.78 206.57 438.90 202.50Q431.04 198.43 426.62 191.28Q422.21 184.15 422.21 174.97V174.83Q422.21 165.10 427.03 158.22Q431.85 151.33 441.10 147.34Q450.34 143.34 463.66 142.46L504.39 139.84V158.73L468.59 161.16Q461.01 161.62 457.16 164.71Q453.31 167.79 453.31 172.90V173.03Q453.31 178.31 457.30 181.23Q461.30 184.17 467.95 184.17Q473.69 184.17 478.14 181.99Q482.60 179.80 485.17 175.98Q487.75 172.15 487.75 167.36V135.02Q487.75 128.79 483.85 125.19Q479.94 121.61 472.42 121.61Q465.19 121.61 460.98 124.59Q456.76 127.57 455.85 132.17L455.66 133.15H427.02L427.12 131.88Q427.93 121.85 433.63 114.22Q439.35 106.59 449.55 102.28Q459.75 97.97 473.91 97.97Q487.71 97.97 497.89 102.37Q508.08 106.78 513.71 114.72Q519.34 122.66 519.34 133.27V205.00H487.75V189.97H487.11Q484.20 195.13 479.77 198.87Q475.33 202.62 469.63 204.59Q463.93 206.57 457.15 206.57Z" transform="translate(15)" />
+              <path d="M530.54 104.96L562.13 98.48V205.00H530.54Z" transform="translate(25)" />
+              <path d="M574.00 63.42L605.59 56.95V205.00H574.00Z" transform="translate(39)" />
+            </g>
+            <path
+              d="M546.33 37.93C547.34 53.06 557.20 63.41 571.60 64.47C557.20 65.53 547.34 75.88 546.33 91.01C545.33 75.88 535.47 65.53 521.06 64.47C535.47 63.41 545.33 53.06 546.33 37.93Z"
+              fill="url(#s6-wm-star)"
+              transform="translate(25)"
+            />
+            <g fill="url(#s6-wm-crm)">
+              <path transform="translate(48)" d="M617.80 205.00 664.91 65.08H694.59V94.19H684.34L652.12 205.00ZM644.50 173.09 651.93 149.12H717.38L724.81 173.09ZM717.15 205.00 684.97 94.19V65.08H704.40L751.48 205.00ZM766.99 65.08H799.66V205.00H766.99Z" fill-rule="nonzero" />
+            </g>
+          </svg>
+        </div>
+
+        <div id="s6-claim" data-var-text="finale-claim">工具只记录过去，体系替你复制销冠</div>
+      </div>
+
+      <div id="s6-cta-wrap">
+        <div id="s6-cta-btn">
+          <span data-var-text="cta-label">带真实谈单记录，预约九招诊断演示 →</span>
+          <div id="s6-sheen" data-layout-ignore></div>
+        </div>
+        <div id="s6-url-pill" data-var-text="site-url">sailcrm.cn</div>
+      </div>
+    </div>
+
+    <svg id="s6-cursor" viewBox="0 0 48 48" fill="none" data-layout-ignore>
+      <path d="M9 5L38 22.5L23.5 26.2L17.2 41L9 5Z" fill="#0F172A" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" />
+    </svg>
+  </div>
+
+  <script>
+    gsap.set(["#s6-seal-1", "#s6-seal-2", "#s6-seal-3"], { autoAlpha: 0, y: -18, scale: 0.94 });
+    gsap.set("#s6-pedestal", { autoAlpha: 0, scale: 0.88, y: 18 });
+    gsap.set("#s6-claim", { autoAlpha: 0, y: 22 });
+    gsap.set("#s6-cta-wrap", { autoAlpha: 0, y: 22 });
+    gsap.set("#s6-sheen", { x: 0, skewX: -22 });
+    gsap.set("#s6-cursor", { autoAlpha: 0, x: 1320, y: 980 });
+
+    const tl = gsap.timeline({ paused: true });
+
+    // Subtle 3 deg/s continuous background compass rotation while text lands dead still
+    tl.fromTo("#s6-compass-ring", { rotation: 0 }, { rotation: 16.5, duration: 5.5, ease: "none" }, 0);
+
+    tl.fromTo(
+      ["#s6-seal-1", "#s6-seal-2", "#s6-seal-3"],
+      { autoAlpha: 0, y: -18, scale: 0.94 },
+      { autoAlpha: 1, y: 0, scale: 1, duration: 0.32, stagger: 0.08, ease: "back.out(1.5)", immediateRender: false },
+      0.16,
+    );
+    tl.fromTo("#s6-pedestal", { autoAlpha: 0, scale: 0.88, y: 18 }, { autoAlpha: 1, scale: 1, y: 0, duration: 0.38, ease: "back.out(1.45)", immediateRender: false }, 0.48);
+    tl.fromTo("#s6-claim", { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.36, ease: "expo.out", immediateRender: false }, 0.72);
+    tl.fromTo("#s6-cta-wrap", { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.36, ease: "back.out(1.5)", immediateRender: false }, 0.98);
+
+    // Hero Cursor glides onto right pad of CTA button (clear of Chinese glyphs!), clicks @ 3.04s (global 50.34s), exits for 2.1s+ clean hold!
+    tl.fromTo("#s6-cursor", { autoAlpha: 0, x: 1320, y: 980 }, { autoAlpha: 1, x: 1126, y: 904, duration: 0.48, ease: "power3.out", immediateRender: false }, 2.48);
+    tl.fromTo("#s6-cta-btn", { scale: 1 }, { scale: 0.968, duration: 0.08, ease: "power2.in", immediateRender: false }, 3.04);
+    tl.fromTo("#s6-cursor", { scale: 1 }, { scale: 0.88, duration: 0.08, ease: "power2.in", immediateRender: false }, 3.04);
+    tl.fromTo("#s6-cta-btn", { scale: 0.968 }, { scale: 1.018, duration: 0.16, ease: "back.out(2)", immediateRender: false }, 3.12);
+    tl.fromTo("#s6-cursor", { scale: 0.88 }, { scale: 1, duration: 0.16, ease: "back.out(2)", immediateRender: false }, 3.12);
+    tl.fromTo("#s6-sheen", { x: 0 }, { x: 880, duration: 0.58, ease: "power2.inOut", immediateRender: false }, 3.1);
+    tl.fromTo("#s6-cta-btn", { scale: 1.018 }, { scale: 1, duration: 0.2, ease: "power2.out", immediateRender: false }, 3.3);
+    tl.fromTo("#s6-cursor", { autoAlpha: 1, x: 1126, y: 904 }, { autoAlpha: 0, x: 1172, y: 956, duration: 0.3, ease: "power2.in", immediateRender: false }, 3.44);
+
+    window.__timelines["s6-closing"] = tl;
+  </script>
+</template>

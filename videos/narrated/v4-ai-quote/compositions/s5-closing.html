@@ -1,0 +1,362 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/NotoSansSC-VF.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "DingTalk JinBuTi";
+      src: url("assets/fonts/DingTalk-JinBuTi.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #090910;
+      font-family: "Outfit", "Noto Sans SC", sans-serif;
+      color: #f8fafc;
+    }
+    .s5-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(960px 520px at 50% 48%, rgba(124, 58, 237, 0.22) 0%, rgba(9, 9, 16, 0) 70%),
+        #090910;
+    }
+    #s5-reticle-rig {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(124, 58, 237, 0.08) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(124, 58, 237, 0.08) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+    .s5-reticle-svg {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      pointer-events: none;
+    }
+    .s5-corner {
+      position: absolute;
+      width: 68px;
+      height: 68px;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .s5-c-tl { left: 104px; top: 82px; border-top: 4px solid #22d3ee; border-left: 4px solid #7c3aed; }
+    .s5-c-tr { right: 104px; top: 82px; border-top: 4px solid #22d3ee; border-right: 4px solid #7c3aed; }
+    .s5-c-bl { left: 104px; bottom: 82px; border-bottom: 4px solid #7c3aed; border-left: 4px solid #22d3ee; }
+    .s5-c-br { right: 104px; bottom: 82px; border-bottom: 4px solid #7c3aed; border-right: 4px solid #22d3ee; }
+
+    .s5-flap-stage {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 124px;
+      height: 96px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      z-index: 15;
+    }
+    .s5-flap-card {
+      height: 88px;
+      padding: 0 28px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      transform-origin: 50% 50%;
+    }
+    #s5-flap-old {
+      background: #1f1019;
+      border: 2px solid #dc2626;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.72);
+    }
+    .s5-old-txt {
+      position: relative;
+      font-family: "DingTalk JinBuTi", "Noto Sans SC", sans-serif;
+      font-size: 33px;
+      color: #fca5a5;
+      white-space: nowrap;
+    }
+    #s5-old-strike {
+      position: absolute;
+      left: -6px;
+      right: -6px;
+      top: 52%;
+      height: 4.5px;
+      background: #ef4444;
+      border-radius: 2px;
+      transform-origin: left center;
+    }
+    #s5-flap-arrow {
+      font-family: "Outfit", sans-serif;
+      font-size: 38px;
+      font-weight: 900;
+      color: #67e8f9;
+      white-space: nowrap;
+    }
+    #s5-flap-new {
+      background: #101b2d;
+      border: 2px solid #22d3ee;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.75), 0 0 36px rgba(34, 211, 238, 0.34);
+    }
+    .s5-new-num {
+      font-family: "DingTalk JinBuTi", "Outfit", sans-serif;
+      font-size: 42px;
+      color: #67e8f9;
+      white-space: nowrap;
+    }
+    .s5-new-lbl {
+      font-size: 32px;
+      font-weight: 800;
+      color: #f8fafc;
+      white-space: nowrap;
+    }
+
+    #s5-brand-lockup {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 274px;
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 15;
+    }
+    #s5-wordmark-svg {
+      height: 154px;
+      width: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    #s5-headline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 486px;
+      text-align: center;
+      font-size: 52px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: #f8fafc;
+      white-space: nowrap;
+      z-index: 15;
+    }
+    #s5-headline span {
+      color: #67e8f9;
+    }
+
+    .s5-cta-row {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 616px;
+      display: flex;
+      justify-content: center;
+      z-index: 16;
+    }
+    #s5-cta-btn {
+      position: relative;
+      width: 610px;
+      height: 98px;
+      border-radius: 18px;
+      background: #6d28d9;
+      border: 2.5px solid #22d3ee;
+      box-shadow: 0 24px 60px rgba(109, 40, 217, 0.58), 0 0 36px rgba(34, 211, 238, 0.30);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .s5-cta-text {
+      font-size: 36px;
+      font-weight: 900;
+      color: #ffffff;
+      white-space: nowrap;
+      position: relative;
+      z-index: 2;
+    }
+    #s5-cta-sheen {
+      position: absolute;
+      top: -20px;
+      bottom: -20px;
+      left: 0;
+      width: 140px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.42) 50%, rgba(255, 255, 255, 0) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    #s5-url-row {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 758px;
+      display: flex;
+      justify-content: center;
+      z-index: 15;
+    }
+    .s5-url-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 32px;
+      border-radius: 999px;
+      background: #12121f;
+      border: 1.5px solid #2e2b4a;
+    }
+    .s5-url-domain {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 32px;
+      font-weight: 800;
+      color: #67e8f9;
+      white-space: nowrap;
+    }
+    .s5-url-tag {
+      font-size: 28px;
+      font-weight: 600;
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+    #s5-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 52px;
+      height: 52px;
+      pointer-events: none;
+      z-index: 30;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s5-closing" data-start="0" data-duration="9.60" data-width="1920" data-height="1080">
+    <div class="s5-bg" data-layout-ignore></div>
+
+    <div id="s5-reticle-rig" data-layout-ignore>
+      <svg class="s5-reticle-svg" viewBox="0 0 1920 1080" fill="none">
+        <g stroke="#4C1D95" stroke-width="1.5" opacity="0.72">
+          <path d="M480 252v16M472 260h16M1440 252v16M1432 260h16M480 812v16M472 820h16M1440 812v16M1432 820h16" />
+        </g>
+      </svg>
+      <div class="s5-corner s5-c-tl"></div>
+      <div class="s5-corner s5-c-tr"></div>
+      <div class="s5-corner s5-c-bl"></div>
+      <div class="s5-corner s5-c-br"></div>
+    </div>
+
+    <div class="s5-flap-stage">
+      <div id="s5-flap-old" class="s5-flap-card">
+        <div class="s5-old-txt">
+          40:00 手工敲表肉眼对单
+          <div id="s5-old-strike" data-layout-ignore></div>
+        </div>
+      </div>
+      <span id="s5-flap-arrow" data-layout-ignore>→</span>
+      <div id="s5-flap-new" class="s5-flap-card">
+        <span class="s5-new-num">00:58</span>
+        <span class="s5-new-lbl">制单 + 审单全闭环</span>
+      </div>
+    </div>
+
+    <div id="s5-brand-lockup" data-layout-ignore>
+      <svg id="s5-wordmark-svg" xmlns="http://www.w3.org/2000/svg" viewBox="38 18 876 222" fill="none" role="img" aria-label="SailAI">
+        <defs>
+          <linearGradient id="s5-bw-crm" gradientUnits="userSpaceOnUse" x1="714" y1="196" x2="860" y2="76">
+            <stop offset="0" stop-color="#A855F7" />
+            <stop offset="0.5" stop-color="#6366F1" />
+            <stop offset="1" stop-color="#22D3EE" />
+          </linearGradient>
+          <radialGradient id="s5-bw-star" cx="38%" cy="32%" r="73%">
+            <stop offset="0" stop-color="#EDE9FE" />
+            <stop offset="0.45" stop-color="#A78BFA" />
+            <stop offset="1" stop-color="#22D3EE" />
+          </radialGradient>
+        </defs>
+        <g transform="translate(36 16) scale(.88)">
+          <path d="M52.04 117.66C74.16 129.20 87.70 153.63 83.37 178.80C77.31 213.92 41.92 222.87 11.55 217.20C34.99 188.97 57.17 156.36 52.04 117.66Z" fill="#9582F6" />
+          <path d="M71.62 69.58C114.16 81.21 151.79 121.23 142.83 167.86C134.95 208.91 93.15 229.82 55.03 233.85C107.02 193.13 99.13 122.18 71.62 69.58Z" fill="#575CD1" />
+          <path d="M99.52 13.64C141.73 25.92 182.33 47.06 213.68 78.15C241.61 105.86 279.26 147.61 268.67 187.45C253.51 244.54 146.82 240.98 95.29 245.82C137.60 222.12 158.20 182.26 149.89 133.45C142.58 90.44 126.70 47.99 99.52 13.64Z" fill="#276AED" />
+        </g>
+        <g transform="translate(50 14)">
+          <g fill="#FFFFFF">
+            <path d="M360.91 207.43Q343.98 207.43 331.50 202.51Q319.03 197.59 311.96 188.28Q304.88 178.97 304.09 165.89L304.00 164.13H334.55L334.74 165.28Q335.65 170.20 339.27 173.79Q342.90 177.40 348.62 179.39Q354.35 181.38 361.52 181.38Q368.93 181.38 374.26 179.39Q379.59 177.40 382.51 173.80Q385.44 170.20 385.44 165.46V165.37Q385.44 158.93 380.17 155.31Q374.91 151.68 362.41 149.04L348.07 146.10Q334.49 143.31 325.27 137.94Q316.05 132.58 311.38 124.59Q306.72 116.61 306.72 106.04V105.93Q306.75 92.83 313.70 83.12Q320.64 73.41 332.83 68.03Q345.02 62.65 360.67 62.65Q377.47 62.65 389.40 67.76Q401.34 72.88 407.91 82.19Q414.48 91.50 415.11 103.96L415.20 105.95H384.65L384.52 104.73Q383.92 99.70 380.80 96.15Q377.69 92.59 372.58 90.65Q367.47 88.70 360.82 88.70Q354.05 88.70 349.22 90.65Q344.38 92.59 341.83 96.00Q339.28 99.41 339.28 103.84V103.95Q339.28 107.97 341.61 110.91Q343.92 113.87 348.78 115.99Q353.65 118.10 361.27 119.70L375.62 122.64Q390.23 125.64 399.59 130.82Q408.96 135.99 413.47 143.83Q417.99 151.65 417.99 162.67V162.77Q417.99 176.44 411.18 186.48Q404.38 196.52 391.59 201.98Q378.82 207.43 360.91 207.43Z" />
+            <path d="M457.15 206.57Q446.78 206.57 438.90 202.50Q431.04 198.43 426.62 191.28Q422.21 184.15 422.21 174.97V174.83Q422.21 165.10 427.03 158.22Q431.85 151.33 441.10 147.34Q450.34 143.34 463.66 142.46L504.39 139.84V158.73L468.59 161.16Q461.01 161.62 457.16 164.71Q453.31 167.79 453.31 172.90V173.03Q453.31 178.31 457.30 181.23Q461.30 184.17 467.95 184.17Q473.69 184.17 478.14 181.99Q482.60 179.80 485.17 175.98Q487.75 172.15 487.75 167.36V135.02Q487.75 128.79 483.85 125.19Q479.94 121.61 472.42 121.61Q465.19 121.61 460.98 124.59Q456.76 127.57 455.85 132.17L455.66 133.15H427.02L427.12 131.88Q427.93 121.85 433.63 114.22Q439.35 106.59 449.55 102.28Q459.75 97.97 473.91 97.97Q487.71 97.97 497.89 102.37Q508.08 106.78 513.71 114.72Q519.34 122.66 519.34 133.27V205.00H487.75V189.97H487.11Q484.20 195.13 479.77 198.87Q475.33 202.62 469.63 204.59Q463.93 206.57 457.15 206.57Z" transform="translate(15)" />
+            <path d="M530.54 104.96L562.13 98.48V205.00H530.54Z" transform="translate(25)" />
+            <path d="M574.00 63.42L605.59 56.95V205.00H574.00Z" transform="translate(39)" />
+          </g>
+          <path d="M546.33 37.93C547.34 53.06 557.20 63.41 571.60 64.47C557.20 65.53 547.34 75.88 546.33 91.01C545.33 75.88 535.47 65.53 521.06 64.47C535.47 63.41 545.33 53.06 546.33 37.93Z" fill="url(#s5-bw-star)" transform="translate(25)" />
+          <g fill="url(#s5-bw-crm)">
+            <path transform="translate(48)" d="M617.80 205.00 664.91 65.08H694.59V94.19H684.34L652.12 205.00ZM644.50 173.09 651.93 149.12H717.38L724.81 173.09ZM717.15 205.00 684.97 94.19V65.08H704.40L751.48 205.00ZM766.99 65.08H799.66V205.00H766.99Z" fill-rule="nonzero" />
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <h1 id="s5-headline">把录单与审单交给 AI，<span>把精力留给成交</span></h1>
+
+    <div class="s5-cta-row">
+      <div id="s5-cta-btn">
+        <div id="s5-cta-sheen" data-layout-ignore></div>
+        <span class="s5-cta-text" data-var-text="cta-label">带老报价样单现场实测 →</span>
+      </div>
+    </div>
+
+    <div id="s5-url-row">
+      <div class="s5-url-pill">
+        <span class="s5-url-domain" data-var-text="site-url">sailcrm.cn</span>
+        <span class="s5-url-tag">39 类外贸单据 AI 原生免录单引擎</span>
+      </div>
+    </div>
+
+    <svg id="s5-cursor" viewBox="0 0 48 48" fill="none" data-layout-ignore>
+      <path d="M10 6L38 22L24 26L20 40L10 6Z" fill="#FFFFFF" stroke="#090910" stroke-width="3" stroke-linejoin="round" />
+    </svg>
+  </div>
+
+  <script>
+    gsap.set("#s5-reticle-rig", { transformOrigin: "960px 540px", scale: 1.055 });
+    gsap.set("#s5-old-strike", { scaleX: 0 });
+    gsap.set("#s5-flap-arrow", { autoAlpha: 0, x: -12 });
+    gsap.set("#s5-flap-new", { autoAlpha: 0, scaleY: 0 });
+    gsap.set("#s5-cta-sheen", { x: -220, skewX: -22, autoAlpha: 0 });
+    gsap.set("#s5-cursor", { autoAlpha: 0, x: 1480, y: 860 });
+
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s5-reticle-rig", { scale: 1.055 }, { scale: 1, duration: 9.4, ease: "power2.out" }, 0);
+    tl.fromTo("#s5-flap-old", { autoAlpha: 0, y: -16 }, { autoAlpha: 1, y: 0, duration: 0.28, ease: "power4.out" }, 0.02);
+    tl.fromTo("#s5-brand-lockup", { autoAlpha: 0, scale: 0.92 }, { autoAlpha: 1, scale: 1, duration: 0.40, ease: "power4.out" }, 0.08);
+    tl.fromTo("#s5-headline", { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.38, ease: "power4.out" }, 0.16);
+    tl.fromTo("#s5-cta-btn", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.38, ease: "power4.out" }, 0.24);
+    tl.fromTo("#s5-url-row", { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.36, ease: "power4.out" }, 0.32);
+
+    /* Mechanical split-flap 40:00 -> 00:58 reversal synced with "压缩到五十八秒零差错" (local 2.18s - 2.38s) */
+    tl.fromTo("#s5-old-strike", { scaleX: 0 }, { scaleX: 1, duration: 0.24, ease: "power3.out", immediateRender: false }, 2.18);
+    tl.fromTo("#s5-flap-arrow", { autoAlpha: 0, x: -12 }, { autoAlpha: 1, x: 0, duration: 0.22, ease: "power3.out", immediateRender: false }, 2.32);
+    tl.fromTo("#s5-flap-new", { scaleY: 0, autoAlpha: 0 }, { scaleY: 1, autoAlpha: 1, duration: 0.24, ease: "back.out(1.8)", immediateRender: false }, 2.38);
+
+    /* Cursor glides in and clicks CTA right as "现场实测 SailAI" lands (local 8.12s), leaving 1.5s clean tail hold */
+    tl.fromTo("#s5-cursor", { autoAlpha: 0, x: 1460, y: 850 }, { autoAlpha: 1, x: 1228, y: 676, duration: 0.58, ease: "power3.out", immediateRender: false }, 7.48);
+    tl.fromTo("#s5-cta-btn", { scale: 1 }, { scale: 0.96, duration: 0.09, ease: "power2.in", immediateRender: false }, 8.12);
+    tl.to("#s5-cta-btn", { scale: 1.02, backgroundColor: "#7C3AED", borderColor: "#67E8F9", duration: 0.24, ease: "back.out(2)" }, 8.21);
+    tl.fromTo("#s5-cta-sheen", { x: -180, autoAlpha: 1 }, { x: 680, autoAlpha: 1, duration: 0.70, ease: "power2.inOut", immediateRender: false }, 8.18);
+    tl.to("#s5-cta-sheen", { autoAlpha: 0, duration: 0.16 }, 8.88);
+
+    window.__timelines["s5-closing"] = tl;
+  </script>
+</template>

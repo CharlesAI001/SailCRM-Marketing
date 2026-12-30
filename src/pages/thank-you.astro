@@ -1,0 +1,162 @@
+---
+import '../styles/pages-legal-contact.css';
+import Site from '../layouts/Site.astro';
+import Icon from '../components/marketing/Icon.astro';
+import { site } from '../data/site';
+import { promoVideos } from '../data/videos';
+
+const advisorWechat = site.wechatId || 'sailcrm';
+const flagship = promoVideos.flagship;
+---
+
+<Site title="预约已登记｜SailAI" description="SailAI 实机演示与体验预约结果。" robots="noindex,nofollow">
+  <section class="ty-wrap">
+    <div class="container">
+      <div class="ty-card">
+        <span class="ty-badge vs-num">✓ 预约已登记 · 工作日 15 分钟内响应</span>
+        <h1>已收到您的预约，顾问马上联系您。</h1>
+        <p>
+          我们将按您留下的联系方式安排 1 对 1 演示并准备 7 天免费独立试用账号。如果您想现在就发报价表测试或拿报价单，可直接加顾问微信：
+        </p>
+
+        <div class="ty-wx-bar">
+          <span>方案顾问微信号：<code class="vs-num">{advisorWechat}</code></span>
+          <button
+            type="button"
+            class="button button-primary ty-btn-sm"
+            data-open-consult="感谢页立即连接顾问微信"
+          >
+            <Icon name="wechat" size={15} />
+            扫码 / 复制微信直连
+          </button>
+        </div>
+
+        <div class="ty-actions">
+          <button
+            type="button"
+            class="button button-outline"
+            data-open-video={flagship.bgmSrc}
+            data-video-vo={flagship.voSrc}
+            data-video-vo-label={flagship.voLabel}
+            data-video-bgm-label={flagship.bgmLabel}
+            data-video-badge={flagship.badge}
+            data-video-title={flagship.title}
+            data-video-hint={flagship.hint}
+            data-video-poster={flagship.poster}
+          >
+            <Icon name="play" size={13} />
+            先看 71 秒品牌全景片
+          </button>
+          <a href="/product/customers/" class="button button-outline">
+            浏览五大业务模块 →
+          </a>
+          <a href="/" class="ty-back">返回首页</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Site>
+
+<style>
+  .ty-wrap {
+    padding: 140px 0 110px;
+    background: var(--bg-gallery);
+    min-height: calc(100vh - 180px);
+    display: flex;
+    align-items: center;
+  }
+
+  .ty-card {
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 40px 42px;
+    border-radius: 18px;
+    background: #ffffff;
+    border: 1px solid rgba(11, 15, 25, 0.1);
+    box-shadow: 0 28px 64px -26px rgba(11, 15, 25, 0.14);
+    text-align: center;
+  }
+
+  .ty-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 6px;
+    background: #ecfdf5;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    color: #047857;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .ty-card h1 {
+    margin: 0 0 12px;
+    font-size: clamp(26px, 3vw, 34px);
+    font-weight: 700;
+    color: #070b14;
+  }
+
+  .ty-card p {
+    margin: 0 auto 24px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #475569;
+    max-width: 500px;
+  }
+
+  .ty-wx-bar {
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: #f4f6fa;
+    border: 1px solid rgba(11, 15, 25, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+    font-size: 14px;
+    color: #1e293b;
+  }
+
+  .ty-wx-bar code {
+    font-family: var(--font-mono);
+    font-weight: 800;
+    color: #2563eb;
+    font-size: 15px;
+  }
+
+  .ty-btn-sm {
+    min-height: 40px;
+    padding: 0 16px;
+    font-size: 13px;
+    gap: 7px;
+  }
+
+  .ty-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .ty-actions :global(.button) {
+    min-height: 42px;
+    padding: 0 16px;
+    font-size: 13.5px;
+    gap: 7px;
+  }
+
+  .ty-back {
+    font-size: 13.5px;
+    font-weight: 650;
+    color: #64748b;
+    padding: 0 8px;
+  }
+
+  .ty-back:hover {
+    color: #2563eb;
+  }
+</style>

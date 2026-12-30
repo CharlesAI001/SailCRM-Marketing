@@ -1,0 +1,5 @@
+[0:v]format=rgb24,lut3d=paper.cube,format=yuv420p[ui];
+movie=../../public/media/hero-dawn-voyage.mp4,fps=30,scale=1920:1080,tpad=stop_mode=clone:stop_duration=2[sea];
+movie=outro.png[title];
+[sea][title]overlay,format=yuva420p,fade=t=in:st=0:d=0.38:alpha=1,setpts=PTS+66.35/TB[closing];
+[ui][closing]overlay=eof_action=pass[out]

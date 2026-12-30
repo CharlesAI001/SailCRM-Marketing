@@ -1,0 +1,105 @@
+/* A single blue-white wash stays visible wherever the artwork fades out. */
+#main:has([data-seascape]) {
+  --seascape-wash: linear-gradient(90deg, #edf5ff, #f8fbff 45%, #eef6ff);
+  background: var(--seascape-wash);
+}
+
+#main [data-seascape],
+#main:has([data-seascape]) :is(.sdf-bleed, .of-finale-bleed) {
+  background: transparent;
+  border-block-color: transparent;
+}
+
+#main [data-seascape] {
+  position: relative;
+  isolation: isolate;
+}
+
+[data-seascape]::before,
+.art-playbook[data-seascape]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(
+    transparent, #0002 5%, #000d 17%, black 24%,
+    black 74%, #000d 82%, #0002 95%, transparent
+  );
+  mask-image: linear-gradient(
+    transparent, #0002 5%, #000d 17%, black 24%,
+    black 74%, #000d 82%, #0002 95%, transparent
+  );
+}
+
+[data-seascape='harbor']::before {
+  background:
+    linear-gradient(90deg, #ffffff70, #ffffffdb 19%, #ffffffdb 42%, #ffffff66 93%),
+    #f4f9ff url('/images/films-harbor.webp') center / 100% 100% no-repeat;
+}
+[data-seascape='dawn']::before,
+.art-playbook[data-seascape]::after {
+  background:
+    linear-gradient(#ffffff52, #ffffff70 30%, #f6faffdf 40%, #ffffff80 49%, #ffffff85 66%, #f7fbff),
+    #fff url('/images/quote-dawn.webp') center / 100% 100% no-repeat;
+}
+[data-seascape='routes']::before {
+  background:
+    linear-gradient(#f7fbff70, #f7fbff70),
+    #f5f8fc url('/images/trade-routes.webp') center / 100% 100% no-repeat;
+}
+
+/* Keep the horizon and map proportional as filters change the list length. */
+:is(.vd-clips-sec, .vd-pano-sec, .bl-list-section)[data-seascape]::before {
+  max-height: min(65vw, 1200px);
+}
+/* Keep long articles quiet between the map at the top and the sea near the footer. */
+.art-playbook[data-seascape]::before,
+.art-playbook[data-seascape]::after {
+  height: min(50%, 55vw, 1000px);
+  opacity: 0.74;
+}
+.art-playbook[data-seascape]::after {
+  top: auto;
+}
+:is(.vd-hero, .bl-hero, .art-hero, .sceneHero)[data-seascape]::before {
+  -webkit-mask-image: linear-gradient(black 55%, transparent);
+  mask-image: linear-gradient(black 55%, transparent);
+}
+:is(.vd-hero, .bl-hero)[data-seascape]::before {
+  background-size: 100% 100%, cover;
+  background-position: center, center 48%;
+}
+#main:has([data-seascape]) :is(.of-finale-backdrop, .sdf-backdrop) {
+  -webkit-mask-image: linear-gradient(transparent, #0002 48px, #000d 165px, black 225px);
+  mask-image: linear-gradient(transparent, #0002 48px, #000d 165px, black 225px);
+}
+
+@media (max-width: 900px) {
+  .art-playbook[data-seascape]::before,
+  .art-playbook[data-seascape]::after {
+    height: min(50%, 680px);
+  }
+  [data-seascape='dawn']::before,
+  .art-playbook[data-seascape]::after {
+    background-size: 100% 100%, cover;
+    background-position: center, 84% center;
+  }
+  [data-seascape='routes']::before {
+    background:
+      linear-gradient(#f7fbff88 80px, #eff6fd 420px),
+      #eff6fd url('/images/trade-routes.webp') right top / auto 420px no-repeat;
+    -webkit-mask-image: linear-gradient(transparent, black 125px, black calc(100% - 160px), transparent);
+    mask-image: linear-gradient(transparent, black 125px, black calc(100% - 160px), transparent);
+  }
+  [data-seascape='harbor']::before {
+    background-image:
+      linear-gradient(#ffffff55, #ffffffcc 38%, #ffffff88 66%),
+      url('/images/films-harbor.webp');
+    background-size: 100% 100%, cover;
+    background-position: center, 96% center;
+  }
+  :is(.vd-clips-sec, .vd-pano-sec, .bl-list-section)[data-seascape]::before {
+    max-height: 720px;
+  }
+}

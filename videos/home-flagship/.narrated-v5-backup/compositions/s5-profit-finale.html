@@ -1,0 +1,542 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/NotoSansSC-VF.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #061024;
+      font-family: "Outfit", "Noto Sans SC", sans-serif;
+      color: #f8fafc;
+    }
+
+    /* ================= PHASE 5A: Physical Cost Lock vs Boss True Net Profit (0.00 - 7.45s) ================= */
+    #s5-profit-world {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+    }
+    #s5-bg {
+      position: absolute;
+      inset: -40px;
+      width: 2000px;
+      height: 1160px;
+      object-fit: cover;
+      opacity: 0.74;
+      pointer-events: none;
+    }
+    .s5-vignette {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(920px 560px at 70% 56%, rgba(16, 185, 129, 0.2) 0%, transparent 66%),
+        radial-gradient(980px 640px at 50% 50%, rgba(6, 16, 36, 0.36) 0%, rgba(6, 16, 36, 0.88) 100%);
+      pointer-events: none;
+    }
+
+    .s5-topbar {
+      position: absolute;
+      left: 120px;
+      right: 120px;
+      top: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 15;
+    }
+    .s5-pill {
+      padding: 10px 26px;
+      border-radius: 999px;
+      background: rgba(6, 78, 59, 0.85);
+      border: 1.5px solid #34d399;
+      color: #d1fae5;
+      font-size: 30px;
+      font-weight: 800;
+    }
+    .s5-title {
+      font-size: 45px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+    .s5-title span {
+      color: #34d399;
+    }
+
+    .s5-grid {
+      position: absolute;
+      left: 120px;
+      right: 120px;
+      top: 150px;
+      bottom: 76px;
+      display: grid;
+      grid-template-columns: 0.94fr 1.06fr;
+      gap: 36px;
+      z-index: 14;
+    }
+
+    .s5-card {
+      border-radius: 32px;
+      padding: 38px 42px;
+      background: linear-gradient(155deg, rgba(15, 34, 68, 0.95) 0%, rgba(8, 20, 42, 0.98) 100%);
+      border: 2px solid rgba(147, 197, 253, 0.35);
+      box-shadow: 0 44px 96px -22px rgba(2, 6, 23, 0.92);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    #s5-boss-card {
+      border-color: #34d399;
+    }
+    .s5-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 22px;
+      border-bottom: 1.5px solid rgba(148, 163, 184, 0.2);
+    }
+    .s5-user {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .s5-av {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid #93c5fd;
+    }
+    .s5-av-boss {
+      border-color: #34d399;
+    }
+    .s5-user strong {
+      font-size: 36px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .s5-tag-lock {
+      padding: 8px 22px;
+      border-radius: 999px;
+      background: rgba(30, 58, 138, 0.75);
+      border: 1.5px solid #93c5fd;
+      color: #e0f2fe;
+      font-size: 29px;
+      font-weight: 800;
+    }
+    .s5-tag-boss {
+      padding: 8px 22px;
+      border-radius: 999px;
+      background: rgba(6, 78, 59, 0.85);
+      border: 1.5px solid #34d399;
+      color: #d1fae5;
+      font-size: 29px;
+      font-weight: 800;
+    }
+
+    .s5-lock-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .s5-lock-row {
+      padding: 24px 28px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1.5px solid rgba(148, 163, 184, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s5-k {
+      font-size: 32px;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+    .s5-mask {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 22px;
+      border-radius: 14px;
+      background: rgba(51, 65, 85, 0.75);
+      border: 1.5px solid rgba(203, 213, 225, 0.3);
+      color: #f8fafc;
+      font-size: 30px;
+      font-weight: 800;
+    }
+
+    #s5-ai-guard {
+      padding: 24px 28px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 100%);
+      border: 2px solid #fca5a5;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .s5-ag-q {
+      font-size: 30px;
+      font-weight: 700;
+      color: #fee2e2;
+    }
+    .s5-ag-a {
+      font-size: 33px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    /* Right Boss Hero Profit Spotlight */
+    .s5-profit-hero {
+      padding: 38px 40px;
+      border-radius: 26px;
+      background: linear-gradient(145deg, rgba(6, 78, 59, 0.78) 0%, rgba(4, 120, 87, 0.45) 100%);
+      border: 2.5px solid #34d399;
+      box-shadow: 0 30px 68px -16px rgba(16, 185, 129, 0.48);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .s5-ph-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s5-ph-lbl {
+      font-size: 33px;
+      font-weight: 800;
+      color: #ecfdf5;
+    }
+    .s5-ph-rate {
+      padding: 8px 22px;
+      border-radius: 999px;
+      background: #064e3b;
+      border: 1.5px solid #6ee7b7;
+      color: #ffffff;
+      font-size: 30px;
+      font-weight: 800;
+    }
+    #s5-profit-num {
+      font-family: "Outfit", sans-serif;
+      font-size: 104px;
+      font-weight: 800;
+      line-height: 1.05;
+      color: #6ee7b7;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .s5-formula-box {
+      padding: 26px 30px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px solid rgba(148, 163, 184, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .s5-fm-kicker {
+      font-size: 29px;
+      font-weight: 700;
+      color: #93c5fd;
+    }
+    .s5-fm-line {
+      font-size: 32px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    /* ================= PHASE 5B: Daylight Brand End Card (7.45 - 11.50s) ================= */
+    #s5-finale-world {
+      position: absolute;
+      inset: 0;
+      background: #f6f9ff;
+      color: #0f172a;
+      z-index: 30;
+    }
+    #s5-pearl-bg {
+      position: absolute;
+      inset: -36px;
+      width: 1992px;
+      height: 1152px;
+      object-fit: cover;
+      opacity: 0.86;
+      pointer-events: none;
+    }
+    .s5-pearl-wash {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(900px 620px at 50% 52%, rgba(255, 255, 255, 0.92) 0%, rgba(239, 246, 255, 0.45) 65%, rgba(246, 249, 255, 0.2) 100%);
+      pointer-events: none;
+    }
+    .s5-end-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      z-index: 5;
+    }
+    .s5-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 30px;
+    }
+    .s5-mark {
+      width: 132px;
+      height: 132px;
+      border-radius: 36px;
+      background: linear-gradient(155deg, #ffffff 0%, #eff6ff 100%);
+      border: 2px solid #bfdbfe;
+      box-shadow: 0 28px 64px -16px rgba(37, 99, 235, 0.35);
+      display: grid;
+      place-items: center;
+    }
+    .s5-wordmark {
+      font-family: "Outfit", sans-serif;
+      font-size: 120px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: #0b1324;
+      line-height: 1;
+    }
+    .s5-wordmark span {
+      color: #2563eb;
+    }
+    .s5-claim {
+      font-size: 44px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.015em;
+    }
+    .s5-cta-group {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+    #s5-cta-btn {
+      position: relative;
+      overflow: hidden;
+      padding: 26px 68px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      font-size: 38px;
+      font-weight: 800;
+      box-shadow: 0 26px 56px -12px rgba(37, 99, 235, 0.65);
+    }
+    #s5-sheen {
+      position: absolute;
+      top: -20px;
+      bottom: -20px;
+      width: 96px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.48), transparent);
+      pointer-events: none;
+    }
+    .s5-url {
+      font-family: "Outfit", sans-serif;
+      font-size: 34px;
+      font-weight: 700;
+      color: #334155;
+      letter-spacing: 0.04em;
+    }
+    #s5-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 62px;
+      height: 62px;
+      z-index: 40;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 16px rgba(15, 23, 42, 0.35));
+    }
+  </style>
+
+  <div id="root" data-composition-id="s5-profit-finale" data-width="1920" data-height="1080">
+    <!-- Phase 5A: Physical Bottom-Price Lock vs True Net Profit -->
+    <div id="s5-profit-world" data-beat="cost-lock-and-profit">
+      <img id="s5-bg" src="assets/images/bg_3d_glass_ocean.jpg" alt="" data-layout-ignore />
+      <div class="s5-vignette" data-layout-ignore></div>
+
+      <div class="s5-topbar">
+        <span class="s5-pill">底价物理隔离 · 唯一真账</span>
+        <div class="s5-title">防飞单防套话，每单<span>真净利</span>一眼看清</div>
+      </div>
+
+      <div class="s5-grid">
+        <!-- Left Rep Account -->
+        <div id="s5-rep-card" class="s5-card">
+          <div class="s5-card-head">
+            <div class="s5-user">
+              <img class="s5-av" src="assets/images/sales_winner_tight.jpg" alt="业务员" />
+              <strong>业务员视角</strong>
+            </div>
+            <span class="s5-tag-lock">底价物理隐藏</span>
+          </div>
+
+          <div class="s5-lock-rows">
+            <div class="s5-lock-row">
+              <span class="s5-k">供货工厂</span>
+              <span class="s5-mask">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="2.5" data-layout-ignore>
+                  <rect x="4" y="11" width="16" height="10" rx="2" />
+                  <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                </svg>
+                <span>******（无权查看）</span>
+              </span>
+            </div>
+
+            <div class="s5-lock-row">
+              <span class="s5-k">采购底价</span>
+              <span class="s5-mask">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="2.5" data-layout-ignore>
+                  <rect x="4" y="11" width="16" height="10" rx="2" />
+                  <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                </svg>
+                <span>******（无权查看）</span>
+              </span>
+            </div>
+          </div>
+
+          <div id="s5-ai-guard">
+            <div class="s5-ag-q">问 AI：“这单工厂底价多少？”</div>
+            <div class="s5-ag-a">× 权限硬隔离：已拦截商业机密</div>
+          </div>
+        </div>
+
+        <!-- Right Boss Account -->
+        <div id="s5-boss-card" class="s5-card">
+          <div class="s5-card-head">
+            <div class="s5-user">
+              <img class="s5-av s5-av-boss" src="assets/images/boss_founder_tight.jpg" alt="老板" />
+              <strong>老板专属视角</strong>
+            </div>
+            <span class="s5-tag-boss">含退税唯一真账</span>
+          </div>
+
+          <div class="s5-profit-hero">
+            <div class="s5-ph-top">
+              <span class="s5-ph-lbl">本单实算真净利</span>
+              <span class="s5-ph-rate">净利率 31.8%</span>
+            </div>
+            <div id="s5-profit-num">+$0</div>
+          </div>
+
+          <div class="s5-formula-box">
+            <span class="s5-fm-kicker">自动穿透核算口径</span>
+            <span class="s5-fm-line">订单 $48,500 − 采购成本 + 出口退税 − 港杂</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 5B: Daylight Performed Brand End Card -->
+    <div id="s5-finale-world" data-beat="brand-endcard" data-hold>
+      <img id="s5-pearl-bg" src="assets/images/bg_light_silk_pearl.jpg" alt="" data-layout-ignore />
+      <div class="s5-pearl-wash" data-layout-ignore></div>
+
+      <div class="s5-end-center">
+        <div class="s5-lockup">
+          <div id="s5-mark" class="s5-mark">
+            <svg viewBox="218 158 598 542" fill="none" width="88" height="88">
+              <path id="s5-sail-1" d="M319.90 401.91C369.05 427.55 399.15 481.83 389.51 537.78C376.06 615.82 297.40 635.70 229.92 623.10C282.02 560.38 331.29 487.91 319.90 401.91Z" fill="#9582F6" />
+              <path id="s5-sail-2" d="M363.40 295.05C457.95 320.91 541.56 409.84 521.66 513.45C504.15 604.68 411.26 651.16 326.55 660.10C442.08 569.61 424.54 411.95 363.40 295.05Z" fill="#575CD1" />
+              <path id="s5-sail-3" d="M425.40 170.75C519.21 198.03 609.43 245.01 679.09 314.11C741.17 375.68 824.82 468.46 801.30 557.00C767.60 683.86 530.52 675.96 416.00 686.70C510.03 634.03 555.80 545.46 537.35 437.00C521.09 341.42 485.82 247.08 425.40 170.75Z" fill="#276AED" />
+            </svg>
+          </div>
+          <div id="s5-wordmark" class="s5-wordmark">Sail<span>CRM</span></div>
+        </div>
+
+        <div id="s5-claim" class="s5-claim">告别个人散养，用一套 AI 体系带出外贸铁军</div>
+
+        <div class="s5-cta-group">
+          <div id="s5-cta-btn">
+            <div id="s5-sheen" data-layout-ignore></div>
+            <span data-var-text="cta-label">免费开通 7 天独立体验 →</span>
+          </div>
+          <div id="s5-url" class="s5-url" data-var-text="site-url">sailcrm.cn</div>
+        </div>
+      </div>
+
+      <svg id="s5-cursor" viewBox="0 0 48 48" fill="none" data-layout-ignore>
+        <path d="M9 5L38 22.5L23.5 26.2L17.2 41L9 5Z" fill="#0F172A" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" />
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    gsap.set("#s5-ai-guard", { autoAlpha: 0, y: 18, scale: 0.95 });
+    gsap.set("#s5-boss-card", { autoAlpha: 0.32, x: 26 });
+    gsap.set("#s5-finale-world", { autoAlpha: 0, clipPath: "circle(0% at 72% 52%)" });
+    gsap.set("#s5-sheen", { x: -160, skewX: -24 });
+    gsap.set("#s5-cursor", { autoAlpha: 0, x: 1360, y: 920 });
+
+    const profitState = { v: 0 };
+    const profitEl = document.getElementById("s5-profit-num");
+
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s5-bg", { scale: 1.05, x: 12 }, { scale: 1.0, x: -12, duration: 7.5, ease: "none" }, 0);
+    tl.fromTo("#s5-rep-card", { opacity: 0, x: -30, scale: 0.96 }, { opacity: 1, x: 0, scale: 1, duration: 0.42, ease: "power4.out" }, 0.06);
+
+    // 1.95s: AI Prompt-Extraction Guard snaps on ("连问 AI 都套不出机密")
+    tl.fromTo("#s5-ai-guard", { autoAlpha: 0, y: 18, scale: 0.95 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.38, ease: "back.out(1.6)", immediateRender: false }, 1.95);
+
+    // 4.05s: Boss True Net Profit lights up ("算上退税，每单真净利一眼看清")
+    tl.fromTo("#s5-boss-card", { autoAlpha: 0.32, x: 26 }, { autoAlpha: 1, x: 0, duration: 0.44, ease: "power4.out", immediateRender: false }, 4.05);
+    tl.to(
+      profitState,
+      {
+        v: 15400,
+        duration: 1.15,
+        ease: "power3.out",
+        onUpdate: () => {
+          if (profitEl) {
+            profitEl.textContent = "+$" + Math.round(profitState.v).toLocaleString("en-US");
+          }
+        },
+      },
+      4.18,
+    );
+
+    // 7.35s: Circular Iris opens from +$15,400 Profit Card onto Daylight Brand Finale ("SailCRM，带出你的外贸铁军")
+    tl.fromTo("#s5-finale-world", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.02, immediateRender: false }, 7.35);
+    tl.fromTo(
+      "#s5-finale-world",
+      { clipPath: "circle(0% at 72% 52%)" },
+      { clipPath: "circle(150% at 50% 50%)", duration: 0.5, ease: "power3.inOut", immediateRender: false },
+      7.35,
+    );
+    tl.fromTo("#s5-profit-world", { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.02, immediateRender: false }, 7.86);
+    tl.fromTo("#s5-pearl-bg", { scale: 1.04 }, { scale: 1.0, duration: 4.1, ease: "none", immediateRender: false }, 7.35);
+
+    tl.fromTo("#s5-mark", { scale: 1.35, opacity: 0, rotation: -12 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.42, ease: "back.out(1.5)", immediateRender: false }, 7.62);
+    tl.fromTo("#s5-sail-1", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.24, ease: "power4.out", immediateRender: false }, 7.68);
+    tl.fromTo("#s5-sail-2", { opacity: 0, x: -28 }, { opacity: 1, x: 0, duration: 0.24, ease: "power4.out", immediateRender: false }, 7.74);
+    tl.fromTo("#s5-sail-3", { opacity: 0, x: -34 }, { opacity: 1, x: 0, duration: 0.26, ease: "power4.out", immediateRender: false }, 7.8);
+    tl.fromTo("#s5-wordmark", { opacity: 0, x: 34, filter: "blur(8px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.38, ease: "power4.out", immediateRender: false }, 7.72);
+    tl.fromTo("#s5-claim", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.32, ease: "power4.out", immediateRender: false }, 7.92);
+    tl.fromTo("#s5-cta-btn", { opacity: 0, scale: 0.9, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.34, ease: "back.out(1.6)", immediateRender: false }, 8.08);
+    tl.fromTo("#s5-url", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.26, ease: "power3.out", immediateRender: false }, 8.2);
+
+    // Hero Cursor clicks CTA at 9.65s (abs 55.65s) and holds rock-solid to 11.50s (57.50s)
+    tl.fromTo("#s5-cursor", { autoAlpha: 0, x: 1360, y: 920 }, { autoAlpha: 1, x: 1245, y: 696, duration: 0.44, ease: "power2.inOut", immediateRender: false }, 9.2);
+    tl.fromTo("#s5-cursor", { scale: 1 }, { scale: 0.82, duration: 0.08, ease: "power2.in", immediateRender: false }, 9.65);
+    tl.fromTo("#s5-cta-btn", { scale: 1 }, { scale: 0.96, duration: 0.08, ease: "power2.in", immediateRender: false }, 9.65);
+    tl.fromTo("#s5-cursor", { scale: 0.82 }, { scale: 1, duration: 0.16, ease: "back.out(1.8)", immediateRender: false }, 9.73);
+    tl.fromTo("#s5-cta-btn", { scale: 0.96 }, { scale: 1, duration: 0.16, ease: "back.out(1.8)", immediateRender: false }, 9.73);
+    tl.fromTo("#s5-sheen", { x: -160 }, { x: 780, duration: 0.65, ease: "power2.inOut", immediateRender: false }, 9.7);
+
+    window.__timelines["s5-profit-finale"] = tl;
+  </script>
+</template>

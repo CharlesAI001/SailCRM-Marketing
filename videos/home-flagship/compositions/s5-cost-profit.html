@@ -1,0 +1,449 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/NotoSansSC-VF.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "DouyinSans";
+      src: url("assets/fonts/DouyinSansBold.otf") format("opentype");
+      font-weight: 700 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "MontserratCustom";
+      src: url("assets/fonts/Montserrat-ExtraBold.ttf") format("truetype");
+      font-weight: 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    /* EXECUTIVE VAULT DARK POLARITY (Confidential Cost Lock & Boss-Only Financials) */
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #050c1c;
+      font-family: "Noto Sans SC", sans-serif;
+      color: #f8fafc;
+    }
+    .s5-grid-dark {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(960px 560px at 72% 52%, rgba(16, 185, 129, 0.2) 0%, transparent 66%),
+        radial-gradient(840px 520px at 26% 52%, rgba(239, 68, 68, 0.14) 0%, transparent 64%),
+        linear-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+      pointer-events: none;
+    }
+
+    #s5-stage-wrap {
+      position: absolute;
+      inset: 0;
+      perspective: 1400px;
+    }
+
+    .s5-topbar {
+      position: absolute;
+      left: 112px;
+      right: 112px;
+      top: 118px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 20;
+    }
+    .s5-subpill {
+      padding: 8px 24px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.22);
+      border: 1.5px solid #34d399;
+      color: #d1fae5;
+      font-size: 29px;
+      font-weight: 800;
+    }
+    .s5-mask-h {
+      overflow: hidden;
+      padding-bottom: 6px;
+    }
+    #s5-title {
+      font-family: "DouyinSans", "Noto Sans SC", sans-serif;
+      font-size: 46px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+    #s5-title span {
+      color: #34d399;
+    }
+
+    .s5-vault-grid {
+      position: absolute;
+      left: 112px;
+      right: 112px;
+      top: 192px;
+      bottom: 56px;
+      display: grid;
+      grid-template-columns: 0.96fr 1.16fr;
+      gap: 34px;
+      transform-style: preserve-3d;
+      z-index: 14;
+    }
+
+    /* Left Card: Rep Terminal Physical Cost Isolation */
+    #s5-rep-card {
+      position: relative;
+      border-radius: 34px;
+      padding: 38px 40px;
+      background: linear-gradient(160deg, rgba(16, 29, 58, 0.96) 0%, rgba(9, 17, 36, 0.98) 100%);
+      border: 2px solid rgba(248, 113, 113, 0.46);
+      box-shadow: 0 40px 92px -18px rgba(2, 6, 23, 0.92);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s5-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s5-role-tag {
+      padding: 10px 24px;
+      border-radius: 999px;
+      font-size: 31px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .s5-role-rep {
+      background: rgba(239, 68, 68, 0.18);
+      border: 1.5px solid #f87171;
+      color: #fee2e2;
+    }
+    .s5-lock-wrap {
+      position: relative;
+      width: 70px;
+      height: 70px;
+      border-radius: 22px;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1.5px solid rgba(248, 113, 113, 0.55);
+      display: grid;
+      place-items: center;
+    }
+    #s5-lock-ring {
+      position: absolute;
+      inset: -6px;
+      border-radius: 26px;
+      border: 3px solid #f87171;
+      pointer-events: none;
+    }
+
+    .s5-secret-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .s5-srow {
+      padding: 26px 28px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1.5px solid rgba(148, 163, 184, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s5-sk {
+      font-size: 33px;
+      font-weight: 800;
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+    .s5-sv-slot {
+      position: relative;
+      min-width: 280px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .s5-sv-raw {
+      position: absolute;
+      right: 0;
+      font-family: "MontserratCustom", "Noto Sans SC", sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      color: #94a3b8;
+      white-space: nowrap;
+    }
+    .s5-sv-locked {
+      position: absolute;
+      right: 0;
+      padding: 8px 20px;
+      border-radius: 14px;
+      background: rgba(185, 28, 28, 0.42);
+      border: 1.5px solid #f87171;
+      font-family: "MontserratCustom", "Noto Sans SC", sans-serif;
+      font-size: 31px;
+      font-weight: 800;
+      color: #fecaca;
+      white-space: nowrap;
+    }
+
+    #s5-guard-banner {
+      padding: 24px 28px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(153, 27, 27, 0.9) 0%, rgba(127, 29, 29, 0.95) 100%);
+      border: 1.5px solid #fca5a5;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 32px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    /* Right Card: Boss Exclusive True Net Profit + 4-Chip Calculator-Proof Waterfall! */
+    #s5-boss-card {
+      position: relative;
+      border-radius: 34px;
+      padding: 38px 44px;
+      background: linear-gradient(160deg, rgba(8, 42, 46, 0.98) 0%, rgba(6, 20, 34, 0.99) 100%);
+      border: 2.5px solid #34d399;
+      box-shadow: 0 46px 104px -18px rgba(2, 6, 23, 0.95);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s5-role-boss {
+      background: rgba(16, 185, 129, 0.24);
+      border: 1.5px solid #34d399;
+      color: #d1fae5;
+      font-family: "MontserratCustom", "Noto Sans SC", sans-serif;
+    }
+    #s5-margin-pill {
+      padding: 10px 24px;
+      border-radius: 999px;
+      background: rgba(6, 95, 70, 0.9);
+      border: 1.5px solid #6ee7b7;
+      font-family: "MontserratCustom", "Noto Sans SC", sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      color: #ecfdf5;
+    }
+
+    .s5-profit-hero {
+      padding: 20px 28px;
+      border-radius: 26px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1.5px solid rgba(52, 211, 153, 0.34);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+    .s5-profit-lbl {
+      font-size: 34px;
+      font-weight: 800;
+      color: #d1fae5;
+    }
+    #s5-profit-num {
+      font-family: "MontserratCustom", sans-serif;
+      font-size: 96px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: #34d399;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 2x2 Transparent Profit Waterfall Grid ($48,500 - $30,850 + $2,780 - $5,030 = +$15,400!) */
+    #s5-waterfall {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .s5-wf-box {
+      padding: 20px 24px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px solid rgba(148, 163, 184, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s5-wf-k {
+      font-size: 30px;
+      font-weight: 800;
+      color: #cbd5e1;
+    }
+    .s5-wf-v {
+      font-family: "MontserratCustom", sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .s5-v-pos { color: #6ee7b7; }
+    .s5-v-neg { color: #fca5a5; }
+    .s5-v-neu { color: #f8fafc; }
+  </style>
+
+  <div id="root" data-composition-id="s5-cost-profit" data-width="1920" data-height="1080">
+    <div class="s5-grid-dark" data-layout-ignore></div>
+
+    <div id="s5-stage-wrap">
+      <div class="s5-topbar">
+        <div class="s5-mask-h" data-layout-allow-overflow>
+          <div id="s5-title">物理锁死底价 · <span>老板独享实算真净利</span></div>
+        </div>
+        <span class="s5-subpill">双向权限硬隔离</span>
+      </div>
+
+      <div class="s5-vault-grid">
+        <!-- Left Card: Rep Perspective -->
+        <div id="s5-rep-card">
+          <div class="s5-card-head">
+            <span class="s5-role-tag s5-role-rep">业务员端 · #SO-202608</span>
+            <div class="s5-lock-wrap" data-layout-ignore>
+              <div id="s5-lock-ring"></div>
+              <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#F87171" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="11" width="16" height="10" rx="2" fill="rgba(239,68,68,0.22)" />
+                <path id="s5-shackle" d="M8 11V7a4 4 0 0 1 8 0v4" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="s5-secret-rows">
+            <div class="s5-srow">
+              <span class="s5-sk">供货工厂</span>
+              <div class="s5-sv-slot" data-layout-allow-overlap>
+                <span id="s5-raw-1" class="s5-sv-raw">宁波精工医疗</span>
+                <span id="s5-lock-1" class="s5-sv-locked">****** 无权查看</span>
+              </div>
+            </div>
+
+            <div class="s5-srow">
+              <span class="s5-sk">采购底价</span>
+              <div class="s5-sv-slot" data-layout-allow-overlap>
+                <span id="s5-raw-2" class="s5-sv-raw">$30,850</span>
+                <span id="s5-lock-2" class="s5-sv-locked">****** 物理隔离</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="s5-guard-banner">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#FCA5A5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" data-layout-ignore>
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="M12 8v4M12 16h.01" />
+            </svg>
+            <span>防 AI 套话 · 商业机密硬隔离</span>
+          </div>
+        </div>
+
+        <!-- Right Card: Boss Exclusive True Net Profit + 4-Item Waterfall -->
+        <div id="s5-boss-card">
+          <div class="s5-card-head">
+            <span class="s5-role-tag s5-role-boss">老板真账 · #SO-202608</span>
+            <span id="s5-margin-pill">实算净利率 31.8%</span>
+          </div>
+
+          <div class="s5-profit-hero">
+            <span class="s5-profit-lbl">本单实算真净利</span>
+            <span id="s5-profit-num">+$0</span>
+          </div>
+
+          <div id="s5-waterfall">
+            <div id="s5-wf-1" class="s5-wf-box">
+              <span class="s5-wf-k">外销收款</span>
+              <span class="s5-wf-v s5-v-neu">$48,500</span>
+            </div>
+            <div id="s5-wf-2" class="s5-wf-box">
+              <span class="s5-wf-k">采购底价</span>
+              <span class="s5-wf-v s5-v-neg">-$30,850</span>
+            </div>
+            <div id="s5-wf-3" class="s5-wf-box">
+              <span class="s5-wf-k">出口退税</span>
+              <span class="s5-wf-v s5-v-pos">+$2,780</span>
+            </div>
+            <div id="s5-wf-4" class="s5-wf-box">
+              <span class="s5-wf-k">港杂海运</span>
+              <span class="s5-wf-v s5-v-neg">-$5,030</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    gsap.set("#s5-title", { yPercent: 112 });
+    gsap.set("#s5-shackle", { y: -6 });
+    gsap.set("#s5-lock-ring", { autoAlpha: 0, scale: 0.8 });
+    gsap.set(["#s5-lock-1", "#s5-lock-2"], { autoAlpha: 0, scale: 0.88 });
+    gsap.set("#s5-guard-banner", { autoAlpha: 0, y: 18, scale: 0.94 });
+    gsap.set("#s5-boss-card", { autoAlpha: 0.52, scale: 0.96, rotationY: -2 });
+    gsap.set("#s5-rep-card", { scale: 1.02, rotationY: 2.5 });
+    gsap.set("#s5-margin-pill", { autoAlpha: 0, scale: 0.86 });
+    gsap.set(["#s5-wf-1", "#s5-wf-2", "#s5-wf-3", "#s5-wf-4"], { autoAlpha: 0, y: 14 });
+
+    const profitState = { v: 0 };
+    const profitEl = document.getElementById("s5-profit-num");
+
+    const tl = gsap.timeline({ paused: true });
+
+    // Emerge crisply from Daylight->Vault Iris Flip (duration 5.80s)
+    tl.fromTo("#s5-stage-wrap", { scale: 0.97, autoAlpha: 0.45, filter: "blur(6px)" }, { scale: 1, autoAlpha: 1, filter: "blur(0px)", duration: 0.26, ease: "expo.out" }, 0);
+    tl.fromTo("#s5-title", { yPercent: 112 }, { yPercent: 0, duration: 0.34, ease: "expo.out" }, 0.04);
+
+    // 1.24s: Padlock slams shut & physically masks factory/cost!
+    tl.fromTo("#s5-shackle", { y: -6 }, { y: 0, duration: 0.16, ease: "back.out(2.4)", immediateRender: false }, 1.24);
+    tl.fromTo("#s5-lock-ring", { autoAlpha: 0.95, scale: 0.85 }, { autoAlpha: 0, scale: 1.55, duration: 0.44, ease: "power2.out", immediateRender: false }, 1.26);
+    tl.fromTo(["#s5-raw-1", "#s5-raw-2"], { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.08, immediateRender: false }, 1.2);
+    tl.fromTo(["#s5-lock-1", "#s5-lock-2"], { autoAlpha: 0, scale: 0.88 }, { autoAlpha: 1, scale: 1, duration: 0.24, stagger: 0.06, ease: "back.out(1.7)", immediateRender: false }, 1.28);
+    tl.fromTo("#s5-guard-banner", { autoAlpha: 0, y: 18, scale: 0.94 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.6)", immediateRender: false }, 1.32);
+
+    // 2.08s: 2.5D Z-Axis Depth Shift — Rep Card Recedes While Boss True Profit Card Steps Into Spotlight!
+    tl.fromTo(
+      "#s5-rep-card",
+      { scale: 1.02, rotationY: 2.5, autoAlpha: 1 },
+      { scale: 0.96, rotationY: 3.5, autoAlpha: 0.72, duration: 0.42, ease: "power2.inOut", immediateRender: false },
+      2.08,
+    );
+    tl.fromTo(
+      "#s5-boss-card",
+      { autoAlpha: 0.52, scale: 0.96, rotationY: -2 },
+      { autoAlpha: 1, scale: 1.025, rotationY: -2.2, duration: 0.42, ease: "back.out(1.4)", immediateRender: false },
+      2.08,
+    );
+    tl.fromTo("#s5-margin-pill", { autoAlpha: 0, scale: 0.86 }, { autoAlpha: 1, scale: 1, duration: 0.28, ease: "back.out(1.7)", immediateRender: false }, 2.16);
+    tl.to(
+      profitState,
+      {
+        v: 15400,
+        duration: 0.86,
+        ease: "power3.out",
+        onUpdate: () => {
+          if (profitEl) profitEl.textContent = "+$" + Math.round(profitState.v).toLocaleString("en-US");
+        },
+      },
+      2.16,
+    );
+    tl.fromTo(
+      ["#s5-wf-1", "#s5-wf-2", "#s5-wf-3", "#s5-wf-4"],
+      { autoAlpha: 0, y: 14 },
+      { autoAlpha: 1, y: 0, duration: 0.28, stagger: 0.06, ease: "expo.out", immediateRender: false },
+      2.26,
+    );
+
+    // 5.52s (right as Dock Cursor clicks Step 05!): Slide-left into Scene 6 AI Analytics!
+    tl.fromTo(
+      "#s5-stage-wrap",
+      { x: 0, autoAlpha: 1, filter: "blur(0px)" },
+      { x: -240, autoAlpha: 0, filter: "blur(12px)", duration: 0.26, ease: "power3.in", immediateRender: false },
+      5.52,
+    );
+
+    window.__timelines["s5-cost-profit"] = tl;
+  </script>
+</template>

@@ -1,0 +1,658 @@
+/* ==========================================================================
+   SailAI — V4 High-Impact Dimensional Brand Stagecraft (video-stage.css)
+   - Disciplined Outer Chrome: Deep Obsidian (#060911), Crisp White (#FFFFFF),
+     Architectural Pearl (#F4F6FA), and Royal Maritime Blue (#2563EB).
+   - High-Drama Inner Stages: Volumetric sapphire light beams, 1px specular
+     glass rims, 2.5D spatial elevation, and vivid semantic focal highlights.
+   ========================================================================== */
+
+:root {
+  --font-num: 'SailGeom', 'SailSansVF', sans-serif;
+  --vs-dark-bg: #edf4fc;
+  --vs-vault-bg: #edf4fc;
+  --vs-dark-card: #ffffff;
+  --vs-dark-card-2: #ffffff;
+  --vs-dark-rim: #d6e3f1;
+  --vs-pearl-bg: #f4f6fa;
+  --vs-light-bg: #ffffff;
+  --vs-blue: #2563eb;
+}
+
+.vs-num {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.028em;
+}
+
+/* --- 1. Clean Section Canvases with Calm Hairline Separators --- */
+
+.vs-sec-dark {
+  position: relative;
+  padding: 96px 0;
+  background-color: #f1f7fe;
+  color: #132943;
+  overflow: hidden;
+  border-top: 1px solid #dce8f5;
+}
+
+.vs-sec-pearl {
+  position: relative;
+  padding: 96px 0;
+  background-color: #ffffff;
+  color: #101f36;
+  overflow: hidden;
+  border-top: 1px solid #e6eef7;
+}
+
+.vs-sec-white {
+  position: relative;
+  padding: 96px 0;
+  background: #ffffff;
+  color: #101f36;
+  border-top: 1px solid #e6eef7;
+}
+
+.vs-rel {
+  position: relative;
+  z-index: 2;
+}
+
+/* --- 2. High-Contrast Section Headers --- */
+
+.vs-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 44px;
+}
+
+.vs-head-copy {
+  max-width: 880px;
+}
+
+.vs-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #2563eb;
+  margin-bottom: 12px;
+}
+
+.vs-kicker :global(svg) {
+  display: none;
+}
+
+.vs-kicker--dark,
+.vs-kicker--emerald {
+  color: #195abc;
+}
+
+.vs-title {
+  margin: 0;
+  font-size: clamp(28px, 2.72vw, 40px);
+  font-weight: 650;
+  line-height: 1.24;
+  letter-spacing: 0.012em;
+  text-wrap: balance;
+  color: inherit;
+}
+
+.vs-title .hl-blue {
+  color: #2563eb;
+  font-weight: 680;
+}
+
+.vs-sec-dark .vs-title .hl-blue,
+.vs-sec-dark .vs-title .hl-cyan {
+  color: #195abc;
+  font-weight: 670;
+}
+
+.vs-title .hl-emerald {
+  color: #04745c;
+}
+
+.vs-sub {
+  margin: 12px 0 0;
+  font-size: 15.5px;
+  font-weight: 360;
+  line-height: 1.72;
+  letter-spacing: 0.01em;
+  color: #525d6f;
+  max-width: 680px;
+  text-wrap: pretty;
+}
+
+.vs-sec-dark .vs-sub {
+  color: #405973;
+  font-weight: 340;
+}
+
+/* --- 3. Sculpted Interactive Stage Switcher Tabs --- */
+
+.vs-dock {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 12px;
+  background: #f4f8fe;
+  border: 1px solid #d6e3f1;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  margin-bottom: 36px;
+}
+
+/* Shared Sliding Pill Indicator for All Docks */
+.vs-dock-slider {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #ffffff 0%, #ffffff 100%);
+  border: 1px solid rgba(96, 165, 250, 0.38);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 8px 20px -8px rgba(30, 72, 123, 0.12);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition:
+    transform 0.34s cubic-bezier(0.16, 1, 0.3, 1),
+    width 0.34s cubic-bezier(0.16, 1, 0.3, 1),
+    height 0.34s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.18s ease;
+}
+
+.vs-dock--light .vs-dock-slider {
+  background: #ffffff;
+  border: 1px solid rgba(11, 15, 25, 0.1);
+  box-shadow:
+    0 6px 18px -6px rgba(11, 15, 25, 0.12),
+    0 1px 2px rgba(11, 15, 25, 0.06);
+}
+
+.vs-dock.has-slider .vs-dock-slider {
+  opacity: 1;
+}
+
+.vs-dock.has-slider .vs-dock-tab.is-active {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.vs-dock--light {
+  background: #e9eef6;
+  border-color: rgba(11, 15, 25, 0.09);
+  box-shadow: inset 0 1px 2px rgba(11, 15, 25, 0.05);
+}
+
+/* Compact Fitted Segmented Control (Eliminates 1400px Stretched Noodle Tabs on 2–4 Tab Stages) */
+.vs-dock--compact {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  gap: 5px;
+  padding: 5px;
+}
+
+.vs-dock--compact .vs-dock-tab {
+  flex: 0 1 auto;
+  min-height: 40px;
+  padding: 7px 18px;
+  white-space: nowrap;
+}
+
+/* Header-Integrated Dock (Sits on Right Baseline of .vs-head, Zero Extra Vertical Row) */
+.vs-head--split {
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 32px;
+  margin-bottom: 28px;
+}
+
+.vs-head--split .vs-head-copy {
+  max-width: 710px;
+}
+
+.vs-head--split .vs-dock--compact {
+  margin-bottom: 2px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1180px) {
+  .vs-head--split .vs-dock--compact {
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .vs-dock--compact {
+    display: flex;
+    width: 100%;
+  }
+  .vs-dock--compact .vs-dock-tab {
+    flex: 1 1 auto;
+    padding: 7px 12px;
+    font-size: 13px;
+  }
+}
+
+.vs-dock-tab {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #405973;
+  font-size: 14px;
+  font-weight: 650;
+  transition:
+    color 0.18s ease,
+    background 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.vs-dock--light .vs-dock-tab {
+  color: #525d6f;
+}
+
+.vs-dock-tab:hover {
+  color: #132943;
+  background: #f4f8fe;
+}
+
+.vs-dock--light .vs-dock-tab:hover {
+  color: #070b14;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.vs-dock-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #f4f8fe;
+  color: inherit;
+}
+
+.vs-dock--light .vs-dock-num {
+  background: rgba(11, 15, 25, 0.06);
+}
+
+.vs-dock-tab.is-active {
+  background: linear-gradient(180deg, #ffffff 0%, #ffffff 100%);
+  border-color: rgba(96, 165, 250, 0.38);
+  color: #132943;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 8px 20px -8px rgba(30, 72, 123, 0.12);
+}
+
+.vs-dock--light .vs-dock-tab.is-active {
+  background: #ffffff;
+  border-color: rgba(11, 15, 25, 0.1);
+  color: #070b14;
+  box-shadow:
+    0 6px 18px -6px rgba(11, 15, 25, 0.12),
+    0 1px 2px rgba(11, 15, 25, 0.06);
+}
+
+.vs-dock-tab.is-active .vs-dock-num {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.vs-panel {
+  display: none;
+  animation: vsPanelReveal 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vs-panel.is-active {
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vs-panel.is-active .pms-tile,
+  .vs-panel.is-active .pms-row,
+  .vs-panel.is-active .pms-rbac-row,
+  .vs-panel.is-active .ai-pi-box,
+  .vs-panel.is-active .ai-pi-out,
+  .vs-panel.is-active .ai-lc-row,
+  .vs-panel.is-active .ai-lego-card,
+  .vs-panel.is-active .ai-sb-row,
+  .vs-panel.is-active .ms-radar-card,
+  .vs-panel.is-active .ms-evidence-box,
+  .vs-panel.is-active .ms-route-box,
+  .vs-panel.is-active .ms-pb-left,
+  .vs-panel.is-active .ms-pb-right {
+    animation: vsChildCascade 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .vs-panel.is-active > * *:nth-child(2).pms-tile,
+  .vs-panel.is-active > * *:nth-child(2).pms-row,
+  .vs-panel.is-active > * *:nth-child(2).pms-rbac-row,
+  .vs-panel.is-active > * *:nth-child(2).ai-lc-row,
+  .vs-panel.is-active > * *:nth-child(2).ai-lego-card,
+  .vs-panel.is-active > * *:nth-child(2).ai-sb-row,
+  .vs-panel.is-active .ai-pi-out,
+  .vs-panel.is-active .ms-evidence-box,
+  .vs-panel.is-active .ms-pb-right {
+    animation-delay: 55ms;
+  }
+
+  .vs-panel.is-active > * *:nth-child(3).pms-tile,
+  .vs-panel.is-active > * *:nth-child(3).pms-row,
+  .vs-panel.is-active > * *:nth-child(3).pms-rbac-row,
+  .vs-panel.is-active > * *:nth-child(3).ai-lc-row,
+  .vs-panel.is-active > * *:nth-child(3).ai-sb-row {
+    animation-delay: 110ms;
+  }
+}
+
+@keyframes vsChildCascade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 9px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vs-dock[data-cruising='true'] .vs-dock-tab.is-active::after {
+    animation: none !important;
+  }
+}
+
+@keyframes vsPanelReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* --- 4. Clean Studio Stages (Subpage & Product Canvases) --- */
+
+.sui-frame {
+  position: relative;
+  border-radius: 14px;
+  padding: 28px 30px;
+  background: #ffffff;
+  border: 1px solid #d6e3f1;
+  color: #132943;
+  overflow: hidden;
+}
+
+.sui-frame--light {
+  background: #ffffff;
+  border: 1px solid rgba(11, 15, 25, 0.09);
+  box-shadow: 0 12px 32px -22px rgba(11, 15, 25, 0.1);
+  color: #070b14;
+}
+
+.sui-frame--vault {
+  background: #edf4fc;
+  border: 1px solid #d6e3f1;
+}
+
+.sui-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid #d6e3f1;
+}
+
+.sui-frame--light .sui-topbar {
+  border-bottom-color: rgba(11, 15, 25, 0.09);
+}
+
+.sui-dots {
+  display: none !important;
+}
+
+.sui-vf-box {
+  position: relative;
+}
+
+/* Functional Semantic Stage Badges (Restrained & Low-Noise) */
+.sui-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3.5px 9px;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  background: #f4f8fe;
+  border: 1px solid #d6e3f1;
+  color: #405973;
+}
+
+.sui-frame--light .sui-pill {
+  background: #f4f6f9;
+  border: 1px solid rgba(11, 15, 25, 0.08);
+  color: #334155;
+}
+
+.sui-pill--blue {
+  background: rgba(59, 130, 246, 0.14);
+  border-color: rgba(96, 165, 250, 0.26);
+  color: #195abc;
+}
+
+.sui-frame--light .sui-pill--blue {
+  background: rgba(37, 99, 235, 0.07);
+  border-color: rgba(37, 99, 235, 0.18);
+  color: #1d4ed8;
+}
+
+.sui-pill--emerald {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(52, 211, 153, 0.25);
+  color: #04745c;
+}
+
+.sui-frame--light .sui-pill--emerald {
+  background: rgba(16, 185, 129, 0.07);
+  border-color: rgba(16, 185, 129, 0.2);
+  color: #047857;
+}
+
+.sui-pill--amber {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(251, 191, 36, 0.25);
+  color: #995009;
+}
+
+.sui-frame--light .sui-pill--amber {
+  background: rgba(245, 158, 11, 0.08);
+  border-color: rgba(245, 158, 11, 0.22);
+  color: #b45309;
+}
+
+.sui-pill--rose {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(248, 113, 113, 0.25);
+  color: #ba3547;
+}
+
+.sui-frame--light .sui-pill--rose {
+  background: rgba(239, 68, 68, 0.07);
+  border-color: rgba(239, 68, 68, 0.2);
+  color: #b91c1c;
+}
+
+.vs-micro-bar {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid #d6e3f1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.sui-frame--light .vs-micro-bar {
+  border-top-color: rgba(11, 15, 25, 0.09);
+}
+
+.vs-micro-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+}
+
+.vs-micro-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 550;
+  color: #526680;
+}
+
+.sui-frame--light .vs-micro-chip {
+  color: #475569;
+}
+
+.vs-micro-chip svg {
+  color: #2563eb;
+  width: 13px;
+  height: 13px;
+}
+
+.vs-sec-dark .vs-micro-chip svg {
+  color: #195abc;
+}
+
+.vs-micro-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 0 2px;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 650;
+  color: #132943;
+  transition: color 0.16s ease;
+}
+
+.sui-frame--light .vs-micro-link {
+  color: #1d4ed8;
+}
+
+.vs-micro-link:hover {
+  color: #195abc;
+}
+
+/* --- 5. Rim-Lit Cinema Video Card --- */
+
+.vs-cinema-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #d6e3f1;
+  background: #edf4fc;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 24px 56px -20px rgba(30, 72, 123, 0.12);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.22s ease, transform 0.22s ease;
+}
+
+.vs-cinema-card:hover {
+  border-color: rgba(96, 165, 250, 0.65);
+  transform: translateY(-2px);
+}
+
+.vs-cinema-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  overflow: hidden;
+  background: #edf4fc;
+}
+
+.vs-cinema-media img,
+.vs-cinema-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.vs-cinema-play {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 15px;
+  border-radius: 8px;
+  background: #edf4fc;
+  border: 1px solid #d6e3f1;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: #132943;
+  font-size: 12.5px;
+  font-weight: 650;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.vs-cinema-play-dot {
+  display: inline-grid;
+  place-items: center;
+  color: currentColor;
+}
+
+.vs-cinema-play-dot svg {
+  fill: currentColor;
+}
+
+.vs-cinema-card:hover .vs-cinema-play {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}

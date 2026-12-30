@@ -1,0 +1,238 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  subtitle: string;
+  demoSource: string;
+  primaryLabel?: string;
+  nextEyebrow?: string;
+  nextTitle: string;
+  nextDesc?: string;
+  nextLabel?: string;
+  nextHref: string;
+}
+
+const {
+  eyebrow = '7 天免费独立试用 · 1 对 1 现场演示',
+  title,
+  subtitle,
+  demoSource,
+  primaryLabel = '预约 15 分钟演示',
+  nextEyebrow = '下一模块',
+  nextTitle,
+  nextDesc,
+  nextLabel = '继续阅读下一专页',
+  nextHref,
+} = Astro.props;
+const sdfCommaIdx = title.indexOf('，');
+const sdfLead = sdfCommaIdx > 0 ? title.slice(0, sdfCommaIdx + 1) : '';
+const sdfStrong = sdfCommaIdx > 0 ? title.slice(sdfCommaIdx + 1) : title;
+
+const resolveTopicIdx = (scene: string) => {
+  if (/AI|样单|报价表|PI|审单|报价/.test(scene)) return '2';
+  if (/分身|夜守|半夜|接待|客户/.test(scene)) return '1';
+  if (/经营|真账|利润|财务/.test(scene)) return '3';
+  if (/定价|私有|独立|履约|生产|出运|权限|自定义|迁移/.test(scene)) return '4';
+  if (/营销|获客|谈单/.test(scene)) return '0';
+  return '';
+};
+const topicIdx = resolveTopicIdx(demoSource);
+const bookingHref = topicIdx ? `/contact/?source=direct&topic=${topicIdx}` : '/contact/?source=direct';
+---
+
+<section class="sdf-bleed" aria-label="预约实测与下一模块导航">
+  <div class="sdf-backdrop" aria-hidden="true"></div>
+
+  <div class="container sdf-grid">
+    <div class="sdf-left">
+      <span class="ps-eyebrow ps-eyebrow--dark">
+        <i class="ps-eyebrow-dot" aria-hidden="true"></i>
+        {eyebrow}
+      </span>
+      <h2>
+        {sdfLead ? (
+          <>
+            <span class="tw-light">{sdfLead}</span><br />
+            <span class="tw-strong">{sdfStrong}</span>
+          </>
+        ) : (
+          <span class="tw-strong">{sdfStrong}</span>
+        )}
+      </h2>
+      <p>{subtitle}</p>
+
+      <div class="sdf-actions">
+        <a
+          href={bookingHref}
+          class="button button-white"
+        >
+          {primaryLabel}
+          <Icon name="arrow" size={14} />
+        </a>
+        <button
+          type="button"
+          class="button button-glass"
+          data-open-consult={`${demoSource}（微信直连）`}
+        >
+          微信顾问直连
+        </button>
+      </div>
+    </div>
+
+    <a href={nextHref} class="sdf-next-col">
+      <div>
+        <span class="sdf-next-kicker">{nextEyebrow}</span>
+        <h3>{nextTitle}</h3>
+        <slot name="next-detail"><p>{nextDesc}</p></slot>
+      </div>
+
+      <div class:list={['sdf-next-foot', { 'flow-foot': Astro.slots.has('next-detail') }]}>
+        <span>{nextLabel}</span>
+        <Icon name="arrow" size={15} />
+      </div>
+    </a>
+  </div>
+</section>
+
+<style>
+  .sdf-bleed {
+    position: relative;
+    padding: 96px 0;
+    background-color: #080a0f;
+    color: #f8fafc;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+  }
+
+  .sdf-backdrop {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(52% 58% at 78% 40%, rgba(37, 99, 235, 0.24) 0%, transparent 72%),
+      linear-gradient(
+        92deg,
+        rgba(6, 9, 17, 0.94) 0%,
+        rgba(6, 9, 17, 0.8) 50%,
+        rgba(6, 9, 17, 0.48) 100%
+      ),
+      url('/images/editorial/port-horizon-monograph.jpg') right center / cover no-repeat;
+    filter: contrast(1.06) brightness(1.08);
+    pointer-events: none;
+  }
+
+  .sdf-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1.28fr 0.72fr;
+    gap: 56px;
+    align-items: stretch;
+  }
+
+  .sdf-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .sdf-left h2 {
+    margin: 16px 0 12px;
+    font-size: clamp(24px, 2.3vw, 33px);
+    font-weight: 650;
+    line-height: 1.28;
+    letter-spacing: 0.01em;
+    color: #ffffff;
+    text-wrap: balance;
+  }
+
+  .sdf-left p {
+    margin: 0 0 24px;
+    font-size: 15px;
+    font-weight: 360;
+    line-height: 1.76;
+    color: rgba(203, 213, 225, 0.88);
+    max-width: 560px;
+  }
+
+  .sdf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .sdf-next-col {
+    padding: 28px 30px;
+    border-radius: 14px;
+    background: rgba(12, 17, 29, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .sdf-next-col:hover {
+    border-color: rgba(147, 197, 253, 0.55);
+    transform: translateY(-2px);
+  }
+
+  .sdf-next-kicker {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #60a5fa;
+    margin-bottom: 12px;
+  }
+
+  .sdf-next-col h3 {
+    margin: 0 0 10px;
+    font-size: 20px;
+    font-weight: 750;
+    line-height: 1.32;
+    color: #ffffff;
+    text-wrap: balance;
+  }
+
+  .sdf-next-col p {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: #94a3b8;
+  }
+
+  .sdf-next-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 13px;
+    font-weight: 650;
+    color: #ffffff;
+  }
+
+  .flow-foot :global(svg) {
+    box-sizing: content-box;
+    padding: 8px;
+    border-radius: 50%;
+    color: white;
+    background: #165af4;
+  }
+
+  @media (max-width: 960px) {
+    .sdf-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    .sdf-next-col {
+      padding: 24px 22px;
+    }
+  }
+</style>

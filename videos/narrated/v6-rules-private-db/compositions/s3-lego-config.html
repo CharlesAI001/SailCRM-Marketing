@@ -1,0 +1,750 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/NotoSansSC-VF.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/Montserrat-Medium.ttf") format("truetype");
+      font-weight: 500 600;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/Montserrat-ExtraBold.ttf") format("truetype");
+      font-weight: 700 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #f4f7fc;
+      font-family: "Noto Sans SC", "Montserrat", sans-serif;
+      color: #162033;
+    }
+    #s3f-pearl {
+      position: absolute;
+      inset: -32px;
+      width: 1984px;
+      height: 1144px;
+      object-fit: cover;
+      opacity: 0.78;
+      pointer-events: none;
+    }
+    .s3f-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(940px 560px at 56% 52%, rgba(36, 109, 228, 0.09) 0%, rgba(255, 255, 255, 0.55) 62%, transparent 100%);
+      pointer-events: none;
+    }
+
+    #s3f-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+    }
+
+    .s3f-top {
+      position: absolute;
+      left: 88px;
+      right: 88px;
+      top: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s3f-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 24px;
+      border-radius: 999px;
+      background: #e8f0fe;
+      border: 1.5px solid #93c5fd;
+      color: #1e40af;
+      font-size: 29px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .s3f-title {
+      font-size: 44px;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+    .s3f-title span {
+      color: #1d4ed8;
+    }
+
+    /* Authentic SailAI App Frame */
+    #s3f-workbench {
+      position: absolute;
+      left: 88px;
+      right: 88px;
+      top: 136px;
+      bottom: 56px;
+      border-radius: 26px;
+      background: #ffffff;
+      border: 1.5px solid #cedbec;
+      box-shadow:
+        0 34px 76px -22px rgba(15, 23, 42, 0.16),
+        0 0 0 1px rgba(255, 255, 255, 0.9) inset;
+      display: grid;
+      grid-template-columns: 214px 1fr;
+      overflow: hidden;
+    }
+
+    .s3f-sidebar {
+      background: linear-gradient(180deg, #0b1c38 0%, #08152b 100%);
+      padding: 26px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #cbd5e1;
+    }
+    .s3f-sb-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 8px 20px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .s3f-sb-brand strong {
+      font-family: "Montserrat", sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.03em;
+    }
+    .s3f-sb-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .s3f-nav-item {
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 29px;
+      font-weight: 700;
+      color: #94a3b8;
+      white-space: nowrap;
+    }
+    .s3f-nav-active {
+      background: #246de4;
+      color: #ffffff;
+      box-shadow: 0 10px 22px -6px rgba(36, 109, 228, 0.65);
+    }
+    .s3f-sb-skel {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 8px;
+      opacity: 0.35;
+    }
+    .s3f-sk-bar {
+      height: 12px;
+      border-radius: 999px;
+      background: #64748b;
+    }
+
+    .s3f-main {
+      position: relative;
+      background: #f8fafd;
+      display: flex;
+      flex-direction: column;
+    }
+    .s3f-toolbar {
+      height: 86px;
+      padding: 0 34px;
+      background: #ffffff;
+      border-bottom: 1.5px solid #e2eaf4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s3f-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .s3f-tab {
+      padding: 10px 22px;
+      border-radius: 12px;
+      font-size: 29px;
+      font-weight: 700;
+      color: #475569;
+      background: #f1f5fb;
+      border: 1.5px solid transparent;
+      white-space: nowrap;
+    }
+    .s3f-tab-on {
+      background: #edf4ff;
+      border-color: #93c5fd;
+      color: #1e40af;
+    }
+
+    #s3f-speed-pill {
+      padding: 10px 24px;
+      border-radius: 999px;
+      background: #0b1c38;
+      color: #f8fafc;
+      font-size: 29px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .s3f-body {
+      position: relative;
+      flex: 1;
+    }
+
+    /* ================= PHASE 3A: Instant Form Modification ================= */
+    #s3f-pane-forms {
+      position: absolute;
+      inset: 0;
+      padding: 28px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s3f-form-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s3f-form-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .s3f-form-meta strong {
+      font-size: 33px;
+      font-weight: 900;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+    .s3f-count-pill {
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: #ecfdf5;
+      border: 1.5px solid #6ee7b7;
+      color: #065f46;
+      font-size: 29px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    #s3f-pub-btn {
+      padding: 13px 28px;
+      border-radius: 14px;
+      background: linear-gradient(110deg, #1d4ed8 0%, #246de4 100%);
+      color: #ffffff;
+      font-size: 30px;
+      font-weight: 800;
+      box-shadow: 0 14px 28px -8px rgba(36, 109, 228, 0.5);
+      white-space: nowrap;
+    }
+
+    .s3f-canvas-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .s3f-fcard {
+      padding: 22px 26px;
+      border-radius: 18px;
+      background: #ffffff;
+      border: 1.5px solid #cedbec;
+      box-shadow: 0 12px 28px -12px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .s3f-fcard-wide {
+      grid-column: 1 / -1;
+      border: 2px solid #246de4;
+      background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);
+    }
+    .s3f-fc-row1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s3f-fc-name {
+      font-size: 32px;
+      font-weight: 800;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+    .s3f-fc-tag {
+      padding: 5px 16px;
+      border-radius: 8px;
+      background: #edf4ff;
+      color: #1e40af;
+      font-size: 29px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .s3f-fc-val {
+      font-size: 29px;
+      font-weight: 700;
+      color: #475569;
+      white-space: nowrap;
+    }
+
+    #s3f-form-foot {
+      padding: 18px 26px;
+      border-radius: 16px;
+      background: #ecfdf5;
+      border: 1.5px solid #6ee7b7;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #065f46;
+      font-size: 29px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* ================= PHASE 3B: 1-Minute Legacy PI Restoration ================= */
+    #s3f-pane-print {
+      position: absolute;
+      inset: 0;
+      padding: 26px 34px;
+      display: grid;
+      grid-template-columns: 0.94fr 1.06fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .s3f-sample-card {
+      position: relative;
+      border-radius: 20px;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .s3f-sp-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1.5px solid #e2e8f0;
+    }
+    .s3f-sp-head strong {
+      font-size: 31px;
+      font-weight: 800;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+    .s3f-sp-chip {
+      padding: 5px 16px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 29px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .s3f-paper {
+      position: relative;
+      flex: 1;
+      margin: 16px 0;
+      padding: 22px 24px;
+      border-radius: 14px;
+      background: #fcfdff;
+      border: 1.5px solid #dbe4f0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s3f-pp-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #1e3a8a;
+    }
+    .s3f-pp-logo {
+      font-family: "Montserrat", sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      color: #1e3a8a;
+      white-space: nowrap;
+    }
+    .s3f-pp-doc {
+      font-family: "Montserrat", sans-serif;
+      font-size: 29px;
+      font-weight: 800;
+      color: #334155;
+      white-space: nowrap;
+    }
+    .s3f-pp-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #f1f5fb;
+      color: #1e293b;
+      font-family: "Montserrat", "Noto Sans SC", sans-serif;
+      font-size: 29px;
+      font-weight: 700;
+    }
+    .s3f-pp-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .s3f-pp-line {
+      height: 18px;
+      border-radius: 6px;
+      background: #e2e8f0;
+    }
+    .s3f-pp-line-accent {
+      background: #dbeafe;
+      border: 1px solid #93c5fd;
+    }
+    .s3f-pp-seal-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s3f-pp-total {
+      font-family: "Montserrat", sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      color: #0f172a;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .s3f-pp-seal {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      border: 3px solid rgba(220, 38, 38, 0.72);
+      display: grid;
+      place-items: center;
+    }
+    .s3f-pp-seal-inner {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(220, 38, 38, 0.65);
+    }
+
+    #s3f-laser {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 6px;
+      background: linear-gradient(90deg, transparent 0%, #246de4 20%, #7c3aed 50%, #246de4 80%, transparent 100%);
+      box-shadow: 0 6px 24px 4px rgba(59, 130, 246, 0.65);
+      pointer-events: none;
+    }
+
+    #s3f-restored-card {
+      border-color: #246de4;
+      background: linear-gradient(165deg, #ffffff 0%, #f2f7ff 100%);
+      box-shadow: 0 24px 54px -16px rgba(36, 109, 228, 0.24);
+    }
+    .s3f-sp-chip-ok {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .s3f-proof-strip {
+      padding: 16px 20px;
+      border-radius: 14px;
+      background: #edf4ff;
+      border: 1.5px solid #93c5fd;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #1e40af;
+      font-size: 29px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .s3f-checks {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .s3f-chk-row {
+      padding: 18px 22px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1.5px solid #cde0fb;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 29px;
+      font-weight: 700;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+    .s3f-chk-ok {
+      color: #047857;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .s3f-sp-foot {
+      padding: 15px 20px;
+      border-radius: 14px;
+      background: #0b1c38;
+      color: #f8fafc;
+      font-size: 29px;
+      font-weight: 700;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    #s3f-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 56px;
+      height: 56px;
+      z-index: 28;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 14px rgba(15, 23, 42, 0.28));
+    }
+
+    #s3f-navy-portal {
+      position: absolute;
+      right: 130px;
+      top: 160px;
+      width: 260px;
+      height: 52px;
+      border-radius: 999px;
+      background: #09172e;
+      z-index: 36;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s3-lego-config" data-start="0" data-duration="15.42" data-width="1920" data-height="1080">
+    <img id="s3f-pearl" src="assets/images/bg_light_silk_pearl.jpg" alt="" data-layout-ignore />
+    <div class="s3f-glow" data-layout-ignore></div>
+
+    <div id="s3f-stage" data-hold>
+      <div class="s3f-top">
+        <span class="s3f-badge">迅速响应 ① · 改表单与老样单</span>
+        <div class="s3f-title">不等外包排期两周 —— 加字段、改样单，<span>几分钟即改即用</span></div>
+      </div>
+
+      <div id="s3f-workbench">
+        <div class="s3f-sidebar">
+          <div>
+            <div class="s3f-sb-brand">
+              <svg viewBox="218 158 598 542" fill="none" width="38" height="38">
+                <path d="M319.90 401.91C369.05 427.55 399.15 481.83 389.51 537.78C376.06 615.82 297.40 635.70 229.92 623.10C282.02 560.38 331.29 487.91 319.90 401.91Z" fill="#9582F6" />
+                <path d="M363.40 295.05C457.95 320.91 541.56 409.84 521.66 513.45C504.15 604.68 411.26 651.16 326.55 660.10C442.08 569.61 424.54 411.95 363.40 295.05Z" fill="#575CD1" />
+                <path d="M425.40 170.75C519.21 198.03 609.43 245.01 679.09 314.11C741.17 375.68 824.82 468.46 801.30 557.00C767.60 683.86 530.52 675.96 416.00 686.70C510.03 634.03 555.80 545.46 537.35 437.00C521.09 341.42 485.82 247.08 425.40 170.75Z" fill="#3B82F6" />
+              </svg>
+              <strong>SailAI</strong>
+            </div>
+            <div class="s3f-sb-nav">
+              <div class="s3f-nav-item">客户与公海</div>
+              <div class="s3f-nav-item">报价与订单</div>
+              <div id="s3f-nav-form" class="s3f-nav-item s3f-nav-active">表单设计</div>
+              <div id="s3f-nav-print" class="s3f-nav-item">打印模板</div>
+            </div>
+          </div>
+          <div class="s3f-sb-skel" data-layout-ignore>
+            <div class="s3f-sk-bar" style="width:78%"></div>
+            <div class="s3f-sk-bar" style="width:56%"></div>
+          </div>
+        </div>
+
+        <div class="s3f-main">
+          <div class="s3f-toolbar">
+            <div class="s3f-tabs">
+              <span id="s3f-tab-1" class="s3f-tab s3f-tab-on">可视化改表单（54 张业务表）</span>
+              <span id="s3f-tab-2" class="s3f-tab">老样单 1:1 复刻（15 类单据）</span>
+            </div>
+            <span id="s3f-speed-pill">外包等两周 → 我们当天生效</span>
+          </div>
+
+          <div class="s3f-body">
+            <!-- Phase 3A: Zero-Code Instant Form Field Addition -->
+            <div id="s3f-pane-forms">
+              <div class="s3f-form-top">
+                <div class="s3f-form-meta">
+                  <strong>客户与外销订单 · 随时新增业务字段</strong>
+                  <span class="s3f-count-pill">零代码 · 0 二开费</span>
+                </div>
+                <div id="s3f-pub-btn">立即发布生效</div>
+              </div>
+
+              <div class="s3f-canvas-grid">
+                <div id="s3f-fc-1" class="s3f-fcard">
+                  <div class="s3f-fc-row1">
+                    <span class="s3f-fc-name">主营目标市场</span>
+                    <span class="s3f-fc-tag">双列分组 · 必填</span>
+                  </div>
+                  <div class="s3f-fc-val">北美 / 欧洲 / 中东 / 拉美（自动联动销售报表）</div>
+                </div>
+
+                <div id="s3f-fc-2" class="s3f-fcard">
+                  <div class="s3f-fc-row1">
+                    <span class="s3f-fc-name">客户专属贸易条款</span>
+                    <span class="s3f-fc-tag">自动带入 PI</span>
+                  </div>
+                  <div class="s3f-fc-val">FOB Ningbo · 30% 定金 + 70% 见提单</div>
+                </div>
+
+                <div id="s3f-fc-3" class="s3f-fcard s3f-fcard-wide">
+                  <div class="s3f-fc-row1">
+                    <span class="s3f-fc-name">新增：大客户验货与包装实拍图</span>
+                    <span class="s3f-fc-tag">拖拽点选 · 1 分钟配好</span>
+                  </div>
+                  <div class="s3f-fc-val">一线临时要加验货高清照片栏，无需找外包排期改代码</div>
+                </div>
+              </div>
+
+              <div id="s3f-form-foot">
+                <span>✓ 点击发布秒级生效，正在填的订单不中断</span>
+                <span>省下数万元外包二次开发费</span>
+              </div>
+            </div>
+
+            <!-- Phase 3B: 1-Minute Legacy PI Restoration -->
+            <div id="s3f-pane-print">
+              <div id="s3f-sample-left" class="s3f-sample-card">
+                <div id="s3f-laser" data-layout-ignore></div>
+                <div class="s3f-sp-head">
+                  <strong>直接上传公司老 PI 样单</strong>
+                  <span class="s3f-sp-chip">PDF / Excel / 图</span>
+                </div>
+                <div class="s3f-paper">
+                  <div class="s3f-pp-top">
+                    <span class="s3f-pp-logo">SAIL EXPORT</span>
+                    <span class="s3f-pp-doc">PROFORMA INVOICE</span>
+                  </div>
+                  <div class="s3f-pp-meta">
+                    <span>MedPure Dental</span>
+                    <span>FOB NINGBO</span>
+                  </div>
+                  <div class="s3f-pp-grid" data-layout-ignore>
+                    <div class="s3f-pp-line s3f-pp-line-accent" style="width:92%"></div>
+                    <div class="s3f-pp-line" style="width:100%"></div>
+                    <div class="s3f-pp-line" style="width:86%"></div>
+                    <div class="s3f-pp-line" style="width:94%"></div>
+                  </div>
+                  <div class="s3f-pp-seal-row">
+                    <span class="s3f-pp-total">TOTAL: USD 48,500.00</span>
+                    <div class="s3f-pp-seal" data-layout-ignore><div class="s3f-pp-seal-inner"></div></div>
+                  </div>
+                </div>
+                <div class="s3f-fc-val">沿用多年的表头、Logo 与红章排版不用重画</div>
+              </div>
+
+              <div id="s3f-restored-card" class="s3f-sample-card">
+                <div class="s3f-sp-head">
+                  <strong>AI 1 分钟自动还原打印模板</strong>
+                  <span class="s3f-sp-chip s3f-sp-chip-ok">高清校样通过 ✓</span>
+                </div>
+                <div class="s3f-proof-strip">
+                  <span>原样单 vs 生成 PDF 并排核对</span>
+                  <span>无需外包调表</span>
+                </div>
+                <div class="s3f-checks">
+                  <div id="s3f-chk-1" class="s3f-chk-row">
+                    <span>企业抬头、表头与印章位置</span>
+                    <span class="s3f-chk-ok">1:1 原样保留 ✓</span>
+                  </div>
+                  <div id="s3f-chk-2" class="s3f-chk-row">
+                    <span>大客户要求的专属英文版式</span>
+                    <span class="s3f-chk-ok">1 分钟独立配好 ✓</span>
+                  </div>
+                  <div id="s3f-chk-3" class="s3f-chk-row">
+                    <span>同源导出 PDF / Word / Excel</span>
+                    <span class="s3f-chk-ok">上午提需求上午用 ✓</span>
+                  </div>
+                </div>
+                <div class="s3f-sp-foot">
+                  彻底告别“改一张单据模板也要等外包排期半个月”
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <svg id="s3f-cursor" viewBox="0 0 48 48" fill="none" data-layout-ignore>
+      <path d="M9 5L38 22.5L23.5 26.2L17.2 41L9 5Z" fill="#0F172A" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" />
+    </svg>
+
+    <div id="s3f-navy-portal" data-layout-ignore data-layout-allow-occlusion></div>
+  </div>
+
+  <script>
+    gsap.set("#s3f-fc-3", { autoAlpha: 0, y: 24, scale: 0.98 });
+    gsap.set("#s3f-form-foot", { autoAlpha: 0, y: 18 });
+    gsap.set("#s3f-pane-print", { autoAlpha: 0, x: 42 });
+    gsap.set("#s3f-laser", { y: -20, autoAlpha: 0 });
+    gsap.set(["#s3f-chk-1", "#s3f-chk-2", "#s3f-chk-3"], { autoAlpha: 0, x: 24 });
+    gsap.set("#s3f-cursor", { autoAlpha: 0, x: 1320, y: 680 });
+    gsap.set("#s3f-navy-portal", { scale: 0.2, autoAlpha: 0, transformOrigin: "50% 50%" });
+
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s3f-pearl", { scale: 1.04 }, { scale: 1.0, duration: 15.42, ease: "none" }, 0);
+    tl.fromTo(".s3f-top", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.34, ease: "power4.out" }, 0.04);
+    tl.fromTo("#s3f-workbench", { opacity: 0, y: 24, scale: 0.98 }, { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "expo.out" }, 0.06);
+    tl.fromTo(["#s3f-fc-1", "#s3f-fc-2"], { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.36, stagger: 0.08, ease: "power4.out" }, 0.24);
+
+    // 1.45s local: Urgent new inspection gallery field snaps cleanly into form on vo-s3a "加照片栏"
+    tl.fromTo("#s3f-fc-3", { autoAlpha: 0, y: 24, scale: 0.98 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.40, ease: "back.out(1.4)", immediateRender: false }, 1.45);
+
+    // 3.22s local: Cursor clicks "立即发布生效" -> Emerald banner holds until 7.28s tab morph
+    tl.fromTo("#s3f-cursor", { autoAlpha: 0, x: 1340, y: 660 }, { autoAlpha: 1, x: 1620, y: 290, duration: 0.50, ease: "power2.inOut", immediateRender: false }, 2.66);
+    tl.to("#s3f-cursor", { scale: 0.84, duration: 0.08, ease: "power2.in" }, 3.22);
+    tl.to("#s3f-pub-btn", { scale: 0.96, duration: 0.08, ease: "power2.in" }, 3.22);
+    tl.to("#s3f-cursor", { scale: 1, autoAlpha: 0, duration: 0.22 }, 3.32);
+    tl.to("#s3f-pub-btn", { scale: 1, duration: 0.16, ease: "back.out(1.6)" }, 3.32);
+    tl.fromTo("#s3f-form-foot", { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.34, ease: "power4.out", immediateRender: false }, 3.36);
+
+    // 7.28s local: Tab Morph -> Legacy PI 1:1 Restoration (right inside breath gap before vo-s3b!)
+    tl.to("#s3f-pane-forms", { autoAlpha: 0, x: -38, duration: 0.28, ease: "power3.in" }, 7.28);
+    tl.to("#s3f-nav-form", { backgroundColor: "transparent", color: "#94a3b8", boxShadow: "none", duration: 0.22 }, 7.32);
+    tl.to("#s3f-nav-print", { backgroundColor: "#246de4", color: "#ffffff", duration: 0.22 }, 7.32);
+    tl.to("#s3f-tab-1", { backgroundColor: "#f1f5fb", borderColor: "transparent", color: "#475569", duration: 0.22 }, 7.32);
+    tl.to("#s3f-tab-2", { backgroundColor: "#edf4ff", borderColor: "#93c5fd", color: "#1e40af", duration: 0.22 }, 7.32);
+
+    tl.fromTo("#s3f-pane-print", { autoAlpha: 0, x: 42 }, { autoAlpha: 1, x: 0, duration: 0.40, ease: "expo.out", immediateRender: false }, 7.48);
+
+    // 8.10s -> 9.20s local: Optical Laser sweeps legacy PI sample
+    tl.fromTo("#s3f-laser", { y: 0, autoAlpha: 1 }, { y: 690, autoAlpha: 1, duration: 1.10, ease: "power2.inOut", immediateRender: false }, 8.10);
+    tl.to("#s3f-laser", { autoAlpha: 0, duration: 0.16 }, 9.20);
+
+    // Verification rows pop and hold >5.2s until 14.96s
+    tl.to("#s3f-sample-left", { scale: 0.988, duration: 0.34, ease: "power2.out" }, 9.10);
+    tl.fromTo("#s3f-restored-card", { scale: 0.98 }, { scale: 1.014, duration: 0.38, ease: "power3.out", immediateRender: false }, 9.10);
+    tl.fromTo("#s3f-chk-1", { autoAlpha: 0, x: 24 }, { autoAlpha: 1, x: 0, duration: 0.32, ease: "power4.out", immediateRender: false }, 9.16);
+    tl.fromTo("#s3f-chk-2", { autoAlpha: 0, x: 24 }, { autoAlpha: 1, x: 0, duration: 0.32, ease: "power4.out", immediateRender: false }, 9.42);
+    tl.fromTo("#s3f-chk-3", { autoAlpha: 0, x: 24 }, { autoAlpha: 1, x: 0, duration: 0.32, ease: "power4.out", immediateRender: false }, 9.68);
+
+    // 14.96s -> 15.42s: Zoom-through top-right pill into Scene 4 Rules Sandbox
+    tl.to("#s3f-stage", { scale: 1.06, opacity: 0, filter: "blur(8px)", duration: 0.38, ease: "power3.in" }, 14.96);
+    tl.fromTo("#s3f-navy-portal", { scale: 0.6, autoAlpha: 1 }, { scale: 26, autoAlpha: 1, duration: 0.44, ease: "power3.in", immediateRender: false }, 14.98);
+
+    window.__timelines["s3-lego-config"] = tl;
+  </script>
+</template>

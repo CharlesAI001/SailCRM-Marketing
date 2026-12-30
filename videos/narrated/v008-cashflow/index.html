@@ -1,0 +1,179 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>SailAI · V008</title>
+<script src="assets/gsap.min.js"></script><script src="assets/motion-kit.js"></script><link rel="stylesheet" href="assets/motion-kit.css">
+<style>
+@font-face{font-family:N;src:url(assets/fonts/NotoSansSC-VF.ttf)}
+@font-face{font-family:D;src:url(assets/fonts/DouyinSansBold.otf)}
+@font-face{font-family:M;src:url(assets/fonts/Montserrat-ExtraBold.ttf)}
+@font-face{font-family:B;src:url(assets/fonts/Roboto_Condensed-Bold.ttf)}
+@font-face{font-family:T;src:url(assets/fonts/Staatliches-Regular.ttf)}
+@font-face{font-family:P;src:url(assets/fonts/PlayfairDisplay-Bold.ttf)}
+@font-face{font-family:R;src:url(assets/fonts/Montserrat-Medium.ttf)}
+*{box-sizing:border-box}body{margin:0;font:640 38px N;background:var(--bg);color:var(--ink)}
+main,section,.full{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden}
+section{opacity:0;background:var(--bg);padding:68px 105px 0}#start{opacity:1}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:110px/1.23 D,N;letter-spacing:-2px}h2{font-size:75px}h3{font-size:50px}
+em{font-style:normal;color:var(--accent)}b{font-family:M,N}small{font:560 29px N}
+.row,.bar,.brand{display:flex;align-items:center;gap:22px}.bar{justify-content:space-between}.brand{font:44px M;letter-spacing:-2px;gap:12px}.brand img{width:59px}
+.top{font:600 29px N;letter-spacing:1px}
+#cursor{width:60px;position:absolute;left:0;top:0;opacity:0;z-index:50;filter:drop-shadow(0 4px 7px #15142155)}
+.sub{position:absolute;bottom:32px;width:100%;text-align:center;opacity:0;z-index:99}
+.sub span{display:inline-block;color:white;background:#101319ed;border-radius:12px;padding:10px 34px 14px;font:630 43px N}
+#cta{font:36px M;gap:39px}#cta b{background:var(--accent);color:white;font:42px D,N;padding:21px 46px;border-radius:17px}
+:root{--bg:#071826;--ink:#effaff;--accent:#62efcb}
+ .line{display:flex;align-items:center;justify-content:space-between;padding:26px 0;border-bottom:2px solid #8794a64a}
+ .pos{position:absolute}.mid{position:absolute;top:47%;left:50%;translate:-50% -50%;text-align:center;width:100%}
+ #end .brand{font-size:76px;justify-content:center}#end img{width:95px}#end h1{margin:50px 0 48px}
+ .tag{font:32px M,N;letter-spacing:2px}.cta{display:inline-block;padding:20px 42px;border-radius:60px;background:var(--ink);color:var(--bg);font:32px M,N}
+ 
+section{background:radial-gradient(ellipse at 70% 28%,#133c50,transparent 64%),#071826}
+.red{color:#ff886e}.cash{font:205px M;letter-spacing:-9px}.cash span{font:72px D}
+#start h2{margin:60px 0}.ledger{width:630px;right:125px;top:305px}.ledger .line{padding:35px 0}
+#chart h2{margin:70px 0 25px}#range{right:115px;top:205px}#range b{padding:16px 33px;font:34px N;border:2px solid #638497;border-radius:50px}
+#range b:first-child{background:#62efcb;color:#071826}
+svg text{font:32px M,N;fill:#acc8dc}.value{font:51px M;fill:#62efcb}
+#foot{font-size:43px;border-left:7px solid var(--accent);padding-left:26px}
+#gap{background:#ff896c;color:#161e26}#gap b{font:270px M}#gap h2{margin-top:25px}
+
+ #end .cta{background:transparent;color:var(--ink);font:38px M,N}
+ #end .cta b{padding:22px 38px;background:var(--accent);color:var(--bg);border-radius:18px;font:42px D,N}
+ .paperCard{background:white;color:#132c4e;box-shadow:0 16px 52px #12375418;border-radius:28px;padding:36px 45px}
+ 
+#start{background:radial-gradient(ellipse at 82% 40%,#234f75,#081b36 80%)}
+#start .ledger{background:white;color:#162e4e;padding:16px 42px 32px;border-radius:28px;top:262px;width:710px;box-shadow:0 24px 85px #0003}
+#start .ledger em{color:#008665}#start .ledger .red{color:#c44630}
+#comment{left:825px;top:732px;font:36px N;background:#1264dc;padding:24px 46px;border-radius:18px}
+#chart{background:linear-gradient(115deg,#e0edff,#f3f9ff);color:#102948}
+#chart svg{background:white;border-radius:28px;box-shadow:0 14px 44px #18396516}
+#chart svg text{fill:#52698a}
+#chart #range b{font:600 32px N;border:none;background:white}
+#chart #range b:first-child{background:#1164e9;color:white}
+#foot{display:inline-block;border:0;padding:15px 24px;border-radius:14px;color:#164485;background:#d3e5ff;margin-top:23px}
+#bill{right:170px;top:381px;width:725px;color:white;background:#112f51;font-size:34px}
+#bill .line:last-child{border:0;color:#7af8da}
+#gap{background:#ffdfd2;color:#8c2f14}
+#plan h2{margin:84px 0 60px}
+#plan .paperCard{width:810px;height:372px;font-size:40px;padding:52px}
+#plan strong{display:block;font:140px M,N;color:#0860cf;margin-top:26px}
+#plan p{margin-top:54px;color:#62efcb}
+
+</style></head><body><main id="film" data-composition-id="film" data-start="0" data-duration="85" data-width="1920" data-height="1080" data-fps="30">
+
+<section data-layout-allow-occlusion id="start"><div class="bar top"><div class="brand"></div><span>现金流预测　 /　 演示示例　　 V008</span></div><div class="pos" style="top:275px"><div class="tag">04 / 30　　可用资金</div><div class="cash"><em>42</em><span> 万元</span></div><h2>够付工厂货款吗？</h2></div>
+<div class="ledger pos"><div class="line">05.10　客户尾款<em>＋18 万</em></div><div class="line">05.20　工厂 A<span class="red">−40 万</span></div><div class="line">05.20　工厂 B<span class="red">−28 万</span></div></div><div class="pos" id="comment">业务员　 /　 客户答应付的 30 万呢？</div></section>
+<section data-layout-allow-occlusion id="chart"><div class="bar top"><div class="brand"></div><span>经营驾驶舱　 /　 现金流预测示例　　 V008</span></div><h2>预计资金余额　<small>单位 / 万元</small></h2><div class="pos row" id="range"><b>30 天</b><b>60 天</b><b>90 天</b></div>
+<svg width="1710" height="500" viewBox="0 0 1710 500">
+<path stroke="#b0c3de" stroke-width="3" stroke-dasharray="7 10" d="M0 96H1700M0 216H1700M0 336H1700"/>
+<text x="0" y="325">0</text>
+<g fill="none" stroke="#1265e3" stroke-width="10" stroke-linejoin="round">
+<path id="p1" d="M90 168H410V96"/><path id="p2" stroke="#de432d" d="M410 96H735V368"/><path id="p3" d="M735 368H1050V248"/><path id="p4" d="M1050 248H1335V148H1580V288H1680"/></g>
+<g id="v0"><circle cx="90" cy="168" r="14" fill="#1265e3"/><text x="90" y="137" text-anchor="middle" class="value" style="fill:#1265e3">42</text><text x="90" y="454" text-anchor="middle">04.30</text></g><g id="v1"><circle cx="410" cy="96" r="14" fill="#1265e3"/><text x="410" y="65" text-anchor="middle" class="value" style="fill:#1265e3">60</text><text x="410" y="454" text-anchor="middle">05.10</text></g><g id="v2"><circle cx="735" cy="368" r="14" fill="#de432d"/><text x="811" y="337" text-anchor="middle" class="value" style="fill:#de432d">−8</text><text x="735" y="454" text-anchor="middle">05.20</text></g><g id="v3"><circle cx="1050" cy="248" r="14" fill="#1265e3"/><text x="1050" y="217" text-anchor="middle" class="value" style="fill:#1265e3">22</text><text x="1050" y="454" text-anchor="middle">06.05</text></g><g id="v4"><circle cx="1335" cy="148" r="14" fill="#1265e3"/><text x="1335" y="117" text-anchor="middle" class="value" style="fill:#1265e3">47</text><text x="1335" y="454" text-anchor="middle">07.04</text></g><g id="v5"><circle cx="1580" cy="288" r="14" fill="#1265e3"/><text x="1641" y="257" text-anchor="middle" class="value" style="fill:#1265e3">12</text><text x="1580" y="454" text-anchor="middle">07.24</text></g>
+</svg><div id="foot">期初资金　42 万元</div><div class="pos paperCard" id="bill"><small>采购应付　 /　 5 月 20 日</small><div class="line">采购单　PO-051<b>40 万</b></div><div class="line">采购单　PO-062<b>28 万</b></div><div class="line">当日合计<b>68 万</b></div></div></section>
+<section data-layout-allow-occlusion id="gap"><div class="mid"><h2>5 月 20 日　资金缺口</h2><b>80,000</b><h2>下一笔 30 万，什么时候到？</h2></div></section>
+<section data-layout-allow-occlusion id="plan"><div class="bar top"><div class="brand"></div><span>现金流预测　 /　 演示示例　　 V008</span></div><h2>这笔货款，<em>能分两次付吗？</em></h2><div class="bar"><div class="paperCard">05.20　 /　 首笔付款<strong>60 万</strong></div><div class="paperCard">06.06　 /　 结清余款<strong>8 万</strong></div></div><p>协商方案　·　需先确认客户回款日与工厂付款条件</p></section><section data-layout-allow-occlusion id="end"><div class="mid"><div class="brand"></div><h1>哪天缺钱，<em>提前看清。</em></h1><div class="cta"><b>预约演示　→</b>　 sailcrm.cn</div></div></section>
+<svg id="cursor" viewBox="0 0 58 65"><path d="M5 4L50 35 31 37 42 56 32 61 21 41 6 55Z" fill="#151820" stroke="white" stroke-width="4" stroke-linejoin="round"/></svg>
+<audio class="clip" id="voice0" data-start="0.320" data-duration="6.442" data-track-index="3" data-volume="1" src="assets/vo/fast0.wav" ></audio>
+<audio class="clip" id="voice1" data-start="7.082" data-duration="6.324" data-track-index="3" data-volume="1" src="assets/vo/fast1.wav" ></audio>
+<audio class="clip" id="voice2" data-start="13.726" data-duration="6.225" data-track-index="3" data-volume="1" src="assets/vo/fast2.wav" ></audio>
+<audio class="clip" id="voice3" data-start="20.271" data-duration="8.125" data-track-index="3" data-volume="1" src="assets/vo/fast3.wav" ></audio>
+<audio class="clip" id="voice4" data-start="28.716" data-duration="6.944" data-track-index="3" data-volume="1" src="assets/vo/fast4.wav" ></audio>
+<audio class="clip" id="voice5" data-start="35.980" data-duration="5.605" data-track-index="3" data-volume="1" src="assets/vo/fast5.wav" ></audio>
+<audio class="clip" id="voice6" data-start="41.905" data-duration="4.910" data-track-index="3" data-volume="1" src="assets/vo/fast6.wav" ></audio>
+<audio class="clip" id="voice7" data-start="47.136" data-duration="5.984" data-track-index="3" data-volume="1" src="assets/vo/fast7.wav" ></audio>
+<audio class="clip" id="voice8" data-start="53.440" data-duration="7.284" data-track-index="3" data-volume="1" src="assets/vo/fast8.wav" ></audio>
+<audio class="clip" id="voice9" data-start="61.043" data-duration="7.402" data-track-index="3" data-volume="1" src="assets/vo/fast9.wav" ></audio>
+<audio class="clip" id="voice10" data-start="68.766" data-duration="7.943" data-track-index="3" data-volume="1" src="assets/vo/fast10.wav" ></audio>
+<audio class="clip" id="voice11" data-start="77.029" data-duration="6.063" data-track-index="3" data-volume="1" src="assets/vo/fast11.wav" ></audio>
+<audio class="clip" id="music" data-start="0.000" data-duration="85.000" data-track-index="2" data-volume="0.106" src="assets/bgm/Futuristic_Smart_Home.mp3" data-fade-out="1.6"></audio>
+<audio class="clip" id="fx0" data-start="0.400" data-duration="0.720" data-track-index="4" data-volume="0.126" src="assets/sfx/impact-bass-1.mp3" ></audio>
+<audio class="clip" id="fx1" data-start="1.920" data-duration="0.480" data-track-index="5" data-volume="0.126" src="assets/sfx/pop.mp3" ></audio>
+<audio class="clip" id="fx2" data-start="4.250" data-duration="0.300" data-track-index="6" data-volume="0.126" src="assets/sfx/click.mp3" ></audio>
+<audio class="clip" id="fx3" data-start="5.100" data-duration="0.300" data-track-index="7" data-volume="0.126" src="assets/sfx/click.mp3" ></audio>
+<audio class="clip" id="fx4" data-start="7.760" data-duration="0.720" data-track-index="8" data-volume="0.126" src="assets/sfx/impact-bass-1.mp3" ></audio>
+<audio class="clip" id="fx5" data-start="9.000" data-duration="1.200" data-track-index="9" data-volume="0.126" src="assets/sfx/notification.mp3" ></audio>
+<audio class="clip" id="fx6" data-start="15.000" data-duration="0.490" data-track-index="10" data-volume="0.126" src="assets/sfx/whoosh.mp3" ></audio>
+<audio class="clip" id="fx7" data-start="18.500" data-duration="0.300" data-track-index="4" data-volume="0.126" src="assets/sfx/click.mp3" ></audio>
+<audio class="clip" id="fx8" data-start="20.600" data-duration="0.480" data-track-index="5" data-volume="0.126" src="assets/sfx/pop.mp3" ></audio>
+<audio class="clip" id="fx9" data-start="25.070" data-duration="0.620" data-track-index="6" data-volume="0.126" src="assets/sfx/ping.mp3" ></audio>
+<audio class="clip" id="fx10" data-start="29.400" data-duration="0.480" data-track-index="7" data-volume="0.126" src="assets/sfx/whoosh-short.mp3" ></audio>
+<audio class="clip" id="fx11" data-start="31.650" data-duration="0.300" data-track-index="8" data-volume="0.126" src="assets/sfx/click.mp3" ></audio>
+<audio class="clip" id="fx12" data-start="33.550" data-duration="0.300" data-track-index="9" data-volume="0.126" src="assets/sfx/click.mp3" ></audio>
+<audio class="clip" id="fx13" data-start="36.000" data-duration="0.620" data-track-index="10" data-volume="0.126" src="assets/sfx/ping.mp3" ></audio>
+<audio class="clip" id="fx14" data-start="39.430" data-duration="0.720" data-track-index="4" data-volume="0.126" src="assets/sfx/impact-bass-1.mp3" ></audio>
+<audio class="clip" id="fx15" data-start="41.800" data-duration="0.490" data-track-index="5" data-volume="0.126" src="assets/sfx/whoosh.mp3" ></audio>
+<audio class="clip" id="fx16" data-start="47.000" data-duration="0.480" data-track-index="6" data-volume="0.126" src="assets/sfx/whoosh-short.mp3" ></audio>
+<audio class="clip" id="fx17" data-start="48.750" data-duration="0.300" data-track-index="7" data-volume="0.126" src="assets/sfx/click.mp3" ></audio>
+<audio class="clip" id="fx18" data-start="53.360" data-duration="0.620" data-track-index="8" data-volume="0.126" src="assets/sfx/ping.mp3" ></audio>
+<audio class="clip" id="fx19" data-start="61.830" data-duration="0.300" data-track-index="9" data-volume="0.126" src="assets/sfx/click.mp3" ></audio>
+<audio class="clip" id="fx20" data-start="65.550" data-duration="0.480" data-track-index="10" data-volume="0.126" src="assets/sfx/pop.mp3" ></audio>
+<audio class="clip" id="fx21" data-start="68.750" data-duration="0.490" data-track-index="4" data-volume="0.126" src="assets/sfx/whoosh.mp3" ></audio>
+<audio class="clip" id="fx22" data-start="70.600" data-duration="0.480" data-track-index="5" data-volume="0.126" src="assets/sfx/pop.mp3" ></audio>
+<audio class="clip" id="fx23" data-start="72.700" data-duration="0.480" data-track-index="6" data-volume="0.126" src="assets/sfx/pop.mp3" ></audio>
+<audio class="clip" id="fx24" data-start="77.050" data-duration="1.600" data-track-index="7" data-volume="0.126" src="assets/sfx/chime.mp3" ></audio>
+<div class="sub" data-a="0.320" data-b="3.944"><span>账上有四十二万，五月还能收回十八万</span></div>
+<div class="sub" data-a="3.944" data-b="6.762"><span>二十号，够不够给工厂付货款？</span></div>
+<div class="sub" data-a="7.082" data-b="8.807"><span>财务说，还差八万</span></div>
+<div class="sub" data-a="8.807" data-b="11.681"><span>可业务员说，有笔三十万的尾款</span></div>
+<div class="sub" data-a="11.681" data-b="13.406"><span>客户已经答应付了</span></div>
+<div class="sub" data-a="13.726" data-b="15.036"><span>到底哪天能到账？</span></div>
+<div class="sub" data-a="15.036" data-b="17.985"><span>打开 SailAI 的经营驾驶舱</span></div>
+<div class="sub" data-a="17.985" data-b="19.951"><span>先看未来三十天的现金流</span></div>
+<div class="sub" data-a="20.271" data-b="22.012"><span>今天是四月三十号</span></div>
+<div class="sub" data-a="22.012" data-b="25.881"><span>看这笔应收，五月十号，预计能收回十八万</span></div>
+<div class="sub" data-a="25.881" data-b="28.396"><span>加上账上的钱，一共六十万</span></div>
+<div class="sub" data-a="28.716" data-b="30.218"><span>再看五月二十号</span></div>
+<div class="sub" data-a="30.218" data-b="33.784"><span>两笔采购款同一天到期，一家要付四十万</span></div>
+<div class="sub" data-a="33.784" data-b="35.660"><span>另一家要付二十八万</span></div>
+<div class="sub" data-a="35.980" data-b="37.382"><span>合计六十八万</span></div>
+<div class="sub" data-a="37.382" data-b="38.983"><span>看，付完这两笔</span></div>
+<div class="sub" data-a="38.983" data-b="41.585"><span>预计余额就落到了零线下面</span></div>
+<div class="sub" data-a="41.905" data-b="44.088"><span>这八万的缺口，得补多久？</span></div>
+<div class="sub" data-a="44.088" data-b="46.816"><span>刚才说的三十万，怎么没算进来？</span></div>
+<div class="sub" data-a="47.136" data-b="49.330"><span>把预测范围切到六十天</span></div>
+<div class="sub" data-a="49.330" data-b="53.120"><span>找到了，客户约定的付款日，是六月五号</span></div>
+<div class="sub" data-a="53.440" data-b="56.637"><span>等这笔钱到账，余额就能回到二十二万</span></div>
+<div class="sub" data-a="56.637" data-b="58.947"><span>可从五月二十号到六月五号</span></div>
+<div class="sub" data-a="58.947" data-b="60.723"><span>中间隔了整整十六天</span></div>
+<div class="sub" data-a="61.043" data-b="62.407"><span>再切到九十天</span></div>
+<div class="sub" data-a="62.407" data-b="65.134"><span>七月还有一笔三十五万的支出</span></div>
+<div class="sub" data-a="65.134" data-b="68.446"><span>算上之前的回款，付完还能剩十二万</span></div>
+<div class="sub" data-a="68.766" data-b="70.613"><span>现在就能跟工厂商量</span></div>
+<div class="sub" data-a="70.613" data-b="73.569"><span>五月二十号先付六十万，剩下八万</span></div>
+<div class="sub" data-a="73.569" data-b="76.709"><span>能不能等客户回款后，六月六号再付？</span></div>
+<div class="sub" data-a="77.029" data-b="79.526"><span>SailAI 现金流预测</span></div>
+<div class="sub" data-a="79.526" data-b="83.092"><span>提前看清哪天缺钱，给自己留出商量的时间</span></div>
+</main>
+<script>
+const tl=gsap.timeline({paused:true}),$=s=>document.querySelector(s),all=s=>document.querySelectorAll(s),fx=SailMotionKit.transitions,t=[0.32, 7.082, 13.726, 20.271, 28.716, 35.98, 41.905, 47.136, 53.44, 61.043, 68.766, 77.029]
+all('.brand').forEach(e=>e.innerHTML='<img src="assets/sailcrm-128.png">SailAI')
+all('.sub').forEach(e=>tl.set(e,{opacity:1},+e.dataset.a).set(e,{opacity:0},+e.dataset.b))
+function up(s,a,d=.53){tl.from(s,{opacity:0,y:44,duration:d,ease:'power3.out',stagger:.14},a)}
+function pop(s,a){tl.from(s,{scale:.75,opacity:0,duration:.44,ease:'back.out(1.35)'},a)}
+function off(s,a){tl.to(s,{opacity:0,y:-29,duration:.27},a)}
+function pulse(s,a){tl.to(s,{scale:1.065,yoyo:true,repeat:1,duration:.29},a)}
+function txt(s,str,a){tl.set(s,{textContent:str},a)}
+function reveal(s,a,dir='left'){const opts={at:a-.44,duration:.91,direction:dir,ease:'power3.inOut'}
+ if(dir==='iris')fx.radialIris(tl,$(s),{...opts,cx:54,cy:47})
+ else if(dir==='split')fx.verticalSplitReveal(tl,$(s),opts)
+ else if(dir==='fade')tl.to(s,{opacity:1,duration:.64},a-.32)
+ else fx.wipeReveal(tl,$(s),opts)}
+function click(x,y,a){
+tl.fromTo('#cursor',{x:x+99,y:y+87,opacity:0},{x,y,opacity:1,duration:.47,ease:'power2.out',immediateRender:false},a-.49)
+.to('#cursor',{scale:.74,duration:.105,yoyo:true,repeat:1},a-.1)
+.to('#cursor',{opacity:0,duration:.21},a+.15)}
+
+up('#start .tag',.15);pop('#start .cash',.42);up('#start h2',3.6);up('#start .ledger',1.4)
+all('.ledger .line').forEach((e,i)=>up(e,[1.95,4.24,5.14][i]))
+txt('#start h2','还差 8 万元。',7.7);pulse('#start h2',7.85);pop('#comment',9.05);txt('#comment','30 万尾款，哪天能到账？',13.62)
+reveal('#chart',15.14,'up');up('#chart h2,#range',15.5);click(1390,243,18.5);up('#foot',17.25);pop('#v0',16.4)
+;[23.2,37.52,51.45,62.37].forEach((a,i)=>{let e=$('#p'+(i+1)),l=e.getTotalLength();tl.fromTo(e,{strokeDasharray:l,strokeDashoffset:l},{strokeDashoffset:0,duration:i===3?3.2:2,ease:'power1.inOut'},a);pop('#v'+(i+1),a+(i===3?1.3:1.88))})
+pop('#v5',65.5)
+;[[22.35,'05.10　 /　 应收尾款　＋18 万元'],[26.05,'42 ＋ 18 ＝ 60 万元'],[29.1,'05.20　 /　 两笔采购款到期'],[36.3,'60 − 68 ＝ −8 万元'],[48.94,'06.05　 /　 客户预计支付 30 万元'],[53.8,'−8 ＋ 30 ＝ 22 万元'],[56.9,'5 月 20 日至 6 月 5 日　资金缺口持续 16 天'],[62.1,'07.04　＋25 万元　　 07.24　−35 万元'],[66.1,'22 ＋ 25 − 35 ＝ 12 万元']].forEach(([a,v])=>{txt('#foot',v,a);tl.fromTo('#foot',{x:38},{x:0,duration:.36,immediateRender:false},a)})
+up('#bill',29.45);all('#bill .line').forEach((e,i)=>up(e,[31.65,33.55,35.95][i]));off('#bill',37.55)
+reveal('#gap',41.83,'split');pop('#gap b',42.1);up('#gap h2:last-child',44);tl.to('#gap',{yPercent:-101,duration:.65,ease:'power3.inOut'},46.75)
+;[48.75,61.83].forEach((a,i)=>{let bs=all('#range b');click(1550+i*166,244,a);tl.to(bs[i],{backgroundColor:'white',color:'#112f51',duration:.22},a).to(bs[i+1],{backgroundColor:'#1164e9',color:'white',duration:.22},a)})
+reveal('#plan',68.77,'up');up('#plan h2',69);up(all('#plan .paperCard')[0],70.59);up(all('#plan .paperCard')[1],72.67);up('#plan p',74.23)
+
+reveal('#end',t[11],'iris');up('#end .brand,#end h1',t[11]+.24);pop('.cta',t[11]+2.65);tl.to('#end .mid',{scale:1.035,duration:4},t[11]+.4)
+
+window.__timelines={film:tl}
+</script></body></html>

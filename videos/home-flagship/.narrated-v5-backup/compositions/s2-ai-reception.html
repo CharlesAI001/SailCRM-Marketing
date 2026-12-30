@@ -1,0 +1,478 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/NotoSansSC-VF.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #061024;
+      font-family: "Outfit", "Noto Sans SC", sans-serif;
+      color: #f8fafc;
+    }
+    #s2-bg {
+      position: absolute;
+      inset: -40px;
+      width: 2000px;
+      height: 1160px;
+      object-fit: cover;
+      opacity: 0.78;
+      pointer-events: none;
+    }
+    .s2-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(980px 620px at 50% 52%, rgba(6, 16, 36, 0.35) 0%, rgba(6, 16, 36, 0.86) 100%);
+      pointer-events: none;
+    }
+    #s2-cam {
+      position: absolute;
+      inset: 0;
+    }
+
+    /* Clean Top Bar: Brand + Single Chapter Claim */
+    .s2-topbar {
+      position: absolute;
+      left: 136px;
+      right: 136px;
+      top: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 15;
+    }
+    .s2-brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 26px;
+      border-radius: 999px;
+      background: rgba(15, 34, 68, 0.92);
+      border: 1.5px solid rgba(125, 211, 252, 0.45);
+      color: #e0f2fe;
+      font-size: 30px;
+      font-weight: 800;
+    }
+    .s2-head-title {
+      font-size: 46px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+    .s2-head-title span {
+      color: #38bdf8;
+    }
+
+    /* Authentic SailCRM Workspace Shell with Wordless Skeleton List (Zero Side-Clutter!) */
+    #s2-shell {
+      position: absolute;
+      left: 136px;
+      right: 136px;
+      top: 140px;
+      bottom: 68px;
+      border-radius: 30px;
+      background: #0b1933;
+      border: 2px solid rgba(147, 197, 253, 0.35);
+      box-shadow: 0 44px 100px -22px rgba(2, 6, 23, 0.92);
+      display: flex;
+      overflow: hidden;
+      z-index: 10;
+    }
+    .s2-rail {
+      width: 72px;
+      background: #071124;
+      border-right: 1.5px solid rgba(148, 163, 184, 0.18);
+      padding: 26px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      flex: none;
+    }
+    .s2-rail-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: rgba(148, 163, 184, 0.12);
+    }
+    .s2-rail-active {
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      box-shadow: 0 10px 22px -6px rgba(37, 99, 235, 0.8);
+    }
+
+    /* Wordless Skeleton Sidebar (SUI Craft: Context without Text Noise!) */
+    .s2-skel-list {
+      width: 248px;
+      background: #09152b;
+      border-right: 1.5px solid rgba(148, 163, 184, 0.16);
+      padding: 28px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      flex: none;
+    }
+    .s2-skel-item {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.03);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .s2-skel-item.is-active {
+      background: rgba(37, 99, 235, 0.22);
+      border: 1.5px solid rgba(96, 165, 250, 0.45);
+    }
+    .s2-skel-dot {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(148, 163, 184, 0.25);
+      flex: none;
+    }
+    .s2-skel-item.is-active .s2-skel-dot {
+      background: #38bdf8;
+    }
+    .s2-skel-lines {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .s2-skel-bar {
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.22);
+    }
+
+    /* Main Single-Focus AI Reception Stage */
+    .s2-main {
+      flex: 1;
+      padding: 32px 48px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      background: linear-gradient(165deg, #0b1b38 0%, #0e2246 100%);
+    }
+    .s2-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 18px;
+      border-bottom: 1.5px solid rgba(148, 163, 184, 0.2);
+    }
+    .s2-avatar-title {
+      font-size: 34px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .s2-status-pills {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .s2-time-pill {
+      padding: 8px 22px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.18);
+      border: 1.5px solid rgba(125, 211, 252, 0.45);
+      color: #e0f2fe;
+      font-size: 29px;
+      font-weight: 700;
+    }
+    .s2-safe-pill {
+      padding: 8px 22px;
+      border-radius: 999px;
+      background: rgba(6, 78, 59, 0.78);
+      border: 1.5px solid #34d399;
+      color: #a7f3d0;
+      font-size: 29px;
+      font-weight: 700;
+    }
+
+    /* Crisp Chinese-Only Dialogue Flow (Zero English reading friction!) */
+    .s2-chat-flow {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin: 10px 0;
+    }
+    .s2-bubble-in {
+      align-self: flex-start;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 28px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.95);
+      color: #0f172a;
+      font-size: 33px;
+      font-weight: 800;
+      box-shadow: 0 16px 34px rgba(2, 6, 23, 0.35);
+    }
+    .s2-bubble-av {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex: none;
+    }
+    .s2-bubble-ai {
+      align-self: flex-end;
+      padding: 20px 30px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #1d4ed8 0%, #0369a1 100%);
+      border: 1.5px solid #7dd3fc;
+      color: #ffffff;
+      box-shadow: 0 20px 42px rgba(29, 78, 216, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .s2-ai-tag {
+      font-size: 29px;
+      font-weight: 700;
+      color: #bae6fd;
+    }
+    .s2-ai-body {
+      font-size: 35px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .s2-bubble-bargain {
+      align-self: flex-start;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 28px;
+      border-radius: 22px;
+      background: #fef2f2;
+      border: 2px solid #f87171;
+      color: #991b1b;
+      font-size: 33px;
+      font-weight: 800;
+    }
+
+    /* Bottom Slot: Redline Circuit Breaker -> 08:00 Morning Handover Brief */
+    .s2-bottom-slot {
+      position: relative;
+      height: 118px;
+    }
+    #s2-redline-bar {
+      position: absolute;
+      inset: 0;
+      padding: 0 34px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #991b1b 0%, #7f1d1d 100%);
+      border: 2.5px solid #fca5a5;
+      box-shadow: 0 24px 52px rgba(153, 27, 27, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s2-rl-title {
+      font-size: 36px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .s2-rl-chip {
+      padding: 8px 24px;
+      border-radius: 999px;
+      background: #fee2e2;
+      color: #7f1d1d;
+      font-size: 30px;
+      font-weight: 800;
+    }
+
+    #s2-brief-card {
+      position: absolute;
+      inset: 0;
+      padding: 0 36px;
+      border-radius: 24px;
+      background: #ffffff;
+      border: 3px solid #38bdf8;
+      box-shadow: 0 28px 64px rgba(2, 6, 23, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s2-brief-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .s2-brief-badge {
+      padding: 8px 22px;
+      border-radius: 999px;
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      color: #1d4ed8;
+      font-size: 30px;
+      font-weight: 800;
+    }
+    .s2-brief-title {
+      font-size: 36px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .s2-brief-go {
+      padding: 10px 26px;
+      border-radius: 999px;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 30px;
+      font-weight: 800;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s2-ai-reception" data-width="1920" data-height="1080">
+    <img id="s2-bg" src="assets/images/bg_3d_glass_ocean.jpg" alt="" data-layout-ignore />
+    <div class="s2-vignette" data-layout-ignore></div>
+
+    <div id="s2-cam">
+      <div class="s2-topbar">
+        <div id="s2-brand" class="s2-brand-pill">
+          <svg viewBox="218 158 598 542" fill="none" width="38" height="38" data-layout-ignore>
+            <path d="M319.90 401.91C369.05 427.55 399.15 481.83 389.51 537.78C376.06 615.82 297.40 635.70 229.92 623.10C282.02 560.38 331.29 487.91 319.90 401.91Z" fill="#9582F6" />
+            <path d="M363.40 295.05C457.95 320.91 541.56 409.84 521.66 513.45C504.15 604.68 411.26 651.16 326.55 660.10C442.08 569.61 424.54 411.95 363.40 295.05Z" fill="#575CD1" />
+            <path d="M425.40 170.75C519.21 198.03 609.43 245.01 679.09 314.11C741.17 375.68 824.82 468.46 801.30 557.00C767.60 683.86 530.52 675.96 416.00 686.70C510.03 634.03 555.80 545.46 537.35 437.00C521.09 341.42 485.82 247.08 425.40 170.75Z" fill="#60A5FA" />
+          </svg>
+          <span>SailCRM · AI 数字分身</span>
+        </div>
+        <div id="s2-h1" class="s2-head-title">凌晨秒回留客 · 砍价红线<span>自动熔断</span></div>
+      </div>
+
+      <div id="s2-shell" data-beat="night-ai-reception">
+        <div class="s2-rail" data-layout-ignore>
+          <div class="s2-rail-ico"></div>
+          <div class="s2-rail-ico s2-rail-active"></div>
+          <div class="s2-rail-ico"></div>
+          <div class="s2-rail-ico"></div>
+        </div>
+
+        <div class="s2-skel-list" data-layout-ignore>
+          <div class="s2-skel-item is-active">
+            <div class="s2-skel-dot"></div>
+            <div class="s2-skel-lines">
+              <div class="s2-skel-bar" style="width: 78%"></div>
+              <div class="s2-skel-bar" style="width: 52%"></div>
+            </div>
+          </div>
+          <div class="s2-skel-item">
+            <div class="s2-skel-dot"></div>
+            <div class="s2-skel-lines">
+              <div class="s2-skel-bar" style="width: 70%"></div>
+              <div class="s2-skel-bar" style="width: 44%"></div>
+            </div>
+          </div>
+          <div class="s2-skel-item">
+            <div class="s2-skel-dot"></div>
+            <div class="s2-skel-lines">
+              <div class="s2-skel-bar" style="width: 82%"></div>
+              <div class="s2-skel-bar" style="width: 48%"></div>
+            </div>
+          </div>
+          <div class="s2-skel-item">
+            <div class="s2-skel-dot"></div>
+            <div class="s2-skel-lines">
+              <div class="s2-skel-bar" style="width: 65%"></div>
+              <div class="s2-skel-bar" style="width: 40%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="s2-main">
+          <div class="s2-status-bar">
+            <div class="s2-avatar-title">小陈 · 专属 AI 数字分身值守中</div>
+            <div class="s2-status-pills">
+              <span class="s2-time-pill">凌晨 02:34</span>
+              <span class="s2-safe-pill">✓ 0 底价防线</span>
+            </div>
+          </div>
+
+          <div class="s2-chat-flow">
+            <div id="s2-msg-1" class="s2-bubble-in">
+              <img class="s2-bubble-av" src="assets/images/buyer_rachel_tight.jpg" alt="买家" />
+              <span>美国买家：询盘 500 台牙科手机，问认证与交期</span>
+            </div>
+
+            <div id="s2-msg-2" class="s2-bubble-ai">
+              <span class="s2-ai-tag">✓ 克隆本人语气 · 秒回探需</span>
+              <span class="s2-ai-body">“认证齐全！请问预计几月交货？”</span>
+            </div>
+
+            <div id="s2-msg-3" class="s2-bubble-bargain">
+              <img class="s2-bubble-av" src="assets/images/buyer_rachel_tight.jpg" alt="买家" />
+              <span>买家试探：“同行便宜 10%，最低能降多少？”</span>
+            </div>
+          </div>
+
+          <div class="s2-bottom-slot">
+            <div id="s2-redline-bar" data-beat="redline-breaker">
+              <span class="s2-rl-title" style="display:inline-flex;align-items:center;gap:14px;">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#FCA5A5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" data-layout-ignore>
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                </svg>
+                <span>触发砍价红线 · 自动熔断</span>
+              </span>
+              <span class="s2-rl-chip">绝不乱报底价</span>
+            </div>
+
+            <div id="s2-brief-card" data-beat="morning-brief">
+              <div class="s2-brief-left">
+                <span class="s2-brief-badge">早 08:00 交接简报</span>
+                <span class="s2-brief-title">高意向 500 台 · 待人工接棒议价</span>
+              </div>
+              <span class="s2-brief-go">立即接管 →</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    gsap.set("#s2-msg-1", { autoAlpha: 0, y: 20 });
+    gsap.set("#s2-msg-2", { autoAlpha: 0, y: 20, scale: 0.96 });
+    gsap.set("#s2-msg-3", { autoAlpha: 0, y: 20 });
+    gsap.set("#s2-redline-bar", { autoAlpha: 0, scale: 0.94, y: 18 });
+    gsap.set("#s2-brief-card", { autoAlpha: 0, scale: 0.94, y: 24 });
+
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s2-bg", { scale: 1.07, x: -16 }, { scale: 1.01, x: 14, duration: 12.2, ease: "none" }, 0);
+    tl.fromTo("#s2-brand", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, ease: "power4.out" }, 0.05);
+    tl.fromTo("#s2-h1", { opacity: 0, y: 18, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.42, ease: "power4.out" }, 0.12);
+    tl.fromTo("#s2-shell", { opacity: 0, y: 34, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.48, ease: "power4.out" }, 0.14);
+
+    // Step 1 (1.9s): Buyer midnight inquiry arrives
+    tl.fromTo("#s2-msg-1", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.36, ease: "power3.out", immediateRender: false }, 1.9);
+
+    // Step 2 (4.4s): Right as VO says "凌晨用本人语气秒回留客"
+    tl.fromTo("#s2-msg-2", { autoAlpha: 0, y: 20, scale: 0.96 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.4)", immediateRender: false }, 4.4);
+
+    // Step 3 (6.45s): Buyer probes 10% price cut -> 6.85s Redline Circuit Breaker snaps shut!
+    tl.fromTo("#s2-msg-3", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.32, ease: "power3.out", immediateRender: false }, 6.45);
+    tl.fromTo("#s2-redline-bar", { autoAlpha: 0, scale: 0.94, y: 18 }, { autoAlpha: 1, scale: 1, y: 0, duration: 0.34, ease: "back.out(1.6)", immediateRender: false }, 6.85);
+
+    // Step 4 (9.68s): Right as VO says "早八点递上交接简报" -> Redline exits cleanly before 08:00 Handover Brief enters!
+    tl.fromTo("#s2-redline-bar", { autoAlpha: 1, scale: 1 }, { autoAlpha: 0, scale: 0.95, duration: 0.18, ease: "power2.in", immediateRender: false }, 9.48);
+    tl.fromTo("#s2-brief-card", { autoAlpha: 0, scale: 0.94, y: 24 }, { autoAlpha: 1, scale: 1, y: 0, duration: 0.36, ease: "power4.out", immediateRender: false }, 9.68);
+
+    // Smooth carry-forward push into Scene 3 at 11.84 - 12.20s
+    tl.fromTo(
+      "#s2-cam",
+      { scale: 1, autoAlpha: 1, filter: "blur(0px)" },
+      { scale: 1.08, autoAlpha: 0, filter: "blur(10px)", duration: 0.34, ease: "power3.in", immediateRender: false },
+      11.84,
+    );
+
+    window.__timelines["s2-ai-reception"] = tl;
+  </script>
+</template>

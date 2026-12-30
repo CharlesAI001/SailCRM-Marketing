@@ -1,0 +1,216 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>SailAI V001 · 凌晨两点的询盘</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:N;src:url(assets/fonts/NotoSansSC-VF.ttf)}
+@font-face{font-family:M;src:url(assets/fonts/Montserrat-ExtraBold.ttf)}
+*{box-sizing:border-box}body{margin:0;background:#071328;color:white;font:650 38px N}
+main,section,video,.shade{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden}
+video{object-fit:cover}.shade{background:linear-gradient(90deg,#031129fa,#031129b0 45%,#03112915)}
+section{padding:90px 120px}#style,#demo,#morning,#end,#follow{opacity:0}.night{background:radial-gradient(ellipse at 75% 50%,#153e79,#061328 75%)}
+.light{background:#eff6ff url(assets/bg_light_silk_pearl.jpg) center/cover;color:#102344}
+.brand,.row{display:flex;align-items:center;gap:21px}.brand{font:44px M;gap:12px}.brand img{width:62px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:30px}
+.tag{font:29px M,N;letter-spacing:2px;color:#65eddb}.light .tag{color:#235edb}
+h1,h2,p{margin:0}h1{font:900 96px/1.33 N;letter-spacing:-3px}h2{font:880 66px/1.4 N;margin:32px 0 45px}
+em{color:#68f3db;font-style:normal}.light em{color:#195fe3}
+.clock{font:138px M;letter-spacing:-5px;margin:80px 0 18px}
+.card{border:2px solid #ffffff40;border-radius:36px;background:#10284aeb;padding:42px;box-shadow:0 30px 70px #00173930}
+.light .card{background:#ffffffed;border-color:white;box-shadow:0 24px 58px #123d811a}
+.face{width:88px;height:88px;object-fit:cover;border-radius:50%}
+small{font:540 29px N;display:block;opacity:.76;margin-top:7px}
+.msg{background:#edf3fd;color:#142844;padding:20px 32px;border-radius:6px 30px 30px;width:fit-content;margin-top:24px;font:650 36px/1.35 N}
+.out{margin-left:auto;background:#205fe1;color:white;border-radius:30px 6px 30px 30px}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:54px}
+.pill{display:inline-block;padding:12px 25px;border-radius:60px;font-size:30px;background:#0bbd9c24;color:#64f5d5}
+.light .pill{color:#007960;background:#ddf8f1}
+.rule{padding:26px 0;border-bottom:2px solid #7799bd42;display:flex;align-items:center;gap:25px}
+.rule b{color:#55f4da;font:36px M}.light .rule b{color:#155be5}
+#chat{padding:36px 50px}.product{width:148px;height:148px;border-radius:23px;object-fit:cover}
+#info .rule{justify-content:space-between;font-size:36px;padding:20px 0}
+#info span{color:#556c88;font-weight:550}
+.dot{display:inline-block;border-radius:50%;background:#80a6d2;width:16px;height:16px;margin:3px 5px}
+.cta{display:inline-flex;background:#2469e9;padding:26px 56px;border-radius:22px;font-size:42px;gap:45px;box-shadow:0 15px 50px #0e55f064}
+#sweep{position:absolute;inset:0;background:linear-gradient(110deg,#154bde,#52eadf);transform:skewX(-16deg) scaleX(1.3)}
+</style><link rel="stylesheet" href="assets/motion-kit.css"><script src="assets/motion-kit.js"></script>
+<style>
+#style .grid,#demo .grid,#morning .grid{transform:scale(.925);transform-origin:top center}
+#style,#demo,#morning{padding-top:52px}
+#follow{top:114px!important}
+#end{opacity:1}
+#finale{position:absolute;inset:0;opacity:0;background:#071328}
+.caption{position:absolute;bottom:28px;width:100%;text-align:center;opacity:0;z-index:99}
+.caption span{display:inline-block;color:white;background:#05152de8;border-radius:18px;padding:10px 35px 14px;font:650 42px N}
+#intro .clock{margin-top:48px}
+#take .pill{margin-top:27px!important}
+#report{margin-top:22px;color:#1755be;font-size:33px}
+#alert{margin-top:40px!important}
+</style></head><body>
+<main id="film" data-composition-id="film" data-start="0" data-duration="87" data-width="1920" data-height="1080" data-fps="30">
+<video id="office" class="clip" muted playsinline src="assets/night.mp4" data-start="0" data-duration="10.9" data-track-index="1"></video>
+<section id="intro"><div class="shade"></div><div style="position:relative">
+<div class="brand"></div><div class="clock">02:00 <em style="font-size:50px;letter-spacing:1px">AM</em></div>
+<h1>半夜来了询盘，<br><em>谁来回？</em></h1>
+<div id="alert" class="card row" style="width:865px;margin-top:70px"><img class="face" src="assets/buyer_rachel_tight.jpg"><div>Rachel · 美国买家 <small style="color:#8bffec">刚刚发来一张图片　“How much?”</small></div></div></div></section>
+<section id="style" class="night">
+<div class="top"><div class="brand"></div><div class="tag">01　/　AI 个人数字分身</div></div>
+<h2>学你<em>平时的语气</em>，替你接待客户。</h2>
+<div class="grid"><div class="card" id="history"><div class="row"><img class="face" src="assets/sales_winner_tight.jpg"><div>Leo 的历史对话<small>业务员本人 · 英文接待</small></div></div>
+<div class="msg">Hi Leo, do you have this in blue?</div><div class="msg out">Hey Anna! 👋</div><div class="msg out">Yes, we do.</div><div class="msg out">How many do you need?</div></div>
+<div class="card" id="voice"><div class="pill">✦　Leo 的聊天习惯</div>
+<div class="rule"><b>01</b> 先叫客户的名字</div><div class="rule"><b>02</b> 用短句，分开发</div><div class="rule"><b>03</b> 每次只问一件事</div>
+<div id="ready" style="margin-top:48px"><em>●　数字分身已接班</em></div></div></div></section>
+<section id="demo" class="light"><div class="top"><div class="brand"></div><div class="tag">02　/　夜间接待演示</div></div>
+<h2>买家只发来一张图，<em>再问一句“多少钱？”</em></h2><h2 id="follow" style="position:absolute;top:152px">分身接着问，<em>把报价需要的细节问清楚。</em></h2>
+<div class="grid" style="grid-template-columns:1.24fr 1fr"><div class="card" id="chat">
+<div class="row"><img class="face" src="assets/buyer_rachel_tight.jpg"><div>Rachel　<small style="display:inline">02:00　美国</small></div><div class="pill" style="margin-left:auto">Leo · AI 接待中</div></div>
+<div id="thread">
+<div class="msg row" style="padding:15px 28px"><img class="product" src="assets/product_tumbler.jpg">How much?</div>
+<div class="msg out">Hey Rachel! 👋</div>
+<div class="msg out">Is that the 500 ml tumbler?</div>
+<div class="msg">Yes, 500 ml.</div>
+<div class="msg out">How many do you need?</div>
+<div class="msg">2,000 pcs, with our logo.</div>
+<div class="msg out">Which port should we quote for?</div>
+<div class="msg">Long Beach, please.</div>
+</div></div>
+<div id="info" class="card" style="align-self:start"><div style="font-weight:850;font-size:44px">询盘要点</div>
+<div class="rule"><span>产品</span><strong>保温杯</strong></div>
+<div class="rule"><span>容量</span><strong>500 mL</strong></div>
+<div class="rule"><span>数量</span><strong>2,000 只</strong></div>
+<div class="rule"><span>定制</span><strong>印客户 Logo</strong></div>
+<div class="rule"><span>目的港</span><strong>美国长滩港</strong></div>
+<div class="pill" style="margin-top:22px">✓　需求已记录，待人工报价</div></div></div>
+</section>
+<section id="morning" class="light"><div class="top"><div class="brand"></div><div class="tag">03　/　早班交接演示</div></div>
+<h2>早上打开简报，<em>接着昨晚的话往下聊。</em></h2>
+<div class="grid"><div class="card" id="brief"><div class="row"><img class="face" src="assets/buyer_rachel_tight.jpg"><div>Rachel 的夜间询盘<small>08:30　交接给 Leo</small></div></div>
+<div class="rule"><img class="product" src="assets/product_tumbler.jpg"><div>500 mL 保温杯 × 2,000<small>印客户 Logo　·　美国长滩港</small></div></div>
+<div style="margin-top:38px"><em>下一步</em><p style="margin-top:15px">向客户要 Logo 文件，核算印刷费后报价。</p></div></div>
+<div class="card" id="take"><div class="row"><img class="face" src="assets/sales_winner_tight.jpg">Leo 本人</div>
+<div class="msg out" style="margin-top:52px">Could you send your logo file?</div><div class="msg out">I’ll check the printing cost.</div>
+<div id="handoff" class="pill" style="margin-top:60px">✓　本人已接管，AI 暂停回复</div><div id="report">下一步　核实印刷费后，由 Leo 报价</div></div></div></section>
+<div id="finale"><video id="ship" class="clip" muted playsinline src="assets/dawn.mp4" data-start="78.362" data-duration="8.638" data-track-index="1"></video>
+<section id="end"><div class="shade"></div><div style="position:relative;padding-top:75px">
+<div class="brand" style="font-size:76px"></div>
+<h1 style="margin:75px 0">你安心睡觉，<br><em>AI 分身接住海外询盘。</em></h1>
+<div class="cta">预约演示　→</div><div style="margin-top:36px;font:36px M">sailcrm.cn</div></div></section>
+</div><div class="caption" data-in="0.360" data-out="4.514"><span>凌晨两点，美国买家发来一张照片，问</span></div>
+<div class="caption" data-in="4.514" data-out="6.360"><span>这个杯子多少钱？</span></div>
+<div class="caption" data-in="6.740" data-out="10.220"><span>你还在睡觉，谁来接这条询盘？</span></div>
+<div class="caption" data-in="10.600" data-out="14.804"><span>打开 SailAI 的 AI 个人数字分身</span></div>
+<div class="caption" data-in="14.804" data-out="17.728"><span>它会学习你过去跟客户聊天的习惯</span></div>
+<div class="caption" data-in="18.108" data-out="22.035"><span>比如，你喜欢先叫对方的名字，挥个手</span></div>
+<div class="caption" data-in="22.035" data-out="25.308"><span>再用几条短消息，一次问一件事</span></div>
+<div class="caption" data-in="25.688" data-out="28.776"><span>现在，看看分身怎么回这位买家</span></div>
+<div class="caption" data-in="28.776" data-out="32.070"><span>它先打了个招呼，再根据照片确认</span></div>
+<div class="caption" data-in="32.070" data-out="34.952"><span>您要的是五百毫升的保温杯吗？</span></div>
+<div class="caption" data-in="35.332" data-out="40.444"><span>买家说对。分身接着问，您需要多少只？</span></div>
+<div class="caption" data-in="40.824" data-out="44.890"><span>客户说，两千只，还要印上公司的标志</span></div>
+<div class="caption" data-in="44.890" data-out="48.504"><span>你看，数量和定制要求都记下来了</span></div>
+<div class="caption" data-in="48.884" data-out="52.294"><span>运费怎么算，还得看货发到哪儿</span></div>
+<div class="caption" data-in="52.294" data-out="54.113"><span>分身又问了一句</span></div>
+<div class="caption" data-in="54.113" data-out="57.068"><span>才知道目的港是美国长滩港</span></div>
+<div class="caption" data-in="57.448" data-out="60.464"><span>第二天上班，打开夜间交接简报</span></div>
+<div class="caption" data-in="60.464" data-out="63.480"><span>昨晚谈了什么，下一步该做什么</span></div>
+<div class="caption" data-in="63.480" data-out="64.888"><span>一眼就能看清</span></div>
+<div class="caption" data-in="65.268" data-out="67.799"><span>这时候，你只要发一句</span></div>
+<div class="caption" data-in="67.799" data-out="70.789"><span>能把标志的设计稿发给我吗？</span></div>
+<div class="caption" data-in="70.789" data-out="74.700"><span>分身就会暂停回复，把对话交还给你</span></div>
+<div class="caption" data-in="75.080" data-out="78.752"><span>印刷费核实好了，再由你给客户报价</span></div>
+<div class="caption" data-in="79.132" data-out="81.385"><span>你安心睡觉，海外询盘</span></div>
+<div class="caption" data-in="81.385" data-out="85.276"><span>交给 SailAI 的 AI 分身</span></div>
+<audio class="clip" id="vo0" data-start="0.36" data-duration="6.0" data-track-index="13" data-volume="1" src="assets/vo/line0.mp3"></audio>
+<audio class="clip" id="vo1" data-start="6.74" data-duration="3.48" data-track-index="13" data-volume="1" src="assets/vo/line1.mp3"></audio>
+<audio class="clip" id="vo2" data-start="10.6" data-duration="7.128" data-track-index="13" data-volume="1" src="assets/vo/line2.mp3"></audio>
+<audio class="clip" id="vo3" data-start="18.108" data-duration="7.2" data-track-index="13" data-volume="1" src="assets/vo/line3.mp3"></audio>
+<audio class="clip" id="vo4" data-start="25.688" data-duration="9.264" data-track-index="13" data-volume="1" src="assets/vo/line4.mp3"></audio>
+<audio class="clip" id="vo5" data-start="35.332" data-duration="5.112" data-track-index="13" data-volume="1" src="assets/vo/line5.mp3"></audio>
+<audio class="clip" id="vo6" data-start="40.824" data-duration="7.68" data-track-index="13" data-volume="1" src="assets/vo/line6.mp3"></audio>
+<audio class="clip" id="vo7" data-start="48.884" data-duration="8.184" data-track-index="13" data-volume="1" src="assets/vo/line7.mp3"></audio>
+<audio class="clip" id="vo8" data-start="57.448" data-duration="7.44" data-track-index="13" data-volume="1" src="assets/vo/line8.mp3"></audio>
+<audio class="clip" id="vo9" data-start="65.268" data-duration="9.432" data-track-index="13" data-volume="1" src="assets/vo/line9.mp3"></audio>
+<audio class="clip" id="vo10" data-start="75.08" data-duration="3.672" data-track-index="13" data-volume="1" src="assets/vo/line10.mp3"></audio>
+<audio class="clip" id="vo11" data-start="79.132" data-duration="6.144" data-track-index="13" data-volume="1" src="assets/vo/line11.mp3"></audio>
+
+<audio id="music" class="clip" src="assets/bgm/funkorama.mp3" data-start="0" data-duration="87" data-track-index="2" data-volume="0.12" data-fade-out="1.6"></audio>
+<audio id="fx0" class="clip" src="assets/sfx/notification.mp3" data-start="1.85" data-duration="1.3" data-track-index="3" data-volume="0.13"></audio>
+<audio id="fx1" class="clip" src="assets/sfx/notification.mp3" data-start="26.522" data-duration="1.3" data-track-index="4" data-volume="0.13"></audio>
+<audio id="fx2" class="clip" src="assets/sfx/notification.mp3" data-start="67.532" data-duration="1.3" data-track-index="5" data-volume="0.13"></audio>
+<audio id="fx3" class="clip" src="assets/sfx/pop.mp3" data-start="18.828" data-duration="0.35" data-track-index="6" data-volume="0.13"></audio>
+<audio id="fx4" class="clip" src="assets/sfx/pop.mp3" data-start="21.348" data-duration="0.35" data-track-index="7" data-volume="0.13"></audio>
+<audio id="fx5" class="clip" src="assets/sfx/pop.mp3" data-start="23.004" data-duration="0.35" data-track-index="8" data-volume="0.13"></audio>
+<audio id="fx6" class="clip" src="assets/sfx/pop.mp3" data-start="28.56" data-duration="0.35" data-track-index="9" data-volume="0.13"></audio>
+<audio id="fx7" class="clip" src="assets/sfx/pop.mp3" data-start="31.246" data-duration="0.35" data-track-index="10" data-volume="0.13"></audio>
+<audio id="fx8" class="clip" src="assets/sfx/pop.mp3" data-start="35.332" data-duration="0.35" data-track-index="3" data-volume="0.13"></audio>
+<audio id="fx9" class="clip" src="assets/sfx/pop.mp3" data-start="37.735" data-duration="0.35" data-track-index="4" data-volume="0.13"></audio>
+<audio id="fx10" class="clip" src="assets/sfx/pop.mp3" data-start="41.131" data-duration="0.35" data-track-index="5" data-volume="0.13"></audio>
+<audio id="fx11" class="clip" src="assets/sfx/pop.mp3" data-start="51.257" data-duration="0.35" data-track-index="6" data-volume="0.13"></audio>
+<audio id="fx12" class="clip" src="assets/sfx/pop.mp3" data-start="54.204" data-duration="0.35" data-track-index="7" data-volume="0.13"></audio>
+<audio id="fx13" class="clip" src="assets/sfx/pop.mp3" data-start="75.08" data-duration="0.35" data-track-index="8" data-volume="0.13"></audio>
+<audio id="fx14" class="clip" src="assets/sfx/pop.mp3" data-start="82.327" data-duration="0.35" data-track-index="9" data-volume="0.13"></audio>
+<audio id="fx15" class="clip" src="assets/sfx/chime.mp3" data-start="24.258" data-duration="1.3" data-track-index="10" data-volume="0.13"></audio>
+<audio id="fx16" class="clip" src="assets/sfx/chime.mp3" data-start="56.168" data-duration="1.3" data-track-index="3" data-volume="0.13"></audio>
+<audio id="fx17" class="clip" src="assets/sfx/chime.mp3" data-start="71.022" data-duration="1.3" data-track-index="4" data-volume="0.13"></audio>
+<audio id="fx18" class="clip" src="assets/sfx/whoosh.mp3" data-start="9.97" data-duration="1.3" data-track-index="5" data-volume="0.13"></audio>
+<audio id="fx19" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="25.138" data-duration="1.3" data-track-index="6" data-volume="0.13"></audio>
+<audio id="fx20" class="clip" src="assets/sfx/sparkle.mp3" data-start="56.798" data-duration="1.3" data-track-index="7" data-volume="0.13"></audio>
+<audio id="fx21" class="clip" src="assets/sfx/whoosh.mp3" data-start="78.432" data-duration="1.3" data-track-index="8" data-volume="0.13"></audio>
+<audio id="fx22" class="clip" src="assets/sfx/click.mp3" data-start="19.404" data-duration="0.35" data-track-index="9" data-volume="0.13"></audio>
+<audio id="fx23" class="clip" src="assets/sfx/click.mp3" data-start="21.78" data-duration="0.35" data-track-index="10" data-volume="0.13"></audio>
+<audio id="fx24" class="clip" src="assets/sfx/click.mp3" data-start="23.364" data-duration="0.35" data-track-index="3" data-volume="0.13"></audio>
+<audio id="fx25" class="clip" src="assets/sfx/click.mp3" data-start="33.377" data-duration="0.35" data-track-index="4" data-volume="0.13"></audio>
+<audio id="fx26" class="clip" src="assets/sfx/click.mp3" data-start="36.15" data-duration="0.35" data-track-index="5" data-volume="0.13"></audio>
+<audio id="fx27" class="clip" src="assets/sfx/click.mp3" data-start="42.437" data-duration="0.35" data-track-index="6" data-volume="0.13"></audio>
+<audio id="fx28" class="clip" src="assets/sfx/click.mp3" data-start="44.05" data-duration="0.35" data-track-index="7" data-volume="0.13"></audio>
+<audio id="fx29" class="clip" src="assets/sfx/click.mp3" data-start="55.186" data-duration="0.35" data-track-index="8" data-volume="0.13"></audio>
+<audio id="fx30" class="clip" src="assets/sfx/click.mp3" data-start="85.58" data-duration="0.35" data-track-index="9" data-volume="0.13"></audio>
+</main>
+<script>
+document.querySelectorAll('.brand').forEach(e=>e.innerHTML='<img src="assets/sailcrm-128.png">SailAI')
+const tl=gsap.timeline({paused:true})
+function rise(s,t,d=.52){tl.from(s,{opacity:0,y:42,duration:d,ease:'power3.out',stagger:.13},t)}
+function pop(s,t){tl.from(s,{opacity:0,scale:.84,duration:.38,ease:'back.out(1.4)'},t)}
+
+const fx=SailMotionKit.transitions, sel=x=>document.querySelector(x)
+const A=10.35,B=25.438,C=57.198,D=78.882
+fx.radialIris(tl,sel('#style'),{at:A-.44,duration:1.04,cx:17,cy:73,ease:'power2.inOut'})
+tl.to('#intro',{scale:1.11,opacity:.3,duration:.81},A-.42)
+fx.verticalSplitReveal(tl,sel('#demo'),{at:B-.45,duration:.97,ease:'power3.inOut'})
+tl.fromTo('#style .grid',{scale:.925},{scale:.79,duration:.72},B-.52)
+fx.dofFocusPull(tl,sel('#film'),{at:C-.56,duration:1.12,peakMist:.83,mistColor:'#fff'})
+tl.to('#demo .grid',{y:-70,opacity:0,duration:.53},C-.56)
+tl.set('#morning',{opacity:1},C)
+fx.wipeReveal(tl,sel('#finale'),{direction:'up',at:D-.52,duration:1.12,ease:'power2.inOut'})
+tl.to('#morning',{y:-150,duration:.9,ease:'power2.inOut'},D-.52)
+tl.to('#alert',{scale:1.035,duration:.46,yoyo:true,repeat:1},6.8)
+tl.to('#voice .pill',{backgroundColor:'#147261',duration:.8,repeat:1,yoyo:true},14.7)
+tl.to('#info .rule:nth-child(4),#info .rule:nth-child(5)',{backgroundColor:'#dcefff',duration:.55,stagger:.18,repeat:1,repeatDelay:1.25,yoyo:true},45.1)
+tl.to('#brief .rule',{backgroundColor:'#ddf9f2',duration:.6,repeat:1,repeatDelay:1.3,yoyo:true},60)
+document.querySelectorAll('.caption').forEach(e=>tl.set(e,{opacity:1},+e.dataset.in).set(e,{opacity:0},+e.dataset.out))
+rise('.clock',.08);rise('#intro h1',.56);pop('#alert',1.85)
+tl.to('#intro>div:last-child',{x:20.0,scale:1.035,duration:10.35},0.0)
+rise('#style h2',10.35);rise('#history',10.85);rise('#voice',11.35)
+;[14.307,18.828,21.348,23.004].forEach((t,i)=>pop(document.querySelectorAll('#history .msg')[i],t))
+;[19.404,21.78,23.364].forEach((t,i)=>rise(document.querySelectorAll('#voice .rule')[i],t))
+pop('#ready',24.258)
+rise('#demo h2:first-of-type',25.438);rise('#chat',25.688);rise('#info',25.958)
+tl.to('#demo h2:first-of-type',{opacity:0.0,y:-20,duration:.25},36.508)
+tl.fromTo('#follow',{opacity:0.0,y:24.0},{opacity:1.0,y:0.0,duration:.38},36.768)
+const thread=document.querySelector('#thread'),box=document.createElement('div')
+thread.before(box);box.append(thread);box.style.cssText='height:496px;overflow:hidden;mask-image:linear-gradient(transparent,#000 22px)';thread.style.cssText='display:flow-root;position:relative'
+;[26.522,28.56,31.246,35.332,37.735,41.131,51.257,54.204].forEach((t,i)=>{
+let e=thread.children[i]
+tl.from(e,{x:e.classList.contains('out')?55:-55,opacity:0.0,duration:.38,ease:'power3.out'},t)
+if(i>=4)tl.to(thread.children[i-4],{opacity:0.0,duration:.18},t-.23)
+if(i>=3)tl.to(thread,{y:Math.min(0.0,488-204-i*113),duration:.38,ease:'power2.out'},t-.18)
+})
+;[33.377,36.15,42.437,44.05,55.186].forEach((t,i)=>pop(document.querySelectorAll('#info strong')[i],t))
+pop('#info .pill',56.168)
+rise('#morning h2',57.198);rise('#brief',57.578);rise('#take',61.54)
+
+;[67.532,75.08].forEach((t,i)=>pop(document.querySelectorAll('#take .msg')[i],t))
+pop('#handoff',71.022)
+rise('#report',76.586);rise('#end .brand',78.882);rise('#end h1',79.202);pop('.cta',82.327)
+tl.to('.cta',{scale:.95,duration:.16,repeat:1.0,yoyo:true},85.58).to('#end',{opacity:0.0,duration:.35},86.6)
+window.__timelines={film:tl}
+</script></body></html>

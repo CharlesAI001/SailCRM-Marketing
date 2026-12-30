@@ -1,0 +1,19 @@
+module.exports=function(slug,label,first,last,copy,cta){
+const title='<div class="eyebrow">'+label+'</div><h1>'+first+'<br><b>'+last+'</b></h1>'
+const actions='<div class="buttons"><button id="go" class="primary">▶　'+cta+'</button><a class="link" href="#cases">相关演示 ↓</a></div>'
+const desc='<p>'+copy+'</p>'
+const pitch='<div class="pitch">'+title+desc+actions+'</div>'
+const pic=n=>'<img src="../../public/images/product/'+n+'.jpg" alt="">'
+const buyer='<img src="posters/mark.jpg" alt="">'
+const tag='<small class="sample">互动示例 · 模拟业务数据</small>'
+let content={
+ai:`<div class="pitch centered">${title}${actions}</div><div class="relay"><article class="panel"><div class="person">${buyer}<b>Mark Wilson</b><time>02:04</time></div><div class="msg">How much for this tumbler?</div><div class="msg mine">Hi Mark, the 500 mL one?</div><div class="msg">Yes. 2,000 pcs with our logo.</div></article><div class="bridge"><i>✦</i></div><article class="panel brief"><div class="between"><b>AI 夜间交接简报</b><time>08:30</time></div><div class="lines"><span>产品规格<b>500 mL 保温杯</b></span><span>采购意向<b>2,000 只 · 定制标志</b></span><span>目的港<b>美国长滩港</b></span></div><button class="link" id="handoff">接手对话，查看建议 →</button></article></div><div class="under between">${tag}<button id="replayRelay">↻　重播交接过程</button></div>`,
+customers:`<div class="inbox panel"><div class="between"><b>统一收件箱</b><small id="count">4 条未读</small></div><div class="inboxGrid"><div id="channels"></div><div id="thread" aria-live="polite"></div></div>${tag}</div>${pitch}`,
+marketing:`<div class="pitch centered">${title}</div><div class="duel"><div class="portrait">${buyer}<b>Mark · 采购商</b></div><div class="playbook"><b>“别家便宜 10%，你能跟这个价吗？”</b><p>选一句回复，看看教练怎么说。</p><div class="answers"><button>可以，给您打九折。</button><button>材质、包装和交期相同吗？</button></div><div id="advice" aria-live="polite"></div></div><div class="portrait">${pic('avatar-sales')}<b>Leo · 销售新人</b></div></div><div class="centered">${actions}${tag}</div>`,
+quotation:`<div class="pitch">${title}${desc}${actions}</div><div class="specimen">${pic('tumbler')}<small>BT-01　/　500 mL</small></div><div class="paperQ"><div class="between"><b>QUOTATION</b><small>QT-026</small></div><h3>Atlas Imports</h3><div class="lines"><span>产品<b>BT-01 · 激光刻标</b></span><span>单价<b>USD 4.80</b></span><label>数量<input id="qty" type="number" value="2000" min="1" max="999999" required></label></div><div id="lots"><button>500</button><button>2,000</button><button>5,000</button></div><small>货值合计 · 未计运费</small><output id="sum">$9,600.00</output>${tag}</div>`,
+delivery:`<div class="pitch">${title}${desc}${actions}</div><div class="manifest panel"><div class="between"><b>SO-026　装船排期</b>${tag}</div><div class="runway"><div class="cutoff">最迟装船</div><i></i></div><div class="dates">${[16,17,18,19,20].map(d=>'<button data-date="'+d+'">5 月 '+d+' 日</button>').join('')}</div><div class="result"><b>选择验货日期</b><span id="result" role="status"></span></div></div>`,
+insights:`<div class="dashboardHead"><div class="pitch">${title}</div>${actions}</div><div class="accounts"><div><small>逾期总额 · USD</small><strong>$80,000</strong><div class="ring"><b id="percent"></b></div></div><div><h3>按客户查看欠款</h3><div id="bars"></div></div><div class="ledger" aria-live="polite"></div></div><div class="between under">${tag}<span>选择客户查看订单余额</span></div>`,
+collaboration:`<div class="spread"><div class="book"><small>FIELD NOTES　 /　<span id="edition">01</span></small><strong>户外电源</strong>${pic('powerstation')}<div class="between"><b>PORTABLE POWER</b><output id="price">$399</output></div></div><div class="url">↗　/catalog/power　<b>链接不变</b></div></div><div class="pitch">${title}${desc}<button class="replace" id="swap">替换为新版画册 ↻</button>${tag}${actions}</div>`
+}[slug]
+return '<div class="sceneHero"><div class="wrap">'+content+'</div></div>'
+}

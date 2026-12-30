@@ -1,0 +1,583 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/NotoSansSC-VF.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "MontserratCustom";
+      src: url("assets/fonts/Montserrat-ExtraBold.ttf") format("truetype");
+      font-weight: 800;
+      font-style: normal;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #060e1f;
+      color: #f8fafc;
+      font-family: "Noto Sans SC", sans-serif;
+    }
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(960px 540px at 72% 38%, rgba(37, 99, 235, 0.24) 0%, transparent 68%),
+        radial-gradient(820px 520px at 24% 72%, rgba(16, 185, 129, 0.16) 0%, transparent 68%),
+        linear-gradient(rgba(148, 163, 184, 0.065) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.065) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+    }
+
+    /* Top Segmented 3-Act Workspace Dock */
+    .dock {
+      position: absolute;
+      left: 110px;
+      right: 110px;
+      top: 66px;
+      height: 82px;
+      padding: 10px;
+      border-radius: 24px;
+      background: rgba(10, 22, 46, 0.92);
+      border: 2px solid rgba(148, 163, 184, 0.24);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      z-index: 30;
+    }
+    .dock-item {
+      position: relative;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      font-size: 27px;
+      font-weight: 800;
+      color: #94a3b8;
+    }
+    .dock-num {
+      font-family: "MontserratCustom", sans-serif;
+      font-size: 28px;
+      padding: 4px 13px;
+      border-radius: 10px;
+      background: rgba(148, 163, 184, 0.16);
+      color: #cbd5e1;
+    }
+    #dock-pill {
+      position: absolute;
+      left: 10px;
+      top: 10px;
+      width: 552px;
+      height: 58px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      box-shadow: 0 12px 28px -6px rgba(37, 99, 235, 0.72);
+      z-index: 0;
+    }
+    .dock-item span { position: relative; z-index: 2; }
+
+    /* Stage Container */
+    .stage-area {
+      position: absolute;
+      left: 110px;
+      right: 110px;
+      top: 178px;
+      bottom: 72px;
+      perspective: 1400px;
+    }
+
+    .scene-card {
+      position: absolute;
+      inset: 0;
+      border-radius: 34px;
+      padding: 42px 48px;
+      background: linear-gradient(160deg, rgba(13, 27, 56, 0.97) 0%, rgba(7, 16, 34, 0.98) 100%);
+      border: 2px solid rgba(148, 163, 184, 0.24);
+      box-shadow: 0 42px 96px -22px rgba(2, 6, 23, 0.9);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* ACT 1: 02:34 Avatar + Nine-Moves Price Defense */
+    .a1-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 34px;
+      height: 100%;
+      align-items: stretch;
+    }
+    .a1-left, .a1-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .a1-buyer {
+      padding: 24px 28px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1.5px solid rgba(148, 163, 184, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .a1-b-name { font-size: 32px; font-weight: 800; color: #ffffff; }
+    .a1-b-sub { font-size: 28px; font-weight: 700; color: #94a3b8; margin-top: 4px; }
+    .pill-blue {
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.24);
+      border: 1.5px solid #60a5fa;
+      color: #dbeafe;
+      font-family: "MontserratCustom", "Noto Sans SC", sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+    }
+    .pill-red {
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: rgba(220, 38, 38, 0.24);
+      border: 1.5px solid #f87171;
+      color: #fecaca;
+      font-size: 28px;
+      font-weight: 800;
+    }
+    .pill-green {
+      padding: 10px 24px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.22);
+      border: 1.5px solid #34d399;
+      color: #d1fae5;
+      font-size: 28px;
+      font-weight: 800;
+    }
+    .a1-msg {
+      padding: 26px 30px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px solid rgba(148, 163, 184, 0.2);
+    }
+    .a1-msg-lbl { font-size: 28px; font-weight: 800; color: #7dd3fc; margin-bottom: 10px; }
+    .a1-msg-txt { font-size: 28px; font-weight: 700; color: #f1f5f9; line-height: 1.42; }
+    .a1-coach {
+      padding: 32px 34px;
+      border-radius: 26px;
+      background: linear-gradient(155deg, #0e244d 0%, #091836 100%);
+      border: 2px solid #38bdf8;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+    }
+    .a1-c-head { display: flex; align-items: center; justify-content: space-between; }
+    .a1-c-title { font-size: 27px; font-weight: 800; color: #7dd3fc; }
+    .a1-c-body { font-size: 31px; font-weight: 800; color: #ffffff; line-height: 1.42; }
+    .a1-win-bar {
+      padding: 22px 28px;
+      border-radius: 20px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1.5px solid #34d399;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .a1-win-usd {
+      font-family: "MontserratCustom", sans-serif;
+      font-size: 46px;
+      font-weight: 800;
+      color: #34d399;
+    }
+
+    /* ACT 2: Optical Stamped English PI */
+    #card-pi {
+      background: #f1f6fd;
+      color: #0f172a;
+      border-color: #93c5fd;
+    }
+    .a2-wrap {
+      display: grid;
+      grid-template-columns: 0.72fr 1.28fr;
+      gap: 34px;
+      height: 100%;
+      align-items: center;
+    }
+    .a2-inputs {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .a2-chip {
+      padding: 26px 28px;
+      border-radius: 22px;
+      background: #0b1a36;
+      border: 2px solid #3b82f6;
+      color: #ffffff;
+    }
+    .a2-chip-k { font-size: 28px; font-weight: 700; color: #7dd3fc; margin-bottom: 6px; }
+    .a2-chip-v { font-size: 30px; font-weight: 800; }
+    .a2-paper {
+      position: relative;
+      height: 100%;
+      border-radius: 26px;
+      background: #ffffff;
+      border: 2px solid #93c5fd;
+      border-top: 10px solid #1d4ed8;
+      padding: 32px 38px;
+      box-shadow: 0 32px 72px -20px rgba(15, 23, 42, 0.24);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    #a2-laser {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 60px;
+      background: linear-gradient(180deg, rgba(37,99,235,0) 0%, rgba(37,99,235,0.24) 100%);
+      border-bottom: 5px solid #2563eb;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .a2-p-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 16px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .a2-co { font-family: "MontserratCustom", sans-serif; font-size: 28px; color: #2563eb; }
+    .a2-h1 { font-family: "MontserratCustom", sans-serif; font-size: 36px; color: #0f172a; }
+    .a2-no { font-family: "MontserratCustom", sans-serif; font-size: 28px; color: #334155; }
+    .a2-rows { display: flex; flex-direction: column; gap: 14px; }
+    .a2-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 18px 22px;
+      border-radius: 16px;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      font-family: "MontserratCustom", sans-serif;
+      font-size: 27px;
+      color: #0f172a;
+    }
+    .a2-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 16px;
+      border-top: 2px solid #e2e8f0;
+    }
+    .a2-tot {
+      font-family: "MontserratCustom", sans-serif;
+      font-size: 48px;
+      color: #0f172a;
+    }
+    .a2-ok {
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: #ecfdf5;
+      border: 2px solid #10b981;
+      color: #065f46;
+      font-size: 25px;
+      font-weight: 800;
+    }
+
+    /* ACT 3: Vault Cost Lock & Boss Waterfall */
+    #card-vault {
+      background: linear-gradient(160deg, #071526 0%, #050b16 100%);
+      border-color: rgba(52, 211, 153, 0.45);
+    }
+    .a3-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 34px;
+      height: 100%;
+    }
+    .a3-rep {
+      padding: 34px;
+      border-radius: 26px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 2px solid rgba(248, 113, 113, 0.48);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .a3-boss {
+      padding: 34px 38px;
+      border-radius: 26px;
+      background: linear-gradient(160deg, rgba(6, 78, 59, 0.34) 0%, rgba(6, 20, 34, 0.95) 100%);
+      border: 2.5px solid #34d399;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .a3-srow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 24px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.05);
+      font-size: 28px;
+      font-weight: 800;
+    }
+    .a3-mask {
+      padding: 8px 18px;
+      border-radius: 12px;
+      background: rgba(185, 28, 28, 0.45);
+      border: 1.5px solid #f87171;
+      color: #fecaca;
+      font-size: 25px;
+    }
+    .a3-hero {
+      padding: 22px 28px;
+      border-radius: 22px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1.5px solid rgba(52, 211, 153, 0.38);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+    #a3-num {
+      font-family: "MontserratCustom", sans-serif;
+      font-size: 76px;
+      color: #34d399;
+    }
+    .a3-wf {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .a3-wf-item {
+      padding: 18px 22px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.06);
+      display: flex;
+      justify-content: space-between;
+      font-size: 26px;
+      font-weight: 800;
+    }
+    .a3-wf-item b { font-family: "MontserratCustom", sans-serif; }
+  </style>
+
+  <div id="root" data-composition-id="cockpit" data-width="1920" data-height="1080">
+    <div class="bg-grid" data-layout-ignore></div>
+
+    <div class="dock">
+      <div id="dock-pill" data-layout-ignore></div>
+      <div id="d1" class="dock-item" style="color:#ffffff">
+        <span class="dock-num">01</span><span>24h 分身与九招护利</span>
+      </div>
+      <div id="d2" class="dock-item">
+        <span class="dock-num">02</span><span>1 分钟光学英文 PI</span>
+      </div>
+      <div id="d3" class="dock-item">
+        <span class="dock-num">03</span><span>底价锁死与老板真利</span>
+      </div>
+    </div>
+
+    <div class="stage-area">
+      <!-- ACT 1 (0 - 4s) -->
+      <div id="card-coach" class="scene-card" data-layout-allow-overlap>
+        <div class="a1-grid">
+          <div class="a1-left">
+            <div class="a1-buyer">
+              <div>
+                <div class="a1-b-name">MedPure Dental (US)</div>
+                <div class="a1-b-sub">02:34 AM 跨时区询盘 · 官网 10 页已核验</div>
+              </div>
+              <span class="pill-blue">$48,500</span>
+            </div>
+            <div class="a1-msg">
+              <div class="a1-msg-lbl">买家发来砍价诉求</div>
+              <div class="a1-msg-txt">“Need 500pcs LED Handpieces FOB Shanghai. Cut 10% or we switch supplier.”</div>
+            </div>
+            <div id="a1-guard" style="display:flex;justify-content:space-between;align-items:center;padding:20px 26px;border-radius:20px;background:rgba(220,38,38,0.18);border:1.5px solid #f87171;">
+              <span style="font-size:27px;font-weight:800;color:#fecaca;">⚡ 已拦截盲目降裸价 -10%</span>
+              <span class="pill-red">红线保护</span>
+            </div>
+          </div>
+
+          <div class="a1-right">
+            <div id="a1-deck" class="a1-coach">
+              <div class="a1-c-head">
+                <span class="a1-c-title">✦ 九招 AI 教练 · 第 5 招设标换量</span>
+                <span class="pill-blue">一键填入</span>
+              </div>
+              <div class="a1-c-body">
+                锁死 FDA 510(k) 与 24 个月质保基准；用「手机×500 + 灭菌锅×40」阶梯返利换量
+              </div>
+              <div id="a1-win" class="a1-win-bar">
+                <span style="font-size:27px;font-weight:800;color:#ecfdf5;">✓ 原价组合签回 · 毛利 36.4%</span>
+                <span class="a1-win-usd">$48,500</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACT 2 (4 - 8s) -->
+      <div id="card-pi" class="scene-card" data-layout-allow-overlap>
+        <div class="a2-wrap">
+          <div class="a2-inputs">
+            <div class="a2-chip">
+              <div class="a2-chip-k">多模态自动提取</div>
+              <div class="a2-chip-v">WhatsApp + 0:24 语音</div>
+            </div>
+            <div class="a2-chip">
+              <div class="a2-chip-k">288 DPI 样单还原</div>
+              <div class="a2-chip-v">公司老报价单.xlsx</div>
+            </div>
+            <div style="padding:22px 26px;border-radius:20px;background:#dbeafe;border:2px solid #60a5fa;display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:26px;font-weight:800;color:#1e3a8a;">免手工录单</span>
+              <span style="font-family:MontserratCustom,sans-serif;font-size:34px;font-weight:800;color:#1d4ed8;">1 MIN</span>
+            </div>
+          </div>
+
+          <div class="a2-paper">
+            <div id="a2-laser" data-layout-ignore></div>
+            <div class="a2-p-top">
+              <div>
+                <div class="a2-co">NINGBO MEDTECH EXPORT</div>
+                <div class="a2-h1">PROFORMA INVOICE</div>
+              </div>
+              <div class="a2-no">NO. PI-202608</div>
+            </div>
+            <div class="a2-rows">
+              <div id="a2-r1" class="a2-row">
+                <span>01 · LED Handpiece (500 PCS)</span>
+                <b>$33,600.00</b>
+              </div>
+              <div id="a2-r2" class="a2-row">
+                <span>02 · Autoclave 23L (40 SETS)</span>
+                <b>$14,900.00</b>
+              </div>
+            </div>
+            <div class="a2-foot">
+              <div>
+                <div style="font-size:28px;font-weight:800;color:#64748b;">TOTAL FOB</div>
+                <div id="a2-tot" class="a2-tot">$48,500.00</div>
+              </div>
+              <svg id="a2-seal" width="168" height="74" viewBox="0 0 200 88" fill="none" data-layout-ignore>
+                <rect x="5" y="6" width="190" height="76" rx="12" stroke="#DC2626" stroke-width="4" />
+                <path d="M28 56 C52 28, 72 64, 96 38 C114 22, 128 60, 152 40 C166 30, 174 48, 184 36" stroke="#1D4ED8" stroke-width="4" stroke-linecap="round" />
+              </svg>
+              <span id="a2-ok" class="a2-ok">✓ 0 残留汉字</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACT 3 (8 - 12s) -->
+      <div id="card-vault" class="scene-card" data-layout-allow-overlap>
+        <div class="a3-grid">
+          <div class="a3-rep">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="pill-red">业务员端 · #SO-202608</span>
+              <span style="font-size:24px;font-weight:800;color:#fca5a5;">物理硬隔离</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:18px;">
+              <div class="a3-srow">
+                <span style="color:#cbd5e1;">供货工厂</span>
+                <span class="a3-mask">****** 无权查看</span>
+              </div>
+              <div class="a3-srow">
+                <span style="color:#cbd5e1;">采购底价</span>
+                <span class="a3-mask">****** 物理屏蔽</span>
+              </div>
+            </div>
+            <div style="padding:20px 24px;border-radius:18px;background:rgba(153,27,27,0.55);border:1.5px solid #fca5a5;font-size:26px;font-weight:800;text-align:center;">
+              防飞单 · 问 AI 也绝不泄密
+            </div>
+          </div>
+
+          <div class="a3-boss">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="pill-green">老板唯一真账 · #SO-202608</span>
+              <span style="font-family:MontserratCustom,Noto Sans SC,sans-serif;font-size:26px;font-weight:800;color:#6ee7b7;">净利率 31.8%</span>
+            </div>
+            <div class="a3-hero">
+              <span style="font-size:30px;font-weight:800;color:#d1fae5;">本单落袋真净利</span>
+              <span id="a3-num">+$0</span>
+            </div>
+            <div class="a3-wf">
+              <div class="a3-wf-item"><span style="color:#94a3b8;">外销收款</span><b>$48,500</b></div>
+              <div class="a3-wf-item"><span style="color:#94a3b8;">采购底价</span><b style="color:#fca5a5;">-$30,850</b></div>
+              <div class="a3-wf-item"><span style="color:#94a3b8;">出口退税</span><b style="color:#6ee7b7;">+$2,780</b></div>
+              <div class="a3-wf-item"><span style="color:#94a3b8;">港杂海运</span><b style="color:#fca5a5;">-$5,030</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    gsap.set("#card-pi", { autoAlpha: 0, y: 28, scale: 0.97 });
+    gsap.set("#card-vault", { autoAlpha: 0, y: 28, scale: 0.97 });
+    gsap.set("#a1-win", { autoAlpha: 0, scale: 0.92 });
+    gsap.set("#a2-laser", { y: -60, autoAlpha: 0 });
+    gsap.set("#a2-seal", { autoAlpha: 0, scale: 1.45, rotation: -14 });
+    gsap.set("#a2-ok", { autoAlpha: 0, scale: 0.88 });
+
+    const pState = { v: 0 };
+    const pEl = document.getElementById("a3-num");
+
+    const tl = gsap.timeline({ paused: true });
+
+    // Beat 1 (0 - 4s)
+    tl.fromTo("#a1-guard", { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: "back.out(1.5)" }, 0.35);
+    tl.fromTo("#a1-deck", { y: 18, autoAlpha: 0.7 }, { y: 0, autoAlpha: 1, duration: 0.38, ease: "expo.out" }, 0.65);
+    tl.to("#a1-win", { autoAlpha: 1, scale: 1, duration: 0.36, ease: "back.out(1.7)" }, 1.25);
+
+    // Switch 1 -> 2 at 3.85s
+    tl.to("#dock-pill", { x: 564, duration: 0.36, ease: "power3.inOut" }, 3.85);
+    tl.to("#d1", { color: "#94a3b8", duration: 0.25 }, 3.85);
+    tl.to("#d2", { color: "#ffffff", duration: 0.25 }, 3.95);
+    tl.to("#card-coach", { autoAlpha: 0, y: -24, scale: 0.97, duration: 0.32, ease: "power2.in" }, 3.85);
+    tl.to("#card-pi", { autoAlpha: 1, y: 0, scale: 1, duration: 0.38, ease: "expo.out" }, 4.02);
+
+    // Beat 2 Laser & Seal (4.2 - 7.8s)
+    tl.to("#a2-laser", { autoAlpha: 1, duration: 0.1 }, 4.35);
+    tl.to("#a2-laser", { y: 690, duration: 1.15, ease: "power2.inOut" }, 4.35);
+    tl.to("#a2-laser", { autoAlpha: 0, duration: 0.15 }, 5.5);
+    tl.to("#a2-seal", { autoAlpha: 1, scale: 1, rotation: -5, duration: 0.28, ease: "back.out(1.8)" }, 5.55);
+    tl.to("#a2-ok", { autoAlpha: 1, scale: 1, duration: 0.28, ease: "back.out(1.6)" }, 5.68);
+
+    // Switch 2 -> 3 at 7.85s
+    tl.to("#dock-pill", { x: 1128, duration: 0.36, ease: "power3.inOut" }, 7.85);
+    tl.to("#d2", { color: "#94a3b8", duration: 0.25 }, 7.85);
+    tl.to("#d3", { color: "#ffffff", duration: 0.25 }, 7.95);
+    tl.to("#card-pi", { autoAlpha: 0, y: -24, scale: 0.97, duration: 0.32, ease: "power2.in" }, 7.85);
+    tl.to("#card-vault", { autoAlpha: 1, y: 0, scale: 1, duration: 0.38, ease: "expo.out" }, 8.02);
+
+    // Beat 3 Boss True Profit Roll-up (8.2 - 11.6s)
+    tl.to(
+      pState,
+      {
+        v: 15400,
+        duration: 0.85,
+        ease: "power3.out",
+        onUpdate: () => {
+          if (pEl) pEl.textContent = "+$" + Math.round(pState.v).toLocaleString("en-US");
+        },
+      },
+      8.3,
+    );
+
+    // Seamless Loop Return to Act 1 at 11.62s -> 12.0s
+    tl.to("#dock-pill", { x: 0, duration: 0.34, ease: "power3.inOut" }, 11.62);
+    tl.to("#d3", { color: "#94a3b8", duration: 0.22 }, 11.62);
+    tl.to("#d1", { color: "#ffffff", duration: 0.22 }, 11.72);
+    tl.to("#card-vault", { autoAlpha: 0, y: -18, scale: 0.98, duration: 0.3, ease: "power2.in" }, 11.62);
+    tl.fromTo("#card-coach", { autoAlpha: 0, y: 18, scale: 0.98 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.32, ease: "expo.out", immediateRender: false }, 11.68);
+
+    window.__timelines["cockpit"] = tl;
+  </script>
+</template>

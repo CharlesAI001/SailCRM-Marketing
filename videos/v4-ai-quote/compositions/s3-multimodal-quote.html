@@ -1,0 +1,624 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Sans SC";
+      src: url("assets/fonts/NotoSansSC-VF.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "DingTalk JinBuTi";
+      src: url("assets/fonts/DingTalk-JinBuTi.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #f8fafc;
+      font-family: "Outfit", "Noto Sans SC", sans-serif;
+      color: #0f172a;
+    }
+    .s3-grid-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, #e2e8f0 1px, transparent 1px),
+        linear-gradient(180deg, #e2e8f0 1px, transparent 1px),
+        #f8fafc;
+      background-size: 32px 32px, 32px 32px, 100% 100%;
+      pointer-events: none;
+    }
+    #s3-stage {
+      position: absolute;
+      inset: 0;
+    }
+    #s3-cam {
+      position: absolute;
+      inset: 0;
+    }
+
+    /* Top Drafting Bar */
+    #s3-draft-bar {
+      position: absolute;
+      left: 96px;
+      width: 1728px;
+      top: 46px;
+      height: 76px;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-left: 6px solid #6d28d9;
+      border-radius: 12px;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 10px 28px -10px rgba(15, 23, 42, 0.08);
+      z-index: 25;
+    }
+    .s3-bar-code {
+      font-family: "JetBrains Mono", "Noto Sans SC", monospace;
+      font-size: 28px;
+      font-weight: 800;
+      color: #6d28d9;
+      white-space: nowrap;
+    }
+    .s3-bar-title {
+      font-size: 31px;
+      font-weight: 800;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+
+    /* Left Live Multimodal Input & Auto-Prefill Card */
+    #s3-left-card {
+      position: absolute;
+      left: 96px;
+      top: 144px;
+      width: 1034px;
+      height: 856px;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 20px 26px;
+      box-shadow: 0 22px 54px -16px rgba(15, 23, 42, 0.11);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 12;
+      overflow: hidden;
+    }
+    .s3-input-strip {
+      display: flex;
+      align-items: stretch;
+      gap: 22px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+    }
+
+    /* Prominent 224x224 Hero Product Photo Stage with Active AI Vision Reticle & Live Turntable B-Roll! */
+    .s3-photo-stage {
+      position: relative;
+      width: 224px;
+      height: 224px;
+      border-radius: 16px;
+      border: 2.5px solid #7c3aed;
+      overflow: hidden;
+      flex: none;
+      background: #ffffff;
+      box-shadow: 0 16px 34px -14px rgba(124, 58, 237, 0.35);
+    }
+    #s3-prod-img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    #s3-tumbler-vid-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    #s3-tumbler-vid {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .s3-vis-corner {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-color: #22d3ee;
+      border-style: solid;
+      pointer-events: none;
+      z-index: 4;
+    }
+    .s3-vc-tl { left: 12px; top: 12px; border-width: 3.5px 0 0 3.5px; }
+    .s3-vc-tr { right: 12px; top: 12px; border-width: 3.5px 3.5px 0 0; }
+    .s3-vc-bl { left: 12px; bottom: 44px; border-width: 0 0 3.5px 3.5px; }
+    .s3-vc-br { right: 12px; bottom: 44px; border-width: 0 3.5px 3.5px 0; }
+    #s3-photo-laser {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #7c3aed 0%, #22d3ee 50%, #7c3aed 100%);
+      box-shadow: 0 0 16px 3px rgba(34, 211, 238, 0.85);
+      z-index: 5;
+      pointer-events: none;
+    }
+    .s3-photo-badge {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: 8px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: #0f172a;
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      color: #67e8f9;
+      font-family: "JetBrains Mono", "Noto Sans SC", monospace;
+      font-size: 28px;
+      font-weight: 800;
+      text-align: center;
+      white-space: nowrap;
+      z-index: 5;
+    }
+
+    .s3-inputs-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      flex: 1;
+      min-width: 0;
+    }
+    .s3-voice-card {
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: #ecfdf5;
+      border: 1.5px solid #059669;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .s3-voice-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 28px;
+      font-weight: 800;
+      color: #065f46;
+    }
+    .s3-voice-quote {
+      font-size: 28px;
+      font-weight: 800;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+    .s3-xlsx-pill {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: #f5f3ff;
+      border: 1.5px solid #7c3aed;
+      font-size: 28px;
+      font-weight: 800;
+      color: #5b21b6;
+      white-space: nowrap;
+    }
+
+    .s3-section-div {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 4px 0;
+      font-family: "JetBrains Mono", "Noto Sans SC", monospace;
+      font-size: 28px;
+      font-weight: 800;
+      color: #475569;
+      white-space: nowrap;
+    }
+    .s3-section-div span:last-child {
+      color: #6d28d9;
+    }
+
+    .s3-results-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .s3-res-card {
+      padding: 16px 22px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    #s3-res-1 {
+      border-color: #7c3aed;
+      border-left: 6px solid #6d28d9;
+      background: #faf8ff;
+    }
+    #s3-res-2 {
+      border-color: #059669;
+      border-left: 6px solid #059669;
+      background: #f4fdf9;
+    }
+    #s3-res-3 {
+      border-color: #d97706;
+      border-left: 6px solid #b45309;
+      background: #fffbeb;
+    }
+    .s3-res-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s3-res-tag {
+      font-size: 28px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .s3-tag-v { color: #5b21b6; }
+    .s3-tag-g { color: #065f46; }
+    .s3-tag-a { color: #92400e; }
+
+    .s3-res-metric {
+      font-family: "JetBrains Mono", "Noto Sans SC", monospace;
+      font-size: 28px;
+      font-weight: 800;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+    .s3-res-main {
+      font-size: 29px;
+      font-weight: 800;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+
+    /* Right Dark Graphite Immutable Action Card (Z-Axis Elevated Hero Modal) */
+    #s3-dark-modal {
+      position: absolute;
+      left: 1164px;
+      top: 144px;
+      width: 660px;
+      height: 856px;
+      background: #12121f;
+      color: #f8fafc;
+      border: 2.5px solid #7c3aed;
+      border-radius: 20px;
+      padding: 26px 30px;
+      box-shadow: 0 36px 84px -14px rgba(15, 23, 42, 0.48), 0 0 36px rgba(124, 58, 237, 0.24);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 18;
+    }
+    .s3-lock-badge {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      gap: 12px;
+      padding: 10px 20px;
+      border-radius: 10px;
+      background: #25144a;
+      border: 1.5px solid #8b5cf6;
+      color: #ddd6fe;
+      font-size: 28px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .s3-rule-box {
+      padding: 20px 22px;
+      border-radius: 14px;
+      background: #1a1930;
+      border: 1.5px solid #22d3ee;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .s3-rule-box strong {
+      font-size: 30px;
+      font-weight: 800;
+      color: #67e8f9;
+      white-space: nowrap;
+    }
+    .s3-rule-box span {
+      font-size: 28px;
+      font-weight: 600;
+      color: #f8fafc;
+      white-space: nowrap;
+    }
+
+    .s3-diff-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .s3-diff-row {
+      padding: 16px 20px;
+      border-radius: 12px;
+      background: #19192b;
+      border: 1.5px solid #2e2b4a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 28px;
+      font-weight: 700;
+      color: #f8fafc;
+      white-space: nowrap;
+    }
+    .s3-diff-amt {
+      font-family: "Outfit", sans-serif;
+      font-size: 32px;
+      font-weight: 900;
+      color: #67e8f9;
+      white-space: nowrap;
+    }
+    .s3-diff-ok {
+      color: #6ee7b7;
+    }
+
+    #s3-cta-wrap {
+      position: relative;
+      width: 100%;
+      height: 92px;
+    }
+    .s3-cta-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      font-weight: 800;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    #s3-cta-idle {
+      background: #6d28d9;
+      border: 2px solid #22d3ee;
+      box-shadow: 0 14px 36px rgba(109, 40, 217, 0.52);
+    }
+    #s3-cta-done {
+      background: #065f46;
+      border: 2px solid #34d399;
+      box-shadow: 0 14px 36px rgba(5, 150, 105, 0.48);
+    }
+
+    #s3-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 48px;
+      height: 48px;
+      pointer-events: none;
+      z-index: 30;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s3-multimodal-quote" data-width="1920" data-height="1080">
+    <div class="s3-grid-bg" data-layout-ignore></div>
+
+    <div id="s3-stage" data-layout-allow-overflow>
+      <div id="s3-cam">
+        <div id="s3-draft-bar">
+          <span class="s3-bar-code">[ENGINE 02 / MULTIMODAL PREFILL]</span>
+          <span class="s3-bar-title">80 条聊天图文语音一键转单 · 人工确认卡原子落库</span>
+        </div>
+
+        <!-- Left Live Multimodal Input & Auto-Prefill Card -->
+        <div id="s3-left-card">
+          <div id="s3-in-strip" class="s3-input-strip">
+            <!-- 224x224 Hero Product Photo with Active AI Vision Scanner & Live Turntable B-Roll -->
+            <div class="s3-photo-stage">
+              <img id="s3-prod-img" src="assets/images/product_tumbler_end.jpg" alt="BT-01 Vacuum Tumbler" />
+              <div id="s3-tumbler-vid-wrap">
+                <video
+                  id="s3-tumbler-vid"
+                  class="clip"
+                  src="assets/videos/s3-tumbler-vision.mp4"
+                  muted
+                  playsinline
+                  data-start="0"
+                  data-hf-media-start-basis="local"
+                  data-duration="10"
+                  data-track-index="1"
+                ></video>
+              </div>
+              <div class="s3-vis-corner s3-vc-tl" data-layout-ignore></div>
+              <div class="s3-vis-corner s3-vc-tr" data-layout-ignore></div>
+              <div class="s3-vis-corner s3-vc-bl" data-layout-ignore></div>
+              <div class="s3-vis-corner s3-vc-br" data-layout-ignore></div>
+              <div id="s3-photo-laser" data-layout-ignore></div>
+              <span class="s3-photo-badge">识图 99.4%</span>
+            </div>
+
+            <div class="s3-inputs-col">
+              <div class="s3-voice-card">
+                <div class="s3-voice-top">
+                  <span>🎙️ 买家语音实时转译</span>
+                  <svg width="136" height="24" viewBox="0 0 136 24" fill="none" data-layout-ignore>
+                    <rect class="s3-wv" x="4" y="6" width="5" height="12" rx="2.5" fill="#059669" />
+                    <rect class="s3-wv" x="16" y="2" width="5" height="20" rx="2.5" fill="#10B981" />
+                    <rect class="s3-wv" x="28" y="5" width="5" height="14" rx="2.5" fill="#059669" />
+                    <rect class="s3-wv" x="40" y="2" width="5" height="20" rx="2.5" fill="#059669" />
+                    <rect class="s3-wv" x="52" y="7" width="5" height="10" rx="2.5" fill="#10B981" />
+                    <rect class="s3-wv" x="64" y="3" width="5" height="18" rx="2.5" fill="#059669" />
+                    <rect class="s3-wv" x="76" y="6" width="5" height="12" rx="2.5" fill="#10B981" />
+                    <rect class="s3-wv" x="88" y="2" width="5" height="20" rx="2.5" fill="#059669" />
+                    <rect class="s3-wv" x="100" y="5" width="5" height="14" rx="2.5" fill="#10B981" />
+                    <rect class="s3-wv" x="112" y="4" width="5" height="16" rx="2.5" fill="#059669" />
+                  </svg>
+                </div>
+                <div class="s3-voice-quote">"500ml 双层保温杯 2,000 只，报 FOB 宁波美金价"</div>
+              </div>
+
+              <div class="s3-xlsx-pill">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" data-layout-ignore>
+                  <rect x="3" y="3" width="18" height="18" rx="4" stroke="#6D28D9" stroke-width="2.2" />
+                  <path d="M3 9h18M9 9v12" stroke="#6D28D9" stroke-width="2" />
+                </svg>
+                <span>采购清单.xlsx（AI 说话自动洗表）</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="s3-section-div">
+            <span>AI 多模态并行解析结果</span>
+            <span>[39 类单据零追问预填]</span>
+          </div>
+
+          <div class="s3-results-stack">
+            <div id="s3-res-1" class="s3-res-card">
+              <div class="s3-res-top">
+                <span class="s3-res-tag s3-tag-v">✓ 贴图以图找货命中</span>
+                <span class="s3-res-metric">2,000 pcs × $4.80 = $9,600.00</span>
+              </div>
+              <div class="s3-res-main">BT-01 · 304 不锈钢保温杯 500ml</div>
+            </div>
+
+            <div id="s3-res-2" class="s3-res-card">
+              <div class="s3-res-top">
+                <span class="s3-res-tag s3-tag-g">✓ 内置 2026 版 12,030 条官方海关库</span>
+                <span class="s3-res-metric">出口退税率 13%</span>
+              </div>
+              <div class="s3-res-main">HS 9617.0019 · 3层箱规 84箱 (20GP 62%)</div>
+            </div>
+
+            <div id="s3-res-3" class="s3-res-card">
+              <div class="s3-res-top">
+                <span class="s3-res-tag s3-tag-a">! 缺失要素提醒</span>
+                <span class="s3-res-metric">EN Draft Ready</span>
+              </div>
+              <div class="s3-res-main">自动生成英文追问话术：确认杯身丝印 Pantone 色号</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Dark Graphite Immutable Action Card -->
+        <div id="s3-dark-modal">
+          <div class="s3-lock-badge">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" data-layout-ignore>
+              <rect x="4" y="10" width="16" height="11" rx="3" fill="#A855F7" />
+              <path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#DDD6FE" stroke-width="2.4" stroke-linecap="round" />
+            </svg>
+            <span>服务端不可变 Diff 确认卡</span>
+          </div>
+
+          <div class="s3-rule-box">
+            <strong>打字说“确认”绝不误触发</strong>
+            <span>人工拍板才落账 · 严防 AI 幻觉越权改单</span>
+          </div>
+
+          <div class="s3-diff-list">
+            <div class="s3-diff-row">
+              <span>外销报价单 #Q-1108</span>
+              <span class="s3-diff-amt">$9,600.00</span>
+            </div>
+            <div class="s3-diff-row">
+              <span class="s3-diff-ok">✓ 退税双口径毛利校验通过</span>
+            </div>
+            <div class="s3-diff-row">
+              <span>✓ 锁定版英文 PDF 物理剥离底价</span>
+            </div>
+          </div>
+
+          <div id="s3-cta-wrap">
+            <div id="s3-cta-idle" class="s3-cta-face">确认落库并挂载邮件 PDF →</div>
+            <div id="s3-cta-done" class="s3-cta-face">✓ 已原子落库 · 英文 PDF 已锁定</div>
+          </div>
+        </div>
+
+        <svg id="s3-cursor" viewBox="0 0 48 48" fill="none" data-layout-ignore>
+          <path d="M10 6L38 22L24 26L20 40L10 6Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="3" stroke-linejoin="round" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    gsap.set("#s3-cam", { transformOrigin: "960px 560px", scale: 1.018, x: 14, y: 4 });
+    gsap.set(".s3-grid-bg", { transformOrigin: "960px 540px", scale: 1.05, x: 20 });
+    gsap.set("#s3-left-card", { transformOrigin: "left center", scale: 1.018 });
+    gsap.set("#s3-tumbler-vid-wrap", { transformOrigin: "50% 50%", scale: 1, autoAlpha: 1 });
+    gsap.set("#s3-photo-laser", { y: 10, autoAlpha: 0 });
+    gsap.set(["#s3-res-1", "#s3-res-2", "#s3-res-3"], { autoAlpha: 0, y: 20 });
+    gsap.set("#s3-dark-modal", { autoAlpha: 0, x: 64, scale: 0.94 });
+    gsap.set("#s3-cta-done", { autoAlpha: 0 });
+    gsap.set("#s3-cursor", { autoAlpha: 0, x: 1840, y: 980 });
+
+    const tl = gsap.timeline({ paused: true });
+
+    /* Phase 1 (0.00 - 4.65s): Camera close-up on Left 224px Product Vision Stage + Live Waveform */
+    tl.fromTo("#s3-draft-bar", { autoAlpha: 0, y: -20 }, { autoAlpha: 1, y: 0, duration: 0.34, ease: "power4.out" }, 0.02);
+    tl.fromTo("#s3-left-card", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.38, ease: "power4.out" }, 0.06);
+
+    tl.fromTo("#s3-photo-laser", { autoAlpha: 1, y: 12 }, { autoAlpha: 1, y: 176, duration: 1.05, yoyo: true, repeat: 2, ease: "sine.inOut", immediateRender: false }, 0.25);
+    tl.to("#s3-photo-laser", { autoAlpha: 0, duration: 0.2 }, 3.45);
+
+    tl.fromTo(
+      ".s3-wv",
+      { scaleY: 0.45, transformOrigin: "50% 50%" },
+      { scaleY: 1.28, duration: 0.26, stagger: 0.04, yoyo: true, repeat: 10, ease: "sine.inOut" },
+      0.20
+    );
+
+    tl.fromTo("#s3-res-1", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.32, ease: "power4.out", immediateRender: false }, 1.45);
+    tl.fromTo("#s3-res-2", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.32, ease: "power4.out", immediateRender: false }, 2.65);
+    tl.fromTo("#s3-res-3", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.32, ease: "power4.out", immediateRender: false }, 3.85);
+
+    /* Phase 2 (4.68 - 10.20s): Multi-Plane Z-Depth Shift to Dark Immutable Confirmation Card! */
+    tl.to("#s3-cam", { scale: 1.018, x: -14, y: -4, duration: 0.74, ease: "power3.inOut" }, 4.68);
+    tl.to(".s3-grid-bg", { x: -26, duration: 0.80, ease: "power3.inOut" }, 4.68);
+    tl.to("#s3-left-card", { scale: 0.976, x: 6, duration: 0.65, ease: "power2.out" }, 4.74);
+
+    tl.fromTo(
+      "#s3-dark-modal",
+      { autoAlpha: 0, x: 56, scale: 0.94 },
+      { autoAlpha: 1, x: -8, scale: 1.028, transformOrigin: "right center", duration: 0.48, ease: "back.out(1.35)", immediateRender: false },
+      4.78
+    );
+
+    tl.fromTo(
+      "#s3-cursor",
+      { autoAlpha: 0, x: 1850, y: 990 },
+      { autoAlpha: 1, x: 1756, y: 924, duration: 0.56, ease: "power3.out", immediateRender: false },
+      7.60
+    );
+    tl.fromTo("#s3-cta-wrap", { scale: 1 }, { scale: 0.96, duration: 0.09, ease: "power2.in", immediateRender: false }, 8.26);
+    tl.to("#s3-cta-idle", { autoAlpha: 0, duration: 0.06 }, 8.32);
+    tl.fromTo("#s3-cta-done", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.10, immediateRender: false }, 8.34);
+    tl.to("#s3-cta-wrap", { scale: 1, duration: 0.24, ease: "back.out(2)" }, 8.35);
+
+    /* Settle back to full workspace & horizontal whip slide into Scene 4 */
+    tl.to(["#s3-cam", "#s3-left-card", "#s3-dark-modal"], { scale: 1, x: 0, y: 0, duration: 0.56, ease: "power2.inOut" }, 9.40);
+    tl.to(".s3-grid-bg", { x: 0, scale: 1, duration: 0.56, ease: "power2.inOut" }, 9.40);
+    tl.fromTo(
+      "#s3-stage",
+      { x: 0, autoAlpha: 1 },
+      { x: -120, autoAlpha: 0, duration: 0.42, ease: "power2.in", immediateRender: false },
+      10.22
+    );
+
+    window.__timelines["s3-multimodal-quote"] = tl;
+  </script>
+</template>

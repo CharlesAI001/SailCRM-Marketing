@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SailCRM Video Toolkit · 转场与动效交互预览板</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="./motion-kit.css" />
+    <script src="./shaders/gl-transitions-bundle.js"></script>
+    <script src="./gl-transition-runner.js"></script>
+    <script src="./motion-kit.js"></script>
+    <script src="./themes-and-charts.js"></script>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif;
+        background: #0b1120;
+        color: #f1f5f9;
+        padding: 28px;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 24px;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+        padding-bottom: 16px;
+      }
+      header h1 { font-size: 24px; font-weight: 800; }
+      header p { color: #94a3b8; font-size: 14px; }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(540px, 1fr));
+        gap: 24px;
+      }
+      .card {
+        background: #111c33;
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        border-radius: 16px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .card h2 { font-size: 16px; font-weight: 700; color: #38bdf8; }
+      .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+      select, button, input[type="range"] {
+        background: #1e293b;
+        color: #f8fafc;
+        border: 1px solid rgba(148, 163, 184, 0.35);
+        border-radius: 8px;
+        padding: 6px 12px;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      button:hover { background: #2563eb; border-color: #3b82f6; }
+      .stage {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #09090b;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      canvas.stage-canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .demo-center {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        padding: 32px;
+        text-align: center;
+      }
+      .demo-title { font-size: 42px; font-weight: 900; letter-spacing: -0.02em; }
+      .demo-sub { font-size: 18px; color: #94a3b8; }
+      .chart-stage {
+        padding: 24px;
+        background: var(--smk-bg, #08111f);
+        color: var(--smk-text, #e8f2ff);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>SailCRM HyperFrames Toolkit · 交互预览板</h1>
+        <p>来自 video-gen 资产库移植：114 个 WebGL GLSL 转场 + GSAP 过渡/文字/运镜动效 + 10 套主题 + 9 类叙事图表</p>
+      </div>
+      <div id="shader-count" style="font-size: 13px; color: #a3e635; font-weight: 700"></div>
+    </header>
+
+    <div class="grid">
+      <!-- Panel 1: 114 GLSL WebGL Transitions -->
+      <section class="card">
+        <h2>1. WebGL GLSL 转场库（114 种 Shader，GSAP 帧同步驱动）</h2>
+        <div class="controls">
+          <select id="gl-select"></select>
+          <button id="gl-play">播放转场 (0.55s)</button>
+          <input id="gl-scrub" type="range" min="0" max="1" step="0.01" value="0.35" style="flex: 1" />
+        </div>
+        <div class="stage">
+          <canvas id="gl-canvas" class="stage-canvas" width="960" height="540"></canvas>
+        </div>
+      </section>
+
+      <!-- Panel 2: CSS/GSAP Overlay & Reveal Transitions -->
+      <section class="card">
+        <h2>2. GSAP 遮罩/叠层转场（SailMotionKit.transitions）</h2>
+        <div class="controls">
+          <select id="tr-select">
+            <option value="luxuryWipeReveal">luxuryWipeReveal（流光暗幕擦除）</option>
+            <option value="geometricSpaceSplit">geometricSpaceSplit（建筑斜切刀锋）</option>
+            <option value="cinematicDoors">cinematicDoors（电影双开门）</option>
+            <option value="cinematicFraming">cinematicFraming（电影上下遮幅）</option>
+            <option value="irisCircleReveal">irisCircleReveal（圆孔虹膜展开）</option>
+            <option value="dofFocusPull">dofFocusPull（光学虚焦拉焦）</option>
+            <option value="elegantSkewSlide">elegantSkewSlide（斜切光带扫过）</option>
+            <option value="luxuryCompound">luxuryCompound（柔光晕 + 暗角）</option>
+            <option value="rhombusReveal">rhombusReveal（菱形遮罩展开）</option>
+            <option value="glitchShift">glitchShift（确定性 Voronoi 故障）</option>
+          </select>
+          <button id="tr-play">重播转场</button>
+        </div>
+        <div class="stage" id="tr-stage">
+          <div id="tr-content" class="demo-center" style="background: linear-gradient(135deg, #0f172a, #1d4ed8)">
+            <div class="demo-title">SailCRM · 九招制胜</div>
+            <div class="demo-sub">体系化营销 × AI 外贸全链路</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel 3: Kinetic Text Animations -->
+      <section class="card">
+        <h2>3. 动能文字动效（SailMotionKit.text）</h2>
+        <div class="controls">
+          <select id="txt-select">
+            <option value="highlightSweep">highlightSweep（荧光笔高光扫过）</option>
+            <option value="underlineDraw">underlineDraw（标题落位 + 描线绘制）</option>
+            <option value="strokeOutlineFill">strokeOutlineFill（空心描边 → 实心填充）</option>
+            <option value="blurReveal">blurReveal（失焦渐清入场）</option>
+            <option value="flipReveal">flipReveal（3D 逐字翻转入场）</option>
+            <option value="typewrite">typewrite（确定性打字机）</option>
+            <option value="counterRollup">counterRollup（等宽 KPI 金额滚动）</option>
+          </select>
+          <button id="txt-play">重播动效</button>
+        </div>
+        <div class="stage" id="txt-stage" style="background: #09090b">
+          <div class="demo-center" id="txt-mount"></div>
+        </div>
+      </section>
+
+      <!-- Panel 4: 10 Themes + 9 Narrative SVG Charts -->
+      <section class="card">
+        <h2>4. 10 套主题配色 × 9 类叙事 SVG 图表（SailStyleKit）</h2>
+        <div class="controls">
+          <select id="theme-select"></select>
+          <select id="chart-select"></select>
+          <button id="chart-play">重播绘制</button>
+        </div>
+        <div class="stage chart-stage" id="chart-stage">
+          <div id="chart-mount" style="width: 100%; height: 100%"></div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      // 1. Setup GLSL Transitions preview with two procedural canvas scenes (zero external network fetches)
+      function makeDemoCard(bg1, bg2, title, sub, badge) {
+        const c = document.createElement("canvas");
+        c.width = 960;
+        c.height = 540;
+        const ctx = c.getContext("2d");
+        const grad = ctx.createLinearGradient(0, 0, 960, 540);
+        grad.addColorStop(0, bg1);
+        grad.addColorStop(1, bg2);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 960, 540);
+        ctx.strokeStyle = "rgba(255,255,255,0.12)";
+        for (let x = 0; x < 960; x += 60) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 540); ctx.stroke();
+        }
+        ctx.fillStyle = "#a3e635";
+        ctx.fillRect(80, 120, 170, 38);
+        ctx.fillStyle = "#09090b";
+        ctx.font = "bold 20px sans-serif";
+        ctx.fillText(badge, 98, 146);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 58px sans-serif";
+        ctx.fillText(title, 80, 245);
+        ctx.fillStyle = "rgba(255,255,255,0.78)";
+        ctx.font = "500 28px sans-serif";
+        ctx.fillText(sub, 80, 305);
+        return c;
+      }
+
+      const cardFrom = makeDemoCard("#08152b", "#1e3a8a", "SCENE A · 暗夜痛点", "手动录单 · 底价难隔离 · 跟进断档", "BEFORE");
+      const cardTo = makeDemoCard("#f8fafc", "#dbeafe", "SCENE B · SailCRM", "1 分钟出英文 PI · 三视角净利穿透", "AFTER");
+      // Make Scene B text dark for crisp polarity contrast
+      (function () {
+        const ctx = cardTo.getContext("2d");
+        ctx.fillStyle = "#0f172a";
+        ctx.fillRect(60, 185, 760, 150);
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "900 52px sans-serif";
+        ctx.fillText("SCENE B · SailCRM", 80, 250);
+        ctx.fillStyle = "#38bdf8";
+        ctx.font = "600 26px sans-serif";
+        ctx.fillText("1 分钟还原老样单 · 100% 独立私有库", 80, 305);
+      })();
+
+      const glSelect = document.getElementById("gl-select");
+      const glScrub = document.getElementById("gl-scrub");
+      const glCanvas = document.getElementById("gl-canvas");
+      const shaders = SailGLTransition.listShaders();
+      document.getElementById("shader-count").textContent = `已加载 ${shaders.length} 个 GLSL Shader`;
+
+      const prioritized = [
+        "CrossZoom", "DirectionalWarp", "BookFlip", "InvertedPageCurl", "GlitchDisplace",
+        "Doorway", "WindowBlinds", "WindowSlice", "CircleOpen", "StarWipe", "BowTieHorizontal",
+        "LinearBlur", "TangentMotionBlur", "FilmBurn", "Mosaic", "cube", "Ripple",
+      ];
+      const ordered = [...new Set([...prioritized.filter((s) => shaders.includes(s)), ...shaders])];
+      ordered.forEach((name) => {
+        const opt = document.createElement("option");
+        opt.value = name;
+        opt.textContent = prioritized.includes(name) ? `★ ${name}` : name;
+        glSelect.appendChild(opt);
+      });
+
+      let glRunner = null;
+      let glTl = null;
+      function mountGl(name) {
+        if (glRunner) glRunner.destroy();
+        glRunner = SailGLTransition.createRunner({
+          canvas: glCanvas,
+          shader: name,
+          from: cardFrom,
+          to: cardTo,
+          width: 960,
+          height: 540,
+        });
+        glRunner.render(Number(glScrub.value));
+      }
+      function playGl() {
+        if (!glRunner) return;
+        if (glTl) glTl.kill();
+        glTl = gsap.timeline();
+        const proxy = { p: 0 };
+        glTl.to(proxy, {
+          p: 1,
+          duration: 0.65,
+          ease: "power2.inOut",
+          onUpdate: () => {
+            glScrub.value = proxy.p.toFixed(2);
+            glRunner.render(proxy.p);
+          },
+        });
+      }
+      glSelect.addEventListener("change", () => { mountGl(glSelect.value); playGl(); });
+      glScrub.addEventListener("input", () => glRunner && glRunner.render(Number(glScrub.value)));
+      document.getElementById("gl-play").addEventListener("click", playGl);
+      mountGl(ordered[0]);
+
+      // 2. GSAP Overlay & Reveal Transitions
+      let trTl = null;
+      function playTransition() {
+        const stage = document.getElementById("tr-stage");
+        const content = document.getElementById("tr-content");
+        stage.querySelectorAll(".smk-overlay").forEach((n) => n.remove());
+        gsap.set(content, { clearProps: "all" });
+        if (trTl) trTl.kill();
+        trTl = gsap.timeline();
+        const kind = document.getElementById("tr-select").value;
+        if (kind === "rhombusReveal" || kind === "glitchShift") {
+          SailMotionKit.transitions[kind](trTl, content, { at: 0.05, duration: 0.55 });
+        } else {
+          SailMotionKit.transitions[kind](trTl, stage, { at: 0.05, duration: 0.55 });
+        }
+      }
+      document.getElementById("tr-select").addEventListener("change", playTransition);
+      document.getElementById("tr-play").addEventListener("click", playTransition);
+      playTransition();
+
+      // 3. Text Animations
+      let txtTl = null;
+      function playText() {
+        const mount = document.getElementById("txt-mount");
+        mount.innerHTML = "";
+        if (txtTl) txtTl.kill();
+        txtTl = gsap.timeline();
+        const kind = document.getElementById("txt-select").value;
+        const el = document.createElement("div");
+        el.className = "demo-title";
+        el.style.color = "#ffffff";
+        mount.appendChild(el);
+
+        if (kind === "counterRollup") {
+          SailMotionKit.text.counterRollup(txtTl, el, { at: 0.05, duration: 0.9, from: 0, to: 48500, prefix: "$", decimals: 0 });
+        } else if (kind === "typewrite") {
+          SailMotionKit.text.typewrite(txtTl, el, { at: 0.05, duration: 1.0, text: "把繁琐交给 AI，全力远航" });
+        } else {
+          el.textContent = "外贸全链路 · 九招制胜";
+          SailMotionKit.text[kind](txtTl, el, { at: 0.05 });
+        }
+      }
+      document.getElementById("txt-select").addEventListener("change", playText);
+      document.getElementById("txt-play").addEventListener("click", playText);
+      playText();
+
+      // 4. Themes & Narrative SVG Charts
+      const themeSel = document.getElementById("theme-select");
+      const chartSel = document.getElementById("chart-select");
+      Object.values(SailStyleKit.THEMES).forEach((t) => {
+        const o = document.createElement("option");
+        o.value = t.id;
+        o.textContent = `${t.name} · ${t.tagline}`;
+        themeSel.appendChild(o);
+      });
+      Object.values(SailStyleKit.CHART_BLUEPRINTS).forEach((c) => {
+        const o = document.createElement("option");
+        o.value = c.id;
+        o.textContent = c.name;
+        chartSel.appendChild(o);
+      });
+
+      let chartTl = null;
+      function playChart() {
+        const stage = document.getElementById("chart-stage");
+        const mount = document.getElementById("chart-mount");
+        const theme = SailStyleKit.applyThemeCssVars(stage, themeSel.value);
+        stage.style.background = theme.pageGlow;
+        if (chartTl) chartTl.kill();
+        chartTl = gsap.timeline();
+        const proxy = { p: 0 };
+        chartTl.to(proxy, {
+          p: 1,
+          duration: 0.9,
+          ease: "power2.out",
+          onUpdate: () => SailStyleKit.renderSvgChart(mount, chartSel.value, themeSel.value, proxy.p),
+        });
+      }
+      themeSel.addEventListener("change", playChart);
+      chartSel.addEventListener("change", playChart);
+      document.getElementById("chart-play").addEventListener("click", playChart);
+      playChart();
+    </script>
+  </body>
+</html>

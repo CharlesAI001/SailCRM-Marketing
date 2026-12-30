@@ -1,0 +1,29 @@
+---
+import '../styles/pages-legal-contact.css';
+import Site from '../layouts/Site.astro';
+---
+
+<Site title="页面未找到｜SailAI" description="你访问的页面不存在。" robots="noindex,nofollow">
+  <section class="result-page ap-result-page">
+    <div class="container ap-result-wrap">
+      <div class="ap-result-card">
+        <svg class="ap-404-boat" viewBox="0 0 120 68" fill="none" aria-hidden="true">
+          <path d="M58 10 38 42h20V10Zm6 12v20h18L64 22ZM32 48q28 16 56-1M58 10v38" stroke="#246de4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M12 58c16-6 32-6 48 0s32 6 48 0" stroke="#9eb8df" stroke-width="1.8" stroke-dasharray="4 6" stroke-linecap="round" />
+        </svg>
+        <span class="not-found-num">404</span>
+        <span class="section-label ap-404-label">页面未找到</span>
+        <h1>这条航线暂时<span class="ap-nowrap">没有页面。</span></h1>
+        <p>你可以返回首页继续了解 SailAI，或直接与我们联系。</p>
+        <div class="result-actions">
+          <a href="/" class="button button-primary">
+            返回首页
+          </a>
+          <a href="/contact/" class="button button-outline">
+            联系我们
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Site>

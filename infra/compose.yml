@@ -1,0 +1,53 @@
+services:
+  web:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.web
+      args:
+        PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:?set production URL}
+        PUBLIC_OPERATOR_NAME: ${PUBLIC_OPERATOR_NAME:?set operating entity}
+        PUBLIC_OPERATOR_NAME_EN: ${PUBLIC_OPERATOR_NAME_EN:-}
+        PUBLIC_CONTACT_EMAIL: ${PUBLIC_CONTACT_EMAIL:?set public email}
+        PUBLIC_LEGAL_EMAIL: ${PUBLIC_LEGAL_EMAIL:-}
+        PUBLIC_WECHAT_ID: ${PUBLIC_WECHAT_ID:-}
+        PUBLIC_WECHAT_QR: ${PUBLIC_WECHAT_QR:-}
+        PUBLIC_DEMO_URL: ${PUBLIC_DEMO_URL:-}
+        PUBLIC_DATA_LOCATION: ${PUBLIC_DATA_LOCATION:?set storage region}
+        PUBLIC_RETENTION_DAYS: ${PUBLIC_RETENTION_DAYS:?set retention days}
+        PUBLIC_ICP_NUMBER: ${PUBLIC_ICP_NUMBER:-}
+        PUBLIC_ICP_URL: ${PUBLIC_ICP_URL:-}
+        PUBLIC_INDEXABLE: ${PUBLIC_INDEXABLE:-false}
+        PUBLIC_CONTACT_API_ENABLED: ${PUBLIC_CONTACT_API_ENABLED:-true}
+        PUBLIC_GOOGLE_SITE_VERIFICATION: ${PUBLIC_GOOGLE_SITE_VERIFICATION:-}
+        PUBLIC_CLARITY_ID: ${PUBLIC_CLARITY_ID:-100jetxvs0b}
+        PUBLIC_SAME_AS: ${PUBLIC_SAME_AS:-}
+    ports:
+      - "${WEB_BIND_PORT:-4321}:8080"
+    depends_on:
+      - contact
+    read_only: true
+    tmpfs:
+      - /tmp
+  contact:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.contact
+    environment:
+      CONTACT_DB_PATH: /app/data/contact.sqlite
+      CONTACT_TRUST_PROXY: "true"
+      CONTACT_RETENTION_DAYS: ${PUBLIC_RETENTION_DAYS:?set retention days}
+      CONTACT_HASH_SECRET: ${CONTACT_HASH_SECRET:?set secret}
+      CONTACT_NOTIFY_TO: ${CONTACT_NOTIFY_TO:?set recipient}
+      CONTACT_NOTIFY_FROM: ${CONTACT_NOTIFY_FROM:?set sender}
+      SMTP_HOST: ${SMTP_HOST:?set smtp host}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_SECURE: ${SMTP_SECURE:-false}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+    volumes:
+      - contact-data:/app/data
+    read_only: true
+    tmpfs:
+      - /tmp
+volumes:
+  contact-data:

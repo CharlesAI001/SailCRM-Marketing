@@ -1,0 +1,996 @@
+---
+import Site from '../layouts/Site.astro';
+import Icon from '../components/marketing/Icon.astro';
+import SubpageDarkFinale from '../components/marketing/SubpageDarkFinale.astro';
+import { site } from '../data/site';
+import {
+  GEO_LAST_VERIFIED,
+  entityFactSheet,
+  architectureComparisonRows,
+  definedTerms,
+  geoFaqCategories,
+  allGeoFaqItems,
+} from '../data/geo-faq';
+import '../styles/subpages-precision.css';
+
+const siteOrigin = new URL('/', Astro.site).href;
+const faqPageUrl = new URL('/faq/', Astro.site).href;
+const trialUrl = new URL('/contact/', Astro.site).href;
+
+/**
+ * Splits a long paragraph answer into a crisp 1-sentence conclusion + scannable bullet points
+ * while keeping 100% of the authoritative text intact in SSR HTML.
+ */
+function formatStructuredAnswer(raw: string): { lead: string; points: string[] } {
+  const firstPeriod = raw.indexOf('。');
+  if (firstPeriod === -1 || firstPeriod >= raw.length - 4) {
+    return { lead: raw, points: [] };
+  }
+  const lead = raw.slice(0, firstPeriod + 1).trim();
+  const rest = raw.slice(firstPeriod + 1).trim();
+  const points = rest
+    .split(/[；。]/)
+    .map((s) => s.trim())
+    .filter((s) => s.length > 2)
+    .map((s) => (/[。！？]$/.test(s) ? s : `${s}。`));
+  return { lead, points };
+}
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `${faqPageUrl}#faqpage`,
+    url: faqPageUrl,
+    inLanguage: 'zh-CN',
+    dateModified: GEO_LAST_VERIFIED,
+    mainEntity: allGeoFaqItems.map((item) => ({
+      '@type': 'Question',
+      '@id': `${faqPageUrl}#${item.id}`,
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a,
+      },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'DefinedTermSet',
+    '@id': `${faqPageUrl}#terminology`,
+    name: 'SailAI 外贸与工贸数字化核心架构术语集',
+    description:
+      'SailAI 在外贸营销体系化、AI 原生单据还原、列级商业机密隔离、跨时区数字分身接待与水单真净利核算领域的权威定义。',
+    url: faqPageUrl,
+    inLanguage: 'zh-CN',
+    hasDefinedTerm: definedTerms.map((term) => ({
+      '@type': 'DefinedTerm',
+      '@id': `${faqPageUrl}#term-${term.code.toLowerCase()}`,
+      termCode: term.code,
+      name: term.name,
+      alternateName: term.englishName,
+      description: term.description,
+      url: new URL(term.urlPath, Astro.site).href,
+      inDefinedTermSet: `${faqPageUrl}#terminology`,
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'SailAI',
+    applicationCategory: 'BusinessApplication',
+    applicationSubCategory: '外贸 CRM / 工贸一体化业务管理系统',
+    operatingSystem: 'Web, Android',
+    url: siteOrigin,
+    inLanguage: 'zh-CN',
+    description:
+      '面向 5–150 人中国 B2B 外贸公司与工贸一体工厂的 AI 原生独立私有库管理系统：支持按纯外贸或工贸场景按需裁剪模块，涵盖 34 项 AI 场景路由、5 项商业机密列级物理隔离与三口径水单真净利核算。',
+    publisher: {
+      '@type': 'Organization',
+      name: 'SailAI',
+      legalName: site.companyNameZh,
+      url: siteOrigin,
+    },
+    offers: {
+      '@type': 'Offer',
+      name: '7 天免费独立私有体验环境',
+      price: '0',
+      priceCurrency: 'CNY',
+      availability: 'https://schema.org/InStock',
+      url: trialUrl,
+      description: '提供 7 天免费独立私有体验账号，正式方案由顾问按企业业务链路与团队人数一对一定制报价',
+    },
+  },
+];
+
+const shortCatLabels: Record<string, string> = {
+  'selection-and-scope': '选型与适用范围',
+  'privacy-and-cost-isolation': '私有库与防飞单',
+  'migration-and-zerocode': '数据迁移与改表',
+  'ai-native-and-guardrails': 'AI 制单与风控',
+  'marketing-and-omnichannel': '邮箱防封与谈单',
+  'finance-and-supply-chain': '真净利与生产验货',
+};
+---
+
+<Site
+  title="选型问答与技术规格 - 外贸 CRM 选型 24 问｜SailAI (SailCRM)"
+  description="查阅 SailAI 独立私有库防飞单、旧系统与老 Excel 无损迁移、AI 免手敲制单、三类外贸软件架构对比及水单真净利核算等 24 个核心选型实证问答。"
+  structuredData={structuredData}
+  headerTone="light"
+>
+  <header class="sp-hero sp-hero--dark gf-hero">
+    <div class="container">
+      <div class="gf-hero-meta vs-num">
+        <span class="ps-eyebrow ps-eyebrow--dark" style="margin:0;">
+          <Icon name="shield" size={13} />
+          选型实证与技术架构知识库
+        </span>
+        <span class="gf-verified-pill">
+          24 个核心实证问答 · 三类架构八维对比
+        </span>
+      </div>
+
+      <h1>
+        <span class="tw-light">适合哪类团队、怎么锁底价、好不好迁？</span><br />
+        <span class="tw-strong">一屏查清核心架构实证，专属方案一对一定制。</span>
+      </h1>
+      <p class="gf-hero-lead">
+        面向 5–150 人中国外贸公司与工贸一体工厂。支持按纯外贸或工贸场景按需裁剪模块，具体团队配置方案与报价请联系官方顾问获取。
+      </p>
+
+      <div class="gf-toolbar">
+        <form class="faq-search" role="search">
+          <input
+            type="search"
+            aria-label="搜索常见问题"
+            placeholder="输入关键词速查：如 报价、纯外贸、底价保密、迁移、服务器…"
+          />
+          <button type="submit">搜索</button>
+          <span class="faq-search-status" role="status"></span>
+        </form>
+
+        <nav class="gf-jump-nav" aria-label="本页核心板块直达">
+          <a href="#selection-qa">01 · 高频选型 24 问 ↓</a>
+          <a href="#architecture-comparison">02 · 三类软件架构对比 ↓</a>
+          <a href="#fact-sheet">03 · 工程规格与核心术语 ↓</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. Focused 24 Q&As First (Category Filter Tabs + Collapsed by Default + Structured Answers) -->
+  <section class="gf-sec gf-sec--stone" id="selection-qa" aria-labelledby="gf-qa-heading">
+    <div class="container">
+      <div class="gf-sec-head">
+        <div>
+          <span class="vs-kicker">01 · 高频选型与落地答疑</span>
+          <h2 id="gf-qa-heading">老板与主管最关心的 24 个实际问题</h2>
+        </div>
+      </div>
+
+      <div class="gf-cat-tabs" role="tablist" aria-label="按专题筛选问答">
+        <button type="button" role="tab" class="gf-cat-tab is-active" aria-selected="true" data-faq-cat="all">
+          全部（24）
+        </button>
+        {geoFaqCategories.map((cat) => (
+          <button
+            type="button"
+            role="tab"
+            class="gf-cat-tab"
+            aria-selected="false"
+            data-faq-cat={cat.id}
+          >
+            {cat.num} · {shortCatLabels[cat.id] || cat.title}
+          </button>
+        ))}
+      </div>
+
+      <div class="gf-cat-stack">
+        {geoFaqCategories.map((cat, catIdx) => (
+          <section class="gf-cat-group" id={cat.id} data-cat-group={cat.id} aria-labelledby={`heading-${cat.id}`}>
+            <div class="gf-cat-header">
+              <span class="gf-cat-badge vs-num">专题 {cat.num}</span>
+              <div>
+                <h3 id={`heading-${cat.id}`}>{cat.title}</h3>
+                <p>{cat.summary}</p>
+              </div>
+            </div>
+
+            <div class="gf-qa-list">
+              {cat.items.map((item, itemIdx) => {
+                const globalNum = String(catIdx * 4 + itemIdx + 1).padStart(2, '0');
+                const parsed = formatStructuredAnswer(item.a);
+                const isFirstGlobal = catIdx === 0 && itemIdx === 0;
+                return (
+                  <details class="gf-qa-card" id={item.id} open={isFirstGlobal}>
+                    <summary>
+                      <span class="gf-qa-num vs-num">Q{globalNum}</span>
+                      <strong class="gf-qa-q">{item.q}</strong>
+                      <span class="gf-qa-pill vs-num">{item.metricsTag}</span>
+                      <i class="gf-qa-toggle" aria-hidden="true">+</i>
+                    </summary>
+                    <div class="gf-qa-body">
+                      <p class="gf-qa-lead">{parsed.lead}</p>
+                      {parsed.points.length > 0 && (
+                        <ul class="gf-qa-points">
+                          {parsed.points.map((pt) => (
+                            <li>{pt}</li>
+                          ))}
+                        </ul>
+                      )}
+                      {item.standardRef && (
+                        <div class="gf-qa-std vs-num">
+                          <span>遵循标准依据：{item.standardRef}</span>
+                        </div>
+                      )}
+                    </div>
+                  </details>
+                );
+              })}
+            </div>
+          </section>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Three-Way Architecture Comparison + Collapsible Engineering Fact Sheet Drawer -->
+  <section class="gf-sec gf-sec--white" id="architecture-comparison" aria-labelledby="gf-arch-heading">
+    <div class="container">
+      <div class="gf-sec-head">
+        <div>
+          <span class="vs-kicker">02 · 三类外贸软件技术路线客观对比</span>
+          <h2 id="gf-arch-heading">多租户公有云 SaaS vs 传统本地 ERP vs SailAI 独立私有库</h2>
+          <p class="gf-sec-sub">
+            围绕客户数据主权、底价保密、AI 实用度、老系统迁移与真实净利润核算 8 个核心维度横向对比。
+          </p>
+        </div>
+        <button
+          type="button"
+          class="button button-primary"
+          data-open-consult="知识库获取团队专属配置与报价"
+        >
+          按团队业务获取专属方案 →
+        </button>
+      </div>
+
+      <div class="gf-table-wrap">
+        <table class="gf-matrix-table">
+          <caption class="ap-sr-only">传统多租户公有云外贸 SaaS、传统本地重型外贸 ERP 与 SailAI 独立私有库架构八维对比表</caption>
+          <thead>
+            <tr>
+              <th scope="col" style="width:16%;">评估维度</th>
+              <th scope="col" style="width:26%;">传统多租户公有云外贸 SaaS</th>
+              <th scope="col" style="width:26%;">传统本地重型外贸 ERP</th>
+              <th scope="col" class="is-sail-col" style="width:32%;">SailAI（AI 原生独立私有库架构）</th>
+            </tr>
+          </thead>
+          <tbody>
+            {architectureComparisonRows.map((row) => (
+              <tr>
+                <th scope="row">{row.dimension}</th>
+                <td>{row.multiTenantSaas}</td>
+                <td>{row.legacyErp}</td>
+                <td class="is-sail-cell">{row.sailcrm}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Progressive Disclosure Drawer for Deep Technical Specs & Terminology (100% SSR Indexed, Zero Visual Clutter) -->
+      <details class="gf-tech-drawer" id="fact-sheet">
+        <summary class="gf-tech-summary">
+          <div>
+            <strong>展开完整工程技术规格表与五大核心机制名词界定</strong>
+            <small>含服务器硬件要求（4 核 8G 免 IT 运维）、适用客群边界及底层架构白皮书（核验日期：{GEO_LAST_VERIFIED}）</small>
+          </div>
+          <span class="gf-tech-btn">展开技术白皮书 +</span>
+        </summary>
+
+        <div class="gf-tech-body">
+          <div class="gf-table-wrap">
+            <table class="gf-spec-table">
+              <caption class="ap-sr-only">SailAI 核心技术规格、适用企业画像与不适用场景客观披露表</caption>
+              <tbody>
+                {entityFactSheet.map((row) => (
+                  <tr class={row.tone ? `is-${row.tone}` : undefined}>
+                    <th scope="row">{row.label}</th>
+                    <td>{row.value}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="gf-terms-block" aria-labelledby="gf-terms-heading">
+            <div class="gf-terms-head">
+              <h3 id="gf-terms-heading">五大核心架构机制名词界定</h3>
+              <a href="/llms-full.txt" class="gf-txt-link vs-num" target="_blank" rel="noopener">
+                查看纯文本技术规格 (llms-full.txt) ↗
+              </a>
+            </div>
+            <div class="gf-terms-grid">
+              {definedTerms.map((term) => (
+                <article class="gf-term-card" id={`term-${term.code.toLowerCase()}`}>
+                  <div class="gf-term-top vs-num">
+                    <span>{term.code}</span>
+                    <a href={term.urlPath}>进入对应功能页 →</a>
+                  </div>
+                  <strong>{term.name}</strong>
+                  <small class="gf-term-en">{term.englishName}</small>
+                  <p>{term.description}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <SubpageDarkFinale
+    title="看完核心架构与选型答疑，拿您公司的老报价表或真实场景现场验证。"
+    subtitle="免费开通 7 天独立私有体验环境，顾问 15 分钟为您实机跑通从找买家、锁底价到水单算真净利。"
+    demoSource="选型问答中心底部预约"
+    primaryLabel="免费开通 7 天独立试用"
+    nextEyebrow="实战图解专栏"
+    nextTitle="阅读外贸获客、防飞单锁底价与多币种算真账实操指南"
+    nextDesc="用对比图解与落地清单拆解外贸团队最核心的管理方法。"
+    nextHref="/blog/"
+  />
+
+  <script>
+    const searchForm = document.querySelector<HTMLFormElement>('.faq-search')!;
+    const searchInput = searchForm.querySelector<HTMLInputElement>('input')!;
+    const searchStatus = searchForm.querySelector<HTMLElement>('.faq-search-status')!;
+    const catTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-faq-cat]'));
+    const catGroups = Array.from(document.querySelectorAll<HTMLElement>('[data-cat-group]'));
+    const techDrawer = document.querySelector<HTMLDetailsElement>('#fact-sheet');
+
+    let activeCategory = 'all';
+
+    function applyFilter() {
+      const q = searchInput.value.trim().toLowerCase();
+      let matchedCount = 0;
+
+      catGroups.forEach((group) => {
+        const groupId = group.dataset.catGroup || '';
+        const catAllowed = q ? true : activeCategory === 'all' || activeCategory === groupId;
+        if (!catAllowed) {
+          group.hidden = true;
+          return;
+        }
+
+        let groupMatches = 0;
+        group.querySelectorAll<HTMLDetailsElement>('.gf-qa-card').forEach((card) => {
+          const hit = !q || (card.textContent || '').toLowerCase().includes(q);
+          card.hidden = !hit;
+          if (hit) {
+            groupMatches++;
+            matchedCount++;
+            if (q) card.open = true;
+          }
+        });
+        group.hidden = groupMatches === 0;
+      });
+
+      if (q) {
+        searchStatus.textContent = matchedCount
+          ? `找到 ${matchedCount} 个相关问题（已自动展开）`
+          : '未找到匹配问题，请换个关键词或直接咨询微信顾问';
+      } else {
+        searchStatus.textContent = '';
+      }
+      return matchedCount;
+    }
+
+    catTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        activeCategory = tab.dataset.faqCat || 'all';
+        catTabs.forEach((t) => {
+          const on = t === tab;
+          t.classList.toggle('is-active', on);
+          t.setAttribute('aria-selected', String(on));
+        });
+        if (searchInput.value) searchInput.value = '';
+        applyFilter();
+      });
+    });
+
+    searchInput.addEventListener('input', applyFilter);
+    searchForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (applyFilter()) {
+        document.querySelector('#selection-qa')?.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+
+    const revealHashTarget = () => {
+      const hash = location.hash.replace(/^#/, '');
+      if (!hash) return;
+      if (hash === 'fact-sheet' || hash.startsWith('term-')) {
+        if (techDrawer) techDrawer.open = true;
+        document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+      const targetEl = document.getElementById(hash);
+      if (targetEl instanceof HTMLDetailsElement && targetEl.classList.contains('gf-qa-card')) {
+        // Ensure all categories visible so the deep-linked question is never hidden
+        activeCategory = 'all';
+        catTabs.forEach((t) => {
+          const on = t.dataset.faqCat === 'all';
+          t.classList.toggle('is-active', on);
+          t.setAttribute('aria-selected', String(on));
+        });
+        applyFilter();
+        targetEl.open = true;
+        targetEl.classList.add('is-highlighted');
+        requestAnimationFrame(() => targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' }));
+      }
+    };
+
+    revealHashTarget();
+    window.addEventListener('hashchange', revealHashTarget);
+  </script>
+</Site>
+
+<style>
+  .gf-hero {
+    padding-bottom: 48px;
+  }
+
+  .gf-hero-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .gf-verified-pill {
+    font-size: 12px;
+    font-weight: 600;
+    color: #165bec;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid #c9dcf4;
+  }
+
+  .gf-hero h1 {
+    max-width: 920px;
+    font-size: clamp(27px, 3.05vw, 44px);
+    text-wrap: balance;
+  }
+
+  .gf-hero-lead {
+    max-width: 680px !important;
+    font-size: 16px;
+    line-height: 1.72;
+  }
+
+  .gf-toolbar {
+    margin-top: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .faq-search-status {
+    font-size: 13px;
+    font-weight: 600;
+    color: #165bec;
+  }
+
+  .gf-jump-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .gf-jump-nav a {
+    padding: 8px 15px;
+    border-radius: 9px;
+    background: #ffffff;
+    border: 1px solid #cfdded;
+    color: #132943;
+    font-size: 13px;
+    font-weight: 650;
+    transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  }
+
+  .gf-jump-nav a:hover {
+    background: #165bec;
+    border-color: #165bec;
+    color: #ffffff;
+  }
+
+  .gf-sec {
+    padding: 68px 0;
+    scroll-margin-top: 84px;
+  }
+
+  .gf-sec--white {
+    background: #ffffff;
+    border-bottom: 1px solid rgba(11, 15, 25, 0.07);
+  }
+
+  .gf-sec--stone {
+    background: #f6f9fd;
+    border-bottom: 1px solid rgba(11, 15, 25, 0.07);
+  }
+
+  .gf-sec-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+
+  .gf-sec-head h2 {
+    margin: 6px 0 0;
+    font-size: clamp(23px, 2.3vw, 31px);
+    font-weight: 680;
+    color: #101f36;
+    line-height: 1.3;
+  }
+
+  .gf-sec-sub {
+    margin: 8px 0 0;
+    font-size: 14.5px;
+    color: #4c5f79;
+    max-width: 740px;
+    line-height: 1.65;
+  }
+
+  /* Category Filter Tabs */
+  .gf-cat-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+
+  .gf-cat-tab {
+    padding: 8px 15px;
+    border-radius: 999px;
+    border: 1px solid #d5e2f2;
+    background: #ffffff;
+    color: #465b75;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+
+  .gf-cat-tab:hover {
+    border-color: #93baf5;
+    color: #165bec;
+  }
+
+  .gf-cat-tab.is-active {
+    background: #165bec;
+    border-color: #165bec;
+    color: #ffffff;
+    box-shadow: 0 6px 16px -6px rgba(22, 91, 236, 0.45);
+  }
+
+  .gf-cat-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .gf-cat-group {
+    scroll-margin-top: 90px;
+  }
+
+  .gf-cat-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .gf-cat-badge {
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: #e8f1ff;
+    color: #165bec;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    margin-top: 2px;
+  }
+
+  .gf-cat-header h3 {
+    margin: 0;
+    font-size: 18.5px;
+    font-weight: 700;
+    color: #101f36;
+  }
+
+  .gf-cat-header p {
+    margin: 3px 0 0;
+    font-size: 13.5px;
+    color: #56677f;
+  }
+
+  .gf-qa-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .gf-qa-card {
+    border-radius: 14px;
+    background: #ffffff;
+    border: 1px solid #dde7f4;
+    overflow: hidden;
+    scroll-margin-top: 96px;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .gf-qa-card:hover {
+    border-color: #b7cef0;
+  }
+
+  .gf-qa-card[open] {
+    border-color: #93baf5;
+    box-shadow: 0 12px 28px -18px rgba(22, 91, 236, 0.2);
+  }
+
+  .gf-qa-card.is-highlighted {
+    border-color: #165bec;
+    box-shadow: 0 0 0 3px rgba(22, 91, 236, 0.14);
+  }
+
+  .gf-qa-card summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .gf-qa-card summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .gf-qa-num {
+    font-size: 12px;
+    font-weight: 800;
+    color: #165bec;
+    flex-shrink: 0;
+  }
+
+  .gf-qa-q {
+    flex: 1;
+    font-size: 15.5px;
+    font-weight: 660;
+    color: #101f36;
+    line-height: 1.45;
+  }
+
+  .gf-qa-pill {
+    padding: 3.5px 10px;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: #165bec;
+    font-size: 11.5px;
+    font-weight: 650;
+    white-space: nowrap;
+  }
+
+  .gf-qa-toggle {
+    font-style: normal;
+    font-family: var(--font-mono);
+    font-size: 18px;
+    color: #64748b;
+    transition: transform 0.16s ease, color 0.16s ease;
+  }
+
+  .gf-qa-card[open] .gf-qa-toggle {
+    transform: rotate(45deg);
+    color: #165bec;
+  }
+
+  .gf-qa-body {
+    padding: 2px 22px 20px 52px;
+    border-top: 1px solid #f0f5fb;
+  }
+
+  .gf-qa-lead {
+    margin: 14px 0 10px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: #f4f8ff;
+    border-left: 3px solid #165bec;
+    font-size: 14.5px;
+    font-weight: 650;
+    line-height: 1.65;
+    color: #10203a;
+  }
+
+  .gf-qa-points {
+    margin: 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #415571;
+  }
+
+  .gf-qa-std {
+    margin-top: 12px;
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    color: #526680;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* Comparison Tables */
+  .gf-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 16px;
+    border: 1px solid #dce6f3;
+    background: #ffffff;
+    box-shadow: 0 14px 34px -24px rgba(16, 31, 54, 0.12);
+  }
+
+  .gf-spec-table,
+  .gf-matrix-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.66;
+  }
+
+  .gf-matrix-table thead th {
+    padding: 15px 18px;
+    background: #eef5ff;
+    color: #132943;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+
+  .gf-matrix-table thead th.is-sail-col {
+    background: #165bec;
+    color: #ffffff;
+  }
+
+  .gf-matrix-table tbody th,
+  .gf-matrix-table tbody td {
+    padding: 15px 18px;
+    border-bottom: 1px solid #e8eef6;
+    vertical-align: top;
+    min-width: 180px;
+  }
+
+  .gf-matrix-table tbody tr:last-child th,
+  .gf-matrix-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .gf-matrix-table tbody th {
+    min-width: 140px;
+    background: #f9fbfe;
+    color: #101f36;
+    font-weight: 700;
+  }
+
+  .gf-matrix-table tbody td {
+    color: #4b5e78;
+  }
+
+  .gf-matrix-table tbody td.is-sail-cell {
+    background: #f4f9ff;
+    color: #10203a;
+    font-weight: 560;
+    border-left: 1px solid rgba(22, 91, 236, 0.15);
+  }
+
+  /* Collapsible Engineering Whitepaper Drawer */
+  .gf-tech-drawer {
+    margin-top: 28px;
+    border-radius: 16px;
+    background: #ffffff;
+    border: 1px solid #d8e4f3;
+    overflow: hidden;
+  }
+
+  .gf-tech-summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 20px 24px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .gf-tech-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .gf-tech-summary strong {
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+    color: #101f36;
+  }
+
+  .gf-tech-summary small {
+    display: block;
+    margin-top: 3px;
+    font-size: 13px;
+    color: #56677f;
+  }
+
+  .gf-tech-btn {
+    padding: 7px 14px;
+    border-radius: 9px;
+    background: #eff6ff;
+    border: 1px solid #c9dcf6;
+    color: #165bec;
+    font-size: 13px;
+    font-weight: 650;
+    white-space: nowrap;
+  }
+
+  .gf-tech-drawer[open] .gf-tech-btn {
+    background: #165bec;
+    border-color: #165bec;
+    color: #ffffff;
+  }
+
+  .gf-tech-body {
+    padding: 0 24px 26px;
+    border-top: 1px solid #e9eff7;
+    padding-top: 22px;
+  }
+
+  .gf-spec-table th,
+  .gf-spec-table td {
+    padding: 13px 18px;
+    border-bottom: 1px solid #e9eff7;
+    vertical-align: top;
+  }
+
+  .gf-spec-table tr:last-child th,
+  .gf-spec-table tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .gf-spec-table th {
+    width: 210px;
+    background: #f8fbff;
+    color: #101f36;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .gf-spec-table td {
+    color: #415571;
+  }
+
+  .gf-spec-table tr.is-positive th {
+    background: #ecfdf5;
+    color: #065f46;
+  }
+
+  .gf-spec-table tr.is-boundary th {
+    background: #fffbeb;
+    color: #92400e;
+  }
+
+  .gf-terms-block {
+    margin-top: 28px;
+  }
+
+  .gf-terms-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .gf-terms-head h3 {
+    margin: 0;
+    font-size: 17.5px;
+    font-weight: 700;
+    color: #101f36;
+  }
+
+  .gf-txt-link {
+    font-size: 12.5px;
+    font-weight: 650;
+    color: #165bec;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: #eff6ff;
+    border: 1px solid rgba(22, 91, 236, 0.2);
+  }
+
+  .gf-terms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+
+  .gf-term-card {
+    padding: 18px 20px;
+    border-radius: 12px;
+    background: #f8fbff;
+    border: 1px solid #dfe9f5;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .gf-term-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #64748b;
+  }
+
+  .gf-term-top a {
+    color: #165bec;
+  }
+
+  .gf-term-card strong {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #101f36;
+  }
+
+  .gf-term-en {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: #64748b;
+  }
+
+  .gf-term-card p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    line-height: 1.62;
+    color: #4b5e78;
+  }
+
+  @media (max-width: 760px) {
+    .gf-qa-pill {
+      display: none;
+    }
+    .gf-qa-body {
+      padding: 0 16px 18px;
+    }
+    .gf-spec-table th {
+      width: 130px;
+      white-space: normal;
+    }
+    .gf-tech-body {
+      padding: 16px;
+    }
+  }
+</style>

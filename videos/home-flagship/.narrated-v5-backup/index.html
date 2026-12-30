@@ -1,0 +1,221 @@
+<!doctype html>
+<html
+  lang="zh-CN"
+  data-composition-variables='[
+    {"id":"color-dark","type":"color","label":"暗夜主底色","default":"#061024"},
+    {"id":"color-light","type":"color","label":"亮白主底色","default":"#F6F9FF"},
+    {"id":"color-brand","type":"color","label":"品牌行动蓝","default":"#2563EB"},
+    {"id":"color-emerald","type":"color","label":"毛利翡翠绿","default":"#10B981"},
+    {"id":"brand-name","type":"string","label":"品牌名称","default":"SailCRM"},
+    {"id":"cta-label","type":"string","label":"片尾行动按钮","default":"免费开通 7 天独立体验 →"},
+    {"id":"site-url","type":"string","label":"官网网址","default":"sailcrm.cn"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>SailCRM 官网首页宣传片 v5 · 告别散养，带出整支外贸铁军</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Noto Sans SC";
+        src: url("assets/fonts/NotoSansSC-VF.ttf") format("truetype");
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: swap;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #061024;
+        font-family: "Noto Sans SC", "Inter", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="57.5"
+      data-width="1920"
+      data-height="1080"
+      data-fps="30"
+    >
+      <!-- Scene 1 (0.00 - 8.80s): Boss Pain — Team Left Unmanaged (02:30 Missed Inquiries -> Daytime 10% Price-Cut Panic) -->
+      <div
+        id="s1-pain"
+        class="clip"
+        data-composition-id="s1-pain"
+        data-composition-src="compositions/s1-pain.html"
+        data-start="0"
+        data-duration="8.8"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Scene 2 (8.80 - 21.00s): AI Reception Personal Digital Avatar (02:34 Instant Reply -> Bargain Redline Circuit Breaker -> 08:00 Brief) -->
+      <div
+        id="s2-ai-reception"
+        class="clip"
+        data-composition-id="s2-ai-reception"
+        data-composition-src="compositions/s2-ai-reception.html"
+        data-start="8.8"
+        data-duration="12.2"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Scene 3 (21.00 - 38.00s): Nine-Moves Coach Blocks Price-Cut & Wins Deal -> Camera Pulls Back to Weekly Team Sales Capability Board -->
+      <div
+        id="s3-sales-power"
+        class="clip"
+        data-composition-id="s3-sales-power"
+        data-composition-src="compositions/s3-sales-power.html"
+        data-start="21"
+        data-duration="17"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Scene 4 (38.00 - 46.00s): 1-Minute Optical Scan -> Pure-English Stamped PROFORMA INVOICE ($48,500) -->
+      <div
+        id="s4-fast-pi"
+        class="clip"
+        data-composition-id="s4-fast-pi"
+        data-composition-src="compositions/s4-fast-pi.html"
+        data-start="38"
+        data-duration="8"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Scene 5 (46.00 - 57.50s): Physical Bottom-Price Lock vs +$15,400 True Net Profit -> Performed SailCRM End Card -->
+      <div
+        id="s5-profit-finale"
+        class="clip"
+        data-composition-id="s5-profit-finale"
+        data-composition-src="compositions/s5-profit-finale.html"
+        data-start="46"
+        data-duration="11.5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Track 2: Seed-TTS 3.0 Studio Chinese Voiceover (Active Variant: Male ToB Advisor) -->
+      <audio
+        id="vo-1"
+        class="clip"
+        src="assets/vo/male/vo-1-pain.mp3"
+        data-start="0.24"
+        data-duration="7.119"
+        data-track-index="2"
+        data-volume="1"
+      ></audio>
+      <audio
+        id="vo-2"
+        class="clip"
+        src="assets/vo/male/vo-2-avatar.mp3"
+        data-start="9.04"
+        data-duration="10.8"
+        data-track-index="2"
+        data-volume="1"
+      ></audio>
+      <audio
+        id="vo-3a"
+        class="clip"
+        src="assets/vo/male/vo-3a-coach.mp3"
+        data-start="21.08"
+        data-duration="7.866"
+        data-track-index="2"
+        data-volume="1"
+      ></audio>
+      <audio
+        id="vo-3b"
+        class="clip"
+        src="assets/vo/male/vo-3b-team.mp3"
+        data-start="30.64"
+        data-duration="6.404"
+        data-track-index="2"
+        data-volume="1"
+      ></audio>
+      <audio
+        id="vo-4"
+        class="clip"
+        src="assets/vo/male/vo-4-pi.mp3"
+        data-start="38.24"
+        data-duration="6.763"
+        data-track-index="2"
+        data-volume="1"
+      ></audio>
+      <audio
+        id="vo-5"
+        class="clip"
+        src="assets/vo/male/vo-5-profit.mp3"
+        data-start="46.24"
+        data-duration="9.86"
+        data-track-index="2"
+        data-volume="1"
+      ></audio>
+
+      <!-- Track 3: Mid-Tempo Corporate Momentum BGM (106.9 BPM) with Vocal-Clarity EQ Pocket & Smooth Ducking -->
+      <audio
+        id="bgm-main"
+        class="clip"
+        src="assets/bgm/forward-momentum.mp3"
+        data-timeline-role="music"
+        data-start="0"
+        data-duration="57.5"
+        data-track-index="3"
+        data-volume="1"
+        data-fx-chain="{&quot;version&quot;:1,&quot;nodes&quot;:[{&quot;type&quot;:&quot;highpass&quot;,&quot;id&quot;:&quot;hp1&quot;,&quot;label&quot;:&quot;Clean low end&quot;,&quot;params&quot;:{&quot;frequency&quot;:75}},{&quot;type&quot;:&quot;peaking&quot;,&quot;id&quot;:&quot;vp1&quot;,&quot;label&quot;:&quot;Voice clarity pocket&quot;,&quot;params&quot;:{&quot;frequency&quot;:2600,&quot;gain&quot;:-3.8,&quot;q&quot;:1.0}}]}"
+        data-automation="{&quot;version&quot;:1,&quot;lanes&quot;:[{&quot;target&quot;:&quot;volume&quot;,&quot;points&quot;:[{&quot;t&quot;:0,&quot;v&quot;:0.24},{&quot;t&quot;:0.22,&quot;v&quot;:0.15},{&quot;t&quot;:7.95,&quot;v&quot;:0.15},{&quot;t&quot;:8.45,&quot;v&quot;:0.25},{&quot;t&quot;:9.02,&quot;v&quot;:0.15},{&quot;t&quot;:56.82,&quot;v&quot;:0.15},{&quot;t&quot;:57.08,&quot;v&quot;:0.28},{&quot;t&quot;:57.46,&quot;v&quot;:0}]}]}"
+      ></audio>
+
+      <!-- Track 4: Restrained Causal UI SFX (Subtle & crisp, never masking speech) -->
+      <audio id="sfx-s1-notif" class="clip" src="assets/sfx/notification.mp3" data-start="1.15" data-duration="0.7" data-media-start="0.06" data-track-index="4" data-volume="0.34"></audio>
+      <audio id="sfx-s1-err" class="clip" src="assets/sfx/error.mp3" data-start="5.1" data-duration="0.6" data-media-start="0.58" data-track-index="4" data-volume="0.34"></audio>
+      <audio id="sfx-s1-portal" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="8.32" data-duration="0.46" data-media-start="0.04" data-track-index="4" data-volume="0.42"></audio>
+
+      <audio id="sfx-s2-reply" class="clip" src="assets/sfx/pop.mp3" data-start="13.25" data-duration="0.42" data-media-start="0.08" data-track-index="4" data-volume="0.34"></audio>
+      <audio id="sfx-s2-redline" class="clip" src="assets/sfx/error.mp3" data-start="16.18" data-duration="0.62" data-media-start="0.58" data-track-index="4" data-volume="0.36"></audio>
+
+      <audio id="sfx-s3-shield" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="23.45" data-duration="0.95" data-track-index="4" data-volume="0.44"></audio>
+      <audio id="sfx-s3-win" class="clip" src="assets/sfx/click.mp3" data-start="27.55" data-duration="0.32" data-track-index="4" data-volume="0.42"></audio>
+
+      <audio id="sfx-s4-laser" class="clip" src="assets/sfx/sparkle.mp3" data-start="40.65" data-duration="1.35" data-track-index="4" data-volume="0.36"></audio>
+
+      <audio id="sfx-s5-profit" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="50.45" data-duration="1.1" data-track-index="4" data-volume="0.4"></audio>
+      <audio id="sfx-s5-cta" class="clip" src="assets/sfx/click.mp3" data-start="55.65" data-duration="0.32" data-track-index="4" data-volume="0.44"></audio>
+    </div>
+
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>
